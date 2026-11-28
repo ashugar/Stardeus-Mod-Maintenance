@@ -5,6 +5,13 @@ using System.Collections.Generic;
 using System.Reflection;
 using Game.Data;
 using Game.Systems.Inventory;
+namespace Game.Systems.QuantumStorage
+{
+    internal static class QuantumLifecycleStatus
+    {
+        internal static void Report(string format, params object[] args) { }
+    }
+}
 namespace Game.Systems.AI { public sealed class AIGoal { } }
 namespace Game.Components
 {

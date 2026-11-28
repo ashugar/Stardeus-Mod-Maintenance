@@ -58,7 +58,7 @@ namespace Game.Systems.QuantumStorage.Relays
                 RelayMaterialSources.Install();
                 NanobotCandidateQueries.Install();
                 S.Sig.AfterLoadState.AddListener(AfterLoad);
-                D.Log("Quantum Storage local lifecycle candidate: Relay hooks={0}; material-sources={1}; advisory={2}; world initialized.", firstInstall ? "installed" : "retained", RelayMaterialSources.Status, NanobotCandidateQueries.Status);
+                QuantumLifecycleStatus.Report("Quantum Storage local lifecycle candidate: Relay hooks={0}; material-sources={1}; advisory={2}; world initialized.", firstInstall ? "installed" : "retained", RelayMaterialSources.Status, NanobotCandidateQueries.Status);
             }
             catch (Exception ex)
             {
@@ -85,7 +85,7 @@ namespace Game.Systems.QuantumStorage.Relays
                 objectsReady = true; ObjectChanged(); InvalidateTopology(); EnsureTopology(true);
             });
             EnsureTopology(true);
-            D.Log("Quantum Storage local lifecycle candidate: Relay world loaded; material-sources={0}; advisory={1}.", RelayMaterialSources.Status, NanobotCandidateQueries.Status);
+            QuantumLifecycleStatus.Report("Quantum Storage local lifecycle candidate: Relay world loaded; material-sources={0}; advisory={1}.", RelayMaterialSources.Status, NanobotCandidateQueries.Status);
         }
 
         public override void Unload()

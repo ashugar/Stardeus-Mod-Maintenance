@@ -189,7 +189,7 @@ namespace Game.Systems.QuantumStorage.Relays
         private static void ArmWorld(GameState state)
         {
             AdvanceEpoch(); world = state; ownerThread = Thread.CurrentThread.ManagedThreadId;
-            try { D.Log("Quantum Storage local lifecycle candidate: Nanobot advisory active; retained hooks validated for this world."); } catch (Exception) { }
+            QuantumLifecycleStatus.Report("Quantum Storage local lifecycle candidate: Nanobot advisory active; retained hooks validated for this world.");
         }
         private static bool WorldIsUsable() => installed && compatible && !cleanupUnconfirmed && world != null &&
             Thread.CurrentThread.ManagedThreadId == ownerThread && !G.IsDemoMode && G.HasEnteredGame && GameState.IsCurrent(world);

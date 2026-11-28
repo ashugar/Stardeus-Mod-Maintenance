@@ -71,7 +71,7 @@ namespace Game.Systems.QuantumStorage
                 QuantumNanobotObjectHauling.InitializeOptionalIntegrations();
                 operational = true;
                 The.SysSig.AfterLoadSaveState.AddListener(OnAfterLoadSaveState);
-                D.Log("Quantum Storage {0} local lifecycle candidate: hooks={1}, patches={2}; world initialized.",
+                QuantumLifecycleStatus.Report("Quantum Storage {0} local lifecycle candidate: hooks={1}, patches={2}; world initialized.",
                     Assembly.GetExecutingAssembly().GetName().Version, firstInstall ? "installed" : "retained", harmony.GetPatchedMethods().Count());
             }
             catch (Exception ex)
