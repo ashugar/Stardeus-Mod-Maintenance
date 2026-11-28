@@ -30,7 +30,9 @@ namespace Game.Systems.QuantumStorage.Relays
         private List<RelayVertex> lastVertices = new List<RelayVertex>();
         private long lastTick = long.MinValue;
         private bool ready, rebuilding;
-        private Harmony harmony;
+        private static Harmony harmony;
+        private static readonly ProcessHookLifecycle hooks = new ProcessHookLifecycle();
+        private static readonly ProcessHarmonyCensus hookCensus = new ProcessHarmonyCensus(PatchId);
         private int balanceCursor;
         internal bool Operational { get; private set; }
         internal bool HasNodes => nodes.Count > 0;
@@ -43,22 +45,26 @@ namespace Game.Systems.QuantumStorage.Relays
         {
             // Separate patch transaction: a Relay compatibility failure cannot
             // unpatch the established Quantum material/object save recovery.
-            harmony = new Harmony(PatchId);
             try
             {
-                RelayCore.Install(harmony);
-                RelayObjectCore.Install(harmony);
+                bool firstInstall = hooks.EnsureInstalled(() => {
+                    harmony = new Harmony(PatchId);
+                    RelayCore.Install(harmony);
+                    RelayObjectCore.Install(harmony);
+                    hookCensus.Capture();
+                }, () => { harmony?.UnpatchAll(PatchId); harmony = null; });
+                hookCensus.Validate();
                 Operational = true;
                 RelayMaterialSources.Install();
                 NanobotCandidateQueries.Install();
                 S.Sig.AfterLoadState.AddListener(AfterLoad);
-                D.Log("Quantum Storage: ten Relay types initialized; shared 12-tile topology, fixed local capacity, native material and object save records.");
+                D.Log("Quantum Storage local lifecycle candidate: Relay hooks={0}; material-sources={1}; advisory={2}; world initialized.", firstInstall ? "installed" : "retained", RelayMaterialSources.Status, NanobotCandidateQueries.Status);
             }
             catch (Exception ex)
             {
-                RelayMaterialSources.Unload();
+                RelayMaterialSources.Unload(S);
                 NanobotCandidateQueries.Unload(S);
-                harmony.UnpatchAll(PatchId);
+                S.Sig.AfterLoadState.RemoveListener(AfterLoad);
                 Operational = false;
                 D.LogEx(ex, "Relay initialization failed. Existing Quantum networks are unchanged; do not use Relay buildings in this session.");
             }
@@ -66,6 +72,7 @@ namespace Game.Systems.QuantumStorage.Relays
 
         private void AfterLoad(GameState state)
         {
+            if (!Operational || !ReferenceEquals(state, S) || ready) return;
             ready = true;
             NanobotCandidateQueries.WorldLoaded(state);
             state.Clock.OnTick.AddListener(OnTick);
@@ -74,19 +81,22 @@ namespace Game.Systems.QuantumStorage.Relays
             // before its object restoration/validation has completed.
             Ready.When(Game.CodeGen.WhenH.ObjsLoaded, () =>
             {
+                if (!Operational || !ready || !ReferenceEquals(state, S)) return;
                 objectsReady = true; ObjectChanged(); InvalidateTopology(); EnsureTopology(true);
             });
             EnsureTopology(true);
+            D.Log("Quantum Storage local lifecycle candidate: Relay world loaded; material-sources={0}; advisory={1}.", RelayMaterialSources.Status, NanobotCandidateQueries.Status);
         }
 
         public override void Unload()
         {
-            RelayMaterialSources.Unload();
+            S?.Sig.AfterLoadState.RemoveListener(AfterLoad);
+            S?.Clock.OnTick.RemoveListener(OnTick);
+            RelayMaterialSources.Unload(S);
             NanobotCandidateQueries.Unload(S);
             AdvanceQueryGeneration();
             Operational = ready = false;
             objectsReady = false;
-            harmony?.UnpatchAll(PatchId);
             nodes.Clear(); AdvanceMembershipRevision(); groups.Clear(); lastVertices.Clear();
             lastTopologyNodes.Clear(); ResetQueryTopology();
             objectNodes.Clear(); AdvanceMembershipRevision(); objectGroups.Clear(); objectIndex.Clear();
@@ -95,11 +105,11 @@ namespace Game.Systems.QuantumStorage.Relays
 
         public static StorageRelaySys Get(GameState state)
         {
-            if (state?.Sys?.Known != null && state.Sys.Known.TryGetValue(SysId, out var sys)) { return sys as StorageRelaySys; }
+            if (state?.Sys?.Known != null && state.Sys.Known.TryGetValue(SysId, out var sys)) { var result = sys as StorageRelaySys; return result?.Operational == true && ReferenceEquals(result.S, state) ? result : null; }
             return null;
         }
 
-        internal static bool IsRelay(MatStorageComp storage) => storage?.Entity != null && storage.Entity.TryGetComponent<StorageRelayNodeComp>(out _);
+        internal static bool IsRelay(MatStorageComp storage) => Get(storage?.S) != null && storage.Entity != null && storage.Entity.TryGetComponent<StorageRelayNodeComp>(out _);
         internal static MatStorageComp Storage(StorageRelayNodeComp node) => node.Entity.GetComponent<MatStorageComp>();
         internal static bool Active(StorageRelayNodeComp node) => node?.Tile != null && node.Tile.IsActive && node.Tile.IsConstructed &&
             node.Tile.Reinstallable?.IsMidRelocation != true && node.Tile.ENode?.IsPowered == true && !node.Tile.ENode.HasDeficit && node.IsUsable;
@@ -186,6 +196,7 @@ namespace Game.Systems.QuantumStorage.Relays
 
         private void OnTick(long ticks)
         {
+            if (!Operational || !ready) return;
             RecoverUpgrades();
             if (!EnsureTopology(false)) { return; }
             var work = groups.Values.Concat(objectGroups.Values).Distinct().Where(g => g.NeedsBalance).ToArray();

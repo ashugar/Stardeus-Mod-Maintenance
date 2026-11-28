@@ -13,6 +13,7 @@
     <Compile Remove="RelayFocusedQuery/**/*.cs" />
     <Compile Remove="RelayMaterialQuery/**/*.cs" />
     <Compile Remove="RelayTopologyActual/**/*.cs" />
+    <Compile Remove="HookLifecycle/**/*.cs" />
     <Reference Include="Game" HintPath="$(StardeusManagedPath)/Game.dll" Private="False" />
     <Reference Include="Game.Constants" HintPath="$(StardeusManagedPath)/Game.Constants.dll" Private="False" />
     <Reference Include="Game.CodeGen" HintPath="$(StardeusManagedPath)/Game.CodeGen.dll" Private="False" />

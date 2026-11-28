@@ -48,7 +48,7 @@ namespace Game.Systems.QuantumStorage
         }
     }
 }
-namespace KL.Utils { public static class D { public static readonly List<string> Lines=new();public static void Warn(string line)=>Lines.Add(line); } }
+namespace KL.Utils { public static class D { public static readonly List<string> Lines=new();public static void Warn(string line)=>Lines.Add(line);public static void Log(string line)=>Lines.Add(line); } }
 namespace HarmonyLib
 {
     public sealed class HarmonyMethod

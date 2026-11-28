@@ -22,7 +22,7 @@ namespace Game.Systems.QuantumStorage.Relays
         private const string DecisionHash = "86E7E2E97F5D529C23F576B8227C5B31634A68092CC1165785129EBCE86451CD";
         private static Harmony harmony;
         private static MethodInfo candidateTarget, decisionTarget;
-        private static bool installed, compatible, cleanupUnconfirmed, prepared, preparationOverflow;
+        private static bool installed, compatible, cleanupUnconfirmed, prepared, preparationOverflow, installationFailed;
         private static readonly WeakReference[] preparedWorlds = new WeakReference[16];
         private static GameState world;
         private static int ownerThread, epoch, reports;
@@ -44,7 +44,7 @@ namespace Game.Systems.QuantumStorage.Relays
 
         internal static void Install()
         {
-            if (installed || cleanupUnconfirmed || preparationOverflow) return;
+            if (installed || cleanupUnconfirmed || preparationOverflow || installationFailed) return;
             try
             {
                 var assembly = typeof(NanobotSys).Assembly;
@@ -69,6 +69,7 @@ namespace Game.Systems.QuantumStorage.Relays
             }
             catch (Exception)
             {
+                installationFailed = true;
                 RemoveHooks();
                 Report("Quantum Storage: Nanobot advisory read optimization unavailable; strict Relay query validation retained.");
             }
@@ -140,7 +141,8 @@ namespace Game.Systems.QuantumStorage.Relays
             // Another saved world may already have completed AfterLoad but not
             // yet become current. Keep passive hooks available for its late arm.
             prepared = HasPreparedWorlds();
-            if (!prepared && world == null) RemoveHooks();
+            // Retire world state only. Successful hook code stays installed.
+            if (!prepared && world == null) compatible = false;
         }
         private static bool PrepareWorld(GameState state)
         {
@@ -187,6 +189,7 @@ namespace Game.Systems.QuantumStorage.Relays
         private static void ArmWorld(GameState state)
         {
             AdvanceEpoch(); world = state; ownerThread = Thread.CurrentThread.ManagedThreadId;
+            try { D.Log("Quantum Storage local lifecycle candidate: Nanobot advisory active; retained hooks validated for this world."); } catch (Exception) { }
         }
         private static bool WorldIsUsable() => installed && compatible && !cleanupUnconfirmed && world != null &&
             Thread.CurrentThread.ManagedThreadId == ownerThread && !G.IsDemoMode && G.HasEnteredGame && GameState.IsCurrent(world);
