@@ -629,6 +629,27 @@
       ]
     },
     {
+      "Folder": "ScrollableResearchCards",
+      "Id": "ScrollableResearchCards",
+      "Project": "mod.csproj",
+      "Dlls": [
+        "ScrollableResearchCards.dll"
+      ],
+      "IncludeFiles": [
+        "ModInfo.json",
+        "Code/GridMetrics.cs",
+        "Code/LegacyUnlocks.cs",
+        "Code/ResearchUnlockPane.cs",
+        "Code/ScrollableResearchCardsSys.cs",
+        "mod.csproj",
+        "ModCover.jpg",
+        "SteamWorkshopItemId"
+      ],
+      "IncludeDirectories": [],
+      "CreateOnlyFiles": [],
+      "VersionSources": []
+    },
+    {
       "Folder": "SuperCleaning",
       "Id": "SuperCleaning",
       "Project": ".vscode/mod.csproj",

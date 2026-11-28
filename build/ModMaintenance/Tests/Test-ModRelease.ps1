@@ -38,6 +38,14 @@ function Invoke-Package([string]$Sha, [string]$Out) {
 }
 
 try {
+    $sourceCommit = (Get-ModGitText $sourceRoot @('rev-parse', 'HEAD')).Trim()
+    $sourceTree = Get-ModCommitTree $sourceRoot $sourceCommit
+    $sourceCatalog = ConvertFrom-ModStrictJson (Get-ModBlob $sourceRoot $sourceTree 'build/ModMaintenance/ModRecipes.json')
+    $manifestFolders = @($sourceTree.Keys | Where-Object { $_ -cmatch '^[^/]+/ModInfo\.json$' } | ForEach-Object { $_.Split('/')[0] })
+    $recipeFolders = @($sourceCatalog.Mods | ForEach-Object { $_.Folder })
+    Assert-Test ($manifestFolders.Count -eq $recipeFolders.Count -and
+        @(Compare-Object $manifestFolders $recipeFolders -CaseSensitive).Count -eq 0) 'repository-release-recipe-catalog-complete'
+
     $null = Invoke-ModGitBytes $repo @('init', '--initial-branch=main')
     $null = Invoke-ModGitBytes $repo @('config', 'user.name', 'Release Fixture')
     $null = Invoke-ModGitBytes $repo @('config', 'user.email', 'fixture@example.invalid')
