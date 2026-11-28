@@ -66,6 +66,14 @@ internal static class FrameworkFeatureCatalog
                 "1.4.0",
                 "Provides opt-in Stardeus theme colors for custom surfaces, "
                 + "text, buttons, sliders, scrollbars and reusable state cards, "
-                + "with live theme reload and distinct unavailable states.")
+                + "with live theme reload and distinct unavailable states."),
+            new FrameworkFeatureDefinition(
+                "ProcessHookGroups",
+                "Opt-in process hook groups",
+                "1.5.0",
+                "Installs explicit Harmony hook groups once and verifies "
+                + "retained membership on later loads. Consumers keep world "
+                + "readiness, compatibility checks and cleanup; adoption "
+                + "requires consumer changes and testing.")
         };
 }

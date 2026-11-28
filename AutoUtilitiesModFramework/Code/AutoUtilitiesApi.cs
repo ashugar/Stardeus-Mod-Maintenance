@@ -31,7 +31,36 @@ public static class AutoUtilitiesApi
      * component after ten new features in the current major line, or sooner
      * for a major/breaking capability. The third component remains zero.
      */
-    public const string FrameworkVersion = "1.4.0";
+    public const string FrameworkVersion = "1.5.0";
+
+    // Keep the optional Harmony service out of the old bootstrap/UI path.
+    // No patches are installed by constructing this lazily reached registry.
+    private static class ProcessHookHolder
+    {
+        internal static readonly ProcessHookRegistry Registry =
+            new ProcessHookRegistry(new HarmonyProcessHookBackend());
+    }
+
+    /// <summary>
+    /// Installs a declared process-lifetime hook group once, or verifies its
+    /// retained membership without patching again. Introduced in AUMF 1.5.0.
+    /// </summary>
+    /// <remarks>
+    /// Call during serialized, quiescent initialization, never every frame.
+    /// Success establishes hook membership only, not world readiness or
+    /// gameplay compatibility. Consumers retain all world guards and cleanup.
+    /// There is no unload/dispose operation: these hooks last until process
+    /// exit. Failed or drifted groups require restart; never retry or manually
+    /// replace their hooks. See PROCESS_HOOKS.md before adopting this API.
+    /// </remarks>
+    public static ProcessHookResult EnsureProcessHooks(ProcessHookGroup group)
+    {
+        if (group == null) throw new ArgumentNullException(nameof(group));
+        if (!IsFeatureAvailable(group.ConsumerId, "1.5.0"))
+            return new ProcessHookResult(ProcessHookStatus.RejectedBeforeMutation,
+                "Register the consumer and declare AUMF 1.5.0 before using process hooks.");
+        return ProcessHookHolder.Registry.Ensure(group);
+    }
 
     /// <summary>
     /// Registers a consumer's tested AUMF version and reports mismatches.

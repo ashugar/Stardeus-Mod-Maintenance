@@ -2,6 +2,42 @@
 
 Shared infrastructure for compatible Stardeus mods.
 
+## 1.5.0 - opt-in process hook groups (2026-11-28)
+
+Adds the cataloged `ProcessHookGroups` capability through
+`AutoUtilitiesApi.EnsureProcessHooks`. Reviewed consumers can declare exact
+Harmony hooks for installation once per process, then verify retained membership
+on subsequent loads without repeating patch installation. This is a new feature,
+so manifest/API/product version is `1.5.0` and assembly/file version is `1.5.0.0`.
+
+The helper uses immutable declarations, collision checks, preserved owner and
+ordering metadata, explicit failure states and best-effort scoped cleanup. It
+does not intercept other mods, automatically migrate existing hooks, manage world
+state, guarantee atomic multi-target installation or certify executable rollback.
+Any failure after mutation was attempted requires restart; metadata cleanup alone
+is not proof that native execution was restored.
+
+Existing UI and bootstrap signatures remain available. Consumers were left
+unchanged. Older same-major consumers retain stable features under the existing
+warning policy; they must explicitly adopt and test 1.5.0 to use this service.
+No hooks are installed merely by loading AUMF or using its older UI APIs, and the
+demonstration UI remains disabled.
+
+See [PROCESS_HOOKS.md](PROCESS_HOOKS.md) for the contract and focused test runner,
+and [CONSUMER_HOOK_HANDOFF.md](CONSUMER_HOOK_HANDOFF.md) for owner-chat adoption
+instructions and the read-only consumer audit. Framework build/automated checks,
+consumer migration, fresh-game acceptance, memory measurements and Workshop
+publication are separate stages. No consumer runtime or memory-saving claim is
+made by this feature addition; fresh in-game acceptance remains pending.
+
+Implementation checks: build passed against the installed game/Harmony references
+(six dependency-resolution/vulnerability-feed warnings, zero errors); 29 isolated
+registry cases and five actual-Harmony toy-method cases passed. Existing popup,
+Unity 6.6 layout and 15 pooled-input regression checks passed. Independent binary
+review found the prior public signatures preserved and inspected references from
+all 16 installed consumers resolved against the candidate. These are development
+checks, not Unity/Mono or consumer gameplay acceptance.
+
 ## 1.4.0 - validated Unity 6.6 layout repair (2026-11-09)
 
 The user confirmed that CARAU and Intelligent Recycling work correctly again,
@@ -113,7 +149,7 @@ remains a separate user action; no upload was performed.
 
 ## Current capability
 
-Version `1.4.0` provides cooperative top-bar widgets, centralized guarded
+Version `1.5.0` provides cooperative top-bar widgets, centralized guarded
 keyboard shortcuts, and pooled-safe collapsible section headers. It
 creates widgets beside the electricity display, respects other active widgets,
 supports dynamic icon/tint/tooltip providers, invokes a consumer callback on
@@ -141,13 +177,14 @@ It also provides:
 - Version-gated access to features introduced in newer AUMF releases
 - Persistent, user-assignable keyboard shortcuts with capture and conflict guards
 - A canonical feature/version catalog used by code, documentation, and alerts
+- Opt-in process-lifetime Harmony hook groups with retained-membership checks
 - Installed consumer release-version reporting in compatibility details
 - Direct access to the AUMF Steam Workshop page from the warning panel
 
 The framework retains a demonstration widget and five-tab UI test panel for
 development testing without changing any existing consumer mod. It is normally
 disabled in Workshop builds through `EnableDemonstrationUi` in `TopBarWidgetSys`;
-the flag is `false` in 1.4.0, as explicitly requested after acceptance. The
+the flag remains `false` in 1.5.0, as requested after the 1.4.0 acceptance. The
 palette is retained and becomes available when a developer re-enables the harness.
 
 See `USAGE.md` for complete consumer examples, lifecycle guidance, and detailed
@@ -157,7 +194,7 @@ and short examples suitable for editor tooltips.
 ## Validated maintenance corrections
 
 The following corrections were accepted during 1.3.0 and are retained unchanged
-in 1.4.0; their historical version references are not the current release number.
+in 1.5.0; their historical version references are not the current release number.
 
 AUMF `1.3.0` includes a validated cleanup correction for native pooled widgets
 nested beneath framework-owned custom UI roots, especially managed vertical

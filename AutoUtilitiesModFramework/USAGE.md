@@ -4,9 +4,16 @@ This guide shows the recommended consumer lifecycle. The source files contain
 XML documentation for every public function and lower-level component.
 
 Validated theme integration is available in AUMF 1.4.0 and documented in
-[THEME_TESTING.md](THEME_TESTING.md). The new opt-in APIs require a tested 1.4.0
+[THEME_TESTING.md](THEME_TESTING.md). Those opt-in theme APIs require a tested 1.4.0
 consumer declaration; existing helpers retain their signatures. The earlier
 1.3.0 testing builds do not establish availability in the published 1.3.0 API.
+
+AUMF 1.5.0 adds opt-in process hook installation, documented in
+[PROCESS_HOOKS.md](PROCESS_HOOKS.md), with an
+[adoption handoff](CONSUMER_HOOK_HANDOFF.md). It requires a tested 1.5.0 consumer
+declaration and explicit lifecycle migration. It does not automatically change
+existing consumers' hooks. World identity, readiness and cleanup stay with the
+consumer. Existing UI consumers can retain their tested level and stable APIs.
 
 ## 1. Declare and reference the framework
 
@@ -22,7 +29,7 @@ that declaration through the permanent compatibility handshake:
 
 ```csharp
 private const string ConsumerId = "MyMod";
-private const string TestedUtilitiesVersion = "1.4.0"; // After building/testing this consumer with 1.4.0.
+private const string TestedUtilitiesVersion = "1.5.0"; // Only after building/testing this consumer with 1.5.0.
 
 if (!AutoUtilitiesApi.TryRegisterConsumer(
         ConsumerId,
@@ -36,7 +43,8 @@ if (!AutoUtilitiesApi.TryRegisterConsumer(
 }
 ```
 
-An exact match is fully validated. An older consumer in the same AUMF major
+An exact match satisfies the declared version check; it is not itself runtime
+validation. An older consumer in the same AUMF major
 version receives a consolidated in-game warning but may continue using stable
 features. A consumer that requires a newer AUMF, or belongs to a different
 AUMF major version, receives a warning and the handshake returns `false`.
@@ -91,6 +99,14 @@ The compatibility panel derives its unavailable-feature section from this
 table. `AutoUtilitiesApi.GetFeatureCatalog()` exposes the same documentation to
 consumers, while `IsFeatureAvailable` remains the authoritative activation
 check. Do not add a public feature without cataloging and version-gating it.
+
+`ProcessHookGroups` is introduced in 1.5.0. Its entry point enforces
+`IsFeatureAvailable(ConsumerId, "1.5.0")` before reaching the process registry.
+Do not add calls to newer API types in a method that must run on an older AUMF
+binary and assume a runtime `if` prevents JIT resolution failures. A consumer
+that adopts this required helper must require the new framework before reaching
+that integration; optional old-framework fallback needs its own reviewed loading
+boundary. Do not replace missing support with another automatic `PatchAll` path.
 
 ## 2. Register a widget and panel
 
@@ -397,7 +413,7 @@ combinations are not part of the 1.2.0 contract.
 
 ## 6. Enable the built-in test widget and UI
 
-The test harness is disabled in 1.4.0 so players do not see an extra framework
+The test harness remains disabled in 1.5.0 so players do not see an extra framework
 widget. Its code and the Theme palette remain available for future development.
 
 1. Open `Code/UI/TopBarWidgetSys.cs`.
