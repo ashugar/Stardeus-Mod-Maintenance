@@ -1,4 +1,4 @@
-# Planning Overhaul 1.1.1
+# Planning Overhaul 1.1.2
 
 Planning Overhaul makes layered construction plans visible and adds native building relocation through designated staging areas.
 
@@ -81,6 +81,10 @@ The Blueprints tab uses collapsible **Create from constructed ship** and **Save/
 Saved blueprints appear in a bounded scrollable list. Each saved blueprint has a delete button using Core's demolition icon on the right of its load row. This deletes only that blueprint's `.pob` file and refreshes the list. The active Construction Plan and its jobs remain unchanged. A status message reports the result or a file error.
 
 ## Release status
+
+### 1.1.2
+
+- Requires Auto Utilities Mod Framework 1.5.0 and uses its process hook group for Planning, placement, and overlay hooks. Hooks are retained across world changes. Each loaded world still owns its listeners, UI, and planning state.
 
 ### 1.1.1
 

@@ -118,7 +118,7 @@ internal static class PlanningColorPalette
     {
         if (system == null || ColorsADataField?.GetValue(system) is not float[] alphaData)
             return;
-        PlanningOverhaulSys.Instance?.ApplyMultiTileGhostAlpha(alphaData);
+        PlanningOverhaulSys.HookSystemForWorld(system.S)?.ApplyMultiTileGhostAlpha(alphaData);
     }
 
     private static void ReplaceBuffer(PlanningSys system, FieldInfo field,
@@ -167,36 +167,32 @@ internal static class PlanningColorPalette
     }
 }
 
-[HarmonyPatch]
 internal static class PlanningExpandedRendererPalettePatch
 {
-    private static MethodBase TargetMethod() => AccessTools.Method(
-        typeof(PlanningSys), "PrepareCompute");
-
     private static void Postfix(PlanningSys __instance)
     {
-        PlanningColorPalette.ExpandRendererPalette(__instance);
+        // Core prepares the renderer before our AfterLoadState listener runs.
+        if (PlanningOverhaulSys.HookSystemForWorld(__instance.S, requireLoaded: false) != null)
+            PlanningColorPalette.ExpandRendererPalette(__instance);
     }
 }
 
-[HarmonyPatch]
 internal static class PlanningMultiTileGhostAlphaPatch
 {
-    private static MethodBase TargetMethod() => AccessTools.Method(
-        typeof(PlanningSys), "UpdateOverlayData");
-
     private static void Postfix(PlanningSys __instance)
     {
         PlanningColorPalette.RevealMultiTileGhosts(__instance);
     }
 }
 
-[HarmonyPatch(typeof(ToolPlan), nameof(ToolPlan.GetColor))]
 internal static class PlanningExpandedToolColorPatch
 {
     private static bool Prefix(int num, ref Color __result)
     {
-        if (!PlanningColorPalette.TryGetColor(num, out Color color)) return true;
+        // Core's static color lookup carries no world identity. Only our
+        // reserved colors are eligible, and this path never changes world state.
+        if (PlanningOverhaulSys.HookSystemForWorld(PlanningOverhaulSys.Instance?.S) == null
+                || !PlanningColorPalette.TryGetColor(num, out Color color)) return true;
         __result = color;
         return false;
     }

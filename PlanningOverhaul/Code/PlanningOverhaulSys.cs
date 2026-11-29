@@ -13,7 +13,6 @@ using Game.Data;
 using Game.Systems;
 using Game.Tools;
 using Game.Utils;
-using HarmonyLib;
 using KL.Clock;
 using KL.Grid;
 using KL.Utils;
@@ -25,7 +24,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
 {
     public const string SysId = "PlanningOverhaulSys";
     public const string ConsumerId = "PlanningOverhaul";
-    public const string RequiredUtilitiesVersion = "1.4.0";
+    public const string RequiredUtilitiesVersion = "1.5.0";
     private const string HarmonyId = "jleas.stardeus.planningoverhaul";
     private const int SaveSchemaVersion = 4;
     private const long AutomationIntervalTicks = 24;
@@ -60,8 +59,8 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
     private readonly HashSet<PlanEntry> activePulseReadyFloorEntries = new();
     private readonly int[] footprintBuffer = new int[4096];
     private PlanningOverhaulUi ui;
-    private GameState loadedState;
-    private Harmony harmony;
+    private volatile GameState loadedState;
+    private volatile bool hooksReady;
     private int currentRoomId;
     private int nextRoomId = 1;
     private int manualPulseRoomId;
@@ -104,7 +103,23 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
     private string lastStatus = "Create a room or begin placing buildings.";
     private PlanColorKey planColorKey = PlanColorKey.Room;
 
-    public static PlanningOverhaulSys Instance { get; private set; }
+    private static volatile PlanningOverhaulSys instance;
+    public static PlanningOverhaulSys Instance => instance;
+
+    internal static PlanningOverhaulSys HookSystemForWorld(GameState state,
+        bool requireLoaded = true)
+    {
+        PlanningOverhaulSys system = instance;
+        return system != null && system.hooksReady && ReferenceEquals(system.S, state)
+            && (!requireLoaded || ReferenceEquals(system.loadedState, state))
+            && GameState.IsCurrent(state) ? system : null;
+    }
+
+    internal static PlanningOverhaulSys HookSystemForClock(Clock clock)
+    {
+        PlanningOverhaulSys system = HookSystemForWorld(instance?.S);
+        return system != null && ReferenceEquals(system.S.Clock, clock) ? system : null;
+    }
     public override string Id => SysId;
     public override bool SkipInSandbox => false;
 
@@ -139,46 +154,46 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
     {
         string version = typeof(PlanningOverhaulSys).Assembly.GetName()
             .Version.ToString(3);
+        instance = this;
+        EnsureDefaultRoom();
+        if (!AutoUtilitiesApi.TryRegisterConsumer(
+                ConsumerId, "Planning Overhaul", version, RequiredUtilitiesVersion)
+                || !AutoUtilitiesApi.IsFeatureAvailable(ConsumerId, RequiredUtilitiesVersion)
+                || !PlanningOverhaulProcessHooks.TryEnsure(HarmonyId))
+            return;
+
         if (!PlanningOverhaulLog.TryStartSession(version,
                 out string logError))
             UnityEngine.Debug.LogWarning("[Planning Overhaul] Could not create "
                 + "PlanningOverhaul.log; private diagnostics are disabled: "
                 + logError);
-        Instance = this;
-        EnsureDefaultRoom();
-        harmony = new Harmony(HarmonyId);
-        harmony.PatchAll(typeof(PlanningOverhaulSys).Assembly);
         PlanningOverhaulLog.Info("Version " + version + " active; when Auto Factory is loaded, its Nano Fabricator, Nano Foundry, and Nano Cloning Pod production queues are excluded from blueprint capture and restoration because Auto Factory owns those queues dynamically; existing PO4 production metadata for those definitions is ignored only while Auto Factory is present; the optional check has no compile-time Auto Factory dependency; Continuous construction completes a non-wrapping room rotation before separate production, Transporter, upgrade, and planter configuration passes; every configuration status remains visible for a full 24-tick interval; final configuration waits report category counts and concrete first waits; planter crop and Auto Harvest settings use Core's planter controls; planters without saved metadata are reported without blocking completion; configuration never determines room completeness; Core's null crafting-order list is treated as empty; room checks run every 24 game ticks; planned floors require a cardinally adjacent completed floor and disconnected plans halt with an actionable status; research-locked structural and equipment phases yield their room while later rooms continue; moves into staging are admitted one at a time; moves to ready final blueprint destinations share a priority-5 pool capped at half the living player-faction crew, rounded down with a minimum of one; positive player-selected priorities on active plan construction remain unchanged; material batches subtract outstanding plan demand and material waits recheck on a bounded interval; and paused room selection drives Status and the Material gate.");
         PlanningOverhaulLog.Info("Rooms waiting only on active Core plan tasks yield to later rooms; active room construction blocks another construction batch there but still permits eligible equipment moves; a complete pass with no new work or observed task-state change shows one recovery warning per unchanged task fingerprint.");
         PlanningOverhaulLog.Info("Nanobot Hives and runtime-detected Quantum Storage endpoints are prioritized after connected power infrastructure in enclosed rooms. Exterior uses a floor-frontier policy: every non-floor entry becomes locally eligible on its completed planned floor, with no room-wide power or atmosphere gate. Optional Exterior Hive and raw-material Quantum Storage pairs extend greedy Nanobot coverage from established Hives across safe powered floor cells without occupying planned building footprints; Quantum Storage remains an optional runtime integration and support never blocks a room.");
 
-        if (AutoUtilitiesApi.TryRegisterConsumer(
-                ConsumerId,
-                "Planning Overhaul",
-                typeof(PlanningOverhaulSys).Assembly.GetName().Version.ToString(3),
-                RequiredUtilitiesVersion))
-        {
-            ui = new PlanningOverhaulUi(this);
-        }
+        ui = new PlanningOverhaulUi(this);
         S.Sig.AfterLoadState.AddListener(OnLoadState);
+        hooksReady = true;
     }
 
     private void OnLoadState(GameState state)
     {
+        if (HookSystemForWorld(state, requireLoaded: false) != this) return;
         DetachLoadedState();
-        loadedState = state;
-        state.Clock.OnTick.AddListener(OnTick);
-        AttachPlanningState(state);
         ResetActiveWorkRotation(clearWarning: true);
         ResetProtectedValidation();
         CancelPreviouslyQueuedProtectedPlanWork();
         EnsureDefaultRoom();
         RebuildOverlay();
+        AttachPlanningState(state);
+        state.Clock.OnTick.AddListener(OnTick);
+        loadedState = state;
         ui?.Refresh();
     }
 
     private void OnTick(long ticks)
     {
+        if (HookSystemForWorld(loadedState) != this) return;
         // Status sampling is bounded independently of the admission pass. Do
         // not move full-plan inspections above this interval gate: Core ticks
         // much more often than new planner work can usefully be admitted.
@@ -841,7 +856,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
 
     internal void ToggleUi()
     {
-        if (ui == null) return;
+        if (ui == null || HookSystemForWorld(loadedState) != this) return;
         if (!ui.IsOpen) EnsurePlanOverlayVisible();
         ui.Toggle();
     }
@@ -1132,7 +1147,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         S.Clock.SetSpeed(ClockSpeed.Stopped);
     }
 
-    internal void EndCapture(string reason = null)
+    internal void EndCapture(string reason = null, bool refreshVisuals = true)
     {
         if (!CaptureActive) return;
         ClockSpeed resumeSpeed = speedBeforePlacement;
@@ -1144,6 +1159,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         if (shouldRestoreSpeed && S?.Clock != null)
             S.Clock.SetSpeed(resumeSpeed);
         if (!string.IsNullOrWhiteSpace(reason)) lastStatus = reason;
+        if (!refreshVisuals) return;
         RestoreGhostAt(lastGhostHoverPosition);
         lastGhostHoverPosition = Pos.Invalid;
         RefreshDirtyRoomNameLabels();
@@ -2323,7 +2339,9 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         ResetPostRotationConfigurationPass();
         ResetActiveWorkRotation(clearWarning: true);
         EnsureDefaultRoom();
-        RebuildOverlay();
+        // Saved data still loads if the group was refused. Build the overlay
+        // at AfterLoadState when Core has prepared its expanded palette.
+        if (!preserveRuntime) RebuildOverlay();
     }
 
     private void EnsureDefaultRoom()
@@ -2640,32 +2658,35 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
 
     private void DetachLoadedState()
     {
+        GameState state = loadedState;
+        loadedState = null;
         ClearStructuralConstructionStatus();
         ClearAllMaterialWaits();
         ClearAllResearchWaits();
-        if (loadedState == null) return;
-        loadedState.Clock.OnTick.RemoveListener(OnTick);
-        DetachPlanningState(loadedState);
-        loadedState = null;
+        if (state == null) return;
+        state.Clock.OnTick.RemoveListener(OnTick);
+        DetachPlanningState(state);
     }
 
     public override void Unload()
     {
-        EndCapture();
-        S.Sig.AfterLoadState.RemoveListener(OnLoadState);
+        hooksReady = false;
+        EndCapture(refreshVisuals: false);
+        S?.Sig.AfterLoadState.RemoveListener(OnLoadState);
         DetachLoadedState();
         ClearOwnedOverlay();
         ClearOwnedGhosts();
         ClearRoomNameLabels();
         ui?.Dispose();
         ui = null;
-        harmony?.UnpatchAll(HarmonyId);
-        harmony = null;
-        if (Instance == this) Instance = null;
         rooms.Clear();
         entries.Clear();
         planIndex.Clear();
         ReleaseConstructionSupportOwnership();
-        PlanningOverhaulLog.Shutdown();
+        if (ReferenceEquals(instance, this))
+        {
+            instance = null;
+            PlanningOverhaulLog.Shutdown();
+        }
     }
 }

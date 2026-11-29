@@ -94,6 +94,7 @@ public sealed partial class PlanningOverhaulSys
 
     private void OnUpgradeSelectionChanged(List<Tile> selected)
     {
+        if (HookSystemForWorld(loadedState) != this) return;
         if (batchingUpgradeReplacement)
         {
             suppressedUpgradeSelectionRefreshes++;
@@ -108,6 +109,7 @@ public sealed partial class PlanningOverhaulSys
 
     private void OnToggleOverlay(OverlayInfo overlay, bool on)
     {
+        if (HookSystemForWorld(loadedState) != this) return;
         planOverlayVisible = overlay?.IdH == OverlayIdH.Plan && on;
         RefreshGhosts(true);
         RefreshRoomNameLabels();
