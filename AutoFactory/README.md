@@ -7,7 +7,7 @@ preserving the normal material requirements and Core lifecycle of each recipe.
 ## Requirements
 
 - Stardeus 0.15.x
-- Auto Utilities Mod Framework (AUMF) 1.4.0
+- Auto Utilities Mod Framework (AUMF) 1.5.0
 - The `Advanced Assembly` and `Nanobots` research projects must be completed
   before the Tier 5 `Nano Fabrication` research can be unlocked.
 - The `Smelting` and `Nanobots` research projects must be completed before the
@@ -15,8 +15,22 @@ preserving the normal material requirements and Core lifecycle of each recipe.
 - The `Genetic Engineering` and `Nanobots` research projects must be completed
   before the Tier 5 `Nano Cloning` research can be unlocked.
 
-Auto Factory declares and registers against the AUMF 1.4.0 feature level. The
+Auto Factory declares and registers against the AUMF 1.5.0 feature level. The
 framework DLL remains external and is not bundled with this mod.
+
+## AUMF 1.5.0 compatibility
+
+Version 1.5.6 updates the tested framework level for Auto Factory's existing
+widget, panel, shortcut, scrolling, collapsible sections, and theme-aware UI.
+The four-argument handshake continues to report the consumer release separately
+from the framework level.
+
+Auto Factory already installs its Harmony hooks once per process and retains
+them across world unloads. It therefore keeps its existing installation path
+and does not adopt AUMF's optional `ProcessHookGroups` helper in this release.
+Fuel enforcement and recipe restrictions remain independent of framework UI
+registration. World listeners, UI handles, and caches retain their existing
+cleanup. No memory or FPS improvement is claimed by this compatibility update.
 
 ## Research progression
 
@@ -901,6 +915,16 @@ recreates those source families inside `AutoCloning`. This preserves ownership
 without preventing Auto Factory from automating the native facility role.
 
 ## Release history
+
+### 1.5.6
+
+- Updated the tested AUMF handshake and current requirements to 1.5.0 after
+  reviewing the installed framework API and Auto Factory's actual UI usage.
+- Retained the existing process-persistent hooks, owner, installation timing,
+  ordering, fuel and recipe safeguards, and world cleanup.
+- Preserved production goals, saved tables, research corrections, Nano Cloning
+  Pod animation correction, quiet logging defaults, and the save schema.
+- Synchronized the manifest, project, and compiled DLL at version 1.5.6.
 
 ### 1.5.5
 
