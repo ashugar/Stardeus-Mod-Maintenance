@@ -15,12 +15,8 @@ using UnityEngine.UI;
 
 namespace Game.Systems.ScrollableResearchCards
 {
-    public sealed class ScrollableResearchCardsSys : GameSystem
+    public sealed partial class ScrollableResearchCardsSys : GameSystem
     {
-        private const string SystemId = "ScrollableResearchCardsSys";
-        private const string HarmonyId = "jleas.stardeus.scrollableresearchcards";
-        private static readonly HashSet<string> Reported = new HashSet<string>();
-
         private static FieldInfo researchable;
         private static FieldInfo container;
         private static FieldInfo block;
@@ -30,56 +26,25 @@ namespace Game.Systems.ScrollableResearchCards
         private static FieldInfo definitions;
         private static FieldInfo effects;
         private static FieldInfo raycastables;
-        private Harmony harmony;
+        private static FieldInfo progress;
 
-        public override string Id => SystemId;
-        public override bool SkipInSandbox => false;
-
-        [SelfInit]
-        private static void Register() => GameSystems.Register(SystemId, () => new ScrollableResearchCardsSys());
-
-        protected override void OnInitialize()
+        private static MethodInfo ValidateCoreContracts()
         {
-            var patcher = new Harmony(HarmonyId);
-            try
-            {
-                var method = LegacyUnlocks.RequireLegacyMethod();
-                if (Harmony.GetPatchInfo(method)?.Transpilers.Any(p => p.owner != HarmonyId) == true)
-                    throw new InvalidOperationException("another mod transpiles the Core unlock renderer");
+            var method = LegacyUnlocks.RequireLegacyMethod();
+            if (Harmony.GetPatchInfo(method)?.Transpilers.Any(p => p.owner != HarmonyId) == true)
+                throw new InvalidOperationException("another mod transpiles the Core unlock renderer");
 
-                researchable = RequireField<Researchable>("researchable");
-                container = RequireField<WGroup>("unlocksContainer");
-                block = RequireField<GameObject>("unlocksBlock");
-                background = RequireField<Image>("background");
-                prefab = RequireField<WImage>("unlockPrefab");
-                extraTile = RequireField<WText>("extraUnlocksText");
-                definitions = RequireField<Dictionary<Def, WImage>>("spawnedUnlockDefs");
-                effects = RequireField<Dictionary<IResearchUnlockEffect, WImage>>("spawnedUnlockEffects");
-                raycastables = RequireField<List<Graphic>>("itemRaycastables");
-
-                patcher.Patch(method, postfix: new HarmonyMethod(
-                    AccessTools.DeclaredMethod(typeof(ScrollableResearchCardsSys), nameof(AfterCreateUnlocks)))
-                    { priority = Priority.Last });
-                harmony = patcher;
-            }
-            catch (Exception error)
-            {
-                try
-                {
-                    patcher.UnpatchAll(HarmonyId);
-                }
-                catch (Exception cleanup)
-                {
-                    WarnOnce("patch cleanup", cleanup.Message);
-                }
-                WarnOnce("Core compatibility", error.GetBaseException().Message);
-            }
-        }
-
-        public override void Unload()
-        {
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
+            researchable = RequireField<Researchable>("researchable");
+            progress = RequireField<ResearchProgress>("progress");
+            container = RequireField<WGroup>("unlocksContainer");
+            block = RequireField<GameObject>("unlocksBlock");
+            background = RequireField<Image>("background");
+            prefab = RequireField<WImage>("unlockPrefab");
+            extraTile = RequireField<WText>("extraUnlocksText");
+            definitions = RequireField<Dictionary<Def, WImage>>("spawnedUnlockDefs");
+            effects = RequireField<Dictionary<IResearchUnlockEffect, WImage>>("spawnedUnlockEffects");
+            raycastables = RequireField<List<Graphic>>("itemRaycastables");
+            return method;
         }
 
         private static FieldInfo RequireField<T>(string name)
@@ -92,20 +57,17 @@ namespace Game.Systems.ScrollableResearchCards
 
         private static T Read<T>(FieldInfo field, WResearchNode node) => (T)field.GetValue(node);
 
-        internal static bool FirstWarning(string category, string reason) =>
-            Reported.Add(category + ": " + reason);
-
-        private static void WarnOnce(string category, string reason)
-        {
-            if (FirstWarning(category, reason))
-                D.Warn("Scrollable Research Cards kept Core's unlock display ({0}): {1}", category, reason);
-        }
-
         private static void AfterCreateUnlocks(WResearchNode __instance)
         {
             try
             {
+                if (progress == null)
+                    return;
+
                 var node = __instance;
+                var cardProgress = Read<ResearchProgress>(progress, node);
+                if (!IsCardReady(cardProgress))
+                    return;
                 var grid = Read<WGroup>(container, node).Rect;
                 var unlockBlock = Read<GameObject>(block, node).transform;
                 if (grid.GetComponentInChildren<ResearchUnlockPane>(true))
@@ -120,9 +82,9 @@ namespace Game.Systems.ScrollableResearchCards
                     return;
 
                 var def = Read<Researchable>(researchable, node).Def;
-                var unlocks = A.S.Research.GetUnlockableIconsFor(def);
+                var unlocks = cardProgress.S.Research.GetUnlockableIconsFor(def);
                 if (unlocks.Count > ResearchUnlockPane.Capacity)
-                    InstallPane(node, grid, unlocks, def.IsInSeason);
+                    InstallPane(node, grid, unlocks, def.IsInSeason, cardProgress);
             }
             catch (Exception error)
             {
@@ -152,7 +114,7 @@ namespace Game.Systems.ScrollableResearchCards
         }
 
         private static void InstallPane(WResearchNode node, RectTransform grid,
-            List<(Def def, IResearchUnlockEffect effect)> unlocks, bool inSeason)
+            List<(Def def, IResearchUnlockEffect effect)> unlocks, bool inSeason, ResearchProgress cardProgress)
         {
             var nativeTile = Read<WText>(extraTile, node);
             var nativeGraphics = Read<List<Graphic>>(raycastables, node);
@@ -232,7 +194,7 @@ namespace Game.Systems.ScrollableResearchCards
                 var thumb = Child(track, "Scroll position");
                 AddImage(thumb, new Color(0.66f, 0.73f, 0.8f, 0.95f), raycast: false);
                 pane.AddComponent<ResearchUnlockPane>().Configure(icons, content, thumb,
-                    node.CanvasGroup, Read<Image>(background, node), layout.RowHeight);
+                    node.CanvasGroup, Read<Image>(background, node), layout.RowHeight, cardProgress);
                 foreach (var slot in slots)
                     stockVisibility.Add(slot.AddComponent<CanvasGroup>());
 

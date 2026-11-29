@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net481</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>REAL_HARMONY</DefineConstants>
+    <LangVersion>latest</LangVersion>
+    <Version>1.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Code/ResearchCardHookLifecycle.cs" Link="ResearchCardHookLifecycle.cs" />
+    <Compile Include="../../AutoUtilitiesModFramework/Code/Hooks/*.cs" Link="Framework/%(Filename)%(Extension)" />
+    <Compile Include="HookLifecycleStubs.cs" />
+    <Compile Include="HookHarmonyTests.cs" />
+    <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="True" />
+  </ItemGroup>
+</Project>

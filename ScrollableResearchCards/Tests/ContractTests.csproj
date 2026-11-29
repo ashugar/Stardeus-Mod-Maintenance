@@ -3,8 +3,10 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net481</TargetFramework>
     <PlatformTarget>x64</PlatformTarget>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Program.cs" />
     <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="False" />
   </ItemGroup>
 </Project>
