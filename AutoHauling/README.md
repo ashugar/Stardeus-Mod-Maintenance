@@ -94,8 +94,11 @@ another working Hive or a crew hauler.
 
 Existing hauling operations continue. Core chooses which direct construction
 or repair job gets each tick of effort rather than assigning a Hive to that
-job until completion; any work already done is preserved. If the ranking hook
-is unavailable, Controls reports it and the native ordering stays in effect.
+job until completion; any work already done is preserved. Unsupported native
+instructions leave the incoming selection code unchanged and disable ranking.
+Controls reports unavailable hooks separately from failures that require a
+restart. After an uncertain hook mutation, stop testing and restart Stardeus;
+executable rollback cannot be guaranteed.
 
 ## Intelligent Recycling cooperation
 
@@ -140,7 +143,7 @@ unchanged.
 
 ## Interface
 
-Auto Hauling requires Auto Utilities Mod Framework 1.4.0. Its AUMF top-bar
+Auto Hauling requires Auto Utilities Mod Framework 1.5.0. Its AUMF top-bar
 widget opens a managed panel with Controls, Items, and Failures tabs. AUMF's
 managed tabs, vertical scrollbars, and collapsible-section indicators follow
 the selected Stardeus theme and live theme reloads. Item categories can be
@@ -187,6 +190,24 @@ coordinate or linked being name, that exact portion can be clicked to focus the
 reported location or being.
 
 ## Release history
+
+### 1.2.1
+
+- Updates the four-argument consumer handshake to AUMF 1.5.0 and uses its
+  process-hook group for the existing Hive refill ranking transpiler.
+- Verifies retained hook membership on each world initialization. Unloading a
+  world still removes its listeners, panel, shortcut and tracking records;
+  it leaves the reviewed process hook installed.
+- Keeps hook membership, current instruction compatibility and readiness of
+  the actual calling world separate. Preserves the existing owner, priority,
+  instruction guards, opt-in preference and native job/reservation ownership.
+- Reports restart-required hook failures without retrying installation or
+  promising executable rollback. Routine hauling failures remain in-game.
+- Save schema 3 and cargo, quality, Forbidden and stale-task rules are unchanged.
+- Fresh-game acceptance is pending: confirm first installation and retained
+  membership after reload, refill ranking on/off, existing jobs continuing,
+  UI/shortcut behavior and settings across same/different saves. Hook reuse
+  does not establish a measured memory or FPS improvement.
 
 ### 1.2.0
 

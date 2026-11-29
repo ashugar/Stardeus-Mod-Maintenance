@@ -10,7 +10,7 @@ using Mono.Cecil.Cil;
 // patches or initializes the game, runs an order, or reads player saves.
 if (args.Length is < 4 or > 6 || args.Length == 5
         || args.Take(args.Length == 6 ? 5 : 4).Any(p => !Path.IsPathFullyQualified(p)))
-    throw new ArgumentException("Expected absolute candidate DLL, baseline 1.1.6 DLL, Managed directory, and AUMF directory; optionally a companion DLL and its transpiler type.");
+    throw new ArgumentException("Expected absolute candidate DLL, baseline 1.2.0 DLL, Managed directory, and AUMF directory; optionally a companion DLL and its transpiler type.");
 string candidatePath = args[0], baselinePath = args[1], managed = args[2], aumf = args[3];
 int checks = 0;
 void Check(bool ok, string message) {
@@ -23,8 +23,8 @@ resolver.AddSearchDirectory(managed);
 resolver.AddSearchDirectory(aumf);
 using var current = ModuleDefinition.ReadModule(candidatePath, new ReaderParameters { AssemblyResolver = resolver });
 using var baseline = ModuleDefinition.ReadModule(baselinePath);
-Check(current.Assembly.Name.Version == new Version(1, 2, 0, 0), "candidate assembly is 1.2.0.0");
-Check(baseline.Assembly.Name.Version == new Version(1, 1, 6, 0), "comparison baseline is 1.1.6.0");
+Check(current.Assembly.Name.Version == new Version(1, 2, 1, 0), "candidate assembly is 1.2.1.0");
+Check(baseline.Assembly.Name.Version == new Version(1, 2, 0, 0), "comparison baseline is 1.2.0.0");
 var refs = current.GetMemberReferences().ToArray();
 Check(!refs.Any(r => r.Name.Contains("IsHaulingForbidden")), "removed Forbidden members absent");
 int resolved = 0;
@@ -40,6 +40,20 @@ Check(resolved > 0, $"all {resolved} direct Core/framework references resolve");
 var sys = current.GetType("Game.Systems.AutoHauling.AutoHaulingSys");
 var oldSys = baseline.GetType(sys.FullName);
 Check((int)sys.Fields.Single(f => f.Name == "SaveSchemaVersion").Constant == 3, "save schema remains 3");
+Check((string)sys.Fields.Single(f => f.Name == "RequiredUtilitiesVersion").Constant == "1.5.0",
+    "tested framework feature level is 1.5.0");
+Check(!refs.OfType<MethodReference>().Any(m => m.DeclaringType.FullName == "HarmonyLib.Harmony"
+        && (m.Name == "Patch" || m.Name.StartsWith("Unpatch"))),
+    "consumer has no direct Harmony patch/unpatch fallback");
+var hookType = current.GetType("Game.Systems.AutoHauling.HiveRefillRankingPatch");
+Check(hookType.Methods.Single(m => m.Name == "Install").Body.Instructions.Any(i =>
+        i.Operand is MethodReference m && m.Name == "EnsureProcessHooks"),
+    "compiled consumer uses the framework process-hook entry point");
+Check(hookType.Methods.Single(m => m.Name == "ReportStatus").Body.Instructions.Any(i =>
+        i.Operand is MethodReference m && m.Name == "Warn")
+    && sys.Methods.Single(m => m.Name == "OnAfterLoadState").Body.Instructions.Count(i =>
+        i.Operand is MethodReference m && m.Name == "Warn") == 2,
+    "release DLL retains bounded hook-status and world-readiness logging calls");
 var calls = sys.Methods.Where(m => m.HasBody).SelectMany(m => m.Body.Instructions)
     .Select(i => i.Operand).OfType<MethodReference>().ToArray();
 Check(calls.Count(m => m.Name == "get_IsForbidden") == 8 && calls.Count(m => m.Name == "set_IsForbidden") == 3,
@@ -62,12 +76,11 @@ foreach (var type in current.Types.Where(t => t.Namespace == sys.Namespace)) {
     var oldType = baseline.GetType(type.FullName);
     Check(oldType != null, "baseline type exists: " + type.Name);
     foreach (var method in type.Methods.Where(m => m.HasBody)) {
-        // Hive settings/lifecycle and the TMP compatibility line changed.
-        // Both existing cargo selection routines must now match 1.1.6.
-        if (type == sys && (method.Name is "OnInitialize" or "Unload" or "Load" or "Save" or "ResetToDefaults"
-                    || method.Name.Contains("PrioritizeHiveRefills") || method.Name.Contains("HiveRefillRanking"))
-                || type.Name == "AutoHaulingPanel" && method.Name == "BuildControls"
-                || type.Name == "FailureTextLinkHandler" && method.Name == "Initialize") continue;
+        // Only the reviewed hook lifecycle, readiness/notice and panel notice
+        // changed. Cargo, ownership, manual actions and save bodies match 1.2.0.
+        if (type == sys && (method.Name is "OnInitialize" or "Unload" or "OnAfterLoadState"
+                    || method.Name.Contains("HiveRefillRanking"))
+                || type.Name == "AutoHaulingPanel" && method.Name == "BuildControls") continue;
         var old = oldType!.Methods.SingleOrDefault(m => GeneratedName(m.FullName) == GeneratedName(method.FullName));
         Check(old != null && Body(old) == Body(method), "unchanged IL: " + type.Name + "." + method.Name);
     }
@@ -202,8 +215,47 @@ bool Uses(object? state) => (bool)useRanking.Invoke(hiveSys, new[] { state })!;
 HiveRankingChecks.SetInstanceField(systemType.GetField("loadedState", systemFields)!, hiveSys, boundState);
 Check(!Uses(boundState), "no ranking before AUMF is ready");
 HiveRankingChecks.SetInstanceField(systemType.GetField("frameworkReady", systemFields)!, hiveSys, true);
+var hookReadyField = systemType.GetField("hiveRefillHooksReady", systemFields)!;
+Check(!Uses(boundState), "world cannot reuse another world's hook success");
+HiveRankingChecks.SetInstanceField(hookReadyField, hiveSys, true);
+var rankingType = mod.GetType("Game.Systems.AutoHauling.HiveRefillRankingPatch", true)!;
+var processHealthy = rankingType.GetField("processHooksHealthy", BindingFlags.NonPublic | BindingFlags.Static)!;
+var rewriteMatches = rankingType.GetField("rankingSitesApplied", BindingFlags.NonPublic | BindingFlags.Static)!;
+Check(!Uses(boundState), "verified world stays inactive before process/shape readiness");
+processHealthy.SetValue(null, true);
+rewriteMatches.SetValue(null, true);
 Check(Uses(boundState) && !Uses(null) && !Uses(RuntimeHelpers.GetUninitializedObject(stateType)),
     "ranking honors the opt-in only for the bound world, with cargo off");
+rewriteMatches.SetValue(null, false);
+Check(!Uses(boundState), "later native-shape refusal disables an already verified world");
+rewriteMatches.SetValue(null, true);
+Check(Uses(boundState), "later compatible rewrite uses the existing instance membership verification");
+processHealthy.SetValue(null, false);
+Check(!Uses(boundState), "later process refusal disables an already verified world");
+processHealthy.SetValue(null, true);
+var afterLoad = systemType.GetMethod("OnAfterLoadState", systemFields)!;
+object foreignState = RuntimeHelpers.GetUninitializedObject(stateType);
+afterLoad.Invoke(hiveSys, new[] { foreignState });
+Check(ReferenceEquals(HiveRankingChecks.GetInstanceField(systemType.GetField("loadedState", systemFields)!, hiveSys), boundState),
+    "wrong-world load signal is rejected before detaching the current binding");
+HiveRankingChecks.SetInstanceField(systemType.GetField("frameworkReady", systemFields)!, hiveSys, false);
+afterLoad.Invoke(hiveSys, new[] { boundState });
+Check(ReferenceEquals(HiveRankingChecks.GetInstanceField(systemType.GetField("loadedState", systemFields)!, hiveSys), boundState),
+    "disarmed instance rejects late load callbacks without accessing world services");
+HiveRankingChecks.SetInstanceField(systemType.GetField("loadedState", systemFields)!, hiveSys, null);
+systemType.GetMethod("Unload")!.Invoke(hiveSys, null);
+Check(!(bool)HiveRankingChecks.GetInstanceField(hookReadyField, hiveSys)! && !Uses(boundState)
+        && (bool)processHealthy.GetValue(null)! && (bool)rewriteMatches.GetValue(null)!,
+    "old instance unload clears its readiness without clearing process health or rewrite");
+var nextSys = SystemInstance();
+var nextState = systemType.GetField("S")!.GetValue(nextSys);
+Load(nextSys, hiveData);
+HiveRankingChecks.SetInstanceField(systemType.GetField("loadedState", systemFields)!, nextSys, nextState);
+HiveRankingChecks.SetInstanceField(systemType.GetField("frameworkReady", systemFields)!, nextSys, true);
+HiveRankingChecks.SetInstanceField(hookReadyField, nextSys, true);
+systemType.GetMethod("Unload")!.Invoke(hiveSys, null);
+Check((bool)useRanking.Invoke(nextSys, new[] { nextState })!,
+    "late old-world unload cannot disarm a distinct verified world");
 Set(hiveData, "SetBool", "PrioritizeHiveRefills", false);
 Load(hiveSys, hiveData);
 Check(!Get(Save(hiveSys), "GetBool", "PrioritizeHiveRefills", true) && !Uses(boundState), "explicit off survives reload");
@@ -223,7 +275,7 @@ static string Body(MethodDefinition method) {
         null => "", Instruction i => "@" + code.IndexOf(i),
         Instruction[] targets => string.Join(",", targets.Select(i => code.IndexOf(i))),
         MemberReference member => GeneratedName(member.FullName),
-        _ => value.ToString()?.Replace("1.1.6", "1.2.0") ?? ""
+        _ => value.ToString() ?? ""
     };
     return string.Join("|", code.Select(i => i.OpCode.Code + ":" + Operand(i.Operand)));
 }

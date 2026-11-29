@@ -21,8 +21,8 @@ namespace Game.Systems.AutoHauling {
     public sealed class AutoHaulingSys : GameSystem, ISaveable {
         public const string SysId = "AutoHaulingSys";
         public const string ConsumerId = "AutoHauling";
-        public const string ModVersion = "1.2.0";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string ModVersion = "1.2.1";
+        public const string RequiredUtilitiesVersion = "1.5.0";
 
         private const int SaveSchemaVersion = 3;
         private const long ScanIntervalTicks = 300;
@@ -75,6 +75,7 @@ namespace Game.Systems.AutoHauling {
         private long nextTrackedGoalReconcileTick;
         private bool trackedGoalsReady;
         private bool frameworkReady;
+        private bool hiveRefillHooksReady;
         // Schema-3 saves keep this retired preference for rollback only.
         // Core now owns all worker bidding; nothing reads it for gameplay.
         private bool legacyIdleHaulingBidAssistEnabled;
@@ -87,7 +88,10 @@ namespace Game.Systems.AutoHauling {
         public bool Enabled { get; private set; }
         public bool StaleStoreRefreshEnabled { get; private set; } = true;
         public bool PrioritizeHiveRefills { get; private set; }
-        internal bool HiveRefillRankingAvailable => HiveRefillRankingPatch.IsAvailable;
+        internal bool HiveRefillRankingAvailable => frameworkReady
+            && hiveRefillHooksReady && HiveRefillRankingPatch.IsAvailable;
+        internal bool HiveRefillRankingRestartRequired => HiveRefillRankingPatch.RestartRequired;
+        internal string HiveRefillRankingStatus => HiveRefillRankingPatch.StatusText;
         public bool FrameworkReady => frameworkReady;
         public int ActiveTrackedTasks => trackedGoals.Count;
         internal IReadOnlyList<HaulFailureRecord> FailureHistory => failureHistory;
@@ -163,13 +167,14 @@ namespace Game.Systems.AutoHauling {
                 return;
             }
 
-            HiveRefillRankingPatch.Install();
+            hiveRefillHooksReady = HiveRefillRankingPatch.Install();
             S.Sig.AfterLoadState.AddListener(OnAfterLoadState);
         }
 
         internal bool UsesHiveRefillRanking(GameState state) =>
-            frameworkReady && !IsDeactivated && PrioritizeHiveRefills
-                && state != null && ReferenceEquals(loadedState, state);
+            HiveRefillRankingAvailable && !IsDeactivated && PrioritizeHiveRefills
+                && state != null && ReferenceEquals(S, state)
+                && ReferenceEquals(loadedState, state);
 
         internal void SetPrioritizeHiveRefills(bool value) {
             if (loadedState == null || !HiveRefillRankingAvailable) {
@@ -180,6 +185,11 @@ namespace Game.Systems.AutoHauling {
         }
 
         private void OnAfterLoadState(GameState state) {
+            // Native load signals carry their own world. A late signal from a
+            // disposed instance or another prepared world cannot rebind us.
+            if (!frameworkReady || (state != null && !ReferenceEquals(state, S))) {
+                return;
+            }
             DetachLoadedState();
             if (state == null) {
                 panel?.RefreshStatus();
@@ -206,7 +216,8 @@ namespace Game.Systems.AutoHauling {
             state.Clock.OnTick.AddListener(OnTick);
             state.Sig.AIRemoveGoal.AddListener(OnGoalRemoved);
             state.Clock.OnNextUpdate(() => {
-                if (loadedState != state) {
+                if (!frameworkReady || !ReferenceEquals(loadedState, state)
+                        || !ReferenceEquals(S, state)) {
                     return;
                 }
                 trackedGoalsReady = true;
@@ -218,6 +229,10 @@ namespace Game.Systems.AutoHauling {
             panel?.RefreshStatus();
             D.Warn("[Auto Hauling] Initialized. Master automation is {0}.",
                 Enabled ? "enabled" : "disabled");
+            if (HiveRefillRankingAvailable) {
+                D.Warn("[Auto Hauling] Hive refill ranking ready for this world. Setting: {0}.",
+                    PrioritizeHiveRefills ? "on" : "off");
+            }
         }
 
         private void DetachLoadedState() {
@@ -1325,16 +1340,17 @@ namespace Game.Systems.AutoHauling {
         }
 
         public override void Unload() {
+            // Disarm this instance before listeners/UI are released. Retained
+            // process hooks resolve the actual calling world, so late A cleanup
+            // must never remove B's hooks or reset shared rewrite compatibility.
+            frameworkReady = false;
+            hiveRefillHooksReady = false;
             S?.Sig?.AfterLoadState.RemoveListener(OnAfterLoadState);
             DetachLoadedState();
-            if (frameworkReady) {
-                HiveRefillRankingPatch.Remove();
-            }
             panel?.Dispose();
             panel = null;
             allowForbiddenShortcut?.Dispose();
             allowForbiddenShortcut = null;
-            frameworkReady = false;
             trackedGoals.Clear();
             trackedGoalSnapshot.Clear();
             staleStoreGoalSnapshot.Clear();
