@@ -8,6 +8,14 @@ assignments make that impossible. Targetable meteoroids and large incoming
 asteroids are diverted toward their nearest map edge instead of being guided
 into the ship.
 
+## Version 1.1.2 AUMF process hooks
+
+- Declares AUMF 1.5.0 through the four-argument consumer handshake.
+- Uses separate process hook groups for coordination and edge diversion.
+- Revalidates retained hooks when a world initializes. Unload clears that
+  world's routes and coordination state while the patch methods stay installed.
+- Startup and same-process world reload gameplay validation are pending.
+
 ## Version 1.1.1 AUMF compatibility update
 
 - Built and tested against Auto Utilities Mod Framework 1.4.0
@@ -50,7 +58,7 @@ into the ship.
 ## Requirements
 
 - Stardeus 0.15.x
-- Auto Utilities Mod Framework 1.4.0
+- Auto Utilities Mod Framework 1.5.0
 - Tractor Beam Auto Connect 1.2.1 (tested companion version)
 
 ## Explicit exclusions

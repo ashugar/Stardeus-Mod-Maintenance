@@ -10,7 +10,7 @@
     <RootNamespace>TractorBeamOverhaul</RootNamespace>
     <AssemblyName>TractorBeamOverhaul</AssemblyName>
     <OutputPath>../Libraries</OutputPath>
-    <VersionPrefix>1.1.1.0</VersionPrefix>
+    <VersionPrefix>1.1.2.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
