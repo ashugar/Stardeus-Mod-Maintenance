@@ -15,7 +15,7 @@ using Game.Systems.Creatures.Surgeries;
 using Game.Systems.Items;
 using Game.Systems.Mental;
 using Game.Utils;
-using HarmonyLib;
+using ColonistAndBotsAutoUpgrade.Patches;
 using KL.Utils;
 using System;
 using System.Collections.Generic;
@@ -37,8 +37,6 @@ namespace ColonistAndBotsAutoUpgrade.Systems
     {
         public const string SysId = "CARAUOperationTrackingSys";
         private const string SaveKey = "ColonistAndBotsAutoUpgrade.TrackedOperations";
-        private const string HarmonyId =
-            "jleas.ColonistAndBotsAutoUpgrade.SurgeryOutcomeTracking";
         private const string RemoveAllPartsSlotId =
             "__CARAU_REMOVE_ALL_PARTS__";
         private const float CoreTransitionStabilizationSeconds = 0.5f;
@@ -54,7 +52,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         private CARAUOperationTrackingUpdater trackingUpdater;
         private ITopBarWidgetHandle frameworkWidget;
         private CARAUOperationTrackingPanel trackingPanel;
-        private Harmony harmony;
+        private bool unloaded;
         private bool gameReady;
         private bool trackingDataLoadedForCurrentGame;
         private bool operatorlessAutomatedHubDiagnosticEmitted;
@@ -67,6 +65,12 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         public override bool SkipInSandbox => false;
 
         public static CARAUOperationTrackingSys Instance { get; private set; }
+
+        internal const string TrackingUnavailable = "CARAU operation tracking is unavailable.";
+
+        internal static bool CanTrack(GameState state) =>
+            state != null && Instance?.gameReady == true &&
+            ReferenceEquals(Instance.S, state);
 
         public IReadOnlyList<CARAUTrackedOperation> Operations => operations;
         private int PendingOperationCount =>
@@ -259,9 +263,25 @@ namespace ColonistAndBotsAutoUpgrade.Systems
                 return;
             }
 
+            try
+            {
+                var result = AutoUtilitiesApi.EnsureProcessHooks(
+                    CARAUProcessHooks.Group
+                );
+                if (!result.Success)
+                {
+                    var restart = result.RestartRequired ? " Restart Stardeus before continuing." : "";
+                    Debug.LogError($"CARAU process hooks: {result.Status}: {result.Message}{restart}");
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"CARAU could not initialize process hooks: {ex}");
+                return;
+            }
+
             Instance = this;
-            harmony = new Harmony(HarmonyId);
-            harmony.PatchAll(typeof(CARAUOperationTrackingSys).Assembly);
             S.Sig.AfterLoadState.AddListener(OnAfterLoadState);
             S.Sig.NewGameInitialized.AddListener(OnNewGameInitialized);
             S.Sig.SurgicalOperationRegistered.AddListener(
@@ -283,10 +303,15 @@ namespace ColonistAndBotsAutoUpgrade.Systems
                 >();
             trackingUpdater.Initialize(this);
 
+            var state = S;
             Ready.WhenGame(this, "Initialize CARAU operation tracker", () =>
             {
-                gameReady = true;
-                RefreshWidget();
+                if (!unloaded && ReferenceEquals(Instance, this) &&
+                    ReferenceEquals(S, state))
+                {
+                    gameReady = true;
+                    RefreshWidget();
+                }
             });
         }
 
@@ -316,13 +341,16 @@ namespace ColonistAndBotsAutoUpgrade.Systems
             Instance?.TrackQueuedEnemyConversionInternal(plan, operation);
         }
 
-        public static bool IsEnemyConversionPending(uint beingId)
+        internal static bool IsEnemyConversionPending(GameState state, Being being)
         {
-            return Instance?.operations.Any(operation =>
+            var instance = Instance;
+            return being != null && instance?.gameReady == true &&
+                state != null && ReferenceEquals(instance.S, state) &&
+                instance.operations.Any(operation =>
                 operation?.IsPending == true &&
                 operation.Purpose == CARAUOperationPurpose.EnemyConversion &&
-                operation.BeingId == beingId
-            ) == true;
+                ReferenceEquals(operation.RuntimeBeing, being)
+            );
         }
 
         public static IDisposable BeginBulkQueueTracking()
@@ -796,7 +824,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         /// </summary>
         public void RefreshTrackedOperations()
         {
-            if (!gameReady)
+            if (!gameReady || !ReferenceEquals(Instance, this))
             {
                 return;
             }
@@ -5860,6 +5888,11 @@ namespace ColonistAndBotsAutoUpgrade.Systems
 
         private void OnAfterLoadState(GameState state)
         {
+            if (unloaded || !ReferenceEquals(Instance, this) ||
+                !ReferenceEquals(S, state))
+            {
+                return;
+            }
             var restoredFromSave = trackingDataLoadedForCurrentGame;
             trackingDataLoadedForCurrentGame = false;
             ResetRuntimeStateForGameBoundary(
@@ -5871,14 +5904,23 @@ namespace ColonistAndBotsAutoUpgrade.Systems
 
             Ready.WhenGame(this, "Restore CARAU operation tracker widget", () =>
             {
-                gameReady = true;
+                if (unloaded || !ReferenceEquals(Instance, this) ||
+                    !ReferenceEquals(S, state))
+                {
+                    return;
+                }
                 RestoreRuntimeReferences();
+                gameReady = true;
                 RefreshWidget();
             });
         }
 
         private void OnNewGameInitialized()
         {
+            if (unloaded || !ReferenceEquals(Instance, this))
+            {
+                return;
+            }
             trackingDataLoadedForCurrentGame = false;
             ResetRuntimeStateForGameBoundary(
                 clearTrackingData: true,
@@ -6379,7 +6421,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         )
         {
             var instance = Instance;
-            if (instance == null ||
+            if (instance?.gameReady != true ||
                 slot == null ||
                 outcome == SurgicalOpFailureType.None)
             {
@@ -6437,7 +6479,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         )
         {
             var instance = Instance;
-            if (instance == null || slot?.HoldsMind != true)
+            if (instance?.gameReady != true || slot?.HoldsMind != true)
             {
                 return;
             }
@@ -6461,7 +6503,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         )
         {
             var instance = Instance;
-            if (instance == null ||
+            if (instance?.gameReady != true ||
                 instance.operatorlessAutomatedHubDiagnosticEmitted ||
                 slot == null ||
                 operatable == null ||
@@ -6680,6 +6722,12 @@ namespace ColonistAndBotsAutoUpgrade.Systems
 
         public override void Unload()
         {
+            unloaded = true;
+            gameReady = false;
+            if (ReferenceEquals(Instance, this))
+            {
+                Instance = null;
+            }
             S.Sig.AfterLoadState.RemoveListener(OnAfterLoadState);
             S.Sig.NewGameInitialized.RemoveListener(OnNewGameInitialized);
             S.Sig.SurgicalOperationRegistered.RemoveListener(
@@ -6687,8 +6735,6 @@ namespace ColonistAndBotsAutoUpgrade.Systems
             );
             S.Sig.MindInstalled.RemoveListener(OnMindInstalled);
             S.Sig.MindRemoved.RemoveListener(OnMindRemoved);
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
             trackingPanel?.Dispose();
             trackingPanel = null;
             DisposeWidget();
@@ -6705,10 +6751,6 @@ namespace ColonistAndBotsAutoUpgrade.Systems
             gameReady = false;
             trackingDataLoadedForCurrentGame = false;
 
-            if (ReferenceEquals(Instance, this))
-            {
-                Instance = null;
-            }
         }
     }
 }

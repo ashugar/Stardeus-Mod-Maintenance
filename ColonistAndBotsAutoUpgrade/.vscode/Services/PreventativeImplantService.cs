@@ -80,6 +80,12 @@ namespace ColonistAndBotsAutoUpgrade.Services
                 );
             }
 
+            if (!CARAUOperationTrackingSys.CanTrack(gameState))
+            {
+                return Result(PreventativeImplantQueueDisposition.InvalidTarget,
+                    CARAUOperationTrackingSys.TrackingUnavailable);
+            }
+
             var implantSlot = being.Body.Slots.FirstOrDefault(slot =>
                 slot?.Type != null &&
                 string.Equals(
