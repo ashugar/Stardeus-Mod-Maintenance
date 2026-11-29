@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SMG01",
+  "NameKey": "StarWarsOverhaul.Equipment.BobaFettCarbine",
+  "DescKey": "StarWarsOverhaul.Equipment.BobaFettCarbine.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/BobaFettCarbine/BobaFettCarbine"
+        }
+      ]
+    }
+  ]
+}

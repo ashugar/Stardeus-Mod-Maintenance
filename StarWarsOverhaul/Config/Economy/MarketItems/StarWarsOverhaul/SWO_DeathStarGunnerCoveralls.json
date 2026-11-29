@@ -1,0 +1,11 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/DeathStarGunnerCoveralls",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 90.0,
+  "Rarity": 0.7,
+  "MinSectorDifficulty": 0.45,
+  "Volatility": 0.0025
+}

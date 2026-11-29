@@ -1,0 +1,27 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseWindow",
+  "TranslationVars": [
+    "32",
+    "6"
+  ],
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/SithOrder/Window01/Window01"
+        },
+        {
+          "Key": "Shader",
+          "String": "ReflectedWallTile"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.Window01",
+  "DescKey": "structure.walls.window01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Walls/StarWarsOverhaul/SithOrder"
+}

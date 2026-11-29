@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform01",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderOfficerBlackTunic",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderOfficerBlackTunic.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/FirstOrderOfficerBlackTunic/FirstOrderOfficerBlackTunic"
+        }
+      ]
+    }
+  ]
+}

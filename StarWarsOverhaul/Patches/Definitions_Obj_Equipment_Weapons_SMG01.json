@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Weapons/SMG01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Weapons/SMG01/SMG01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.SMG01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.weapons.smg01.desc"
+    }
+  ]
+}

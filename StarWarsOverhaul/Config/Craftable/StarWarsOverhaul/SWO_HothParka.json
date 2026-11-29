@@ -1,0 +1,18 @@
+{
+  "Type": "Clothing",
+  "ColorGroupId": "Clothing",
+  "Ingredients": [
+    {
+      "TypeId": "PlantFiber",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Plastic",
+      "StackSize": 1
+    }
+  ],
+  "IgnoreMarket": true,
+  "ProductDefId": "Obj/Equipment/StarWarsOverhaul/HothParka",
+  "ProductionTimeHours": 2,
+  "EnergyCost": 10
+}

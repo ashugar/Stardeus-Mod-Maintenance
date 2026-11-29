@@ -1,0 +1,25 @@
+{
+  "Type": "Weapons3",
+  "Ingredients": [
+    {
+      "TypeId": "BatteryCell",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "CopperWire",
+      "StackSize": 3
+    },
+    {
+      "TypeId": "Microchip",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Plastic",
+      "StackSize": 2
+    }
+  ],
+  "IgnoreMarket": true,
+  "ProductDefId": "Obj/Equipment/StarWarsOverhaul/AB75BoStaff",
+  "ProductionTimeHours": 4.0,
+  "EnergyCost": 35.0
+}

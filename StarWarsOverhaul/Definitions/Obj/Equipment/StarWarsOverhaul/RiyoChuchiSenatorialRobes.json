@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform03",
+  "NameKey": "StarWarsOverhaul.Equipment.RiyoChuchiSenatorialRobes",
+  "DescKey": "StarWarsOverhaul.Equipment.RiyoChuchiSenatorialRobes.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/RiyoChuchiSenatorialRobes/RiyoChuchiSenatorialRobes"
+        }
+      ]
+    }
+  ]
+}

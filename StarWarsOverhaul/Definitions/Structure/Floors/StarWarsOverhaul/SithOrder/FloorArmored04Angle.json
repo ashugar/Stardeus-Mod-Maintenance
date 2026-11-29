@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.FloorArmoredAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored04Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Armored"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorArmored04Angle",
+  "DescKey": "structure.floors.floorarmored01angle.desc",
+  "ToolPath": "Floors/FloorArmored/StarWarsOverhaul/SithOrder"
+}

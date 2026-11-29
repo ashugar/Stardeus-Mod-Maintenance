@@ -1,0 +1,154 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/SWTORSithWarriorHelmet",
+  "SlotId": "Helmet",
+  "SpriteId": "Beings/Hats/StarWarsOverhaul/Human/SWTORSithWarriorHelmet/SWTORSithWarriorHelmet",
+  "ColorGroupId": "Suit",
+  "Rarity": 0.15,
+  "CombatStrengthBonus": 1.0,
+  "SpawnRequirements": {
+    "Days": 400,
+    "Friendlies": 14,
+    "SectorDifficulty": 0.9
+  },
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "LooksHideFlags": [
+    "SafeEnv"
+  ],
+  "HidesLookParts": [
+    "Hair"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "SpaceSuitIntegrity",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "Amount",
+          "Float": 0.1
+        },
+        {
+          "Key": "CompoundLimit",
+          "Float": 1.0
+        }
+      ]
+    }
+  ],
+  "AddsStatModifiers": [
+    {
+      "Component": "TempMin",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": -25
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "TempMax",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": 60
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorSharp",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 1.09
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorPiercing",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 1.08
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.06
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorEnergy",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.68
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "WeakPointCover",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.15
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "SlotTypeId": "Brain",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "JawaTatooine",
+    "JawaOffworld"
+  ],
+  "PartFlags": [
+    "HoldsMind",
+    "SupportsMindTransfer",
+    "SupportsMLBooth"
+  ],
+  "AddsAbilities": [
+    "DumbLabor",
+    "SkilledLabor",
+    "Intelligence"
+  ],
+  "ResistanceBase": 2.0,
+  "Tier": 3
+}

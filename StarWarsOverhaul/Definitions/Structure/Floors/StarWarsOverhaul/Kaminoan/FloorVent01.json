@@ -1,0 +1,104 @@
+{
+  "ToolPath": "Floors/FloorSpecial/StarWarsOverhaul/Kaminoan",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/AtmosphereControl"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileTransform",
+      "Properties": [
+        {
+          "Key": "PlacementType",
+          "String": "Single"
+        }
+      ]
+    },
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Shader",
+          "String": "TransparentFloorTile"
+        },
+        {
+          "Key": "AnimationFrames",
+          "Int": 2
+        },
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorVent01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Kaminoan/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "FloorVent"
+    },
+    {
+      "Component": "ElectricNode",
+      "Properties": [
+        {
+          "Key": "IsConsumerHighPriority",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "Upgrades"
+    },
+    {
+      "Component": "WithFuse",
+      "Properties": [
+        {
+          "Key": "MalfunctionWeight",
+          "Float": 0.2
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "CanReplaceSameLayer",
+          "Bool": true
+        },
+        {
+          "Key": "CanDragRow",
+          "Bool": false
+        },
+        {
+          "Key": "WorkAmount",
+          "Int": 300
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "TitaniumPlate",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "Gears",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Transistor",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.FloorVent01",
+  "DescKey": "structure.floors.floorvent01.desc",
+  "UseParentTexts": false,
+  "BuildGroup": "StarWarsOverhaul.Kaminoan.Floor"
+}

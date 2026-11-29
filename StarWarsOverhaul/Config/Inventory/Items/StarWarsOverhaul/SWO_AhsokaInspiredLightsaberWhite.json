@@ -1,0 +1,76 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/AhsokaInspiredLightsaberWhite",
+  "SlotId": "Weapon",
+  "RequiresBodyFlags": [
+    "Humanoid"
+  ],
+  "SpriteId": "Obj/Weapons/StarWarsOverhaul/AhsokaInspiredLightsaberWhite/AhsokaInspiredLightsaberWhite",
+  "Rarity": 0.4,
+  "SpawnRequirements": {
+    "Days": 200,
+    "Friendlies": 14,
+    "SectorDifficulty": 0.85
+  },
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "AddsAttackMethods": [
+    {
+      "Component": "Cut",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Melee"
+        },
+        {
+          "Key": "DPS",
+          "Float": 9.69
+        },
+        {
+          "Key": "AttackType",
+          "String": "Sharp"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.05
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 0.42
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.0
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.75
+        },
+        {
+          "Key": "ArmorPenetration",
+          "Float": 0.35
+        },
+        {
+          "Key": "FatalHitChanceMul",
+          "Float": 1.1
+        },
+        {
+          "Key": "InternalHitChanceMul",
+          "Float": 1.5
+        },
+        {
+          "Key": "DeepCut",
+          "Bool": true
+        }
+      ]
+    }
+  ]
+}

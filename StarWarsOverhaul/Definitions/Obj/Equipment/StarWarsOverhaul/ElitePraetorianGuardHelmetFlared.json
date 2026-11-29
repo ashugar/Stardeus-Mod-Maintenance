@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/AssaultHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.ElitePraetorianGuardHelmetFlared",
+  "DescKey": "StarWarsOverhaul.Equipment.ElitePraetorianGuardHelmetFlared.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/ElitePraetorianGuardHelmetFlared/ElitePraetorianGuardHelmetFlared"
+        }
+      ]
+    }
+  ]
+}

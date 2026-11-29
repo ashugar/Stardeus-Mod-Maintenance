@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.HazardFloors",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced03"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorReinforced03",
+  "DescKey": "structure.floors.floorreinforced01.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/SithOrder"
+}

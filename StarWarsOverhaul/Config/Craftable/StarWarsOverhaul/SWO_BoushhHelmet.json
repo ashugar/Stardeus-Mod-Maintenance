@@ -1,0 +1,26 @@
+{
+  "Type": "Clothing",
+  "ColorGroupId": "Suit",
+  "Ingredients": [
+    {
+      "TypeId": "CarbonFiber",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "Glass",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "Plastic",
+      "StackSize": 3
+    },
+    {
+      "TypeId": "Rubber",
+      "StackSize": 3
+    }
+  ],
+  "IgnoreMarket": true,
+  "ProductDefId": "Obj/Equipment/StarWarsOverhaul/BoushhHelmet",
+  "ProductionTimeHours": 6.0,
+  "EnergyCost": 30.0
+}

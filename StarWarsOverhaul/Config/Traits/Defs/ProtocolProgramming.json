@@ -1,0 +1,31 @@
+{
+  "Id": "ProtocolProgramming",
+  "TypeId": "ProtocolProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Briefcase",
+  "CompatibleSpecies": [
+    "ProtocolDroid"
+  ],
+  "LovesJobTypes": [
+    "Social"
+  ],
+  "IncapableJobTypes": [
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Rescue",
+    "Research",
+    "Robotics",
+    "Shooting"
+  ]
+}

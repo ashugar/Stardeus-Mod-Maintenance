@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/ClownCostume01",
+  "NameKey": "StarWarsOverhaul.Equipment.NossorRiChieftainRobe",
+  "DescKey": "StarWarsOverhaul.Equipment.NossorRiChieftainRobe.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/NossorRiChieftainRobe/NossorRiChieftainRobe"
+        }
+      ]
+    }
+  ]
+}

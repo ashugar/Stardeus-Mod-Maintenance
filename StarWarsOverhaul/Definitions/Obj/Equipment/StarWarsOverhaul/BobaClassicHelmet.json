@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.BobaClassicHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.BobaClassicHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Hats/StarWarsOverhaul/Human/BobaClassicHelmet/BobaClassicHelmet",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Kaminoan.Frame",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Kaminoan/Frame01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Kaminoan/Frame02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Kaminoan/Frame"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.Frame02",
+  "DescKey": "structure.floors.frame01.desc",
+  "ToolPath": "Floors/FloorSpecial/StarWarsOverhaul/Kaminoan"
+}

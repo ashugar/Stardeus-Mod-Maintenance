@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.DinBeskarArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.DinBeskarArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/DinBeskarArmor/DinBeskarArmor",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

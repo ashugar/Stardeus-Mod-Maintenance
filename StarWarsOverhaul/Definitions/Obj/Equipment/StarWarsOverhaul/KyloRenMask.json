@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/CombatHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.KyloRenMask",
+  "DescKey": "StarWarsOverhaul.Equipment.KyloRenMask.desc",
+  "Components": [
+    {
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/KyloRenMask/KyloRenMask"
+        }
+      ],
+      "Component": "ObjGraphics"
+    }
+  ]
+}

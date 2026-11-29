@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Ewok",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyEwok"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadEwok"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawEwok"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainEwok"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeEwok"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeEwok"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarEwok"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarEwok"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderEwok"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderEwok"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmEwok"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmEwok"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandEwok"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandEwok"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipEwok"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipEwok"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegEwok"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegEwok"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootEwok"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootEwok"
+    }
+  ]
+}

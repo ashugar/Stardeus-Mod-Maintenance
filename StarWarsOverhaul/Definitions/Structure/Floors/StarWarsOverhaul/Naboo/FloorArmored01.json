@@ -1,0 +1,77 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.FloorArmored",
+  "ToolPath": "Floors/FloorArmored/StarWarsOverhaul/Naboo",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/BaseFloor",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/StructureArmored"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Armored"
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 1000
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.01
+        },
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.01
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "WorkAmount",
+          "Int": 800
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "LeadPlate",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "TitaniumPlate",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "CarbonFiber",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorArmored01",
+  "DescKey": "structure.floors.floorarmored01.desc",
+  "UseParentTexts": false
+}

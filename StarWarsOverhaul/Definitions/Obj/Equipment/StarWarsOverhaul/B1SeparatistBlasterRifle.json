@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SMG01",
+  "NameKey": "StarWarsOverhaul.Equipment.B1SeparatistBlasterRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.B1SeparatistBlasterRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/B1SeparatistBlasterRifle/B1SeparatistBlasterRifle"
+        }
+      ]
+    }
+  ]
+}

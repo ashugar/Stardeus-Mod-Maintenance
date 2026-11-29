@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.FloorLit",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/SithOrder/Floor01Lit",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/Floor03Lit"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.Floor03Lit",
+  "DescKey": "structure.floors.floor01lit.desc",
+  "ToolPath": "Lights/FloorLit/StarWarsOverhaul/SithOrder"
+}

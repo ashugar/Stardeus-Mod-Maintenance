@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/CombatSuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.ScoutTrooperArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.ScoutTrooperArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ScoutTrooperArmor/ScoutTrooperArmor"
+        }
+      ]
+    }
+  ]
+}

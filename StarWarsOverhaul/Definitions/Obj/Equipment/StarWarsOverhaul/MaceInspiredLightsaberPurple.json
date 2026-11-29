@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Vibroblade01",
+  "NameKey": "StarWarsOverhaul.Equipment.MaceInspiredLightsaberPurple",
+  "DescKey": "StarWarsOverhaul.Equipment.MaceInspiredLightsaberPurple.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/MaceInspiredLightsaberPurple/MaceInspiredLightsaberPurple"
+        }
+      ]
+    }
+  ]
+}

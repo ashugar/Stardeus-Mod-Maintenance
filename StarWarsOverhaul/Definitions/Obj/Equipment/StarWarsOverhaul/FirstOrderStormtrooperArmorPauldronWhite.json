@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/CombatSuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderStormtrooperArmorPauldronWhite",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderStormtrooperArmorPauldronWhite.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/FirstOrderStormtrooperArmorPauldronWhite/FirstOrderStormtrooperArmorPauldronWhite"
+        }
+      ]
+    }
+  ]
+}

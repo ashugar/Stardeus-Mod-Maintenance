@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/CoolMaticFloor.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/CoolMaticFloor",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.CoolMaticFloor",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.coolmaticfloor.desc",
+      "op": "add"
+    }
+  ]
+}

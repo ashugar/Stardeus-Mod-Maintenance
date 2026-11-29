@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/PrecisionFirearms.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/SniperRifle01/SniperRifle01"
+    }
+  ]
+}

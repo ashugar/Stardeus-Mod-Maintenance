@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.DeathWatchArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.DeathWatchArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/DeathWatchArmor/DeathWatchArmor",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

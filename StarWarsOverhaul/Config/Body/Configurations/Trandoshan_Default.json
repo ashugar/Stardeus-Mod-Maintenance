@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Trandoshan",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyTrandoshan"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadTrandoshan"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawTrandoshan"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainTrandoshan"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeTrandoshan"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeTrandoshan"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarTrandoshan"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarTrandoshan"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderTrandoshan"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderTrandoshan"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmTrandoshan"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmTrandoshan"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandTrandoshan"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandTrandoshan"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipTrandoshan"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipTrandoshan"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegTrandoshan"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegTrandoshan"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootTrandoshan"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootTrandoshan"
+    }
+  ]
+}

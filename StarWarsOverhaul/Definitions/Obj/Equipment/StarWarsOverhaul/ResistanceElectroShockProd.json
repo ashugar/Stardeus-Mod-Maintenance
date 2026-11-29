@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/StunBaton01",
+  "NameKey": "StarWarsOverhaul.Equipment.ResistanceElectroShockProd",
+  "DescKey": "StarWarsOverhaul.Equipment.ResistanceElectroShockProd.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/ResistanceElectroShockProd/ResistanceElectroShockProd"
+        }
+      ]
+    }
+  ]
+}

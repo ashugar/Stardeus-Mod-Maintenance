@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/CombatHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.MudtrooperHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.MudtrooperHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/MudtrooperHelmet/MudtrooperHelmet"
+        }
+      ]
+    }
+  ]
+}

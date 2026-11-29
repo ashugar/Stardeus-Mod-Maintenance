@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Kaminoan.FloorArmoredLit",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored01Lit",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored04Lit"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Kaminoan/Armored"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.FloorArmored04Lit",
+  "DescKey": "structure.floors.floorarmored01lit.desc",
+  "ToolPath": "Lights/FloorLit/StarWarsOverhaul/Kaminoan"
+}

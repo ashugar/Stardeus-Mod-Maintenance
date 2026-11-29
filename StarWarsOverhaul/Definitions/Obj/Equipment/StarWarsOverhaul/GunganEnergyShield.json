@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/RiotShield01",
+  "NameKey": "StarWarsOverhaul.Equipment.GunganEnergyShield",
+  "DescKey": "StarWarsOverhaul.Equipment.GunganEnergyShield.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/GunganEnergyShield/GunganEnergyShield"
+        }
+      ]
+    }
+  ]
+}

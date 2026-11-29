@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.HazardFloors",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced03"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorReinforced03",
+  "DescKey": "structure.floors.floorreinforced01.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/Naboo"
+}

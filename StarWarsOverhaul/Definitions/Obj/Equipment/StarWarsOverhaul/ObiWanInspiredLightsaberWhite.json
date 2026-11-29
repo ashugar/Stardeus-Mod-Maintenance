@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Vibroblade01",
+  "NameKey": "StarWarsOverhaul.Equipment.ObiWanInspiredLightsaberWhite",
+  "DescKey": "StarWarsOverhaul.Equipment.ObiWanInspiredLightsaberWhite.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/ObiWanInspiredLightsaberWhite/ObiWanInspiredLightsaberWhite"
+        }
+      ]
+    }
+  ]
+}

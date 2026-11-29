@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.FloorMarble",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorMarble01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorMarble02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorMarble02",
+  "DescKey": "structure.floors.floormarble01.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/SithOrder"
+}

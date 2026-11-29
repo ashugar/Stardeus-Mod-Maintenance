@@ -1,0 +1,65 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.FloorMarble",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/SithOrder/Floor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Habitation/FurnitureImproved"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorMarble01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.05
+        },
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.05
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 120
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "Rock",
+              "StackSize": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorMarble01",
+  "DescKey": "structure.floors.floormarble01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/SithOrder"
+}

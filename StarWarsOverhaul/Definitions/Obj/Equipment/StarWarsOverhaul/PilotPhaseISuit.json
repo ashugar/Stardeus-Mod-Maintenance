@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.PilotPhaseISuit",
+  "DescKey": "obj.equipment.clothing.spacesuit01.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/PilotPhaseISuit/PilotPhaseISuit"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Kaminoan.FloorAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor04Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Kaminoan/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.Floor04Angle",
+  "DescKey": "structure.floors.floor01angle.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Kaminoan"
+}

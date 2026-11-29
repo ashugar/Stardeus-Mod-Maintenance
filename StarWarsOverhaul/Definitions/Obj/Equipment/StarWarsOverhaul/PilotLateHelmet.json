@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.PilotLateHelmet",
+  "DescKey": "obj.equipment.hats.spacehelmet01.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/PilotLateHelmet/PilotLateHelmet"
+        }
+      ]
+    }
+  ]
+}

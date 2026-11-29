@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.FloorWood",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/FloorWood01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/FloorWood02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorWood02",
+  "DescKey": "structure.floors.floorwood01.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Gungan"
+}

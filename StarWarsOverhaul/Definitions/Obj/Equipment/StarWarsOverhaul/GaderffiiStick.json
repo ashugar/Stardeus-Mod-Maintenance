@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Machete01",
+  "NameKey": "StarWarsOverhaul.Equipment.GaderffiiStick",
+  "DescKey": "StarWarsOverhaul.Equipment.GaderffiiStick.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/GaderffiiStick/GaderffiiStick"
+        }
+      ]
+    }
+  ]
+}

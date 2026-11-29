@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.FloorReinforcedAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced05Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorReinforced05Angle",
+  "DescKey": "structure.floors.floorreinforced01angle.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/Naboo"
+}

@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Obj/Parts/Body/BodyCarrier.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Carrier01.Frame"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "bodypart.Body.BodyCarrier.desc"
+    }
+  ]
+}

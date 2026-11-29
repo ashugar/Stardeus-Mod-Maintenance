@@ -1,0 +1,38 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.Floor",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Gungan",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/BaseFloor",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/Floor01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.Floor01",
+  "DescKey": "structure.floors.floor01.desc",
+  "UseParentTexts": false
+}

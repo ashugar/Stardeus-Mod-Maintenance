@@ -1,0 +1,12 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/TatooineJawaCowl",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 5000.0,
+  "Rarity": 0.001,
+  "TraderQuantity": 1.0,
+  "MinSectorDifficulty": 0.99,
+  "Volatility": 0.0054
+}

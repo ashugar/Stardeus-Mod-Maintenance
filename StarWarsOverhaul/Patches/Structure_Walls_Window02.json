@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Walls/Window02.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Walls/StarWarsOverhaul/Window02/Window02",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.Window02",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.walls.window01.desc",
+      "op": "add"
+    }
+  ]
+}

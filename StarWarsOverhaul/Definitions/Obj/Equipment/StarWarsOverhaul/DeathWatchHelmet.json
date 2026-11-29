@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.DeathWatchHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.DeathWatchHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Hats/StarWarsOverhaul/Human/DeathWatchHelmet/DeathWatchHelmet",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

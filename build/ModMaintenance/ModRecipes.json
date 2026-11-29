@@ -761,6 +761,44 @@
           "Name": "ModVersion"
         }
       ]
+    },
+    {
+      "Folder": "StarWarsOverhaul",
+      "Id": "StarWarsOverhaul",
+      "Project": "mod.csproj",
+      "Dlls": [
+        "StarWarsOverhaul.BuildMenu.dll"
+      ],
+      "IncludeFiles": [
+        "ModInfo.json",
+        "SteamWorkshopItemId",
+        "ModCover.jpg",
+        "README.md",
+        "CURRENT-STATUS.md",
+        "ROADMAP.md",
+        "MIRRORING.md",
+        "Clothing_Collection.png",
+        "Hat_Collection.png",
+        "Helmet_Collection.png",
+        "Race_Collection.png",
+        "Weapons_Collection.png",
+        "Planning/Phase6/DefaultAffiliation.json"
+      ],
+      "IncludeDirectories": [
+        "Config",
+        "Definitions",
+        "Graphics",
+        "Patches",
+        "Translations"
+      ],
+      "CreateOnlyFiles": [],
+      "VersionSources": [
+        {
+          "Path": "Code/ProcessHookLifecycle.cs",
+          "Kind": "constant",
+          "Name": "ConsumerVersion"
+        }
+      ]
     }
   ]
 }

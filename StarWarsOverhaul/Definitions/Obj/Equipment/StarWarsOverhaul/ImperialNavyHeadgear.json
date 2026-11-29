@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/BaseballCap01",
+  "NameKey": "StarWarsOverhaul.Equipment.ImperialNavyHeadgear",
+  "DescKey": "StarWarsOverhaul.Equipment.ImperialNavyHeadgear.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/ImperialNavyHeadgear/ImperialNavyHeadgear"
+        }
+      ]
+    }
+  ]
+}

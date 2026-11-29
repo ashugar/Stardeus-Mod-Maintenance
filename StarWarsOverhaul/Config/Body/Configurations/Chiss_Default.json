@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Chiss",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyChiss"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadChiss"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawChiss"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainChiss"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeChiss"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeChiss"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarChiss"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarChiss"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderChiss"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderChiss"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmChiss"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmChiss"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandChiss"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandChiss"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipChiss"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipChiss"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegChiss"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegChiss"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootChiss"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootChiss"
+    }
+  ]
+}

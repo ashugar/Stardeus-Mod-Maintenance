@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Genosian.FloorReinforced",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced04"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Genosian/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.FloorReinforced04",
+  "DescKey": "structure.floors.floorreinforced01.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/Genosian"
+}

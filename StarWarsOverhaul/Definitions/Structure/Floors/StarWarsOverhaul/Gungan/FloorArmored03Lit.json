@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.FloorArmoredLit",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored01Lit",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored03Lit"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Armored"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorArmored03Lit",
+  "DescKey": "structure.floors.floorarmored01lit.desc",
+  "ToolPath": "Lights/FloorLit/StarWarsOverhaul/Gungan"
+}

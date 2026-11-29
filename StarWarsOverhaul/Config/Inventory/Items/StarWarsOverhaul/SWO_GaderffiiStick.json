@@ -1,0 +1,70 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/GaderffiiStick",
+  "SlotId": "Weapon",
+  "SpriteId": "Obj/Weapons/StarWarsOverhaul/GaderffiiStick/GaderffiiStick",
+  "Rarity": 0.55,
+  "CombatStrengthBonus": 0.21,
+  "SpawnRequirements": {
+    "Days": 30,
+    "Friendlies": 8,
+    "SectorDifficulty": 0.3
+  },
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "AddsAttackMethods": [
+    {
+      "Component": "Cut",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Melee"
+        },
+        {
+          "Key": "DPS",
+          "Float": 4.4
+        },
+        {
+          "Key": "AttackType",
+          "String": "Sharp"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 3.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.05
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 0.2
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.0
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.35
+        },
+        {
+          "Key": "ArmorPenetration",
+          "Float": 0.2
+        },
+        {
+          "Key": "FatalHitChanceMul",
+          "Float": 0.85
+        },
+        {
+          "Key": "InternalHitChanceMul",
+          "Float": 1.25
+        }
+      ]
+    }
+  ]
+}

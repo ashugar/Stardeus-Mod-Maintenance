@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Walls/Vent02.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Walls/StarWarsOverhaul/Vent02/Vent02",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.Vent02",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.walls.vent01.desc",
+      "op": "add"
+    }
+  ]
+}

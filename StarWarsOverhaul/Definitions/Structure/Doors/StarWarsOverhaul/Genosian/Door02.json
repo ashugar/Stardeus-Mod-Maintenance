@@ -1,0 +1,80 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Doors/BaseDoor",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/Habitation"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Doors/StarWarsOverhaul/Genosian/Door02/Door02"
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 50
+        }
+      ]
+    },
+    {
+      "Component": "HullIntegrity",
+      "Properties": [
+        {
+          "Key": "MaxInsulation",
+          "Float": 0.15
+        },
+        {
+          "Key": "MaxAirtight",
+          "Float": 0.03
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "WorkAmount",
+          "Int": 300
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Gears",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Glass",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Transistor",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "CopperWire",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.Door02",
+  "DescKey": "structure.doors.door02.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Doors/StarWarsOverhaul/Genosian"
+}

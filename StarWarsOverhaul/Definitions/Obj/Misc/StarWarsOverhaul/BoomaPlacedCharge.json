@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Misc/C42",
+  "NameKey": "StarWarsOverhaul.Equipment.BoomaPlacedCharge",
+  "DescKey": "StarWarsOverhaul.Equipment.BoomaPlacedCharge.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Misc/StarWarsOverhaul/BoomaPlacedCharge"
+        }
+      ]
+    }
+  ]
+}

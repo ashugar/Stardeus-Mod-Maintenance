@@ -1,0 +1,118 @@
+{
+  "ToolPath": "Lights/FloorLit/StarWarsOverhaul/Gungan",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/FloorGlass01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/Lighting"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileTransform",
+      "Properties": [
+        {
+          "Key": "PlacementType",
+          "String": "Single"
+        }
+      ]
+    },
+    {
+      "Component": "LightSource",
+      "Properties": [
+        {
+          "Key": "IsCustomizable",
+          "Bool": true
+        },
+        {
+          "Key": "IsMainLight",
+          "Bool": true
+        },
+        {
+          "Key": "Radius",
+          "Float": 10
+        },
+        {
+          "Key": "Glow",
+          "Float": 1
+        },
+        {
+          "Key": "EnergyCost",
+          "Float": 0.25
+        }
+      ]
+    },
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/FloorGlass01Lit"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.1
+        },
+        {
+          "Key": "FlammabilityCurve",
+          "String": "DeviceLow"
+        }
+      ]
+    },
+    {
+      "Component": "ElectricNode",
+      "Properties": [
+        {
+          "Key": "IsConsumerLowPriority",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "CanReplaceSameLayer",
+          "Bool": true
+        },
+        {
+          "Key": "CanDragRow",
+          "Bool": false
+        },
+        {
+          "Key": "WorkAmount",
+          "Int": 125
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Glass",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "CopperWire",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorGlass01Lit",
+  "DescKey": "structure.floors.floorglass01lit.desc",
+  "UseParentTexts": false
+}

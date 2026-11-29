@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Research/Robotics/Sentry.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Sentry01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.sentry01.desc"
+    }
+  ]
+}

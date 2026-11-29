@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/CombatHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.TankPilotHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.TankPilotHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/TankPilotHelmet/TankPilotHelmet"
+        }
+      ]
+    }
+  ]
+}

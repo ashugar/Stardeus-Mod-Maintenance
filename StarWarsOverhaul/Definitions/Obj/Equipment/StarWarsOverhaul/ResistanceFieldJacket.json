@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Tracksuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.ResistanceFieldJacket",
+  "DescKey": "StarWarsOverhaul.Equipment.ResistanceFieldJacket.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ResistanceFieldJacket/ResistanceFieldJacket"
+        }
+      ]
+    }
+  ]
+}

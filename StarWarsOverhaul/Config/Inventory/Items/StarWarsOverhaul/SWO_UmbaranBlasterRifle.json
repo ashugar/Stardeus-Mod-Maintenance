@@ -1,0 +1,156 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/UmbaranBlasterRifle",
+  "SlotId": "Weapon",
+  "RequiresBodyFlags": [
+    "Humanoid"
+  ],
+  "SpriteId": "Obj/Weapons/StarWarsOverhaul/UmbaranBlasterRifle/UmbaranBlasterRifle",
+  "Rarity": 0.5,
+  "CombatStrengthBonus": 0.07,
+  "SpawnRequirements": {
+    "Days": 120,
+    "Friendlies": 12,
+    "SectorDifficulty": 0.8
+  },
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "AddsAttackMethods": [
+    {
+      "Component": "Shoot",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Ranged"
+        },
+        {
+          "Key": "RangeMin",
+          "Float": 1.5
+        },
+        {
+          "Key": "RangeMax",
+          "Float": 15.0
+        },
+        {
+          "Key": "DPS",
+          "Float": 5.6
+        },
+        {
+          "Key": "AttackType",
+          "String": "Energy"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 3.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.2
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 0.4
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.35
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.33
+        },
+        {
+          "Key": "ArmorPenetration",
+          "Float": 0.35
+        },
+        {
+          "Key": "AccuracyMax",
+          "Float": 0.72
+        },
+        {
+          "Key": "ChargeVFX",
+          "String": "ChargeEnergyVFX"
+        },
+        {
+          "Key": "AttackVFX",
+          "String": "AttackEnergyVFX"
+        },
+        {
+          "Key": "FatalHitChanceMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "InternalHitChanceMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "AttackSounds",
+          "StringSet": [
+            "FX/EnergyShot_01",
+            "FX/EnergyShot_02",
+            "FX/EnergyShot_03",
+            "FX/EnergyShot_04",
+            "FX/EnergyShot_05",
+            "FX/EnergyShot_06"
+          ]
+        },
+        {
+          "Key": "AccuracyCurve",
+          "FloatSet": [
+            0.0,
+            0.25,
+            0.5,
+            1.0,
+            1.0,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "Component": "ButtStrike",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Melee"
+        },
+        {
+          "Key": "DPS",
+          "Float": 2.9
+        },
+        {
+          "Key": "AttackType",
+          "String": "Blunt"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 3.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.05
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 1.0
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.46
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/StunBaton01",
+  "NameKey": "StarWarsOverhaul.Equipment.AB75BoStaff",
+  "DescKey": "StarWarsOverhaul.Equipment.AB75BoStaff.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/AB75BoStaff/AB75BoStaff"
+        }
+      ]
+    }
+  ]
+}

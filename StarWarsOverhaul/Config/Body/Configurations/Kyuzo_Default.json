@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Kyuzo",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyKyuzo"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadKyuzo"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawKyuzo"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainKyuzo"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeKyuzo"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeKyuzo"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarKyuzo"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarKyuzo"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderKyuzo"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderKyuzo"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmKyuzo"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmKyuzo"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandKyuzo"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandKyuzo"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipKyuzo"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipKyuzo"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegKyuzo"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegKyuzo"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootKyuzo"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootKyuzo"
+    }
+  ]
+}

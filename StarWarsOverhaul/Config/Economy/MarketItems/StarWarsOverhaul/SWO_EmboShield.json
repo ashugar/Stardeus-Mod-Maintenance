@@ -1,0 +1,12 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/EmboShield",
+  "Type": "CFD",
+  "Groups": [
+    "Weapon"
+  ],
+  "Value": 70.0,
+  "Rarity": 0.85,
+  "TraderQuantity": 2.0,
+  "MaxTraderQuantity": 5,
+  "Volatility": 0.0009
+}

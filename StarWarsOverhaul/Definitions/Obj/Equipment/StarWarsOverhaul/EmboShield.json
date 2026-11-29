@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/RiotShield01",
+  "NameKey": "StarWarsOverhaul.Equipment.EmboShield",
+  "DescKey": "StarWarsOverhaul.Equipment.EmboShield.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/EmboShield/EmboShield"
+        }
+      ]
+    }
+  ]
+}

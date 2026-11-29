@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/TractorBeamTarget.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/TractorBeamTarget",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.TractorBeamTarget",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.tractorbeamtarget.desc",
+      "op": "add"
+    }
+  ]
+}

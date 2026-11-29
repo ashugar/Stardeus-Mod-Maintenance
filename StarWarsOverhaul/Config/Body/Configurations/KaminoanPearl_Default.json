@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "KaminoanPearl",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyKaminoan"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadKaminoan"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawKaminoan"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainKaminoan"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeKaminoan"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeKaminoan"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarKaminoan"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarKaminoan"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderKaminoan"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderKaminoan"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmKaminoan"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmKaminoan"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandKaminoan"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandKaminoan"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipKaminoan"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipKaminoan"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegKaminoan"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegKaminoan"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootKaminoan"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootKaminoan"
+    }
+  ]
+}

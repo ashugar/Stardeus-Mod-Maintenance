@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Vibroblade01",
+  "NameKey": "StarWarsOverhaul.Equipment.KyloRenCrossguardLightsaber",
+  "DescKey": "StarWarsOverhaul.Equipment.KyloRenCrossguardLightsaber.desc",
+  "Components": [
+    {
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/KyloRenCrossguardLightsaber/KyloRenCrossguardLightsaber"
+        }
+      ],
+      "Component": "ObjGraphics"
+    }
+  ]
+}

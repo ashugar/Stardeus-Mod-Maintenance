@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Genosian.FloorReinforcedLit",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced01Lit",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced02Lit"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Genosian/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit",
+  "DescKey": "structure.floors.floorreinforced01lit.desc",
+  "ToolPath": "Lights/FloorLit/StarWarsOverhaul/Genosian"
+}

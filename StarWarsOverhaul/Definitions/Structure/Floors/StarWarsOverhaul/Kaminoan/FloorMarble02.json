@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Kaminoan.FloorMarble",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorMarble01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorMarble02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Kaminoan/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.FloorMarble02",
+  "DescKey": "structure.floors.floormarble01.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Kaminoan"
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/Hat01",
+  "NameKey": "StarWarsOverhaul.Equipment.JediTempleGuardMaskHood",
+  "DescKey": "StarWarsOverhaul.Equipment.JediTempleGuardMaskHood.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/JediTempleGuardMaskHood/JediTempleGuardMaskHood"
+        }
+      ]
+    }
+  ]
+}

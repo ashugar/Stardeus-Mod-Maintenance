@@ -1,0 +1,73 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseWall",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/StructureReinforced"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/Gungan/WallReinforced01"
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 300
+        }
+      ]
+    },
+    {
+      "Component": "HullIntegrity",
+      "Properties": [
+        {
+          "Key": "MaxInsulation",
+          "Float": 0.998
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.005
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "WorkAmount",
+          "Int": 150
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 3
+            },
+            {
+              "TypeId": "TitaniumPlate",
+              "StackSize": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.WallReinforced01",
+  "DescKey": "structure.walls.wallreinforced01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Walls/StarWarsOverhaul/Gungan"
+}

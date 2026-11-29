@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Research/Robotics/CleaningBot.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.CleaningBot01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.cleaningbot01.desc"
+    }
+  ]
+}

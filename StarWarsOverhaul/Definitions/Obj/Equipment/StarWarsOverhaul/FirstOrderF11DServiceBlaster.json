@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SMG01",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderF11DServiceBlaster",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderF11DServiceBlaster.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/FirstOrderF11DServiceBlaster/FirstOrderF11DServiceBlaster"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Parts/BasePartOrganic",
+  "NameKey": "bodypart.Arm.ArmZabrak",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/LifeSupport/GrowingPartsImproved"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Organic2"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Arm/ArmZabrak"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.FloorWood",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/FloorWood01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/FloorWood02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorWood02",
+  "DescKey": "structure.floors.floorwood01.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Naboo"
+}

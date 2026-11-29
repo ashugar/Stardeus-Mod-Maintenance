@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/EnergyRifle01",
+  "NameKey": "StarWarsOverhaul.Equipment.UmbaranBlasterRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.UmbaranBlasterRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/UmbaranBlasterRifle/UmbaranBlasterRifle"
+        }
+      ]
+    }
+  ]
+}

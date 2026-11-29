@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.UmbaranHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.UmbaranHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/UmbaranHelmet/UmbaranHelmet"
+        }
+      ]
+    }
+  ]
+}

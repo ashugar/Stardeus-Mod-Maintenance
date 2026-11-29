@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.ZuckussRespirator",
+  "DescKey": "StarWarsOverhaul.Equipment.ZuckussRespirator.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/ZuckussRespirator/ZuckussRespirator"
+        }
+      ]
+    }
+  ]
+}

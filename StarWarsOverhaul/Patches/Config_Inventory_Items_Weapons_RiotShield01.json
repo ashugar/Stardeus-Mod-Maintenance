@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Weapons/RiotShield01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Obj/StarWarsOverhaul/Weapons/RiotShield01/RiotShield01"
+    }
+  ]
+}

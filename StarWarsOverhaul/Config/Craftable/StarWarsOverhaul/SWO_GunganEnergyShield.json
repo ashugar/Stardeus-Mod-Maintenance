@@ -1,0 +1,21 @@
+{
+  "Type": "Weapons1",
+  "Ingredients": [
+    {
+      "TypeId": "SteelPlate",
+      "StackSize": 3
+    },
+    {
+      "TypeId": "TitaniumPlate",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Plastic",
+      "StackSize": 2
+    }
+  ],
+  "IgnoreMarket": true,
+  "ProductDefId": "Obj/Equipment/StarWarsOverhaul/GunganEnergyShield",
+  "ProductionTimeHours": 3.5,
+  "EnergyCost": 20.0
+}

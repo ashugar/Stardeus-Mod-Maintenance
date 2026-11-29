@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Machete01",
+  "NameKey": "StarWarsOverhaul.Equipment.EwokHuntingSpear",
+  "DescKey": "StarWarsOverhaul.Equipment.EwokHuntingSpear.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/EwokHuntingSpear/EwokHuntingSpear"
+        }
+      ]
+    }
+  ]
+}

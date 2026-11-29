@@ -1,0 +1,19 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseVent",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/Gungan/Vent01/Vent01"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.Vent01",
+  "DescKey": "structure.walls.vent01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Walls/StarWarsOverhaul/Gungan"
+}

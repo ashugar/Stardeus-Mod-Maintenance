@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Weapons/NailGun01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Obj/StarWarsOverhaul/Weapons/NailGun01/NailGun01"
+    }
+  ]
+}

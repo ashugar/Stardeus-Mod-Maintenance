@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SMG01",
+  "NameKey": "StarWarsOverhaul.Equipment.RepublicCloneCarbine",
+  "DescKey": "StarWarsOverhaul.Equipment.RepublicCloneCarbine.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/RepublicCloneCarbine/RepublicCloneCarbine"
+        }
+      ]
+    }
+  ]
+}

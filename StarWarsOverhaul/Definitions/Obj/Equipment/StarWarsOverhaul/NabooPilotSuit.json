@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.NabooPilotSuit",
+  "DescKey": "StarWarsOverhaul.Equipment.NabooPilotSuit.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/NabooPilotSuit/NabooPilotSuit"
+        }
+      ]
+    }
+  ]
+}

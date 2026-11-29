@@ -1,0 +1,19 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseWall",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/Naboo/Wall01"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.Wall01",
+  "DescKey": "structure.walls.wall01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Walls/StarWarsOverhaul/Naboo"
+}

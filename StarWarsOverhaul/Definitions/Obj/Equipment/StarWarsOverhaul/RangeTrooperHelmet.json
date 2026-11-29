@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/PowerHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.RangeTrooperHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.RangeTrooperHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/RangeTrooperHelmet/RangeTrooperHelmet"
+        }
+      ]
+    }
+  ]
+}

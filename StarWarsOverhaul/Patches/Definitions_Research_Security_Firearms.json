@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/Firearms.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/Handgun01/Handgun01"
+    }
+  ]
+}

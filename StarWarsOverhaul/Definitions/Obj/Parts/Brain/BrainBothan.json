@@ -1,0 +1,25 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Parts/BasePartOrganic",
+  "NameKey": "bodypart.Brain.BrainBothan",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Organic3"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Brain/BrainBothan"
+        }
+      ]
+    }
+  ]
+}

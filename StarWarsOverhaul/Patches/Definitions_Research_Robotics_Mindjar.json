@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Research/Robotics/Mindjar.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Mindjar01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.mindjar01.desc"
+    }
+  ]
+}

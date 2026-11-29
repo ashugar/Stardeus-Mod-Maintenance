@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Handgun01",
+  "NameKey": "StarWarsOverhaul.Equipment.Glie44Blaster",
+  "DescKey": "StarWarsOverhaul.Equipment.Glie44Blaster.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/Glie44Blaster/Glie44Blaster"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/FloorMarble01.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/FloorMarble01",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorMarble01",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.floormarble01.desc",
+      "op": "add"
+    }
+  ]
+}

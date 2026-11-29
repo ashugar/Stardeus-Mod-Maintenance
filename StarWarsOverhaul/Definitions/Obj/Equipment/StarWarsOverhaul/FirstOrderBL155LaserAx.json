@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Machete01",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderBL155LaserAx",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderBL155LaserAx.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/FirstOrderBL155LaserAx/FirstOrderBL155LaserAx"
+        }
+      ]
+    }
+  ]
+}

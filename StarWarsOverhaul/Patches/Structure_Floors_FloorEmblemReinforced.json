@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/FloorEmblemReinforced.json",
+  "operations": [
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorEmblemReinforced",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.flooremblemreinforced.desc",
+      "op": "add"
+    },
+    {
+      "op": "add",
+      "path": "/SkipToolListing",
+      "value": true
+    }
+  ]
+}

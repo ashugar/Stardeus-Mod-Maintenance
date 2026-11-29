@@ -1,0 +1,165 @@
+{
+  "SlotTypeId": "Body",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "Lasat"
+  ],
+  "PartFlags": [
+    "Biological"
+  ],
+  "ResistanceBase": 8.0,
+  "Resistances": [
+    {
+      "DamageType": "Energy",
+      "Resistance": 12.0
+    }
+  ],
+  "AddsAbilities": [
+    "Sleep",
+    "UseShower"
+  ],
+  "AddsNeeds": [
+    "Health",
+    "Hygiene",
+    "Hunger",
+    "Toilet",
+    "Oxygen",
+    "Temperature",
+    "Sleep"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "TempMin",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.0001
+        },
+        {
+          "Key": "TemperatureCelsius",
+          "Float": -20.0
+        }
+      ]
+    },
+    {
+      "Component": "TempMax",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.01
+        },
+        {
+          "Key": "TemperatureCelsius",
+          "Float": 40.0
+        }
+      ]
+    },
+    {
+      "Component": "WoundHealRate",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.5
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.5
+        },
+        {
+          "Key": "AmountPerDay",
+          "Float": 0.25
+        }
+      ]
+    },
+    {
+      "Component": "BloodClotRate",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.5
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.5
+        },
+        {
+          "Key": "AmountPerDay",
+          "Float": 0.036
+        }
+      ]
+    },
+    {
+      "Component": "HungerRate",
+      "Properties": [
+        {
+          "Key": "AmountPerDay",
+          "Float": 0.5
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.1
+        }
+      ]
+    },
+    {
+      "Component": "HygieneRate",
+      "Properties": [
+        {
+          "Key": "AmountPerHour",
+          "Float": 0.01
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.001
+        }
+      ]
+    },
+    {
+      "Component": "HygieneReliefRate",
+      "Properties": [
+        {
+          "Key": "AmountPerHour",
+          "Float": 1.0
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.1
+        }
+      ]
+    },
+    {
+      "Component": "SleepRate",
+      "Properties": [
+        {
+          "Key": "AmountPerHour",
+          "Float": 0.125
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.0001
+        }
+      ]
+    },
+    {
+      "Component": "SleepPressureRate",
+      "Properties": [
+        {
+          "Key": "AmountPerHour",
+          "Float": 0.05
+        },
+        {
+          "Key": "QualityMul",
+          "Float": 0.0001
+        }
+      ]
+    }
+  ]
+}

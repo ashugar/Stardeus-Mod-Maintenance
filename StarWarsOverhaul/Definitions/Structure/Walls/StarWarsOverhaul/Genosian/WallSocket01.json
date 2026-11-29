@@ -1,0 +1,23 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseWallSocket",
+  "TranslationVars": [
+    "32",
+    "8"
+  ],
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/Genosian/WallSocket01/WallSocket01"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.WallSocket01",
+  "DescKey": "structure.walls.wallsocket01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Energy/StarWarsOverhaul/Genosian"
+}

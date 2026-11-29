@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform01",
+  "NameKey": "StarWarsOverhaul.Equipment.NabooSecurityUniform",
+  "DescKey": "StarWarsOverhaul.Equipment.NabooSecurityUniform.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/NabooSecurityUniform/NabooSecurityUniform"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.DinBeskarHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.DinBeskarHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Hats/StarWarsOverhaul/Human/DinBeskarHelmet/DinBeskarHelmet",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

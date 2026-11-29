@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SniperRifle01",
+  "NameKey": "StarWarsOverhaul.Equipment.TuskenLongRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.TuskenLongRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/TuskenLongRifle/TuskenLongRifle"
+        }
+      ]
+    }
+  ]
+}

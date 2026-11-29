@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.AWingPilotHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.AWingPilotHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/AWingPilotHelmet/AWingPilotHelmet"
+        }
+      ]
+    }
+  ]
+}

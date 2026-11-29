@@ -1,0 +1,17 @@
+{
+  "SlotTypeId": "Hip",
+  "Compatibility": "Biological",
+  "ResistanceBase": 9.0,
+  "Tier": 2,
+  "TargetSpecies": [
+    "KaminoanPearl",
+    "KaminoanBlueGrey"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Humanoid"
+  ],
+  "CompatibleBodySizes": [
+    "Medium",
+    "Large"
+  ]
+}

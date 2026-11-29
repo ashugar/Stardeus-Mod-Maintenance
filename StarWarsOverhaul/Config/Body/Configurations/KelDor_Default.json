@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "KelDor",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyKelDor"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadKelDor"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawKelDor"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainKelDor"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeKelDor"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeKelDor"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarKelDor"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarKelDor"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderKelDor"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderKelDor"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmKelDor"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmKelDor"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandKelDor"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandKelDor"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipKelDor"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipKelDor"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegKelDor"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegKelDor"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootKelDor"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootKelDor"
+    }
+  ]
+}

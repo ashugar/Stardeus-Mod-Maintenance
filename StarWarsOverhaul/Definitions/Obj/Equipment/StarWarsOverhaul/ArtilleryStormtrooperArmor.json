@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/CombatSuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.ArtilleryStormtrooperArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.ArtilleryStormtrooperArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ArtilleryStormtrooperArmor/ArtilleryStormtrooperArmor"
+        }
+      ]
+    }
+  ]
+}

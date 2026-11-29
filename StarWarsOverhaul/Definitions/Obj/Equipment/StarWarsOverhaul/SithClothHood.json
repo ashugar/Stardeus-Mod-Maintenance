@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/Hat01",
+  "NameKey": "StarWarsOverhaul.Equipment.SithClothHood",
+  "DescKey": "StarWarsOverhaul.Equipment.SithClothHood.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/SithClothHood/SithClothHood"
+        }
+      ]
+    }
+  ]
+}

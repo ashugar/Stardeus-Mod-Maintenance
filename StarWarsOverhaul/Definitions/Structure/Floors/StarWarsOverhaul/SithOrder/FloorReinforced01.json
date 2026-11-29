@@ -1,0 +1,73 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.FloorReinforced",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/SithOrder",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/BaseFloor",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/StructureReinforced"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Reinforced"
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 500
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.05
+        },
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.05
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "WorkAmount",
+          "Int": 400
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "TitaniumPlate",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorReinforced01",
+  "DescKey": "structure.floors.floorreinforced01.desc",
+  "UseParentTexts": false
+}

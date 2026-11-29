@@ -1,0 +1,164 @@
+{
+  "Roof": {
+    "Rim": 1.05,
+    "Inset": 0.9,
+    "MaxPillarTiles": 12,
+    "SurfaceTiles": 4.0,
+    "TopTone": 0.92,
+    "Lift": 0.55,
+    "LightDir": [
+      -0.6224,
+      0.7827
+    ],
+    "CreaseShadow": 0.14,
+    "CreaseShadowWidth": 0.12,
+    "InsetInk": 0.4,
+    "InsetInkWidth": 0.6,
+    "FootInkWidth": 0.5
+  },
+  "Slope": {
+    "Color": "#2E2B2E",
+    "Light": 0.78,
+    "FacingLight": 0.5,
+    "FootShade": 0.18,
+    "CreaseLit": 1.25,
+    "CreaseDark": 0.7,
+    "CreaseWidth": 0.75,
+    "SkyLight": 2,
+    "SkyRimWidth": 0.3
+  },
+  "Panels": {
+    "MaxArea": 20,
+    "MaxSpan": 5.5,
+    "MinSplitSide": 1.5,
+    "SplitJitter": 1.0,
+    "ChamferChance": 0.6,
+    "ChamferSizes": [
+      0.75,
+      1
+    ],
+    "ChamferAngle": 45,
+    "RaisedChance": 0.65,
+    "RecessedChance": 0.1,
+    "MinShapedArea": 0.75,
+    "BevelWidth": 0.15,
+    "BevelMinPx": 2.5,
+    "BevelLight": 0.5,
+    "FlatLip": 0.1,
+    "PanelTone": 0.06,
+    "TypeTone": 0.06,
+    "SeamInk": 0.5,
+    "SeamInkWidth": 0.6
+  },
+  "Motifs": {
+    "Weights": {
+      "Plates": 1,
+      "Hexes": 2,
+      "Fishbone": 1.5,
+      "Frame": 0.5
+    },
+    "MinSide": 2,
+    "MinArea": 8,
+    "Plates": {
+      "NarrowBelow": 2.5,
+      "BandHalfWidths": [
+        0.5,
+        1
+      ],
+      "Steps": [
+        0.5,
+        1
+      ],
+      "StepRoom": 1.75,
+      "StepReach": 0.45,
+      "PeakChance": 0.5,
+      "PeakMax": 1,
+      "PeakAngle": 45,
+      "CrossChance": 0.75,
+      "CornerCutChance": 0.6,
+      "CornerCutSizes": [
+        1,
+        1.5,
+        2
+      ],
+      "CornerCutAngle": 45
+    },
+    "Hexes": {
+      "HeightShare": 0.75,
+      "Gap": 0.5,
+      "MaxCount": 3,
+      "NestChance": 0.8,
+      "NestInset": 0.5,
+      "VerticalsChance": 0.5,
+      "Angle": 45
+    },
+    "Fishbone": {
+      "NarrowBelow": 2,
+      "SpineHalfWidths": [
+        0,
+        0.5
+      ],
+      "RibGaps": [
+        2,
+        2.5,
+        3
+      ],
+      "HalfOffsetChance": 0.5,
+      "CenterLineChance": 0.5,
+      "RibAngle": 45
+    },
+    "Frame": {
+      "NarrowBelow": 2.5,
+      "Gaps": [
+        0.75,
+        1
+      ],
+      "NarrowGap": 0.5,
+      "CrossChance": 0.6,
+      "SecondCrossChance": 0.5
+    }
+  },
+  "Details": {
+    "Clearance": 0.55,
+    "Hatch": {
+      "MinRoomTiles": 55,
+      "Size": [
+        2,
+        2
+      ],
+      "Spacing": 0
+    },
+    "Hub": {
+      "MinRoomTiles": 110,
+      "Size": [
+        2,
+        2
+      ],
+      "Spacing": 4
+    },
+    "Grilles": {
+      "Count": 2,
+      "BigRoomCount": 4,
+      "BigRoomTiles": 60,
+      "Size": [
+        1,
+        1
+      ],
+      "Spacing": 2
+    },
+    "Vent": {
+      "MinRoomTiles": 160,
+      "Size": [
+        2,
+        1
+      ],
+      "Spacing": 5
+    },
+    "Lights": {
+      "Every": 9,
+      "Height": 0.25,
+      "Size": 1,
+      "Glow": 2.5
+    }
+  }
+}

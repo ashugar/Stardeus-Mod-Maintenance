@@ -1,0 +1,38 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/AmidalaThroneHeaddress",
+  "SlotId": "Hat",
+  "SpriteId": "Beings/Hats/StarWarsOverhaul/Human/AmidalaThroneHeaddress/AmidalaThroneHeaddress",
+  "Rarity": 0.01,
+  "AddsStatModifiers": [
+    {
+      "Component": "FunIncreaseRate",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": 0.1
+        },
+        {
+          "Key": "Type",
+          "String": "AddsPercent"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.02
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/JesterHat",
+  "NameKey": "StarWarsOverhaul.Equipment.OffworldJawaCowl",
+  "DescKey": "StarWarsOverhaul.Equipment.OffworldJawaCowl.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/OffworldJawaCowl/OffworldJawaCowl"
+        }
+      ]
+    }
+  ]
+}

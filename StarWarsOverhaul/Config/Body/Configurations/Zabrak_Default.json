@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Zabrak",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyZabrak"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadZabrak"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawZabrak"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainZabrak"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeZabrak"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeZabrak"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarZabrak"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarZabrak"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderZabrak"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderZabrak"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmZabrak"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmZabrak"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandZabrak"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandZabrak"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipZabrak"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipZabrak"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegZabrak"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegZabrak"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootZabrak"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootZabrak"
+    }
+  ]
+}

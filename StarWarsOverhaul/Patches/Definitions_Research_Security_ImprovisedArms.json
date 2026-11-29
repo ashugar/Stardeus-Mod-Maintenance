@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/ImprovisedArms.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/NailGun01/NailGun01"
+    }
+  ]
+}

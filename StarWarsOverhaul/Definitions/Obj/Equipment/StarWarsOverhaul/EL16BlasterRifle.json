@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/EnergyRifle01",
+  "NameKey": "StarWarsOverhaul.Equipment.EL16BlasterRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.EL16BlasterRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/EL16BlasterRifle/EL16BlasterRifle"
+        }
+      ]
+    }
+  ]
+}

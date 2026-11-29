@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.ArmorerHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.ArmorerHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/ArmorerHelmet/ArmorerHelmet"
+        }
+      ]
+    }
+  ]
+}

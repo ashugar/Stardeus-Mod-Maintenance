@@ -1,0 +1,11 @@
+{
+    "Id" : "Obj/Equipment/StarWarsOverhaul/ScubaSuit",
+    "Type" : "CFD",
+    "Groups" : [ "Equipment" ],
+    "Value" : 1200.0,
+    "Rarity" : 0.15,
+    "TraderQuantity" : 2.0,
+    "MaxTraderQuantity" : 3,
+    "MinSectorDifficulty" : 0.35,
+    "Volatility" : 0.008
+}

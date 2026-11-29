@@ -1,0 +1,11 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/JediTempleGuardMaskHood",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 50.0,
+  "Rarity": 0.2,
+  "MinSectorDifficulty": 0.5,
+  "Volatility": 0.0034
+}

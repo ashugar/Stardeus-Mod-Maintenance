@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/ClownCostume01",
+  "NameKey": "StarWarsOverhaul.Equipment.CadBaneLongcoat",
+  "DescKey": "StarWarsOverhaul.Equipment.CadBaneLongcoat.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/CadBaneLongcoat/CadBaneLongcoat"
+        }
+      ]
+    }
+  ]
+}
