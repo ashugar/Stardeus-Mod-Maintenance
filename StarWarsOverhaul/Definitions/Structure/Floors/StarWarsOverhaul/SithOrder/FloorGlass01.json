@@ -1,0 +1,70 @@
+{
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/SithOrder",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/BaseFloor",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/FloorGlass01"
+        },
+        {
+          "Key": "Shader",
+          "String": "ReflectedFloorTile"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Admirable",
+      "Properties": [
+        {
+          "Key": "Amount",
+          "Int": 1
+        },
+        {
+          "Key": "Multiplier",
+          "Float": 0.1
+        },
+        {
+          "Key": "Chance",
+          "Float": 0.1
+        },
+        {
+          "Key": "IsWindow",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "WorkAmount",
+          "Int": 100
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Glass",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorGlass01",
+  "DescKey": "structure.floors.floorglass01.desc",
+  "UseParentTexts": false
+}

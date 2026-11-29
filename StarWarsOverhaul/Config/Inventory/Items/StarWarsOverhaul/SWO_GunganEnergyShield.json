@@ -1,0 +1,119 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/GunganEnergyShield",
+  "SlotId": "Weapon",
+  "SpriteId": "Obj/Weapons/StarWarsOverhaul/GunganEnergyShield/GunganEnergyShield",
+  "Rarity": 0.5,
+  "CombatStrengthBonus": 0.92,
+  "SpawnRequirements": {
+    "Days": 15,
+    "Friendlies": 5,
+    "SectorDifficulty": 0.2
+  },
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "AddsStatModifiers": [
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.13
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorPiercing",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.41
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "MeleeDodge",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.15
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ],
+  "AddsAttackMethods": [
+    {
+      "Component": "Bash",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Melee"
+        },
+        {
+          "Key": "DPS",
+          "Float": 2.9
+        },
+        {
+          "Key": "AttackType",
+          "String": "Blunt"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 3.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.05
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 0.92
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.43
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.1
+        },
+        {
+          "Key": "FatalHitChanceMul",
+          "Float": 0.4
+        },
+        {
+          "Key": "InternalHitChanceMul",
+          "Float": 0.3
+        }
+      ]
+    }
+  ]
+}

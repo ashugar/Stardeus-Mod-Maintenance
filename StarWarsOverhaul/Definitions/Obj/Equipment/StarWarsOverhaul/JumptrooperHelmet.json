@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.JumptrooperHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.JumptrooperHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/JumptrooperHelmet/JumptrooperHelmet"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Tracksuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderCrewCoveralls",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderCrewCoveralls.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/FirstOrderCrewCoveralls/FirstOrderCrewCoveralls"
+        }
+      ]
+    }
+  ]
+}

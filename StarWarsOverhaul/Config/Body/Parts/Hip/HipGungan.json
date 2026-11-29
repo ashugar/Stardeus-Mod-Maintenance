@@ -1,0 +1,17 @@
+{
+  "SlotTypeId": "Hip",
+  "Compatibility": "Biological",
+  "ResistanceBase": 9.0,
+  "Tier": 2,
+  "TargetSpecies": [
+    "GunganTan",
+    "GunganOlive"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Humanoid"
+  ],
+  "CompatibleBodySizes": [
+    "Medium",
+    "Large"
+  ]
+}

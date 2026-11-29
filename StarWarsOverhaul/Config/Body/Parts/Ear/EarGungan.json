@@ -1,0 +1,13 @@
+{
+  "SlotTypeId": "Ear",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "GunganTan",
+    "GunganOlive"
+  ],
+  "Tier": 2,
+  "ResistanceBase": 3.0,
+  "AddsAbilities": [
+    "Hear"
+  ]
+}

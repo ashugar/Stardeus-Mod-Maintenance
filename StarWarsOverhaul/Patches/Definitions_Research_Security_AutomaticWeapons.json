@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/AutomaticWeapons.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/SMG01/SMG01"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿{
+    "Id" : "Obj/Equipment/StarWarsOverhaul/CloneForce99WreckerHelmet",
+    "Type" : "CFD",
+    "Groups" : [ "Equipment" ],
+    "Value" : 8500.0,
+    "Rarity" : 0.04,
+    "TraderQuantity" : 1.0,
+    "MaxTraderQuantity" : 1,
+    "MinSectorDifficulty" : 0.9,
+    "Volatility" : 0.0021
+}

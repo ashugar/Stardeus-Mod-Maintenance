@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.ClanWrenHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.ClanWrenHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Hats/StarWarsOverhaul/Human/ClanWrenHelmet/ClanWrenHelmet",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

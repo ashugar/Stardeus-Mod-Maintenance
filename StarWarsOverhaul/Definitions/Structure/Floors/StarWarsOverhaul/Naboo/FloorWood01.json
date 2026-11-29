@@ -1,0 +1,77 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.FloorWood",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/Floor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/Habitation"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/FloorWood01"
+        },
+        {
+          "Key": "Shader",
+          "String": "SeamlessFloorTile"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "IgnitionTemperatureCelsius",
+          "Int": 250
+        },
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.9
+        },
+        {
+          "Key": "FireChance",
+          "Float": 1.2
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 300
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "Wood",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorWood01",
+  "DescKey": "structure.floors.floorwood01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Naboo"
+}

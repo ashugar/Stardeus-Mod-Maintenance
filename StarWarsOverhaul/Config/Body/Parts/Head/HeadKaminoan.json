@@ -1,0 +1,11 @@
+{
+  "SlotTypeId": "Head",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "KaminoanPearl",
+    "KaminoanBlueGrey"
+  ],
+  "ResistanceBase": 6.0,
+  "AddsAbilities": [],
+  "AddsNeeds": []
+}

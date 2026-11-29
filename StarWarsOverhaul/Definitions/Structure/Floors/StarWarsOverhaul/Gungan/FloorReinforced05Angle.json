@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.FloorReinforcedAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced05Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorReinforced05Angle",
+  "DescKey": "structure.floors.floorreinforced01angle.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/Gungan"
+}

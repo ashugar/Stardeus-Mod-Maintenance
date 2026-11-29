@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.BoKatanArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.BoKatanArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/BoKatanArmor/BoKatanArmor",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

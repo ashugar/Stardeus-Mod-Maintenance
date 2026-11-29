@@ -1,0 +1,13 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/YodaInspiredLightsaberGreen",
+  "Type": "CFD",
+  "Groups": [
+    "Weapon"
+  ],
+  "Value": 7900.0,
+  "Rarity": 0.35,
+  "TraderQuantity": 1.0,
+  "MaxTraderQuantity": 5,
+  "MinSectorDifficulty": 0.85,
+  "Volatility": 0.003
+}

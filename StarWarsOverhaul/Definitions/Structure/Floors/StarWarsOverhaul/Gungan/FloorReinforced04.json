@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.FloorReinforced",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced04"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorReinforced04",
+  "DescKey": "structure.floors.floorreinforced01.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/Gungan"
+}

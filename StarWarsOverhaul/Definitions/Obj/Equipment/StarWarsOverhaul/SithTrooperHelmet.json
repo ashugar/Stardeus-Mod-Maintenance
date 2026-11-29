@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/AssaultHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.SithTrooperHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.SithTrooperHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/SithTrooperHelmet/SithTrooperHelmet"
+        }
+      ]
+    }
+  ]
+}

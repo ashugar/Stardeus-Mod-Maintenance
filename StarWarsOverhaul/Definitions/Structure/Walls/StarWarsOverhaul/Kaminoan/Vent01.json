@@ -1,0 +1,19 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseVent",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/Kaminoan/Vent01/Vent01"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.Vent01",
+  "DescKey": "structure.walls.vent01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Walls/StarWarsOverhaul/Kaminoan"
+}

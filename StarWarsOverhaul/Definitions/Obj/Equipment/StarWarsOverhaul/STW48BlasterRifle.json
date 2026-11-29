@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SMG01",
+  "NameKey": "StarWarsOverhaul.Equipment.STW48BlasterRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.STW48BlasterRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/STW48BlasterRifle/STW48BlasterRifle"
+        }
+      ]
+    }
+  ]
+}

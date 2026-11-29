@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.FloorAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/Floor01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/Floor03Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.Floor03Angle",
+  "DescKey": "structure.floors.floor01angle.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Naboo"
+}

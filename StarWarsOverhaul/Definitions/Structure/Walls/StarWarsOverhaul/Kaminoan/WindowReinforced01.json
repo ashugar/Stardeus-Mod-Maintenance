@@ -1,0 +1,72 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Walls/BaseWindow",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Construction/StructureReinforced"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Walls/StarWarsOverhaul/Kaminoan/WindowReinforced01/WindowReinforced01"
+        },
+        {
+          "Key": "Shader",
+          "String": "ReflectedWallTile"
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 250
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.05
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "WorkAmount",
+          "Int": 150
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "TitaniumPlate",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Glass",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.WindowReinforced01",
+  "DescKey": "structure.walls.windowreinforced01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Walls/StarWarsOverhaul/Kaminoan"
+}

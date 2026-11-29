@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Weapons/IonDisruptor01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Obj/StarWarsOverhaul/Weapons/IonDisruptor01/IonDisruptor01"
+    }
+  ]
+}

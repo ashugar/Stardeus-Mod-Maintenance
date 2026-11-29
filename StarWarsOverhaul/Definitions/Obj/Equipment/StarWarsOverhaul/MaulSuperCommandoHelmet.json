@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.MaulSuperCommandoHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.MaulSuperCommandoHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Hats/StarWarsOverhaul/Human/MaulSuperCommandoHelmet/MaulSuperCommandoHelmet",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

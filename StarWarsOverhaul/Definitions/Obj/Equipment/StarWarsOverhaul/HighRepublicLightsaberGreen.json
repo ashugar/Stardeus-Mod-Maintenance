@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Vibroblade01",
+  "NameKey": "StarWarsOverhaul.Equipment.HighRepublicLightsaberGreen",
+  "DescKey": "StarWarsOverhaul.Equipment.HighRepublicLightsaberGreen.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/HighRepublicLightsaberGreen/HighRepublicLightsaberGreen"
+        }
+      ]
+    }
+  ]
+}

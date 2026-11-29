@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Tracksuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.ImperialGroundCrewCoveralls",
+  "DescKey": "StarWarsOverhaul.Equipment.ImperialGroundCrewCoveralls.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ImperialGroundCrewCoveralls/ImperialGroundCrewCoveralls"
+        }
+      ]
+    }
+  ]
+}

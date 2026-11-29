@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Genosian.FloorArmoredAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored05Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Genosian/Armored"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle",
+  "DescKey": "structure.floors.floorarmored01angle.desc",
+  "ToolPath": "Floors/FloorArmored/StarWarsOverhaul/Genosian"
+}

@@ -1,0 +1,38 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Genosian.Floor",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Genosian",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/BaseFloor",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Genosian/Floor01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Genosian/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.Floor01",
+  "DescKey": "structure.floors.floor01.desc",
+  "UseParentTexts": false
+}

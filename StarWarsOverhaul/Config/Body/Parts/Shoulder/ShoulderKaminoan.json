@@ -1,0 +1,17 @@
+{
+  "SlotTypeId": "Shoulder",
+  "Compatibility": "Biological",
+  "Tier": 2,
+  "ResistanceBase": 6.0,
+  "TargetSpecies": [
+    "KaminoanPearl",
+    "KaminoanBlueGrey"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Humanoid"
+  ],
+  "CompatibleBodySizes": [
+    "Medium",
+    "Large"
+  ]
+}

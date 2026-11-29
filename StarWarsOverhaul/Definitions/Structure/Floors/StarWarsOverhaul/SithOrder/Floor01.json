@@ -1,0 +1,38 @@
+{
+  "BuildGroup": "StarWarsOverhaul.SithOrder.Floor",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/SithOrder",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/BaseFloor",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/SithOrder/Floor01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/SithOrder/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.SithOrder.Floor01",
+  "DescKey": "structure.floors.floor01.desc",
+  "UseParentTexts": false
+}

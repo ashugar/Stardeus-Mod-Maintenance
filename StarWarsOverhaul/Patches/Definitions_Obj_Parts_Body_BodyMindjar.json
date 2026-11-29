@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Obj/Parts/Body/BodyMindjar.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Mindjar01.Frame"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "bodypart.Body.BodyMindjar.desc"
+    }
+  ]
+}

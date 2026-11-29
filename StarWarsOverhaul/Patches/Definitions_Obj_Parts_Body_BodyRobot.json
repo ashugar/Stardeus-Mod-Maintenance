@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Obj/Parts/Body/BodyRobot.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Robot01.Frame"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "bodypart.Body.BodyRobot.desc"
+    }
+  ]
+}

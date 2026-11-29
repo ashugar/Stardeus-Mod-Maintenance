@@ -1,0 +1,19 @@
+{
+  "SlotTypeId": "Brain",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Bothan"
+  ],
+  "PartFlags": [
+    "HoldsMind",
+    "SupportsMindTransfer",
+    "SupportsMLBooth"
+  ],
+  "AddsAbilities": [
+    "DumbLabor",
+    "SkilledLabor",
+    "Intelligence"
+  ],
+  "ResistanceBase": 2.0,
+  "Tier": 3
+}

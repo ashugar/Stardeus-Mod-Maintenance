@@ -1,0 +1,11 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/ChewbaccaBandolier",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 110.0,
+  "Rarity": 0.5,
+  "MinSectorDifficulty": 0.45,
+  "Volatility": 0.0022
+}

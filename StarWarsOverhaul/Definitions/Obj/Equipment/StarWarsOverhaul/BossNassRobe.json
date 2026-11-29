@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/ClownCostume01",
+  "NameKey": "StarWarsOverhaul.Equipment.BossNassRobe",
+  "DescKey": "StarWarsOverhaul.Equipment.BossNassRobe.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/BossNassRobe/BossNassRobe"
+        }
+      ]
+    }
+  ]
+}

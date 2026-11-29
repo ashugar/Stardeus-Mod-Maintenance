@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Handgun01",
+  "NameKey": "StarWarsOverhaul.Equipment.DH17BlasterPistol",
+  "DescKey": "StarWarsOverhaul.Equipment.DH17BlasterPistol.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/DH17BlasterPistol/DH17BlasterPistol"
+        }
+      ]
+    }
+  ]
+}

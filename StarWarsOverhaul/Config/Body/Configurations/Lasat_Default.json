@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Lasat",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyLasat"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadLasat"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawLasat"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainLasat"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeLasat"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeLasat"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarLasat"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarLasat"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderLasat"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderLasat"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmLasat"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmLasat"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandLasat"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandLasat"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipLasat"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipLasat"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegLasat"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegLasat"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootLasat"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootLasat"
+    }
+  ]
+}

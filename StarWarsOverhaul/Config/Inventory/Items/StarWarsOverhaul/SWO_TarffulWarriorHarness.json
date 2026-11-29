@@ -1,0 +1,171 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/TarffulWarriorHarness",
+  "SlotId": "Suit",
+  "SpriteId": "Beings/Clothing/StarWarsOverhaul/Human/TarffulWarriorHarness/[BODY_TYPE]/[BODY_TYPE]TarffulWarriorHarness",
+  "ColorGroupId": "Suit",
+  "Rarity": 0.35,
+  "CombatStrengthBonus": 3.0,
+  "SpawnRequirements": {
+    "Days": 200,
+    "Friendlies": 12,
+    "SectorDifficulty": 0.75
+  },
+  "LooksShowFlags": [
+    "SlotEmpty",
+    "Combat"
+  ],
+  "LooksHideFlags": [
+    "SafeEnv"
+  ],
+  "HidesLookParts": [],
+  "AddsAbilities": [
+    "Fly"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "SpaceSuitIntegrity",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "Amount",
+          "Float": 0.9
+        },
+        {
+          "Key": "CompoundLimit",
+          "Float": 1.0
+        }
+      ]
+    }
+  ],
+  "AddsStatModifiers": [
+    {
+      "Component": "TempMin",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": -50
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "TempMax",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": 200.0
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorSharp",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.66
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorPiercing",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 1.25
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.1
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorEnergy",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.8
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "WeakPointCover",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.2
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ],
+  "AddsStatModifiersWhenShown": [
+    {
+      "Component": "MoveSpeed",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": -0.1
+        },
+        {
+          "Key": "Type",
+          "String": "AddsPercent"
+        }
+      ]
+    }
+  ]
+}

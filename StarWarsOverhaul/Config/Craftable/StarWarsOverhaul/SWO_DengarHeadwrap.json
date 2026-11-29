@@ -1,0 +1,18 @@
+{
+  "Type": "Clothing",
+  "ColorGroupId": "Clothing",
+  "Ingredients": [
+    {
+      "TypeId": "PlantFiber",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Plastic",
+      "StackSize": 1
+    }
+  ],
+  "IgnoreMarket": true,
+  "ProductDefId": "Obj/Equipment/StarWarsOverhaul/DengarHeadwrap",
+  "ProductionTimeHours": 2.0,
+  "EnergyCost": 5.0
+}

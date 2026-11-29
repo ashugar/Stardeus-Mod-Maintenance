@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/DefensiveGear.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/RiotShield01/RiotShield01"
+    }
+  ]
+}

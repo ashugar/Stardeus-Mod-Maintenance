@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/JesterHat",
+  "NameKey": "StarWarsOverhaul.Equipment.TalzinHeaddress",
+  "DescKey": "StarWarsOverhaul.Equipment.TalzinHeaddress.desc",
+  "Components": [
+    {
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/TalzinHeaddress/TalzinHeaddress"
+        }
+      ],
+      "Component": "ObjGraphics"
+    }
+  ]
+}

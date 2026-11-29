@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/MeleeCombat.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/Machete01/Machete01"
+    }
+  ]
+}

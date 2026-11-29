@@ -1,0 +1,31 @@
+{
+  "Layer": "FreeEntities",
+  "IgnoreMarket": true,
+  "ParentId": "Obj/Parts/BasePartOrganic",
+  "NameKey": "bodypart.Jaw.JawChiss",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/LifeSupport/GrowingPartsImproved"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Organic2"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Jaw/JawChiss"
+        }
+      ]
+    }
+  ]
+}

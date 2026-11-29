@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/JesterHat",
+  "NameKey": "StarWarsOverhaul.Equipment.TatooineJawaCowl",
+  "DescKey": "StarWarsOverhaul.Equipment.TatooineJawaCowl.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/TatooineJawaCowl/TatooineJawaCowl"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform02",
+  "NameKey": "StarWarsOverhaul.Equipment.FreeRylothVest",
+  "DescKey": "StarWarsOverhaul.Equipment.FreeRylothVest.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/FreeRylothVest/FreeRylothVest"
+        }
+      ]
+    }
+  ]
+}

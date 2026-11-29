@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/EnergyRifle01",
+  "NameKey": "StarWarsOverhaul.Equipment.NightsisterEnergyBow",
+  "DescKey": "StarWarsOverhaul.Equipment.NightsisterEnergyBow.desc",
+  "Components": [
+    {
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/NightsisterEnergyBow/NightsisterEnergyBow"
+        }
+      ],
+      "Component": "ObjGraphics"
+    }
+  ]
+}

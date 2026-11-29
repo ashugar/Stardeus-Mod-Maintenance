@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Kaminoan.FloorReinforcedLit",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced01Lit",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced02Lit"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Kaminoan/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.FloorReinforced02Lit",
+  "DescKey": "structure.floors.floorreinforced01lit.desc",
+  "ToolPath": "Lights/FloorLit/StarWarsOverhaul/Kaminoan"
+}

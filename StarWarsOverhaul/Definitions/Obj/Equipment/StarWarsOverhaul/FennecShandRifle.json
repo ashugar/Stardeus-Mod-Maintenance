@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SniperRifle01",
+  "NameKey": "StarWarsOverhaul.Equipment.FennecShandRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.FennecShandRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/FennecShandRifle/FennecShandRifle"
+        }
+      ]
+    }
+  ]
+}

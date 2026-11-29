@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Handgun01",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderSE44CBlasterPistol",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderSE44CBlasterPistol.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/FirstOrderSE44CBlasterPistol/FirstOrderSE44CBlasterPistol"
+        }
+      ]
+    }
+  ]
+}

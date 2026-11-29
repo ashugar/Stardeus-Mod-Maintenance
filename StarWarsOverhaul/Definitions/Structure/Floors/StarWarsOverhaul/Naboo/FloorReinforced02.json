@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Naboo.FloorReinforced",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Reinforced"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorReinforced02",
+  "DescKey": "structure.floors.floorreinforced01.desc",
+  "ToolPath": "Floors/FloorReinforced/StarWarsOverhaul/Naboo"
+}

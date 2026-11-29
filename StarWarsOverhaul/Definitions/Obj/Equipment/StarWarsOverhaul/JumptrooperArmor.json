@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.JumptrooperArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.JumptrooperArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/JumptrooperArmor/JumptrooperArmor"
+        }
+      ]
+    }
+  ]
+}

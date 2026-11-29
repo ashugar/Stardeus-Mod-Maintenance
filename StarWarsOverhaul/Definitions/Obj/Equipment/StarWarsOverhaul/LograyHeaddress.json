@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/JesterHat",
+  "NameKey": "StarWarsOverhaul.Equipment.LograyHeaddress",
+  "DescKey": "StarWarsOverhaul.Equipment.LograyHeaddress.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/LograyHeaddress/LograyHeaddress"
+        }
+      ]
+    }
+  ]
+}

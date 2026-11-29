@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Machete01",
+  "NameKey": "StarWarsOverhaul.Equipment.NightsisterCurvedBlade",
+  "DescKey": "StarWarsOverhaul.Equipment.NightsisterCurvedBlade.desc",
+  "Components": [
+    {
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/NightsisterCurvedBlade/NightsisterCurvedBlade"
+        }
+      ],
+      "Component": "ObjGraphics"
+    }
+  ]
+}

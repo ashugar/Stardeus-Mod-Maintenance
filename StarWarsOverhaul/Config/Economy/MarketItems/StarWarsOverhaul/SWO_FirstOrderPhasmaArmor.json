@@ -1,0 +1,13 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/FirstOrderPhasmaArmor",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 16000,
+  "Rarity": 0.04,
+  "TraderQuantity": 1.0,
+  "MaxTraderQuantity": 1,
+  "MinSectorDifficulty": 0.9,
+  "Volatility": 0.0095
+}

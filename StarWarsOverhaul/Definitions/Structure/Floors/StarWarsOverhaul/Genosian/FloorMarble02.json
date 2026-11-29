@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Genosian.FloorMarble",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Genosian/FloorMarble01",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Genosian/FloorMarble02"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Genosian/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.FloorMarble02",
+  "DescKey": "structure.floors.floormarble01.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Genosian"
+}

@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Walls/WallSocketReinforced01.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Walls/StarWarsOverhaul/WallSocketReinforced01/WallSocketReinforced01",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.WallSocketReinforced01",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.walls.wallsocketreinforced01.desc",
+      "op": "add"
+    }
+  ]
+}

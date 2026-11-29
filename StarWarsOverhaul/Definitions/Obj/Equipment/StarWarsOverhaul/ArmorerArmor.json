@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.ArmorerArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.ArmorerArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ArmorerArmor/ArmorerArmor",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

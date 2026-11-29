@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/Hat01",
+  "NameKey": "StarWarsOverhaul.Equipment.DengarHeadwrap",
+  "DescKey": "StarWarsOverhaul.Equipment.DengarHeadwrap.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/DengarHeadwrap/DengarHeadwrap"
+        }
+      ]
+    }
+  ]
+}

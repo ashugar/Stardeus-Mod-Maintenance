@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Tracksuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.DeathStarGunnerCoveralls",
+  "DescKey": "StarWarsOverhaul.Equipment.DeathStarGunnerCoveralls.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/DeathStarGunnerCoveralls/DeathStarGunnerCoveralls"
+        }
+      ]
+    }
+  ]
+}

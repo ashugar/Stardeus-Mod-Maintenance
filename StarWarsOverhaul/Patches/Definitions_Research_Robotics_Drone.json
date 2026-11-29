@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Research/Robotics/Drone.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Drone01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.drone01.desc"
+    }
+  ]
+}

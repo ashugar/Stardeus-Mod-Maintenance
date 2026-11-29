@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform03",
+  "NameKey": "StarWarsOverhaul.Equipment.AhsokaCloneWarsFieldOutfit",
+  "DescKey": "StarWarsOverhaul.Equipment.AhsokaCloneWarsFieldOutfit.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/AhsokaCloneWarsFieldOutfit/AhsokaCloneWarsFieldOutfit"
+        }
+      ]
+    }
+  ]
+}

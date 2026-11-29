@@ -1,0 +1,11 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/RepublicOfficerCap",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 100.0,
+  "Rarity": 0.25,
+  "MinSectorDifficulty": 0.4,
+  "Volatility": 0.0037
+}

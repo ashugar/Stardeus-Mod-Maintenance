@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Beings/Mindjar01.json",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Mindjar01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.mindjar01.desc"
+    }
+  ]
+}

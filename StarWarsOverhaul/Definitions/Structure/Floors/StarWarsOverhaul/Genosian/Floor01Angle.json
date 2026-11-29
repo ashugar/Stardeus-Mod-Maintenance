@@ -1,0 +1,102 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Genosian.FloorAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Genosian/Floor01",
+  "Components": [
+    {
+      "Component": "TileTransform",
+      "Properties": [
+        {
+          "Key": "PlacementType",
+          "String": "Single"
+        },
+        {
+          "Key": "IsRotatable",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Genosian/Floor01Angle"
+        },
+        {
+          "Key": "Shader",
+          "String": "TransparentFloorTile"
+        },
+        {
+          "Key": "IsAngled",
+          "Bool": true
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Genosian/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 50
+        }
+      ]
+    },
+    {
+      "Component": "HullIntegrity",
+      "Properties": [
+        {
+          "Key": "MaxIntegrity",
+          "Float": 0.5
+        },
+        {
+          "Key": "MaxInsulation",
+          "Float": 0
+        },
+        {
+          "Key": "MaxAirtight",
+          "Float": 0
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "CanDragRow",
+          "Bool": false
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "SteelPlate",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Component": "Passability",
+      "Properties": [
+        {
+          "Key": "IsWalkable",
+          "Bool": false
+        },
+        {
+          "Key": "Difficulty",
+          "Float": 0.5
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Genosian.Floor01Angle",
+  "DescKey": "structure.floors.floor01angle.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Genosian"
+}

@@ -1,0 +1,11 @@
+{
+  "SlotTypeId": "Head",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "GunganTan",
+    "GunganOlive"
+  ],
+  "ResistanceBase": 6.0,
+  "AddsAbilities": [],
+  "AddsNeeds": []
+}

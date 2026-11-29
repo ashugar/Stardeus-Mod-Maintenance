@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/AssaultArmor01",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderPhasmaArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderPhasmaArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/FirstOrderPhasmaArmor/FirstOrderPhasmaArmor"
+        }
+      ]
+    }
+  ]
+}

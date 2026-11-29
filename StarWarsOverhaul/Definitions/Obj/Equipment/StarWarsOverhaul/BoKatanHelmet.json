@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet02",
+  "NameKey": "StarWarsOverhaul.Equipment.BoKatanHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.BoKatanHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Hats/StarWarsOverhaul/Human/BoKatanHelmet/BoKatanHelmet",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

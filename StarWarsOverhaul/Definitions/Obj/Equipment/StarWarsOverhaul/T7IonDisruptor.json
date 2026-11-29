@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/IonDisruptor01",
+  "NameKey": "StarWarsOverhaul.Equipment.T7IonDisruptor",
+  "DescKey": "StarWarsOverhaul.Equipment.T7IonDisruptor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/T7IonDisruptor/T7IonDisruptor"
+        }
+      ]
+    }
+  ]
+}

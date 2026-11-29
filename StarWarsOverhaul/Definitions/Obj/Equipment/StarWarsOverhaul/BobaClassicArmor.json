@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.BobaClassicArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.BobaClassicArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/BobaClassicArmor/BobaClassicArmor",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

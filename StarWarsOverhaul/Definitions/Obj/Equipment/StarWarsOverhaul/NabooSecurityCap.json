@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/BaseballCap01",
+  "NameKey": "StarWarsOverhaul.Equipment.NabooSecurityCap",
+  "DescKey": "StarWarsOverhaul.Equipment.NabooSecurityCap.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/NabooSecurityCap/NabooSecurityCap"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/CombatHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.PhaseICloneHelmet",
+  "DescKey": "obj.equipment.hats.combathelmet01.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/PhaseICloneHelmet/PhaseICloneHelmet"
+        }
+      ]
+    }
+  ]
+}

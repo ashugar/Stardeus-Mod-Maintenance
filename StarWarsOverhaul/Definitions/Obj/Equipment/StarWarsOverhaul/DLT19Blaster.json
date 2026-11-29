@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/EnergyRifle01",
+  "NameKey": "StarWarsOverhaul.Equipment.DLT19Blaster",
+  "DescKey": "StarWarsOverhaul.Equipment.DLT19Blaster.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/DLT19Blaster/DLT19Blaster"
+        }
+      ]
+    }
+  ]
+}

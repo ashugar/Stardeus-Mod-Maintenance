@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Handgun01",
+  "NameKey": "StarWarsOverhaul.Equipment.SabineBlasterPistol",
+  "DescKey": "StarWarsOverhaul.Equipment.SabineBlasterPistol.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/SabineBlasterPistol/SabineBlasterPistol"
+        }
+      ]
+    }
+  ]
+}

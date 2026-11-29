@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Weapons/NailGun01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Weapons/NailGun01/NailGun01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.NailGun01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.weapons.nailgun01.desc"
+    }
+  ]
+}

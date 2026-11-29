@@ -1,0 +1,24 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.FloorAngle",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/Floor01Angle",
+  "UseParentTexts": false,
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/Floor03Angle"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Plates"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.Floor03Angle",
+  "DescKey": "structure.floors.floor01angle.desc",
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Gungan"
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform03",
+  "NameKey": "StarWarsOverhaul.Equipment.TuskenBlackWarriorRobe",
+  "DescKey": "StarWarsOverhaul.Equipment.TuskenBlackWarriorRobe.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/TuskenBlackWarriorRobe/TuskenBlackWarriorRobe"
+        }
+      ]
+    }
+  ]
+}

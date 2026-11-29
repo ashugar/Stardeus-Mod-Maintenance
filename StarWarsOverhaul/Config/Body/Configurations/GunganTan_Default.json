@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "GunganTan",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyGungan"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadGungan"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawGungan"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainGungan"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeGungan"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeGungan"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarGungan"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarGungan"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderGungan"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderGungan"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmGungan"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmGungan"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandGungan"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandGungan"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipGungan"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipGungan"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegGungan"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegGungan"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootGungan"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootGungan"
+    }
+  ]
+}

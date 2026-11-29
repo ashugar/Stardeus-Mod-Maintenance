@@ -1,0 +1,147 @@
+{
+  "ToolPath": "Atmosphere/StarWarsOverhaul/Naboo",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Naboo/Floor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/LifeSupport/CoolingAdvanced"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileTransform",
+      "Properties": [
+        {
+          "Key": "PlacementType",
+          "String": "Single"
+        }
+      ]
+    },
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Naboo/CoolMaticFloor"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Naboo/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Heater",
+      "Properties": [
+        {
+          "Key": "IsCooler",
+          "Bool": true
+        },
+        {
+          "Key": "Rate",
+          "Float": 200
+        },
+        {
+          "Key": "Range",
+          "Int": 3
+        },
+        {
+          "Key": "DisplayRange",
+          "Int": 7
+        },
+        {
+          "Key": "Effectiveness",
+          "Int": 3
+        },
+        {
+          "Key": "EnergyCost",
+          "Float": 10
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.25
+        },
+        {
+          "Key": "BaseExplosionLevel",
+          "Int": 1
+        },
+        {
+          "Key": "FlammabilityCurve",
+          "String": "DeviceLow"
+        },
+        {
+          "Key": "ExplosivenessCurve",
+          "String": "DeviceLow"
+        }
+      ]
+    },
+    {
+      "Component": "ElectricNode",
+      "Properties": [
+        {
+          "Key": "IsConsumer",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "Upgrades"
+    },
+    {
+      "Component": "WithFuse",
+      "Properties": [
+        {
+          "Key": "MalfunctionWeight",
+          "Float": 0.2
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "CanReplaceSameLayer",
+          "Bool": true
+        },
+        {
+          "Key": "CanDragRow",
+          "Bool": false
+        },
+        {
+          "Key": "WorkAmount",
+          "Int": 1600
+        },
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "TitaniumPlate",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "CopperWire",
+              "StackSize": 2
+            },
+            {
+              "TypeId": "Microchip",
+              "StackSize": 1
+            },
+            {
+              "TypeId": "Rubber",
+              "StackSize": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Naboo.CoolMaticFloor",
+  "DescKey": "structure.floors.coolmaticfloor.desc",
+  "UseParentTexts": false,
+  "BuildGroup": ""
+}

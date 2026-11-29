@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Misc/ResonanceCharge",
+  "NameKey": "StarWarsOverhaul.Equipment.DroidPopperCharge",
+  "DescKey": "StarWarsOverhaul.Equipment.DroidPopperCharge.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Misc/StarWarsOverhaul/DroidPopperCharge"
+        }
+      ]
+    }
+  ]
+}

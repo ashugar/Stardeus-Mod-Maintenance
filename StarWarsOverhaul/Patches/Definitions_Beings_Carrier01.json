@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Beings/Carrier01.json",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Carrier01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.carrier01.desc"
+    }
+  ]
+}

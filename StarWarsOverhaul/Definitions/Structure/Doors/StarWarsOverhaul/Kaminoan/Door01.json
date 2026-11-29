@@ -1,0 +1,19 @@
+{
+  "Layer": "Walls",
+  "ParentId": "Structure/Doors/BaseDoor",
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Doors/StarWarsOverhaul/Kaminoan/Door01/Door01"
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Kaminoan.Door01",
+  "DescKey": "structure.doors.door01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Doors/StarWarsOverhaul/Kaminoan"
+}

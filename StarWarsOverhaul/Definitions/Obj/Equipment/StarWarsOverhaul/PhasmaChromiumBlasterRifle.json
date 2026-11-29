@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/SMG01",
+  "NameKey": "StarWarsOverhaul.Equipment.PhasmaChromiumBlasterRifle",
+  "DescKey": "StarWarsOverhaul.Equipment.PhasmaChromiumBlasterRifle.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/PhasmaChromiumBlasterRifle/PhasmaChromiumBlasterRifle"
+        }
+      ]
+    }
+  ]
+}

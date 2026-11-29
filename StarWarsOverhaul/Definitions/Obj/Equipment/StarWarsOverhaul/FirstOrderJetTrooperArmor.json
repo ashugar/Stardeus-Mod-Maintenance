@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.FirstOrderJetTrooperArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.FirstOrderJetTrooperArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/FirstOrderJetTrooperArmor/FirstOrderJetTrooperArmor"
+        }
+      ]
+    }
+  ]
+}

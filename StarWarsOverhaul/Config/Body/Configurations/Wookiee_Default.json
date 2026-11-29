@@ -1,0 +1,122 @@
+{
+  "SpeciesType": "Wookiee",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyWookiee"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadWookiee"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawWookiee"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainWookiee"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeWookiee"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeWookiee"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarWookiee"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarWookiee"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderWookiee"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderWookiee"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ArmWookiee"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ArmWookiee"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandWookiee"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandWookiee"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipWookiee"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipWookiee"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegWookiee"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegWookiee"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootWookiee"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootWookiee"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "SlotTypeId": "Leg",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "JawaTatooine",
+    "JawaOffworld"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Humanoid"
+  ],
+  "CompatibleBodySizes": [
+    "Medium",
+    "Large"
+  ],
+  "Tier": 2,
+  "ResistanceBase": 7.0,
+  "AddsAbilities": [
+    "Move"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "MoveSpeed",
+      "Properties": [
+        {
+          "Key": "CompoundLimit",
+          "Float": 0.55
+        },
+        {
+          "Key": "AmountPerMinute",
+          "Float": 0.1375
+        },
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        }
+      ]
+    }
+  ]
+}

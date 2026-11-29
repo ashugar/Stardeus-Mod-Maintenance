@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform02",
+  "NameKey": "StarWarsOverhaul.Equipment.LasanHonorGuardBattleWear",
+  "DescKey": "StarWarsOverhaul.Equipment.LasanHonorGuardBattleWear.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/LasanHonorGuardBattleWear/LasanHonorGuardBattleWear"
+        }
+      ]
+    }
+  ]
+}

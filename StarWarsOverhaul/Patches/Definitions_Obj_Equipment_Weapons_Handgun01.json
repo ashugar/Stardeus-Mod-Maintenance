@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Weapons/Handgun01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Weapons/Handgun01/Handgun01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.Handgun01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.weapons.handgun01.desc"
+    }
+  ]
+}

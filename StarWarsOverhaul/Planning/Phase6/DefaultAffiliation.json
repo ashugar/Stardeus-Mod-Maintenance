@@ -1,0 +1,92 @@
+{
+  "SchemaVersion": 1,
+  "DefaultAffiliationId": "SWO.NeutralDefault",
+  "Affiliations": [
+    {
+      "Id": "SWO.NeutralDefault",
+      "Name": "Neutral/Default",
+      "AppliesToUnmappedContent": true,
+      "IsRuntimeFaction": false
+    }
+  ],
+  "SpeciesOverrides": {},
+  "SpeciesInThisBatch": [
+    "Wookiee",
+    "Ewok",
+    "JawaTatooine",
+    "JawaOffworld",
+    "GunganTan",
+    "GunganOlive",
+    "KaminoanPearl",
+    "KaminoanBlueGrey",
+    "TwiLek",
+    "Lasat",
+    "Geonosian",
+    "Umbaran",
+    "Trandoshan",
+    "Pauan",
+    "KelDor",
+    "Zabrak",
+    "Pantoran",
+    "Kyuzo",
+    "Chiss",
+    "Bothan",
+    "ProtocolDroid"
+  ],
+  "RuntimeOwnershipPolicy": "Preserve native caller-assigned faction and existing ownership",
+  "Consumer": "Reserved for Phase 6 classification; not loaded as a Core diplomacy faction",
+  "Notes": "Race identity, fur color and future allegiance are separate. All unmapped planned races, droids and pets belong to this catalogue bucket until explicit Phase 6 overrides are added. No existing Being is reassigned.",
+  "SpeciesFamilies": {
+    "Jawa": [
+      "JawaTatooine",
+      "JawaOffworld"
+    ],
+    "Gungan": [
+      "GunganTan",
+      "GunganOlive"
+    ],
+    "Kaminoan": [
+      "KaminoanPearl",
+      "KaminoanBlueGrey"
+    ],
+    "TwiLek": [
+      "TwiLek"
+    ],
+    "Lasat": [
+      "Lasat"
+    ],
+    "Geonosian": [
+      "Geonosian"
+    ],
+    "Umbaran": [
+      "Umbaran"
+    ],
+    "Trandoshan": [
+      "Trandoshan"
+    ],
+    "Pauan": [
+      "Pauan"
+    ],
+    "KelDor": [
+      "KelDor"
+    ],
+    "Zabrak": [
+      "Zabrak"
+    ],
+    "Pantoran": [
+      "Pantoran"
+    ],
+    "Kyuzo": [
+      "Kyuzo"
+    ],
+    "Chiss": [
+      "Chiss"
+    ],
+    "Bothan": [
+      "Bothan"
+    ],
+    "ProtocolDroid": [
+      "ProtocolDroid"
+    ]
+  }
+}

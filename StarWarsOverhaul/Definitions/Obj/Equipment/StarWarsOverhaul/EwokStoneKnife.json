@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Knife01",
+  "NameKey": "StarWarsOverhaul.Equipment.EwokStoneKnife",
+  "DescKey": "StarWarsOverhaul.Equipment.EwokStoneKnife.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/EwokStoneKnife/EwokStoneKnife"
+        }
+      ]
+    }
+  ]
+}

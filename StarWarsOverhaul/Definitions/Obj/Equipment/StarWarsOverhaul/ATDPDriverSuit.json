@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit01",
+  "NameKey": "StarWarsOverhaul.Equipment.ATDPDriverSuit",
+  "DescKey": "StarWarsOverhaul.Equipment.ATDPDriverSuit.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ATDPDriverSuit/ATDPDriverSuit"
+        }
+      ]
+    }
+  ]
+}

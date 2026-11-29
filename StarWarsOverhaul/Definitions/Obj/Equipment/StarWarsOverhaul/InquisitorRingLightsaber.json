@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Vibroblade01",
+  "NameKey": "StarWarsOverhaul.Equipment.InquisitorRingLightsaber",
+  "DescKey": "StarWarsOverhaul.Equipment.InquisitorRingLightsaber.desc",
+  "Components": [
+    {
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/InquisitorRingLightsaber/InquisitorRingLightsaber"
+        }
+      ],
+      "Component": "ObjGraphics"
+    }
+  ]
+}

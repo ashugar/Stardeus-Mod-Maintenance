@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform02",
+  "NameKey": "StarWarsOverhaul.Equipment.ResistanceGroundTrooperOutfit",
+  "DescKey": "StarWarsOverhaul.Equipment.ResistanceGroundTrooperOutfit.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ResistanceGroundTrooperOutfit/ResistanceGroundTrooperOutfit"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "SlotTypeId": "Eye",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Geonosian"
+  ],
+  "AddsNeeds": [
+    "Light"
+  ],
+  "Tier": 2,
+  "ResistanceBase": 1.0,
+  "Resistances": [
+    {
+      "DamageType": "Blunt",
+      "Resistance": 6.0
+    }
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "Sight",
+      "Properties": [
+        {
+          "Key": "CompoundLimit",
+          "Float": 1.0
+        },
+        {
+          "Key": "Amount",
+          "Float": 0.7
+        },
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        }
+      ]
+    }
+  ]
+}

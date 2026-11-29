@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/BaseballCap01",
+  "NameKey": "StarWarsOverhaul.Equipment.HothHeadgear",
+  "DescKey": "StarWarsOverhaul.Equipment.HothHeadgear.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/HothHeadgear/HothHeadgear"
+        }
+      ]
+    }
+  ]
+}

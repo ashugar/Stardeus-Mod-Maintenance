@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/Hat01",
+  "NameKey": "StarWarsOverhaul.Equipment.EmboHat",
+  "DescKey": "StarWarsOverhaul.Equipment.EmboHat.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/EmboHat/EmboHat"
+        }
+      ]
+    }
+  ]
+}

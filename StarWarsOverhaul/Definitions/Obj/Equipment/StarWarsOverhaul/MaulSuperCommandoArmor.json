@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/SpaceSuit02",
+  "NameKey": "StarWarsOverhaul.Equipment.MaulSuperCommandoArmor",
+  "DescKey": "StarWarsOverhaul.Equipment.MaulSuperCommandoArmor.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/MaulSuperCommandoArmor/MaulSuperCommandoArmor",
+          "Key": "Graphic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/SpaceHelmet01",
+  "NameKey": "StarWarsOverhaul.Equipment.FennecShandHelmet",
+  "DescKey": "StarWarsOverhaul.Equipment.FennecShandHelmet.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/FennecShandHelmet/FennecShandHelmet"
+        }
+      ]
+    }
+  ]
+}

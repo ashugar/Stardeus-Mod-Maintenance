@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Clothing/Uniform01",
+  "NameKey": "StarWarsOverhaul.Equipment.ImperialNavyUniform",
+  "DescKey": "StarWarsOverhaul.Equipment.ImperialNavyUniform.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Clothing/StarWarsOverhaul/Human/ImperialNavyUniform/ImperialNavyUniform"
+        }
+      ]
+    }
+  ]
+}

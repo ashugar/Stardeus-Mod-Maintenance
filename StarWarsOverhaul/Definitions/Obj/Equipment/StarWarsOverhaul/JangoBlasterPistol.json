@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Handgun01",
+  "NameKey": "StarWarsOverhaul.Equipment.JangoBlasterPistol",
+  "DescKey": "StarWarsOverhaul.Equipment.JangoBlasterPistol.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/JangoBlasterPistol/JangoBlasterPistol"
+        }
+      ]
+    }
+  ]
+}

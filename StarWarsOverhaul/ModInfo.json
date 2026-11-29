@@ -1,0 +1,114 @@
+{
+  "Id": "StarWarsOverhaul",
+  "Name": "Star Wars Overhaul",
+  "Description": "A galaxy far, far away has wandered into your spaceship. Star Wars Overhaul brings familiar equipment, alien faces, droids and building styles to Stardeus—with plenty more on the workbench!\n\nDress your crew in everything from Jedi robes to Mandalorian armor, stock the armory with blasters and lightsabers, or mix Imperial decks with Gungan, Sith Order, Kaminoan, Naboo and Genosian interiors. These are mostly native-equivalent skins and additions: a fancy helmet does not grant Force powers, and a spear still follows its Core counterpart's rules.\n\nCURRENT FEATURES\n• Star Wars equipment reskins and additions, with native slots, crafting, research and market integration.\n• Imperial/default structures plus five additional faction-style sets. Build-menu sections separate neutral and faction content while keeping other mods' buildings neutral. Mix and match freely for now!\n• Seven reskinned native robotic Being designs, 17 additional organic race families across 20 species IDs, and a gold Protocol Droid.\n• Species use Stardeus body shapes, with racial textures and heads; clothing and armor follow the game's compact, limbless style.\n• Protocol Droids start with Social primary, Hauling support, native mental-health needs and no initial combat programming. No worn equipment; native retraining and part changes remain available. Tracked and floating body appearances follow the mobilizer.\n• New random populations can include SWO races in stasis, eligible raids and supported civilian events. Humans keep 75% of eligible Human selection weight; SWO families share the remaining 25%. Suitable civilian routes give Protocol Droids 8% of that SWO share.\n• Ordinary tutorial stasis wake-ups wait until Make Stasis Area Survivable is complete. Emergency ejections still work normally.\n• Names and descriptions across 15 locales. Non-English translations are AI-assisted; native-speaker corrections are welcome.\n\nRequires Auto Utilities Mod Framework 1.5.0 or later. Scrollable Research Cards is the companion QoL mod for browsing crowded research unlocks; publication and the planned Workshop requirement are still pending. This mod is a work in progress, not a promise that every roadmap feature is already aboard.\n\nROADMAP\nCompleted creation/installation phases are crossed out. Individual in-game asset review is a separate phase.\n\n[strike]1 — Equipment reskins and names\nReskin and rename the native equipment set with Star Wars designs while retaining Core behavior.[/strike]\n\n[strike]2 — Structural reskins and names\nReskin native floors, walls, doors, foundations and exterior hulls. The Imperial/default set keeps its established definition and naming structure.[/strike]\n\n[strike]3 — Robotic Beings\nReskin the seven native robotic Being designs and add localized labels while retaining native mechanics and layer layouts. The B'omarr-inspired Mindjar remains a deliberate cross-faction exception.[/strike]\n\n[strike]4 — Additional content\nCreate additional equipment, counterparts, definitions, crafting/market/research integration and translations. Add Gungan, Sith Order, Kaminoan, Naboo and Genosian floors, walls, doors, foundations and exterior hulls alongside the Imperial/default set. Use faction-prefixed names and neutral/faction build sections, preserving other mods' neutral content. Provide complete research-unlock browsing through the separate Scrollable Research Cards QoL mod.[/strike]\n\n5 — Additional races, droids and pets\nAdd Star Wars races using native Core body shapes, racial textures and heads without body limbs. Add job-programmed droids and pets, including Porg. Use neutral/default affiliation initially; prefix faction-exclusive droids/pets for later segregation. Avoid duplicate droid families. Installed: 17 organic race families and the Protocol Droid. Remaining droids and pets are still in progress; droid candidates blocked only by failed image generation remain viable.\n\n6 — Factions\nMap Adventurer, Capitalist, Old Earth, Pirate, Scavenger, Sentinel, and Virus to the Star Wars factions that best match their roles. Start with names for the existing factions, then add additional factions. Use the neutral/default affiliation groundwork when separating factions and allegiances.\n\n7 — Immersive raiding parties\nAssociate races with suitable equipment, enforce coherent equipment sets, and prevent incompatible races or factions from sharing a raiding party. Add missing equipment where needed. Current population integration does not yet impose these faction restrictions.\n\n8 — Droid personalization\nResearch individual droid colors. Start with a random color per droid. Aim for player-selected colors from an RGB palette, with a preset palette as the fallback. Preserve individual color choices through save/load.\n\n8B — Sandbox faction tabs\nBefore Workshop publication, after Phase 6 faction mapping, organize SWO assets in Sandbox build windows under named faction tabs such as Clone Army and Remnant, replacing the mixed Spawn Object listing for those assets.\n\n9 — Reskin Buildings Per Faction\nAlter each of the buildings to reflect the Faction they come from, while retaining Core definitions so players can understand what the buildings are supposed to represent. Buildings retain original behavior, just a new skin for each Faction.\n\n10 — In-game asset verification and refinement\nAfter asset creation is complete, review each asset individually in-game, record inconsistencies, and fix them one at a time. Check all relevant poses, body types, garment/headwear coverage, head and eye placement, equipment compatibility and appearance states.\n\n11 — Code and resource cleanup\nReview code and resource lifecycles, shutdown texture warnings and residual reload retention. Investigate exact ownership before making narrowly scoped fixes; preserve native behavior, shared resources and player state. Validate any future fixes against startup, repeated reloads, menu/mod-cover use, save/load and final shutdown. Cleanup is currently deferred.\n\nThanks to JangoFett for testing, ideas and feedback!\n\nI am fully aware that some assets do not fit properly. They are on the list for individual in-game review and adjustment during Phase 10. The roadmap is subject to change at any time as I work through the various objectives I want to accomplish with this mod.",
+  "SteamWorkshop": true,
+  "ModVersion": "0.4.75",
+  "GameVersion": "0.15.12",
+  "Dependencies": ["AutoUtilitiesModFramework"],
+  "DLLFiles": [
+    "StarWarsOverhaul.BuildMenu.dll"
+  ],
+  "Atlases": [
+    {
+      "Id": "SWO_Wookiee_Heads",
+      "Path": "Beings/Heads/Wookiee/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Ewok_Heads",
+      "Path": "Beings/Heads/Ewok/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Jawa_Heads",
+      "Path": "Beings/Heads/Jawa/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_GunganTan_Heads",
+      "Path": "Beings/Heads/GunganTan/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_GunganOlive_Heads",
+      "Path": "Beings/Heads/GunganOlive/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_KaminoanPearl_Heads",
+      "Path": "Beings/Heads/KaminoanPearl/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_KaminoanBlueGrey_Heads",
+      "Path": "Beings/Heads/KaminoanBlueGrey/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_TwiLek_Heads",
+      "Path": "Beings/Heads/TwiLek/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Lasat_Heads",
+      "Path": "Beings/Heads/Lasat/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Geonosian_Heads",
+      "Path": "Beings/Heads/Geonosian/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Umbaran_Heads",
+      "Path": "Beings/Heads/Umbaran/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Trandoshan_Heads",
+      "Path": "Beings/Heads/Trandoshan/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Pauan_Heads",
+      "Path": "Beings/Heads/Pauan/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_KelDor_Heads",
+      "Path": "Beings/Heads/KelDor/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Zabrak_Heads",
+      "Path": "Beings/Heads/Zabrak/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Pantoran_Heads",
+      "Path": "Beings/Heads/Pantoran/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Kyuzo_Heads",
+      "Path": "Beings/Heads/Kyuzo/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Chiss_Heads",
+      "Path": "Beings/Heads/Chiss/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Bothan_Heads",
+      "Path": "Beings/Heads/Bothan/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_ProtocolDroid_Heads",
+      "Path": "Beings/Heads/ProtocolDroid/",
+      "MipMapBias": -1.0
+    }
+  ]
+}

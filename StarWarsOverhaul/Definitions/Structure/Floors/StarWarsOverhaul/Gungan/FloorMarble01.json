@@ -1,0 +1,65 @@
+{
+  "BuildGroup": "StarWarsOverhaul.Gungan.FloorMarble",
+  "Layer": "Floor",
+  "ParentId": "Structure/Floors/StarWarsOverhaul/Gungan/Floor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Habitation/FurnitureImproved"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "TileGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Structure/Floors/StarWarsOverhaul/Gungan/FloorMarble01"
+        },
+        {
+          "Key": "Foundation",
+          "String": "Structure/Foundations/StarWarsOverhaul/Gungan/Plates"
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "FireChance",
+          "Float": 0.05
+        },
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.05
+        }
+      ]
+    },
+    {
+      "Component": "Damageable",
+      "Properties": [
+        {
+          "Key": "Max",
+          "Int": 120
+        }
+      ]
+    },
+    {
+      "Component": "Constructable",
+      "Properties": [
+        {
+          "Key": "Contents",
+          "RawMaterials": [
+            {
+              "TypeId": "Rock",
+              "StackSize": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorMarble01",
+  "DescKey": "structure.floors.floormarble01.desc",
+  "UseParentTexts": false,
+  "ToolPath": "Floors/FloorRegular/StarWarsOverhaul/Gungan"
+}

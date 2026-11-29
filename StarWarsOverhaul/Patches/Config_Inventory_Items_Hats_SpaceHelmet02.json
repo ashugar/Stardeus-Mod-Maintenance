@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Hats/SpaceHelmet02.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Beings/Hats/StarWarsOverhaul/Human/SpaceHelmet02/SpaceHelmet02"
+    }
+  ]
+}

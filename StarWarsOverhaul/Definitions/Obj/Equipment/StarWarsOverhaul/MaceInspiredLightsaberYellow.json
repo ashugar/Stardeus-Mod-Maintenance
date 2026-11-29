@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/Vibroblade01",
+  "NameKey": "StarWarsOverhaul.Equipment.MaceInspiredLightsaberYellow",
+  "DescKey": "StarWarsOverhaul.Equipment.MaceInspiredLightsaberYellow.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/MaceInspiredLightsaberYellow/MaceInspiredLightsaberYellow"
+        }
+      ]
+    }
+  ]
+}

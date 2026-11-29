@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/Floor01Angle.json",
+  "operations": [
+    {
+      "op": "replace",
+      "value": "Structure/Floors/StarWarsOverhaul/Floor01Angle",
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String"
+    },
+    {
+      "op": "add",
+      "value": "StarWarsOverhaul.Structure.Floor01Angle",
+      "path": "/NameKey"
+    },
+    {
+      "op": "add",
+      "value": "structure.floors.floor01angle.desc",
+      "path": "/DescKey"
+    }
+  ]
+}

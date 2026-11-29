@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/JesterHat",
+  "NameKey": "StarWarsOverhaul.Equipment.AmidalaThroneHeaddress",
+  "DescKey": "StarWarsOverhaul.Equipment.AmidalaThroneHeaddress.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/AmidalaThroneHeaddress/AmidalaThroneHeaddress"
+        }
+      ]
+    }
+  ]
+}

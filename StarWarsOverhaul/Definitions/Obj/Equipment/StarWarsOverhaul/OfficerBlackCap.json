@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Hats/BaseballCap01",
+  "NameKey": "StarWarsOverhaul.Equipment.OfficerBlackCap",
+  "DescKey": "StarWarsOverhaul.Equipment.OfficerBlackCap.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Beings/Hats/StarWarsOverhaul/Human/OfficerBlackCap/OfficerBlackCap"
+        }
+      ]
+    }
+  ]
+}

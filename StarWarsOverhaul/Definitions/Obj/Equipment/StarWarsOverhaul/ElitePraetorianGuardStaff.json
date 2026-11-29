@@ -1,0 +1,17 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Equipment/Weapons/StunBaton01",
+  "NameKey": "StarWarsOverhaul.Equipment.ElitePraetorianGuardStaff",
+  "DescKey": "StarWarsOverhaul.Equipment.ElitePraetorianGuardStaff.desc",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/Weapons/StarWarsOverhaul/ElitePraetorianGuardStaff/ElitePraetorianGuardStaff"
+        }
+      ]
+    }
+  ]
+}

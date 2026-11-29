@@ -1,0 +1,125 @@
+{
+  "Id": "SWOPopulation",
+  "OrganicHumanShare": 0.25,
+  "ProtocolFractionOfSWOShare": 0.08,
+  "ProtocolSources": [
+    "Capsule",
+    "Passenger",
+    "Survivor"
+  ],
+  "RaidFactions": [
+    "Adventurer",
+    "OldEarth",
+    "Pirate",
+    "Scavenger",
+    "Capitalist"
+  ],
+  "Families": [
+    {
+      "Id": "Bothan",
+      "Species": [
+        "Bothan"
+      ]
+    },
+    {
+      "Id": "Chiss",
+      "Species": [
+        "Chiss"
+      ]
+    },
+    {
+      "Id": "Ewok",
+      "Species": [
+        "Ewok"
+      ]
+    },
+    {
+      "Id": "Geonosian",
+      "Species": [
+        "Geonosian"
+      ]
+    },
+    {
+      "Id": "Gungan",
+      "Species": [
+        "GunganOlive",
+        "GunganTan"
+      ]
+    },
+    {
+      "Id": "Jawa",
+      "Species": [
+        "JawaOffworld",
+        "JawaTatooine"
+      ]
+    },
+    {
+      "Id": "Kaminoan",
+      "Species": [
+        "KaminoanBlueGrey",
+        "KaminoanPearl"
+      ]
+    },
+    {
+      "Id": "KelDor",
+      "Species": [
+        "KelDor"
+      ]
+    },
+    {
+      "Id": "Kyuzo",
+      "Species": [
+        "Kyuzo"
+      ]
+    },
+    {
+      "Id": "Lasat",
+      "Species": [
+        "Lasat"
+      ]
+    },
+    {
+      "Id": "Pantoran",
+      "Species": [
+        "Pantoran"
+      ]
+    },
+    {
+      "Id": "Pauan",
+      "Species": [
+        "Pauan"
+      ]
+    },
+    {
+      "Id": "Trandoshan",
+      "Species": [
+        "Trandoshan"
+      ]
+    },
+    {
+      "Id": "TwiLek",
+      "Species": [
+        "TwiLek"
+      ]
+    },
+    {
+      "Id": "Umbaran",
+      "Species": [
+        "Umbaran"
+      ]
+    },
+    {
+      "Id": "Wookiee",
+      "Species": [
+        "Wookiee"
+      ]
+    },
+    {
+      "Id": "Zabrak",
+      "Species": [
+        "Zabrak"
+      ]
+    }
+  ],
+  "FactionRules": []
+}
