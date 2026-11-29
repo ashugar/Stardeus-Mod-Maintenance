@@ -25,8 +25,8 @@ namespace Game.Systems.BotAutoHack {
     public sealed class BotAutoHackSys : GameSystem, ISaveable {
         public const string SysId = "BotAutoHackSys";
         public const string ConsumerId = "BotAutoHack";
-        public const string ModVersion = "1.1.1";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string ModVersion = "1.1.2";
+        public const string RequiredUtilitiesVersion = "1.5.0";
         internal const int FirewallChipIdH = -922567253;
         internal const int HackedConditionIdH = -908119600;
 
@@ -103,7 +103,7 @@ namespace Game.Systems.BotAutoHack {
                     RequiredUtilitiesVersion)
                     || !AutoUtilitiesApi.IsFeatureAvailable(
                         ConsumerId, RequiredUtilitiesVersion)) {
-                D.Err("[Bot Auto Hack] AUMF 1.4.0 registration failed. "
+                D.Err("[Bot Auto Hack] AUMF " + RequiredUtilitiesVersion + " registration failed. "
                     + "The mod will remain inactive for this session.");
                 return;
             }
@@ -111,8 +111,28 @@ namespace Game.Systems.BotAutoHack {
             try {
                 HackOutcomePolicyContract.Validate();
                 harmony = new Harmony(HarmonyId);
-                harmony.PatchAll(typeof(BotAutoHackSys).Assembly);
+                harmony.CreateClassProcessor(typeof(HackActionCanHackPatch)).Patch();
+                harmony.CreateClassProcessor(typeof(ConditionHackedResolveIntrusionPatch)).Patch();
                 ConditionHackedResolveIntrusionPatch.VerifyOwnedPatch(HarmonyId);
+                var result = AutoUtilitiesApi.EnsureProcessHooks(new ProcessHookGroup(
+                    ConsumerId, "MultiHack", HarmonyId, new[] {
+                        new ProcessHookPatch(
+                            AccessTools.DeclaredMethod(typeof(HackAction),
+                                nameof(HackAction.HackAll), new[] {
+                                    typeof(GameState), typeof(List<Being>),
+                                    typeof(bool), typeof(int).MakeByRefType()
+                                }),
+                            AccessTools.DeclaredMethod(typeof(HackActionHackAllPatch),
+                                nameof(HackActionHackAllPatch.Prefix)),
+                            FrameworkHookKind.Prefix, priority: 400,
+                            before: null, after: null)
+                    }));
+                if (!result.Success) {
+                    throw new InvalidOperationException(
+                        "Multi-Hack hook registration failed: "
+                        + result.Status + ": " + result.Message
+                        + (result.RestartRequired ? " Restart Stardeus before retrying." : ""));
+                }
                 Instance = this;
                 frameworkReady = true;
                 panel = new BotAutoHackPanel(this);
@@ -126,7 +146,7 @@ namespace Game.Systems.BotAutoHack {
                 }
                 panel = null;
                 try {
-                    harmony?.UnpatchAll(HarmonyId);
+                    UnpatchWorldHooks();
                 } catch (Exception cleanupEx) {
                     D.LogEx(cleanupEx, "[Bot Auto Hack] Failed to remove "
                         + "owned patches during initialization cleanup.");
@@ -726,14 +746,24 @@ namespace Game.Systems.BotAutoHack {
             LastFirewallRemovalTarget = string.Empty;
         }
 
+        private void UnpatchWorldHooks() {
+            if (harmony == null) return;
+            harmony.Unpatch(
+                AccessTools.DeclaredMethod(typeof(HackAction), "CanHack",
+                    new[] { typeof(GameState), typeof(Being) }),
+                HarmonyPatchType.Postfix, HarmonyId);
+            harmony.Unpatch(HackOutcomePolicyContract.TargetMethod,
+                HarmonyPatchType.Transpiler, HarmonyId);
+        }
+
         public override void Unload() {
+            frameworkReady = false;
             S?.Sig?.AfterLoadState.RemoveListener(OnAfterLoadState);
             DetachLoadedState();
             panel?.Dispose();
             panel = null;
-            harmony?.UnpatchAll(HarmonyId);
+            UnpatchWorldHooks();
             harmony = null;
-            frameworkReady = false;
             pending.Clear();
             pendingIds.Clear();
             activelyHackedIds.Clear();
@@ -763,7 +793,7 @@ namespace Game.Systems.BotAutoHack {
     /// vanilla and Bot Auto Hack entry points consistently ignore protected
     /// bots without changing the Firewall or Hacked condition mechanics.
     /// </summary>
-    [HarmonyPatch(typeof(HackAction), "CanHack")]
+    [HarmonyPatch(typeof(HackAction), "CanHack", typeof(GameState), typeof(Being))]
     internal static class HackActionCanHackPatch {
         [HarmonyPostfix]
         private static void Postfix(Being being, ref bool __result) {
@@ -783,10 +813,8 @@ namespace Game.Systems.BotAutoHack {
     /// an actual multi-target click instead of starting every condition at once.
     /// Single-target calls remain entirely vanilla.
     /// </summary>
-    [HarmonyPatch(typeof(HackAction), nameof(HackAction.HackAll))]
     internal static class HackActionHackAllPatch {
-        [HarmonyPrefix]
-        private static bool Prefix(
+        internal static bool Prefix(
                 GameState s,
                 List<Being> beings,
                 bool dryRun,
