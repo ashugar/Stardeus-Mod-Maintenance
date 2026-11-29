@@ -46,6 +46,12 @@ retention and world-transition tests, memory measurements, and Workshop publicat
 remain separate. The dated consumer checklist is in
 [CONSUMER_HOOK_HANDOFF.md](CONSUMER_HOOK_HANDOFF.md#compatibility-notice-checklist-2026-11-28).
 
+Supporting-file maintenance at 1.5.0 includes both historical testing guides in
+the release package and clarifies current developer-check invocation in
+[USAGE.md](USAGE.md#current-development-checks). Their original release notes,
+version numbers and acceptance boundaries are retained. This cleanup changes no
+runtime code, validated DLL, framework version or consumer behavior.
+
 Implementation checks: build passed against the installed game/Harmony references
 (six dependency-resolution/vulnerability-feed warnings, zero errors); 29 isolated
 registry cases and five actual-Harmony toy-method cases passed. Existing popup,
