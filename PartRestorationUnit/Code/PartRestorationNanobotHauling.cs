@@ -24,10 +24,10 @@ namespace Game.Systems.PartRestoration {
         private const int HaulingJobIdH = 105668070;
 
         private static readonly FieldInfo WorkingHivesField =
-            AccessTools.Field(typeof(NanobotSys), "workingHives");
+            AccessTools.DeclaredField(typeof(NanobotSys), "workingHives");
         private static readonly MethodInfo MarkHaulingWorkedMethod =
-            AccessTools.Method(typeof(NanobotHiveComp),
-                "MarkHaulingWorked");
+            AccessTools.DeclaredMethod(typeof(NanobotHiveComp),
+                "MarkHaulingWorked", new[] { typeof(Entity) });
 
         private static readonly Dictionary<uint, AIGoal> TrackedGoals =
             new Dictionary<uint, AIGoal>();
@@ -45,36 +45,57 @@ namespace Game.Systems.PartRestoration {
             LoadedOps = new List<PartRestorationNanobotHaulOp>();
 
         private static GameState state;
-        private static bool bindingsReported;
         private static bool disabledForSession;
+        private static bool loadedReferencesReady;
 
         internal static bool BindingsAvailable =>
             WorkingHivesField != null
-            && MarkHaulingWorkedMethod != null;
+            && !WorkingHivesField.IsStatic
+            && WorkingHivesField.FieldType == typeof(List<NanobotHiveComp>)
+            && WorkingHivesField.DeclaringType == typeof(NanobotSys)
+            && MarkHaulingWorkedMethod != null
+            && !MarkHaulingWorkedMethod.IsStatic
+            && MarkHaulingWorkedMethod.ReturnType == typeof(void)
+            && MarkHaulingWorkedMethod.DeclaringType == typeof(NanobotHiveComp);
 
         private static bool IsAvailable =>
             BindingsAvailable
             && !disabledForSession
+            && PartRestorationUnitSys.IsNanobotWorldReady(state)
             && QuantumNanobotCoordination.IsSafe;
 
-        internal static void ReportBindings() {
-            if (bindingsReported) {
+        internal static void BeginWorld(GameState gameState) {
+            if (!PartRestorationUnitSys.OwnsWorld(gameState)) {
                 return;
             }
-            bindingsReported = true;
-            if (BindingsAvailable) {
-                D.Log("Part Restoration Unit enabled Nanobot Hive "
-                    + "delivery for queued body-part repairs.");
-            } else {
-                D.Warn("Part Restoration Unit could not bind the current "
-                    + "Nanobot Hive hauling lifecycle. Ordinary repair "
-                    + "hauling remains available.");
+            if (state != null) {
+                Reset(state);
             }
+            state = gameState;
+            disabledForSession = false;
         }
+
+        internal static void ReportWorldReady(GameState gameState) {
+            if (!ReferenceEquals(state, gameState) || !IsAvailable) {
+                return;
+            }
+            try {
+                D.Warn("[Part Restoration Unit] Nanobot delivery active for the loaded world.");
+            } catch { }
+        }
+
+        internal static bool CanActivateWorld(GameState gameState) =>
+            ReferenceEquals(state, gameState)
+            && PartRestorationUnitSys.OwnsWorld(gameState)
+            && BindingsAvailable && !disabledForSession
+            && QuantumNanobotCoordination.IsSafe;
 
         internal static void RegisterGoal(
                 PartRestorationUnitComp unit, AIGoal goal) {
             if (unit == null || goal == null
+                    || !ReferenceEquals(unit.S, state)
+                    || !PartRestorationUnitSys.OwnsWorld(state)
+                    || disabledForSession
                     || !ReferenceEquals(goal.Target, unit)
                     || goal.JobIdH != HaulingJobIdH) {
                 return;
@@ -86,18 +107,22 @@ namespace Game.Systems.PartRestoration {
         }
 
         internal static void BeginCoreTick(GameState gameState) {
-            BindState(gameState);
+            if (!ReferenceEquals(state, gameState) || !IsAvailable) {
+                return;
+            }
             HivesUsedByCore.Clear();
             QuantumNanobotCoordination.MarkHivesUnavailable(
                 ActiveOpsByHive.Keys);
         }
 
         internal static bool BeforeCoreWork(NanobotHiveComp hive) {
-            if (hive == null) {
+            if (hive == null || !ReferenceEquals(hive.S, state)
+                    || !IsAvailable) {
                 return true;
             }
             if (IsAvailable
-                    && ActiveOpsByHive.ContainsKey(hive.EntityId)) {
+                    && ActiveOpsByHive.TryGetValue(hive.EntityId, out var op)
+                    && IsActiveOpValid(op)) {
                 return false;
             }
             HivesUsedByCore.Add(hive.EntityId);
@@ -106,11 +131,11 @@ namespace Game.Systems.PartRestoration {
 
         internal static void OnNanobotTick(
                 NanobotSys nanobotSystem, long ticks) {
-            if (!IsAvailable || nanobotSystem?.S == null) {
+            if (!IsAvailable
+                    || !ReferenceEquals(state, nanobotSystem?.S)) {
                 return;
             }
 
-            BindState(nanobotSystem.S);
             ValidateActiveOps(ticks);
             List<NanobotHiveComp> workingHives =
                 GetWorkingHives(nanobotSystem);
@@ -143,8 +168,9 @@ namespace Game.Systems.PartRestoration {
         }
 
         internal static void OnTickProgress(
-                float ticksPerFrame, long ticks) {
-            if (state == null || ActiveOps.Count == 0
+                GameState gameState, float ticksPerFrame, long ticks) {
+            if (!ReferenceEquals(state, gameState) || !IsAvailable
+                    || ActiveOps.Count == 0
                     || ticksPerFrame <= 0f) {
                 return;
             }
@@ -180,7 +206,12 @@ namespace Game.Systems.PartRestoration {
             GoalIdsToRemove.Clear();
         }
 
-        internal static void Save(ref ComponentData data) {
+        internal static void Save(
+                GameState gameState, ref ComponentData data) {
+            if (!ReferenceEquals(state, gameState)
+                    || !PartRestorationUnitSys.CanSaveNanobotWorld(state)) {
+                return;
+            }
             if (ActiveOps.Count == 0) {
                 data?.SetInt(CountKey, 0);
                 return;
@@ -197,8 +228,11 @@ namespace Game.Systems.PartRestoration {
 
         internal static void Load(
                 GameState gameState, ComponentData data) {
-            disabledForSession = false;
-            BindState(gameState, true);
+            if (!ReferenceEquals(state, gameState)
+                    || !PartRestorationUnitSys.OwnsWorld(state)
+                    || disabledForSession) {
+                return;
+            }
             LoadedOps.Clear();
             if (data == null) {
                 return;
@@ -214,81 +248,112 @@ namespace Game.Systems.PartRestoration {
             }
         }
 
-        internal static void AfterLoad(GameState gameState) {
-            disabledForSession = false;
+        internal static bool AfterLoad(GameState gameState) {
+            if (!ReferenceEquals(state, gameState)
+                    || !PartRestorationUnitSys.OwnsWorld(state)
+                    || disabledForSession) {
+                return false;
+            }
             if (!BindingsAvailable) {
                 LoadedOps.Clear();
-                return;
+                return false;
             }
-            BindState(gameState);
+            loadedReferencesReady = true;
             RegisterLoadedGoals();
             for (int i = 0; i < LoadedOps.Count; i++) {
                 PartRestorationNanobotHaulOp op = LoadedOps[i];
                 if (!TryRecover(op)) {
                     ResolveLoadedReferencesForRelease(op);
-                    Abort(op, G.Ticks, true);
+                    Abort(op, state.Ticks, true);
                 }
             }
             LoadedOps.Clear();
+            return true;
         }
 
-        internal static void Reset() {
+        internal static void Reset(GameState expectedState) {
+            if (expectedState == null
+                    || !ReferenceEquals(state, expectedState)) {
+                return;
+            }
+            PartRestorationUnitSys.DisarmNanobotWorld(expectedState);
+            try {
+                ReleaseOwnedOperations();
+            } finally {
+                ClearWorldRecords();
+                state = null;
+                disabledForSession = false;
+                loadedReferencesReady = false;
+                QuantumNanobotCoordination.Reset();
+            }
+        }
+
+        private static void ReleaseOwnedOperations() {
             var ops = new PartRestorationNanobotHaulOp[
                 ActiveOps.Count];
             ActiveOps.Values.CopyTo(ops, 0);
             for (int i = 0; i < ops.Length; i++) {
-                ReleaseObject(ops[i], true);
+                TryReleaseOwnedOperation(ops[i], false);
             }
+            // Parsed operations can outlive a partially loaded save. Resolve
+            // them only if recovery actually reached the registered world.
+            for (int i = 0; i < LoadedOps.Count; i++) {
+                TryReleaseOwnedOperation(LoadedOps[i], true);
+            }
+        }
+
+        private static void TryReleaseOwnedOperation(
+                PartRestorationNanobotHaulOp op, bool loaded) {
+            try {
+                if (loaded && loadedReferencesReady
+                        && state?.Sys?.AI?.ColonyGoals != null) {
+                    ResolveLoadedReferencesForRelease(op);
+                }
+                ReleaseObject(op, true);
+            } catch (Exception ex) {
+                // Keep attempting other owned releases. Disarming and dropping
+                // references is not evidence that this failed release succeeded.
+                try {
+                    D.LogEx(ex, "Part Restoration Unit could not release an owned Nanobot delivery during cleanup.");
+                } catch { }
+            } finally {
+                if (op?.Goal != null) {
+                    op.Goal.Flags &= ~AIGoalFlags.NanobotWorkable;
+                }
+            }
+        }
+
+        private static void ClearWorldRecords() {
             ActiveOps.Clear();
             ActiveOpsByHive.Clear();
             TrackedGoals.Clear();
             HivesUsedByCore.Clear();
             GoalIdsToRemove.Clear();
             LoadedOps.Clear();
-            state = null;
-            disabledForSession = false;
-            QuantumNanobotCoordination.Reset();
         }
 
         internal static void DisableForSession(
-                Exception exception, string operation) {
-            if (disabledForSession) {
+                GameState expectedState, Exception exception,
+                string operation) {
+            if (expectedState == null
+                    || !ReferenceEquals(state, expectedState)
+                    || !PartRestorationUnitSys.OwnsWorld(expectedState)
+                    || disabledForSession) {
                 return;
             }
             disabledForSession = true;
-            var ops = new PartRestorationNanobotHaulOp[
-                ActiveOps.Count];
-            ActiveOps.Values.CopyTo(ops, 0);
-            for (int i = 0; i < ops.Length; i++) {
-                try {
-                    ReleaseObject(ops[i], true);
-                    if (ops[i].Goal != null) {
-                        ops[i].Goal.Flags &=
-                            ~AIGoalFlags.NanobotWorkable;
-                    }
-                } catch {
-                }
+            PartRestorationUnitSys.DisarmNanobotWorld(expectedState);
+            try {
+                ReleaseOwnedOperations();
+            } finally {
+                ClearWorldRecords();
             }
-            ActiveOps.Clear();
-            ActiveOpsByHive.Clear();
-            D.LogEx(exception, "Part Restoration Unit disabled "
-                + "Nanobot Hive delivery for this session after a failure "
-                + "during {0}. Ordinary repair hauling remains available.",
-                operation);
-        }
-
-        private static void BindState(
-                GameState gameState, bool forceReset = false) {
-            if (!forceReset && ReferenceEquals(state, gameState)) {
-                return;
-            }
-            ActiveOps.Clear();
-            ActiveOpsByHive.Clear();
-            TrackedGoals.Clear();
-            HivesUsedByCore.Clear();
-            GoalIdsToRemove.Clear();
-            LoadedOps.Clear();
-            state = gameState;
+            try {
+                D.LogEx(exception, "Part Restoration Unit disabled "
+                    + "Nanobot Hive delivery for this session after a failure "
+                    + "during {0}. Ordinary repair hauling remains available.",
+                    operation);
+            } catch { }
         }
 
         private static void RegisterLoadedGoals() {
@@ -713,6 +778,7 @@ namespace Game.Systems.PartRestoration {
                     || !AIGoal.IsActive(op.Goal)
                     || op.Goal.Agent != null
                     || op.Unit == null
+                    || !ReferenceEquals(op.Unit.S, state)
                     || !op.Unit.CanReceiveNanobotPart(
                         op.Data, op.Goal)) {
                 return false;
@@ -1039,126 +1105,4 @@ namespace Game.Systems.PartRestoration {
         }
     }
 
-    [HarmonyPatch]
-    internal static class NanobotSysOnTickPartRestorationPatch {
-        private static bool Prepare() {
-            return AccessTools.Method(typeof(NanobotSys),
-                "OnTick") != null;
-        }
-
-        private static MethodBase TargetMethod() {
-            return AccessTools.Method(typeof(NanobotSys), "OnTick");
-        }
-
-        [HarmonyPriority(HarmonyLib.Priority.Last)]
-        private static void Prefix(NanobotSys __instance) {
-            try {
-                PartRestorationNanobotHauling.BeginCoreTick(
-                    __instance.S);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "Nanobot tick setup");
-            }
-        }
-
-        [HarmonyPriority(HarmonyLib.Priority.Last)]
-        private static void Postfix(
-                NanobotSys __instance, long ticks) {
-            try {
-                PartRestorationNanobotHauling.OnNanobotTick(
-                    __instance, ticks);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "Nanobot work assignment");
-            }
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class NanobotSysPerformWorkOnPartRestorationPatch {
-        private static bool Prepare() {
-            return AccessTools.Method(typeof(NanobotSys),
-                "PerformWorkOn") != null;
-        }
-
-        private static MethodBase TargetMethod() {
-            return AccessTools.Method(
-                typeof(NanobotSys), "PerformWorkOn");
-        }
-
-        [HarmonyPriority(HarmonyLib.Priority.First)]
-        private static bool Prefix(NanobotHiveComp hive) {
-            try {
-                return PartRestorationNanobotHauling
-                    .BeforeCoreWork(hive);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "Hive work arbitration");
-                return true;
-            }
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class NanobotSysOnTickProgressPartRestorationPatch {
-        private static bool Prepare() {
-            return AccessTools.Method(typeof(NanobotSys),
-                "OnTickProgress") != null;
-        }
-
-        private static MethodBase TargetMethod() {
-            return AccessTools.Method(
-                typeof(NanobotSys), "OnTickProgress");
-        }
-
-        [HarmonyPriority(HarmonyLib.Priority.Last)]
-        private static void Postfix(NanobotSys __instance) {
-            try {
-                PartRestorationNanobotHauling.OnTickProgress(
-                    __instance.S.Clock.TicksPerUpdate, G.Ticks);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "body-part transit");
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(NanobotSys), nameof(NanobotSys.Save))]
-    internal static class NanobotSysSavePartRestorationPatch {
-        private static void Postfix(ref ComponentData __result) {
-            try {
-                PartRestorationNanobotHauling.Save(ref __result);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "saving");
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(NanobotSys), nameof(NanobotSys.Load))]
-    internal static class NanobotSysLoadPartRestorationPatch {
-        private static void Postfix(
-                NanobotSys __instance, ComponentData data) {
-            try {
-                PartRestorationNanobotHauling.Load(
-                    __instance.S, data);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "loading");
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(NanobotSys), nameof(NanobotSys.Unload))]
-    internal static class NanobotSysUnloadPartRestorationPatch {
-        private static void Prefix() {
-            try {
-                PartRestorationNanobotHauling.Reset();
-            } catch (Exception ex) {
-                D.LogEx(ex, "Part Restoration Unit encountered a "
-                    + "cleanup failure while unloading Nanobot Hive "
-                    + "delivery.");
-            }
-        }
-    }
 }
