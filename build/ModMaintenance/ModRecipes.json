@@ -643,6 +643,7 @@
         "Code/GridMetrics.cs",
         "Code/LegacyUnlocks.cs",
         "Code/ResearchUnlockPane.cs",
+        "Code/ResearchCardHookLifecycle.cs",
         "Code/ScrollableResearchCardsSys.cs",
         "mod.csproj",
         "ModCover.jpg",
