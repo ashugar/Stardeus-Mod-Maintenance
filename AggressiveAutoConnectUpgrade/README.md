@@ -5,7 +5,7 @@ Aggressive Auto Connect Upgrade periodically asks Stardeus's current Auto Connec
 ## Requirements
 
 - Stardeus 0.15.0-rc322 or later
-- Auto Utilities Mod Framework feature level 1.4.0
+- Auto Utilities Mod Framework feature level 1.5.0
 - The vanilla Auto Connect Upgrade installed in a Ship Computer
 
 ## Features
@@ -35,11 +35,9 @@ To avoid interrupting powered engines, Complete Grid Reconnect is deferred durin
 
 Lights Out recovery is a separate, disabled-by-default option. It switches a device back on only after Core's Lights Out mental breakdown turns that device off. It operates independently of automatic connection pulses and leaves player-controlled and other shutdowns untouched.
 
-The mod declares AUMF 1.4.0 as its tested feature level. It continues to use
-AUMF's stable widget, panel, and centralized shortcut APIs. AUMF's 1.4.0 API
-documentation identifies AACU as not calling the changed tab, scroll, or
-collapsible helpers. AACU also does not require the new opt-in Theme-Aware UI
-helpers, so its existing framework-managed controls need no theme migration.
+AACU uses AUMF 1.5.0 for its widget, panel, shortcuts, and Lights Out recovery
+hook. AUMF installs the hook once per game process and verifies it on world
+initialization. Recovery activates after world load and disarms on unload.
 
 ## Release history
 

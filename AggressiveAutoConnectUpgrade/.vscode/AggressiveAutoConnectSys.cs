@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using AutoUtilitiesModFramework;
 using Game;
 using Game.Components;
@@ -23,7 +24,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
     private const string ConsumerId = "AggressiveAutoConnectUpgrade";
     private const string HarmonyId =
         "AggressiveAutoConnectUpgrade.LightsOutRecovery";
-    public const string RequiredUtilitiesVersion = "1.4.0";
+    public const string RequiredUtilitiesVersion = "1.5.0";
     private const int AutoConnectUpgradeCountKey = 77000982;
     private const int CompleteReconnectConfirmationPulses = 2;
 
@@ -31,7 +32,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
     private AggressiveAutoConnectPanel panel;
     private IShortcutHandle shortcut;
     private GameState loadedState;
-    private Harmony harmony;
+    private bool lightsOutHookReady;
     private readonly List<(ElectricNodeComp, ElectricNodeComp)>
         coreAutoConnectPlan =
             new List<(ElectricNodeComp, ElectricNodeComp)>();
@@ -66,7 +67,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
         }
 
         AggressiveAutoConnectSettings.Initialize();
-        InstallLightsOutPatch();
+        lightsOutHookReady = EnsureLightsOutHook();
 
         shortcut = AutoUtilitiesApi.RegisterShortcut(
             new ShortcutRegistration
@@ -233,27 +234,57 @@ public sealed class AggressiveAutoConnectSys : GameSystem
         RefreshUi();
     }
 
-    private void InstallLightsOutPatch()
+    private static bool EnsureLightsOutHook()
     {
         try
         {
-            harmony = new Harmony(HarmonyId);
-            harmony.PatchAll(typeof(AggressiveAutoConnectSys).Assembly);
+            MethodInfo original = AccessTools.DeclaredMethod(
+                typeof(AIBreakdownActionLightsOut), "ActOn",
+                new[] { typeof(AIAgentComp), typeof(Tile), typeof(long) });
+            MethodInfo postfix = AccessTools.DeclaredMethod(
+                typeof(AggressiveAutoConnectSys), nameof(RestoreLightsOutTarget),
+                new[] { typeof(AIAgentComp), typeof(Tile) });
+            if (original == null || original.IsStatic
+                || original.ReturnType != typeof(void) || postfix == null)
+            {
+                D.Warn("Aggressive Auto Connect could not resolve the Lights Out hook.");
+                return false;
+            }
+
+            var result = AutoUtilitiesApi.EnsureProcessHooks(new ProcessHookGroup(
+                ConsumerId, "LightsOutRecovery", HarmonyId,
+                new[] { new ProcessHookPatch(original, postfix, FrameworkHookKind.Postfix) }));
+            if (!result.Success)
+            {
+                D.Warn("Aggressive Auto Connect Lights Out hook: {0}. {1}",
+                    result.Status, result.Message);
+                if (result.RestartRequired)
+                {
+                    D.Warn("Restart Stardeus before testing Lights Out recovery.");
+                }
+            }
+            return result.Success;
         }
         catch (Exception ex)
         {
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
             D.LogEx(ex,
                 "Aggressive Auto Connect could not install the Lights Out "
                 + "recovery hook. Other AACU features remain available.");
+            return false;
         }
     }
 
-    internal static void RestoreLightsOutTarget(Tile target)
+    private static void RestoreLightsOutTarget(AIAgentComp __0, Tile __1)
     {
-        if (!AggressiveAutoConnectSettings.RestoreColonistShutdownsEnabled
-            || target == null
+        Tile target = __1;
+        GameState world = target?.S;
+        if (world == null || !ReferenceEquals(A.S, world)
+            || __0 == null || !ReferenceEquals(__0.S, world)
+            || !AggressiveAutoConnectSettings.RestoreColonistShutdownsEnabled
+            || world.Sys?.Get<AggressiveAutoConnectSys>(SysId) is not { } owner
+            || !owner.lightsOutHookReady || owner.IsDeactivated
+            || !ReferenceEquals(owner.S, world)
+            || !ReferenceEquals(owner.loadedState, world)
             || !target.IsActive
             || !target.TryGetComponent(out ElectricNodeComp node)
             || !node.IsSwitchable
@@ -860,8 +891,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
 
     public override void Unload()
     {
-        harmony?.UnpatchAll(HarmonyId);
-        harmony = null;
+        lightsOutHookReady = false;
         S.Sig.AfterLoadState.RemoveListener(OnLoadState);
         if (loadedState != null)
         {
@@ -874,15 +904,5 @@ public sealed class AggressiveAutoConnectSys : GameSystem
         topWidget = null;
         shortcut?.Dispose();
         shortcut = null;
-    }
-}
-
-[HarmonyPatch(typeof(AIBreakdownActionLightsOut), "ActOn")]
-internal static class LightsOutRecoveryPatch
-{
-    [HarmonyPostfix]
-    private static void Postfix(Tile target)
-    {
-        AggressiveAutoConnectSys.RestoreLightsOutTarget(target);
     }
 }
