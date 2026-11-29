@@ -1,5 +1,12 @@
 # Theme-aware UI - AUMF 1.4.0
 
+Current maintenance note (AUMF 1.5.0): the release identities, hashes and original
+check instructions below are historical. `VerifyThemePreview.ps1` now defaults to
+`-ExpectedVersion 1.5.0`; pass `1.4.0` explicitly when reproducing the release
+recorded here. See [current development checks](USAGE.md#current-development-checks)
+for current-version invocation. This does not change the theme introduction
+version or extend the historical acceptance to later features.
+
 This records the accepted 2026-09-05 theme release. The separate 2026-09-11
 [pooled-input repair](INPUT_LIFECYCLE_TESTING.md) awaits fresh runtime acceptance;
 the theme-release DLL hashes below are historical, not the maintenance build.

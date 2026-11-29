@@ -1,5 +1,11 @@
 # Pooled input callback repair - 2026-09-11
 
+Historical record: the versions, binaries and acceptance status below describe
+the original 1.4.0 repair, not the current framework release. AUMF is now 1.5.0;
+see [current development checks](USAGE.md#current-development-checks). The later
+widget/panel-opening acceptance does not close this separate direct-input test
+record. Its original evidence and remaining scenarios are preserved below.
+
 Status: implemented for local testing. Build/static checks and 15 isolated
 regression tests pass. Fresh Player.log review and in-game acceptance are
 pending. Version remains 1.4.0 (assembly/file 1.4.0.0). The demonstration UI

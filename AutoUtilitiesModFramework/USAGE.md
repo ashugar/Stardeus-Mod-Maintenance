@@ -434,6 +434,33 @@ methods demonstrate the public functions, including the validated 1.4.0 theme AP
 The Theme page retains its half-height slider fill, 16 fixed comparison swatches
 and expandable 66-entry Core palette with live color codes and text samples.
 
+### Current development checks
+
+Use the maintained repository checkout, not the installed mod folder, for builds
+and development checks. A local source/project copy may be retained for inspection;
+it is not a standalone checkout and does not include the repository's shared build
+helpers. Refresh those copies deliberately from the reviewed revision, with backups,
+without rebuilding or replacing an already accepted DLL merely to update sources.
+
+For a current 1.5.0 candidate, the theme checker defaults to `1.5.0`; specify the
+version explicitly when recording evidence:
+
+```powershell
+# Run from the maintained AUMF folder; supply the reviewed baseline and local paths.
+.vscode/VerifyThemePreview.ps1 -BaselineDll $BaselineDll -CandidateDll $CandidateDll `
+    -CecilDll $CecilDll -CoreRoot $CoreRoot -ModsRoot $ModsRoot -ExpectedVersion 1.5.0
+```
+
+For an archived 1.4.0 candidate, pass `-ExpectedVersion 1.4.0` explicitly (or `1.3.0`
+for its historical preview). Choose the correct baseline separately; changing the
+expected version does not waive API, style or behavior checks and does not validate
+the process-hook service. The original version numbers and evidence in
+[THEME_TESTING.md](THEME_TESTING.md) and
+[INPUT_LIFECYCLE_TESTING.md](INPUT_LIFECYCLE_TESTING.md) remain historical records.
+Both guides are included in the release package so their documentation links work
+on a fresh installation. Development scripts and project files remain outside the
+Workshop package.
+
 ## 7. Framework release-number policy
 
 AUMF versions use `MajorFeature.MinorFeature.NotUsed`.

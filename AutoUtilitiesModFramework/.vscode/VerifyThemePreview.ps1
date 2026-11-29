@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory)][string]$BaselineDll,
     [Parameter(Mandatory)][string]$CandidateDll,
     [Parameter(Mandatory)][string]$CecilDll,
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$ExpectedVersion = '1.4.0',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$ExpectedVersion = '1.5.0',
     [string]$ModsRoot = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),
     [string]$CoreRoot
 )

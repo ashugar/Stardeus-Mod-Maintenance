@@ -105,7 +105,9 @@
         "SteamWorkshopItemId",
         "USAGE.md",
         "PROCESS_HOOKS.md",
-        "CONSUMER_HOOK_HANDOFF.md"
+        "CONSUMER_HOOK_HANDOFF.md",
+        "THEME_TESTING.md",
+        "INPUT_LIFECYCLE_TESTING.md"
       ],
       "IncludeDirectories": [],
       "CreateOnlyFiles": [],
