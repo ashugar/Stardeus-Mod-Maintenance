@@ -426,6 +426,7 @@
         "Code/PlanningOverhaulPlanIndex.cs",
         "Code/PlanningOverhaulPlanning.cs",
         "Code/PlanningOverhaulPriorityPolicy.cs",
+        "Code/PlanningOverhaulProcessHooks.cs",
         "Code/PlanningOverhaulProtection.cs",
         "Code/PlanningOverhaulRelocationBudget.cs",
         "Code/PlanningOverhaulRelocationCandidates.cs",
