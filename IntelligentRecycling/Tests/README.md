@@ -17,3 +17,21 @@ dotnet (Join-Path $TestArtifacts 'bin/CorpseDisposal.Tests/release/CorpseDisposa
 No game assemblies, saved games or running game are used. Passing these checks
 does not establish Harmony installation, native movement or cancellation
 cleanup, in-game save/load, processor outputs, or gameplay acceptance.
+
+## Process hook callback checks
+
+`Hooks/Hooks.Tests.csproj` links the production hook declaration, event callbacks
+and biological threshold UI. Controlled framework and Core models check all
+twelve descriptors, repeated framework calls, failure refusal, actual-world
+routing, identical object IDs across worlds and stale slider callbacks.
+
+```powershell
+$HookArtifacts = Join-Path ([IO.Path]::GetTempPath()) 'IntelligentRecycling-HookTests'
+dotnet build .\Hooks\Hooks.Tests.csproj -c Release --artifacts-path $HookArtifacts
+dotnet (Join-Path $HookArtifacts 'bin/Hooks.Tests/release/Hooks.Tests.dll')
+```
+
+The framework model supplies installation outcomes. These checks do not install
+Harmony patches or prove retained membership in Stardeus. Source review covers
+initialization and unload integration. A fresh game process must exercise repeated
+loads, world transitions, processor controls and actual recycling work.

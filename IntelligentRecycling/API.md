@@ -1,6 +1,6 @@
 # Intelligent Recycling read-only API
 
-Intelligent Recycling 1.5.2 exposes contract version 1 at:
+Intelligent Recycling 1.5.3 exposes contract version 1 at:
 
 ```csharp
 Game.Systems.IntelligentRecycling.IntelligentRecyclingApi
@@ -25,6 +25,9 @@ and collection values are read-only copies.
   unload boundaries.
 - Snapshots do not update in place. Query again when `DataRevision` changes or
   when the consumer needs current object state.
+
+Version 1.5.3 adopts AUMF 1.5.0 process hook groups for event and processor UI
+callbacks, with active-world routing. API contract 1 and save schema 15 persist.
 
 Version 1.5.0 adds Alien Egg, equipment origin, and weapon selection controls
 without changing the contract version. Object snapshots expose equipment origin,

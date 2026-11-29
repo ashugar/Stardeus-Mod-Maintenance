@@ -1,5 +1,6 @@
 ﻿using ColonistAndBotsAutoUpgrade.Models;
 using Game.Constants;
+using ColonistAndBotsAutoUpgrade.Systems;
 using Game.Data;
 using Game.Systems.AI;
 using Game.Systems.Creatures.Surgeries;
@@ -46,6 +47,12 @@ namespace ColonistAndBotsAutoUpgrade.Services
                     unavailableEvaluation,
                     "Game state unavailable."
                 );
+            }
+
+            if (!CARAUOperationTrackingSys.CanTrack(gameState))
+            {
+                return Failure(QueueAttemptFailureCode.EvaluationNotQueueable,
+                    decision?.Evaluation, CARAUOperationTrackingSys.TrackingUnavailable);
             }
 
             var plannedContext = decision?.Evaluation?.Context;

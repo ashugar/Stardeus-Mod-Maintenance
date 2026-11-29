@@ -224,6 +224,10 @@ namespace Game.Systems.IntelligentRecycling {
         private int loadedSettingsGameId;
         private static IntelligentRecyclingSys activeInstance;
         internal static IntelligentRecyclingSys ApiInstance => activeInstance;
+        // Models the production hook-world gate for the linked selection tick.
+        private bool IsEventWorldReady(GameState state) => state != null
+            && ReferenceEquals(activeInstance, this) && corpseInitializationReady
+            && ReferenceEquals(state, S) && ReferenceEquals(state, loadedState);
         private TestPanel panel = new();
         public bool Enabled = true;
         private readonly Dictionary<uint, uint> trackedGoalsByObjectId = new();

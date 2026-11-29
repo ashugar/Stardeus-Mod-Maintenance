@@ -31,7 +31,7 @@ namespace Game.Systems.IntelligentRecycling {
             }
             DisposerComp disposer = DisposerField.GetValue(__instance)
                 as DisposerComp;
-            if (disposer == null
+            if (disposer == null || !IntelligentRecyclingSys.CanHandleEvent(disposer.S)
                     || disposer.SlotDesignation
                         != SlotDesignationH.Disposer_Organic) {
                 return;
@@ -51,6 +51,9 @@ namespace Game.Systems.IntelligentRecycling {
             slider.Item.Load(IconId.CCog, "Biological quality threshold",
                 Units.Percentage(disposer.PartQualityThreshold));
             slider.Slider.Load(disposer.PartQualityThreshold, value => {
+                if (!IntelligentRecyclingSys.CanHandleEvent(disposer.S)) {
+                    return;
+                }
                 disposer.PartQualityThreshold = value;
                 slider.Item.SetText2(
                     Units.Percentage(disposer.PartQualityThreshold));
