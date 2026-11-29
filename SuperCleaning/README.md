@@ -51,7 +51,8 @@ leaves pre-assigned and in-progress work plus every vanilla/player task alone.
 Stardeus does not attach an originating event to dirt records, so the history
 reports measured net changes rather than guessing at causes.
 
-Requires Auto Utilities Mod Framework 1.4.0.
+Super Cleaning declares Auto Utilities Mod Framework 1.5.0 in its compatibility
+handshake. Its widget and panel use the existing framework UI APIs.
 
 ## Release history
 
