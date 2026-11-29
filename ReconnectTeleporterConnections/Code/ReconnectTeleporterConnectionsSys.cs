@@ -21,7 +21,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
 {
     public const string SysId = "ReconnectTeleporterConnectionsSys";
     public const string ConsumerId = "ReconnectTeleporterConnections";
-    public const string RequiredUtilitiesVersion = "1.4.0";
+    public const string RequiredUtilitiesVersion = "1.5.0";
 
     private const string HarmonyId = "ReconnectTeleporterConnections.Runtime";
     private const int SaveSchemaVersion = 2;
