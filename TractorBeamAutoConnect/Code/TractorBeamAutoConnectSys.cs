@@ -17,7 +17,7 @@ public sealed class TractorBeamAutoConnectSys : GameSystem
 {
     public const string SysId = "TractorBeamAutoConnectSys";
     private const string ConsumerId = "TractorBeamAutoConnect";
-    public const string RequiredUtilitiesVersion = "1.4.0";
+    public const string RequiredUtilitiesVersion = "1.5.0";
     private const double ScanIntervalSeconds = 10.0;
 
     private readonly List<TractorBeamComp> beams = new();
