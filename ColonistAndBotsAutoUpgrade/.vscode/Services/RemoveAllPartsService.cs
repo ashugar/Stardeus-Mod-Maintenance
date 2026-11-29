@@ -101,6 +101,14 @@ namespace ColonistAndBotsAutoUpgrade.Services
           Being being
         )
         {
+            if (!CARAUOperationTrackingSys.CanTrack(gameState))
+            {
+                return new RemoveAllPartsQueueResult
+                {
+                    Message = CARAUOperationTrackingSys.TrackingUnavailable
+                };
+            }
+
             var eligibility = Evaluate(gameState, being);
             if (!eligibility.CanQueue)
             {

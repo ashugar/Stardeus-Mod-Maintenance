@@ -60,9 +60,9 @@ namespace ColonistAndBotsAutoUpgrade.Patches
     internal static class CARAUCoreMindTransferPatch
     {
         [HarmonyPrefix]
-        private static void Prefix(BodyPartSlot __instance)
+        private static void Prefix(BodyPartSlot __instance, GameState __0)
         {
-            CARAUOperationTrackingSys.RecordCoreMindTransfer(__instance);
+            CARAUOperationTrackingSys.RecordCoreMindTransfer(__0, __instance);
         }
     }
 }

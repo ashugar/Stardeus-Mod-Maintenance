@@ -8,15 +8,23 @@ procedures for incapacitated hostile Beings.
 ## Requirements
 
 - Stardeus `0.15.0`
-- Auto Utilities Mod Framework (AUMF) feature level `1.4.0`
+- Auto Utilities Mod Framework (AUMF) feature level `1.5.0`
 
 CARAU registers through AUMF's consumer compatibility handshake before
 initializing shared AUMF UI components. CARAU has been reviewed and built
-against AUMF `1.4.0`, including its compatibility diagnostics,
+against AUMF `1.5.0`, including its compatibility diagnostics,
 theme-aware panel surfaces, tabs, cards, controls, sliders, inputs, and
 scrollbars, plus version-gated feature infrastructure and centralized guarded
 shortcuts.
 CARAU does not currently use AUMF's optional Collapsible Sections feature.
+
+CARAU uses AUMF's process hook groups for surgery outcomes, Core mind transfers,
+operatorless Hub diagnostics, and the Enemy Conversion claim checked by
+Stardeus's hack action. AUMF checks the hooks at each world initialization and
+retains them across world unloads. CARAU still owns operation tracking and
+clears its world-specific state on unload. If hook setup fails, CARAU refuses
+to queue work that it cannot track. Follow any restart instruction in the log
+before continuing to test.
 
 ## Opening CARAU
 
