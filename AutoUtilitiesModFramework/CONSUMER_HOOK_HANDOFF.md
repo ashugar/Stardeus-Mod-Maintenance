@@ -12,10 +12,43 @@ kinds, ownership/collision rules, failure states and sample usage. The feature i
 for explicit process-lifetime hook groups, not arbitrary global Harmony control.
 Do not remove a consumer's entire `Unload` or assume every hook should persist.
 
-The new framework is an integration candidate, not evidence that any consumer's
-gameplay, save safety or memory benefit has been validated. Before adoption, verify
+The user confirmed widget/panel opening on AUMF 1.5.0 on 2026-11-28. This closes
+that UI-opening validation stage only. The process-hook helper remains a consumer
+integration candidate, not evidence that any consumer's hook lifecycle, gameplay,
+save safety or memory benefit has been validated. Before adoption, verify
 the exact installed AUMF artifact, current Core/Harmony and the consumer's current
 source/DLL identity. Prior diagnostic captures apply to their captured builds.
+
+## Compatibility-notice checklist (2026-11-28)
+
+The user's two screenshots show installed AUMF **1.5.0** and the following 16
+consumers, each declaring **Tested AUMF 1.4.0**. This is a dated owner-chat tracking
+list, not proof of failure or a requirement for every consumer to adopt process
+hooks. Versions below are the consumer versions shown in the screenshots.
+
+- [ ] Aggressive Auto Connect Upgrade - 1.2.2
+- [ ] Auto Factory - 1.5.5
+- [ ] Auto Hauling - 1.2.0
+- [ ] Bot Auto Hack - 1.1.1
+- [ ] Colonist And Bots Auto Upgrade (CARAU) - 1.2.0
+- [ ] Improved Ship Pathing - 0.1.2
+- [ ] Intelligent Recycling - 1.5.2
+- [ ] Missile Overhaul - 0.4.0
+- [ ] Part Restoration Unit - 1.1.3
+- [ ] Planning Overhaul - 1.1.1
+- [ ] Reconnect Teleporter Connections - 1.1.2
+- [ ] Stock Market Auto-Investor - 0.1.0
+- [ ] Super Cleaning - 1.0.4
+- [ ] Tractor Beam Auto Connect - 1.2.2
+- [ ] Tractor Beam Overhaul - 1.1.1
+- [ ] Trait and Clothing Compatibility Mod (TACC) - 1.1.7
+
+Each owner should review and validate the consumer's actual AUMF usage before
+updating its tested-framework declaration; do not change that declaration merely
+to silence the notice. Use the audit routing below to decide whether process-hook
+adoption is relevant. Existing same-major consumers can retain their older stable
+features without adopting the new helper. Consumer files remain unchanged by this
+framework documentation closeout.
 
 ## Work for the consumer's chat
 
