@@ -17,11 +17,11 @@ Versions and dependencies come from the current manifests. These entries do not 
 | [Chromanite Power (v0.15 Update)](ChromaniteGlitterPower%28v0.15Update%29/) | 2.1.0 | 0.15.0 | Core, Chromanite(v0.15Update) | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748932401) |
 | [Chromanite Walls (v0.15 Update)](ChromaniteWalls%28v0.15Update%29/) | 2.0.2 | 0.15.0 | Core, Chromanite(v0.15Update) | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748937799) |
 | [Colonist And Bots Auto Upgrade](ColonistAndBotsAutoUpgrade/) | 1.2.0 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3754689644) |
-| [Intelligent Recycling](IntelligentRecycling/) | 1.5.2 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3775577154) |
+| [Intelligent Recycling](IntelligentRecycling/) | 1.5.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3775577154) |
 | [Metal Husks Revisited (v0.15 Update)](MetalHuskRevisited%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3749399478) |
 | [MolecularAssembler Fixed (v0.15 Update)](MolecularAssemblerFixed%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748810380) |
 | [Orbotron Upgrades (v0.15 Update)](OrbotronUpgrade%28v0.15Update%29/) | 2.2.2 | 0.15.0 | Core | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748954299) |
-| [Part Restoration Unit](PartRestorationUnit/) | 1.1.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3792407697) |
+| [Part Restoration Unit](PartRestorationUnit/) | 1.1.4 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3792407697) |
 | [Planning Overhaul](PlanningOverhaul/) | 1.1.2 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3805289692) |
 | [Prosthetics &amp; Androids Expanded (v0.15 Update)](Prosthetics%26AndroidsExpanded%28v0.15Update%29/) | 2.3.4 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3746773189) |
 | [Quantum Storage](QuantumStorage/) | 1.3.12 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3794784281) |
@@ -31,5 +31,5 @@ Versions and dependencies come from the current manifests. These entries do not 
 | [Scrollable Research Cards](ScrollableResearchCards/) | 1.1.0 | 0.15.26 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) |
 | [Super Cleaning](SuperCleaning/) | 1.0.4 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3787822873) |
 | [Tractor Beam Auto Connect](TractorBeamAutoConnect/) | 1.2.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776012239) |
-| [Tractor Beam Overhaul](TractorBeamOverhaul/) | 1.1.1 | 0.15.0 | AutoUtilitiesModFramework, TractorBeamAutoConnect | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791894872) |
+| [Tractor Beam Overhaul](TractorBeamOverhaul/) | 1.1.2 | 0.15.0 | AutoUtilitiesModFramework, TractorBeamAutoConnect | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791894872) |
 | [Trait and Clothing Compatibility Mod (TACC)](TraitAndClothingCompatibility/) | 1.1.8 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796663540) |

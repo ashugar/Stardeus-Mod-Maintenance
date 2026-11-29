@@ -246,7 +246,7 @@ namespace Game.Systems.IntelligentRecycling {
         }
 
         private void OnRecyclingSelectionTickEarly(long ticks) {
-            if (loadedState == null || trackedGoalsByObjectId.Count == 0) { return; }
+            if (!IsEventWorldReady(loadedState) || trackedGoalsByObjectId.Count == 0) { return; }
             Dictionary<uint, ObjData> objects = S.Query.GetAllObjs.Ask();
             if (objects == null) { return; }
             List<AIGoal> denied = null;

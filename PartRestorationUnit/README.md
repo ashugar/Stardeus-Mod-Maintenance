@@ -3,10 +3,9 @@
 Part Restoration Unit adds a Tier 3 automated facility for restoring the
 Condition of detached biological and robotic body parts.
 
-Version 1.1.3 promotes the in-game validated research balance adjustment.
-Part Restoration costs 6 Biotic, 4 Synthetic, and 2 High-Tech datoids while
-retaining Tier 3 and the Medical Care and Maintenance prerequisites.
-Auto Utilities Mod Framework 1.4.0 remains the required framework version.
+Version 1.1.4 integrates Auto Utilities Mod Framework 1.5.0 process hook groups
+for Nanobot delivery. Hook membership persists across world loads while delivery
+state, listeners, reservations, and readiness remain specific to the owning world.
 
 ## Operation
 
@@ -82,13 +81,42 @@ Nanobot deliveries so one Hive is not assigned to both systems. This optional
 coordination does not create a Quantum Storage dependency. No unrelated
 third-party mod is patched or overridden.
 
-Auto Utilities Mod Framework 1.4.0 supplies the shared consumer compatibility
+Auto Utilities Mod Framework 1.5.0 supplies the shared consumer compatibility
 lifecycle. Multi-selection actions, entity Overview content, and device
 upgrades use Core's native extension contracts and continue to follow the
 active Stardeus theme. PRU does not use AUMF's opt-in `ThemeAwareUi` helpers,
 so no feature gate or custom UI migration is required. Nanobot delivery
-likewise uses Core's Hive and hauling lifecycle because AUMF does not duplicate
-that system.
+uses Core's Hive and hauling lifecycle. AUMF manages the explicitly declared
+process hook membership; PRU retains ownership of its delivery behavior and work.
+
+The seven Nanobot patches are installed once and verified again on each world
+initialization. Unload disarms that world's delivery, releases owned transit
+work through its existing native paths, and clears its records without removing
+the retained hooks. Calls from another world cannot rebind or clear current work.
+Save recovery still waits for Core's AfterLoadSaveState signal. The saved
+PartRestorationObjectHaul keys and public API contract remain unchanged.
+
+If registration or hook validation is refused, Nanobot acceleration remains
+inactive while ordinary repair hauling and unit input recovery remain available.
+A reported restart-required hook failure means testing must stop and Stardeus
+must be restarted; the mod does not retry direct patching or claim executable
+rollback. Setup logs distinguish Installed/Retained membership from the separate
+loaded-world delivery activation message.
+
+Fresh startup, reload, active delivery/save recovery, and Quantum Storage
+coexistence must be checked for the new binary. Retained membership alone does
+not establish gameplay safety, memory savings, or an FPS improvement.
+
+## Version 1.1.4
+
+- Declares AUMF 1.5.0 compatibility and uses its ProcessHookGroups service for
+  the existing six Nanobot targets and seven patch kinds.
+- Preserves the existing Harmony owner, exact targets and priorities.
+- Separates retained hook membership from owning-world readiness and delivery
+  failure, with no direct PatchAll fallback or unload unpatching.
+- Guards late tick, progress, save, load, goal and unload callbacks by world
+  identity; cleanup disarms first and attempts each owned release independently.
+- Preserves research costs, repair limits, save keys and ordinary hauling.
 
 ## Version 1.1.3
 
@@ -132,4 +160,4 @@ that system.
 ## Requirements
 
 - Stardeus 0.15.0 or later
-- Auto Utilities Mod Framework 1.4.0
+- Auto Utilities Mod Framework 1.5.0

@@ -17,11 +17,11 @@ namespace ColonistAndBotsAutoUpgrade.Patches
     )]
     internal static class CARAUEnemyConversionHackGuardPatch
     {
-        private static void Postfix(Being being, ref bool __result)
+        private static void Postfix(GameState __0, Being being, ref bool __result)
         {
             if (__result && being?.Data != null &&
                 CARAUOperationTrackingSys.IsEnemyConversionPending(
-                    being.Data.Id
+                    __0, being
                 ))
             {
                 __result = false;

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using AutoUtilitiesModFramework;
 using Game;
 using Game.CodeGen;
@@ -9,14 +8,14 @@ using Game.Data;
 using Game.Systems;
 using Game.Systems.Items;
 using Game.Utils;
-using HarmonyLib;
+using KL.Utils;
 
 namespace Game.Systems.PartRestoration {
     public sealed class PartRestorationUnitSys : GameSystem {
         public const string SysId = "PartRestorationUnitSys";
         public const string ConsumerId = "PartRestorationUnit";
         public const string HarmonyId = "jleas.partrestorationunit";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string RequiredUtilitiesVersion = "1.5.0";
         private const long ActiveSearchIntervalTicks = 60L;
         private const long EmptySearchIntervalTicks = 300L;
 
@@ -31,7 +30,12 @@ namespace Game.Systems.PartRestoration {
             new List<PartRestorationUnitComp>();
         private GameState loadedState;
         private long nextStoredPartSearchTick;
-        private Harmony harmony;
+        private GameState ownedState;
+        private bool unloaded;
+        private bool nanobotHooksReady;
+        private bool nanobotWorldReady;
+        private bool nanobotRecoveryComplete;
+        private Action removeLoadListener;
 
         public override string Id => SysId;
         public override bool SkipInSandbox => false;
@@ -43,37 +47,97 @@ namespace Game.Systems.PartRestoration {
         }
 
         protected override void OnInitialize() {
+            // Release the previous owner's native work before publishing this
+            // owner. Retained hooks stay disarmed throughout the transition.
+            instance?.ReleaseWorld();
             instance = this;
-            AutoUtilitiesApi.TryRegisterConsumer(
+            ownedState = S;
+            unloaded = false;
+            bool registered = AutoUtilitiesApi.TryRegisterConsumer(
                 ConsumerId,
                 "Part Restoration Unit",
                 typeof(PartRestorationUnitSys).Assembly
                     .GetName().Version.ToString(3),
                 RequiredUtilitiesVersion);
-            try {
-                PartRestorationNanobotHauling.ReportBindings();
-                harmony = new Harmony(HarmonyId);
-                harmony.PatchAll(Assembly.GetExecutingAssembly());
-            } catch (Exception ex) {
-                harmony?.UnpatchAll(HarmonyId);
-                harmony = null;
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "initialization");
+            nanobotHooksReady = registered
+                && AutoUtilitiesApi.IsFeatureAvailable(
+                    ConsumerId, RequiredUtilitiesVersion)
+                && PartRestorationProcessHooks.Install();
+            if (nanobotHooksReady) {
+                PartRestorationNanobotHauling.BeginWorld(ownedState);
             }
-            The.SysSig.AfterLoadSaveState.AddListener(
-                OnAfterLoadSaveState);
+            // Capture the signal we actually subscribed to, rather than looking
+            // up a potentially replaced global signal during old-world unload.
+            var signal = The.SysSig.AfterLoadSaveState;
+            signal.AddListener(OnAfterLoadSaveState);
+            removeLoadListener = () => signal.RemoveListener(OnAfterLoadSaveState);
         }
 
         public override void Unload() {
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
-            PartRestorationNanobotHauling.Reset();
-            The.SysSig.AfterLoadSaveState.RemoveListener(
-                OnAfterLoadSaveState);
-            DetachLoadedState();
-            readyUnits.Clear();
-            if (instance == this) {
-                instance = null;
+            ReleaseWorld();
+        }
+
+        private void ReleaseWorld() {
+            unloaded = true;
+            nanobotWorldReady = false;
+            nanobotRecoveryComplete = false;
+            nanobotHooksReady = false;
+            try {
+                PartRestorationNanobotHauling.Reset(ownedState);
+            } finally {
+                try {
+                    removeLoadListener?.Invoke();
+                } finally {
+                    removeLoadListener = null;
+                    DetachLoadedState();
+                    readyUnits.Clear();
+                    ownedState = null;
+                    if (ReferenceEquals(instance, this)) {
+                        instance = null;
+                    }
+                }
+            }
+        }
+
+        internal static bool OwnsWorld(GameState state) =>
+            state != null && instance != null && !instance.unloaded
+            && !instance.IsDeactivated
+            && ReferenceEquals(instance.ownedState, state)
+            && ReferenceEquals(instance.S, state);
+
+        internal static bool IsNanobotWorldReady(GameState state) =>
+            OwnsWorld(state) && instance.nanobotHooksReady
+            && instance.nanobotWorldReady;
+
+        internal static bool OwnsNanobotSystem(
+                Game.Systems.Nanobots.NanobotSys system,
+                bool requireReady) {
+            GameState state = system?.S;
+            return OwnsWorld(state) && instance.nanobotHooksReady
+                && (!requireReady || instance.nanobotWorldReady)
+                && state.Sys?.Known != null
+                && state.Sys.Known.TryGetValue(
+                    Game.Systems.Nanobots.NanobotSys.SysId, out var native)
+                && ReferenceEquals(native, system);
+        }
+
+        internal static bool AcceptsNanobotLoad(
+                Game.Systems.Nanobots.NanobotSys system) =>
+            OwnsNanobotSystem(system, false)
+            && !instance.nanobotRecoveryComplete;
+
+        internal static bool CanSaveNanobotState(
+                Game.Systems.Nanobots.NanobotSys system) =>
+            OwnsNanobotSystem(system, false)
+            && instance.nanobotRecoveryComplete;
+
+        internal static bool CanSaveNanobotWorld(GameState state) =>
+            OwnsWorld(state) && instance.nanobotHooksReady
+            && instance.nanobotRecoveryComplete;
+
+        internal static void DisarmNanobotWorld(GameState state) {
+            if (OwnsWorld(state)) {
+                instance.nanobotWorldReady = false;
             }
         }
 
@@ -90,15 +154,27 @@ namespace Game.Systems.PartRestoration {
         }
 
         private void OnAfterLoadSaveState(GameState state) {
+            if (!ReferenceEquals(instance, this) || unloaded
+                    || !ReferenceEquals(ownedState, state)
+                    || !ReferenceEquals(S, state)
+                    || ReferenceEquals(loadedState, state)) {
+                return;
+            }
             DetachLoadedState();
             loadedState = state;
             nextStoredPartSearchTick = state.Ticks + 1L;
             RestoreLoadedUnitInputs(state);
-            try {
-                PartRestorationNanobotHauling.AfterLoad(state);
-            } catch (Exception ex) {
-                PartRestorationNanobotHauling.DisableForSession(
-                    ex, "save recovery");
+            if (nanobotHooksReady) {
+                try {
+                    nanobotRecoveryComplete =
+                        PartRestorationNanobotHauling.AfterLoad(state);
+                    nanobotWorldReady = nanobotRecoveryComplete
+                        && PartRestorationNanobotHauling.CanActivateWorld(state);
+                    PartRestorationNanobotHauling.ReportWorldReady(state);
+                } catch (Exception ex) {
+                    PartRestorationNanobotHauling.DisableForSession(
+                        state, ex, "save recovery");
+                }
             }
             state.Clock.OnTick.AddListener(OnTick);
         }
@@ -123,7 +199,8 @@ namespace Game.Systems.PartRestoration {
         }
 
         private void OnTick(long ticks) {
-            if (loadedState == null
+            if (unloaded || !ReferenceEquals(instance, this)
+                    || loadedState == null
                     || ticks < nextStoredPartSearchTick) {
                 return;
             }
