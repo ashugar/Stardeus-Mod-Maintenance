@@ -131,6 +131,11 @@ namespace ColonistAndBotsAutoUpgrade.Services
           EnemyConversionPlan planned
         )
         {
+            if (!CARAUOperationTrackingSys.CanTrack(state))
+            {
+                return QueueFailure(planned, CARAUOperationTrackingSys.TrackingUnavailable);
+            }
+
             if (!TryRevalidateExact(state, planned, out var live, out var reason))
             {
                 return QueueFailure(planned, reason);
@@ -538,7 +543,7 @@ namespace ColonistAndBotsAutoUpgrade.Services
             {
                 return "The target is not hostile to the Player faction.";
             }
-            if (CARAUOperationTrackingSys.IsEnemyConversionPending(target.Id))
+            if (CARAUOperationTrackingSys.IsEnemyConversionPending(state, target.Being))
             {
                 return "CARAU is already tracking an Enemy Conversion for " +
                     "this target.";
