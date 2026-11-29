@@ -10,7 +10,7 @@ failure result into a transparent 30% conversion floor.
 ## Requirements
 
 - Stardeus 0.15.0, validated against v0.15.20.3269
-- Auto Utilities Mod Framework 1.4.0
+- Auto Utilities Mod Framework 1.5.0
 - The existing Rogue AI **Signal Intrusion** research in the current save
 
 The mod does not add, unlock, or bypass research. In rc313, Sandbox can display
@@ -117,6 +117,13 @@ the next time the mod saves. Turning automation off removes only pending
 automatic entries; explicit manual or multi-selection requests remain queued.
 
 ## Version history
+
+### 1.1.2
+
+- Updated the framework handshake to AUMF 1.5.0.
+- The multi-selection Hack prefix is retained across world loads through AUMF.
+  It dispatches only for the ready world. Firewall eligibility and conversion
+  hooks remain world-scoped.
 
 ### 1.1.1
 
