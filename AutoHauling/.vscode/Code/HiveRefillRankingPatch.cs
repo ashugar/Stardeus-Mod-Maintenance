@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using AutoUtilitiesModFramework;
 using Game.CodeGen;
 using Game.Components;
 using Game.Systems.AI;
@@ -14,47 +15,73 @@ using KL.Utils;
 namespace Game.Systems.AutoHauling {
     internal static class HiveRefillRankingPatch {
         private const string Owner = "AutoHauling.HiveRefillRanking";
+        private static ProcessHookGroup group;
+        private static bool processHooksHealthy;
+        private static bool restartRequired;
+        private static string statusText = "Not initialized.";
         private static bool rankingSitesApplied;
 
-        internal static bool IsAvailable => rankingSitesApplied;
+        internal static bool IsAvailable => processHooksHealthy && rankingSitesApplied;
+        internal static bool RestartRequired => restartRequired;
+        internal static string StatusText => processHooksHealthy && !rankingSitesApplied
+            ? "Native ranking instructions did not match; optional ranking is disabled."
+            : statusText;
 
-        internal static void Install() {
+        internal static bool Install() {
+            // Membership, the latest rewrite and each calling world's readiness
+            // are separate gates. Retained verification must not erase a rewrite
+            // that Harmony has already generated successfully.
+            processHooksHealthy = false;
+            if (restartRequired) {
+                ReportStatus();
+                return false;
+            }
+            bool enteredEnsure = false;
             try {
                 var target = ResolveTarget();
                 if (target == null) {
-                    D.Warn("[Auto Hauling] Hive refill ranking unavailable: "
-                        + "native Hive selection method not found.");
-                    return;
+                    statusText = "Native Hive selection method not found.";
+                    ReportStatus();
+                    return false;
                 }
-                var transpiler = new HarmonyMethod(AccessTools.DeclaredMethod(
-                    typeof(HiveRefillRankingPatch), nameof(Transpiler))) {
-                    priority = HarmonyLib.Priority.Last
-                };
-                rankingSitesApplied = false;
-                new Harmony(Owner).Patch(target, transpiler: transpiler);
-                if (!rankingSitesApplied) {
-                    Remove();
-                    D.Warn("[Auto Hauling] Hive refill ranking unavailable: "
-                        + "native ranking instructions did not match.");
+                if (group == null) {
+                    var transpiler = AccessTools.DeclaredMethod(
+                        typeof(HiveRefillRankingPatch), nameof(Transpiler),
+                        new[] { typeof(IEnumerable<CodeInstruction>), typeof(ILGenerator) });
+                    group = new ProcessHookGroup(AutoHaulingSys.ConsumerId,
+                        "HiveRefillRanking", Owner, new[] {
+                            new ProcessHookPatch(target, transpiler,
+                                FrameworkHookKind.Transpiler, HarmonyLib.Priority.Last)
+                        });
                 }
+                enteredEnsure = true;
+                var result = AutoUtilitiesApi.EnsureProcessHooks(group);
+                processHooksHealthy = result.Success;
+                restartRequired = result.RestartRequired;
+                statusText = result.Status + ": " + result.Message;
+                if (restartRequired) {
+                    statusText += " Restart Stardeus before continuing tests.";
+                }
+                ReportStatus();
+                return result.Success;
             } catch (Exception ex) {
-                Remove();
-                D.LogEx(ex, "[Auto Hauling] Hive refill ranking unavailable.");
+                // A thrown setup call does not prove executable rollback.
+                // Refuse further attempts in this process; never direct-patch
+                // or unpatch to bypass the framework's failure bookkeeping.
+                restartRequired = enteredEnsure;
+                statusText = "Hook setup could not be verified ("
+                    + ex.GetType().Name + ")."
+                    + (enteredEnsure ? " Restart Stardeus before continuing tests."
+                        : " Installation was not attempted.");
+                ReportStatus();
+                return false;
             }
         }
 
-        internal static void Remove() {
-            rankingSitesApplied = false;
+        private static void ReportStatus() {
             try {
-                var target = ResolveTarget();
-                if (target != null) {
-                    new Harmony(Owner).Unpatch(target,
-                        HarmonyPatchType.Transpiler, Owner);
-                }
-            } catch (Exception ex) {
-                D.LogEx(ex, "[Auto Hauling] Could not remove the disabled "
-                    + "Hive refill ranking hook.");
-            }
+                D.Warn("[Auto Hauling] Hive refill ranking hooks: " + StatusText);
+            } catch { /* Logging cannot change hook readiness or trigger a retry. */ }
         }
 
         private static MethodInfo ResolveTarget() {
@@ -65,8 +92,8 @@ namespace Game.Systems.AutoHauling {
         }
 
         private static bool IsEnabled(NanobotSys hiveSystem) {
-            var state = hiveSystem.S;
-            return rankingSitesApplied && state?.Sys?.Known != null
+            var state = hiveSystem?.S;
+            return IsAvailable && state?.Sys?.Known != null
                 && state.Sys.Known.TryGetValue(AutoHaulingSys.SysId, out var sys)
                 && sys is AutoHaulingSys autoHauling
                 && autoHauling.UsesHiveRefillRanking(state);

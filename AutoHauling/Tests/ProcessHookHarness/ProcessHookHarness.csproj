@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- The fixture deliberately replaces only logging and the AUMF API facade. -->
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../.vscode/Code/HiveRefillRankingPatch.cs" Link="Production/HiveRefillRankingPatch.cs" />
+    <Compile Include="$(AumfSourcesPath)/Code/Hooks/ProcessHookModels.cs" Link="Framework/ProcessHookModels.cs" />
+    <Compile Include="$(AumfSourcesPath)/Code/Hooks/ProcessHookRegistry.cs" Link="Framework/ProcessHookRegistry.cs" />
+    <Compile Include="$(AumfSourcesPath)/Code/Hooks/ProcessHookBackend.cs" Link="Framework/ProcessHookBackend.cs" />
+    <Reference Include="0Harmony" HintPath="$(ManagedDir)/0Harmony.dll" Private="False" />
+    <Reference Include="Game" HintPath="$(ManagedDir)/Game.dll" Private="False" />
+    <Reference Include="Game.Constants" HintPath="$(ManagedDir)/Game.Constants.dll" Private="False" />
+    <Reference Include="Game.Utils" HintPath="$(ManagedDir)/Game.Utils.dll" Private="False" />
+    <Reference Include="KLUnityUtils" HintPath="$(ManagedDir)/KLUnityUtils.dll" Private="False" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="False" />
+  </ItemGroup>
+  <Target Name="RequireInputs" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(ManagedDir)/0Harmony.dll') Or !Exists('$(ManagedDir)/Game.dll')" Text="Supply ManagedDir pointing to the installed Stardeus Managed directory." />
+    <Error Condition="!Exists('$(AumfSourcesPath)/Code/Hooks/ProcessHookRegistry.cs')" Text="Supply AumfSourcesPath pointing to matching AUMF 1.5.0 source." />
+  </Target>
+</Project>

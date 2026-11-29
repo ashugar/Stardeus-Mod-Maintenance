@@ -178,4 +178,19 @@ internal static class HiveRankingChecks {
         il.Emit(OpCodes.Ret);
         ((Action<object, object?>)body.CreateDelegate(typeof(Action<object, object?>)))(target, value);
     }
+
+    // Reflection reads have the same eager-initialization problem. Read the
+    // actual instance field without invoking unrelated Unity-backed hashes.
+    internal static object? GetInstanceField(FieldInfo field, object target) {
+        if (field.IsStatic) throw new ArgumentException("Expected an instance field.");
+        var body = new DynamicMethod("ReadTestInstance", typeof(object),
+            new[] { typeof(object) }, typeof(HiveRankingChecks).Module, true);
+        var il = body.GetILGenerator();
+        il.Emit(OpCodes.Ldarg_0);
+        il.Emit(OpCodes.Castclass, field.DeclaringType!);
+        il.Emit(OpCodes.Ldfld, field);
+        if (field.FieldType.IsValueType) il.Emit(OpCodes.Box, field.FieldType);
+        il.Emit(OpCodes.Ret);
+        return ((Func<object, object?>)body.CreateDelegate(typeof(Func<object, object?>)))(target);
+    }
 }

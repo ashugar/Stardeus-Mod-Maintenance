@@ -217,10 +217,14 @@ namespace Game.Systems.AutoHauling {
                     + "Saved separately from loose-cargo automation.");
             } else {
                 context.AddInfo(IconId.CWarning, hiveRefillLabel,
-                    AlertText("Unavailable"),
-                    "Stardeus's native Hive selection is unchanged because "
-                    + "the optional ranking hook could not be applied. "
-                    + "Loose-cargo automation is unaffected.");
+                    AlertText(system.HiveRefillRankingRestartRequired
+                        ? "Restart required" : "Unavailable"),
+                    system.HiveRefillRankingStatus
+                    + (system.HiveRefillRankingRestartRequired
+                        ? " Stop testing and restart Stardeus; executable rollback "
+                            + "could not be confirmed."
+                        : " Optional Hive ranking is disabled. Loose-cargo "
+                            + "automation is unaffected."));
             }
             context.AddInfo(
                 IconId.CInfo,
