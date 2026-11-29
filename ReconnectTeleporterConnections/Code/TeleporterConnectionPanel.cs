@@ -28,7 +28,7 @@ internal sealed class TeleporterConnectionPanel : IDisposable
         this.system = system;
         themeAwareUi = AutoUtilitiesApi.IsFeatureAvailable(
             ReconnectTeleporterConnectionsSys.ConsumerId,
-            ReconnectTeleporterConnectionsSys.RequiredUtilitiesVersion);
+            "1.4.0");
         panel = new FrameworkPanel(new FrameworkPanelOptions
         {
             Id = "ReconnectTeleporterConnections.Manager",
