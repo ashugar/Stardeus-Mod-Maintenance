@@ -27,8 +27,24 @@ See [PROCESS_HOOKS.md](PROCESS_HOOKS.md) for the contract and focused test runne
 and [CONSUMER_HOOK_HANDOFF.md](CONSUMER_HOOK_HANDOFF.md) for owner-chat adoption
 instructions and the read-only consumer audit. Framework build/automated checks,
 consumer migration, fresh-game acceptance, memory measurements and Workshop
-publication are separate stages. No consumer runtime or memory-saving claim is
-made by this feature addition; fresh in-game acceptance remains pending.
+publication are separate stages. No consumer process-hook runtime or memory-saving
+claim is made by this feature addition; adoption and in-game testing of the new
+helper remain pending.
+
+### Widget/panel opening validated (2026-11-28)
+
+The user confirmed that widgets and panels open correctly with AUMF `1.5.0` and
+accepted this part of the update. The supplied compatibility-notice screenshots
+show installed framework `1.5.0` and 16 consumers declaring tested AUMF `1.4.0`.
+The existing widget/panel-opening validation stage is closed; the version remains
+`1.5.0` (assembly/file `1.5.0.0`), with no code, DLL or consumer changes in this
+documentation closeout.
+
+This acceptance covers the reported UI opening behavior, not an exhaustive retest
+of consumer controls or the new process-hook service. Consumer adoption, hook
+retention and world-transition tests, memory measurements, and Workshop publication
+remain separate. The dated consumer checklist is in
+[CONSUMER_HOOK_HANDOFF.md](CONSUMER_HOOK_HANDOFF.md#compatibility-notice-checklist-2026-11-28).
 
 Implementation checks: build passed against the installed game/Harmony references
 (six dependency-resolution/vulnerability-feed warnings, zero errors); 29 isolated
