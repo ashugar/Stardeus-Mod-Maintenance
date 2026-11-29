@@ -3,18 +3,20 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using AutoUtilitiesModFramework;
 using Game.CodeGen;
 using Game.Components;
 using Game.Constants;
 using Game.Data;
 using Game.Systems;
+using Game.Systems.AI;
 using Game.Systems.Creatures;
 using Game.Systems.Items;
 using Game.Systems.Mental;
 using Game.Systems.Policies;
+using Game.Systems.Traits;
 using Game.Utils;
-using HarmonyLib;
 using KL.Utils;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -24,8 +26,8 @@ namespace TraitAndClothingCompatibility {
         public const string SysId = "TraitAndClothingCompatibilitySys";
         public const string ConsumerId = "TraitAndClothingCompatibility";
         public const string DisplayName = "Trait and Clothing Compatibility Mod (TACC)";
-        public const string ModVersion = "1.1.7";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string ModVersion = "1.1.8";
+        public const string RequiredUtilitiesVersion = "1.5.0";
         internal const string HarmonyId = "TraitAndClothingCompatibility.Notifications";
         internal const int LogLimit = 200;
         internal const string Disclaimer = "This log is present for debugging purposes. A mod update may, or may not, be provided based on the contents of the log.";
@@ -61,7 +63,8 @@ namespace TraitAndClothingCompatibility {
         private float nextScan;
         private float nextCatalog;
         private ComponentData saveData;
-        private Harmony harmony;
+        internal ConditionalWeakTable<AIGoal, ManagedEquipmentUrgencyPatch.GoalAdjustment> EquipmentAdjustments
+            { get; private set; } = new ConditionalWeakTable<AIGoal, ManagedEquipmentUrgencyPatch.GoalAdjustment>();
         private TaccPanel panel;
         private ITopBarWidgetHandle widget;
 
@@ -72,8 +75,7 @@ namespace TraitAndClothingCompatibility {
             if (!AutoUtilitiesApi.TryRegisterConsumer(ConsumerId, DisplayName, ModVersion, RequiredUtilitiesVersion)) return;
             bool afterLoadListenerAdded = false;
             try {
-                harmony = new Harmony(HarmonyId);
-                harmony.PatchAll(typeof(TaccSystem).Assembly);
+                if (!TaccProcessHooks.Ensure()) return;
                 panel = new TaccPanel(this);
                 widget = AutoUtilitiesApi.RegisterTopBarWidget(new TopBarWidgetRegistration {
                     Id = ConsumerId + ".Controls", Icon = () => IconId.CClothing,
@@ -88,13 +90,11 @@ namespace TraitAndClothingCompatibility {
             } catch {
                 ITopBarWidgetHandle failedWidget = widget;
                 TaccPanel failedPanel = panel;
-                Harmony failedHarmony = harmony;
-                widget = null; panel = null; harmony = null;
+                widget = null; panel = null;
                 if (ReferenceEquals(Instance, this)) Instance = null;
                 if (afterLoadListenerAdded) CleanupInitialization(() => S?.Sig.AfterLoadState.RemoveListener(OnAfterLoad));
                 CleanupInitialization(() => failedWidget?.Dispose());
                 CleanupInitialization(() => failedPanel?.Dispose());
-                CleanupInitialization(() => failedHarmony?.UnpatchAll(HarmonyId));
                 throw;
             }
         }
@@ -109,7 +109,9 @@ namespace TraitAndClothingCompatibility {
         }
 
         private void OnAfterLoad(GameState state) {
+            if (disposed || IsDeactivated || !ReferenceEquals(Instance, this) || !ReferenceEquals(S, state)) return;
             Detach();
+            if (!TaccProcessHooks.Ensure()) return;
             if (!Equals(loadedSaveGameId, state.GameId)) {
                 State = new SavedState(); records.Clear(); saveData = null; invalidSave = false; Failure = null;
             }
@@ -122,7 +124,8 @@ namespace TraitAndClothingCompatibility {
             state.Sig.EquipmentPolicyChanged.AddListener(OnPolicyChanged);
             panel?.Close();
             state.Clock.OnNextUpdate(() => {
-                if (disposed || loadedState != state) return;
+                if (disposed || IsDeactivated || !ReferenceEquals(Instance, this)
+                    || !ReferenceEquals(loadedState, state)) return;
                 ready = true;
                 CheckCatalog(true);
                 Reconcile(true);
@@ -132,13 +135,24 @@ namespace TraitAndClothingCompatibility {
         }
 
         private void OnTick(long ticks) {
-            if (!ready || disposed) return;
+            if (ActiveFor(loadedState) != this) return;
             float now = Time.unscaledTime;
             if (now >= nextCatalog) CheckCatalog(false);
             if ((dirty && now >= nextScan - ScanSeconds + 0.5f) || now >= nextScan) Reconcile(false);
         }
 
         public void RequestScan() { if (!disposed) dirty = true; }
+        internal static TaccSystem ActiveFor(GameState state) {
+            TaccSystem current = Instance;
+            return current != null && current.ready && !current.disposed && !current.IsDeactivated && state != null
+                && ReferenceEquals(current.loadedState, state) ? current : null;
+        }
+
+        internal void OnTraitChanged(BeingTraits traits) {
+            Mind owner = traits?.Owner;
+            if (owner != null && ActiveFor(loadedState) == this
+                && ReferenceEquals(loadedState.Query.FindMind.Ask(owner.Id), owner)) RequestScan();
+        }
         private void OnBeingAdded(Being being) => RequestScan();
         private void OnMindInstalled(Mind mind, ObjData part, BeingData being) => RequestScan();
         private void OnPolicyChanged() { if (!applying) RequestScan(); }
@@ -449,6 +463,7 @@ namespace TraitAndClothingCompatibility {
 
         private void Detach() {
             ready = false;
+            EquipmentAdjustments = new ConditionalWeakTable<AIGoal, ManagedEquipmentUrgencyPatch.GoalAdjustment>();
             Diagnostics.Reset();
             observedCode = null;
             DiagnosticScanSucceeded = false;
@@ -467,7 +482,6 @@ namespace TraitAndClothingCompatibility {
             Detach();
             panel?.Dispose(); panel = null;
             widget?.Dispose(); widget = null;
-            harmony?.UnpatchAll(HarmonyId); harmony = null;
             if (ReferenceEquals(Instance, this)) Instance = null;
             rows.Clear(); records.Clear();
         }
