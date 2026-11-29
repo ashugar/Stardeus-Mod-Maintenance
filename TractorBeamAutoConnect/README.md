@@ -8,10 +8,10 @@ never rebalanced or replaced.
 ## Requirements
 
 - Stardeus 0.15.x
-- Auto Utilities Mod Framework feature level 1.4.0
+- Auto Utilities Mod Framework feature level 1.5.0
 
 The mod uses AUMF's four-argument consumer compatibility handshake and declares
-1.4.0 as its tested feature level. It will not initialize framework-dependent
+1.5.0 as its tested feature level. It will not initialize framework-dependent
 features when the installed AUMF is incompatible or older than required.
 
 ## Behavior
@@ -42,6 +42,12 @@ Manual validation follows the same conservative rules as automatic recovery;
 it repairs missing connections and does not rebalance the network.
 
 ## Release history
+
+### 1.2.3
+
+- Updated the compatibility handshake for AUMF 1.5.0.
+- Assignment recovery continues to use native game listeners. AUMF process
+  hooks are unnecessary for this consumer.
 
 ### 1.2.2
 
