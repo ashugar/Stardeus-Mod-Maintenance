@@ -69,7 +69,7 @@ namespace AutoFactory
     {
         public const string SysId = "AutoFactorySys";
         public const string ConsumerId = "AutoFactory";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string RequiredUtilitiesVersion = "1.5.0";
         private const string HarmonyId = "AutoFactory.Runtime";
         private const int DefaultFactoryPriority = 6;
         private const int MaximumFactoryPriority = 6;
