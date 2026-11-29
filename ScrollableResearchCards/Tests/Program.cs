@@ -13,8 +13,16 @@ internal static class Program
         string managed = args[0];
         AppDomain.CurrentDomain.AssemblyResolve += (sender, request) =>
         {
-            string file = Path.Combine(managed, new AssemblyName(request.Name).Name + ".dll");
-            return File.Exists(file) ? Assembly.LoadFrom(file) : null;
+            string name = new AssemblyName(request.Name).Name + ".dll";
+            foreach (string root in args.Length > 2 ? new[] { managed, args[2] } : new[] { managed })
+            {
+                string candidate = Path.Combine(root, name);
+                if (File.Exists(candidate))
+                    return name == "AutoUtilitiesModFramework.dll"
+                        ? Assembly.Load(File.ReadAllBytes(candidate))
+                        : Assembly.LoadFrom(candidate);
+            }
+            return null;
         };
         Run(args[1]);
     }
@@ -56,6 +64,30 @@ internal static class Program
             "unrelated evidence is ignored");
 
         var system = mod.GetType(modNamespace + "ScrollableResearchCardsSys", true);
+        var validate = system.GetMethod("ValidateCoreContracts", internalStatic);
+        Check(Equals(validate.Invoke(null, null), create), "current Core signatures and fields validate");
+        var ready = system.GetMethod("IsCardReady", internalStatic);
+        var postfix = system.GetMethod("AfterCreateUnlocks", internalStatic);
+        Check(PatchProcessor.GetOriginalInstructions(postfix).Any(i => i.Calls(ready)),
+            "compiled rendering path checks actual card readiness");
+        var paneType = mod.GetType(modNamespace + "ResearchUnlockPane", true);
+        var canScroll = paneType.GetProperty("CanScroll", BindingFlags.Instance | BindingFlags.NonPublic).GetGetMethod(true);
+        Check(PatchProcessor.GetOriginalInstructions(canScroll).Any(i => i.Calls(ready)),
+            "compiled scrolling path checks the same card readiness");
+        var initialize = system.GetMethod("OnInitialize", BindingFlags.Instance | BindingFlags.NonPublic);
+        var registration = PatchProcessor.GetOriginalInstructions(initialize).Select(i => i.operand).OfType<MethodInfo>()
+            .Single(m => m.Name == "TryRegisterConsumer");
+        Check(registration.GetParameters().Select(p => p.ParameterType).SequenceEqual(Enumerable.Repeat(typeof(string), 4)),
+            "compiled handshake uses the installed four-string API");
+        Check(mod.GetReferencedAssemblies().Any(a => a.Name == "AutoUtilitiesModFramework"),
+            "compiled mod references external AUMF");
+        Check(system.GetMethods(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static |
+            BindingFlags.Instance | BindingFlags.DeclaredOnly).Where(m => !m.ContainsGenericParameters && m.GetMethodBody() != null)
+            .SelectMany(m => PatchProcessor.GetOriginalInstructions(m))
+            .Select(i => i.operand).OfType<MethodInfo>()
+            .All(m => m.DeclaringType != typeof(Harmony) ||
+                !(m.Name.StartsWith("Unpatch") || m.Name == "Patch" || m.Name == "PatchAll")),
+            "consumer never directly installs or removes retained hooks");
         var firstWarning = system.GetMethod("FirstWarning", internalStatic);
         foreach (string reason in new[] { "Core research card code already references unlock scrolling",
             "Core unlock code is unrecognized" })

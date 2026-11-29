@@ -1,5 +1,6 @@
 using System;
 using Game.UI;
+using Game.Research;
 using UnityEngine;
 
 namespace Game.Systems.ScrollableResearchCards
@@ -18,10 +19,12 @@ namespace Game.Systems.ScrollableResearchCards
         private UnityEngine.UI.Graphic cardBackground;
         private float rowHeight;
         private int row;
+        private ResearchProgress progress;
 
         internal void Configure(CanvasGroup[] icons, RectTransform content, RectTransform thumb,
-            CanvasGroup card, UnityEngine.UI.Graphic cardBackground, float rowHeight)
+            CanvasGroup card, UnityEngine.UI.Graphic cardBackground, float rowHeight, ResearchProgress progress)
         {
+            this.progress = progress;
             this.icons = icons;
             this.content = content;
             this.thumb = thumb;
@@ -33,7 +36,8 @@ namespace Game.Systems.ScrollableResearchCards
 
         public bool PassThroughZoomOnScroll => !CanScroll;
 
-        private bool CanScroll => isActiveAndEnabled && icons != null && card && card.blocksRaycasts &&
+        private bool CanScroll => ScrollableResearchCardsSys.IsCardReady(progress) &&
+            isActiveAndEnabled && icons != null && card && card.blocksRaycasts &&
             cardBackground && cardBackground.raycastTarget;
 
         public bool Scroll(float delta)
@@ -47,7 +51,7 @@ namespace Game.Systems.ScrollableResearchCards
 
             ShowRow(next);
             The.SysSig.HideTooltip.Send();
-            A.S.UIQuery.HideCodexTooltip.Ask();
+            progress.S.UIQuery.HideCodexTooltip.Ask();
             return true;
         }
 

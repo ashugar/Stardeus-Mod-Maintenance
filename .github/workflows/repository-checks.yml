@@ -142,6 +142,7 @@ jobs:
             'ColonistAndBotsAutoUpgrade/Tests/EnemyConversionSettings.Tests.csproj'
             'PlanningOverhaul/Tests/HardeningTests.csproj'
             'OrbotronUpgrade(v0.15Update)/Tests/BatchRecoveryTests.csproj'
+            'ScrollableResearchCards/Tests/HookLifecycle.Tests.csproj'
           )
           foreach ($project in $projects) {
             $name = [IO.Path]::GetFileNameWithoutExtension($project)
