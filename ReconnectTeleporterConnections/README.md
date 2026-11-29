@@ -26,11 +26,15 @@ Recovery and History event cards follow the active Stardeus theme through AUMF's
 ## Requirements
 
 - Stardeus `0.15.0`
-- Auto Utilities Mod Framework `1.4.0`
+- Auto Utilities Mod Framework `1.5.0`
 
 The AUMF DLL remains external and is not bundled in this mod.
 
 ## Release history
+
+### 1.1.3
+
+- Updated the compatibility handshake for AUMF 1.5.0.
 
 ### 1.1.2
 
