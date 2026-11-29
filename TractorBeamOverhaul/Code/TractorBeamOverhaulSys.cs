@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using AutoUtilitiesModFramework;
 using Game;
 using Game.CodeGen;
@@ -17,8 +18,8 @@ public sealed class TractorBeamOverhaulSys : GameSystem
 {
     public const string SysId = "TractorBeamOverhaulSys";
     public const string ConsumerId = "TractorBeamOverhaul";
-    public const string ModVersion = "1.1.1";
-    public const string RequiredUtilitiesVersion = "1.4.0";
+    public const string ModVersion = "1.1.2";
+    public const string RequiredUtilitiesVersion = "1.5.0";
 
     private const string HarmonyId =
         "jleas.stardeus.tractorbeamoverhaul.projectilecoordination";
@@ -32,13 +33,8 @@ public sealed class TractorBeamOverhaulSys : GameSystem
         new();
     private readonly object[] assignmentArguments = new object[1];
 
-    private Harmony harmony;
+    private static bool hookRestartRequired;
     private MethodInfo onWithTrajectoryMethod;
-    private MethodInfo meteorInfluenceMethod;
-    private MethodInfo asteroidInfluenceMethod;
-    private MethodInfo meteorOnRemoveMethod;
-    private MethodInfo asteroidOnRemoveMethod;
-    private MethodInfo tractorBeamTickProgressMethod;
     private int lastRebalancedThreatEntityId;
     private bool coordinating;
     private bool faulted;
@@ -62,6 +58,14 @@ public sealed class TractorBeamOverhaulSys : GameSystem
 
     protected override void OnInitialize()
     {
+        // Retained patches must be inert while the new world is verified.
+        Instance = null;
+        if (hookRestartRequired)
+        {
+            D.Err("[Tractor Beam Overhaul] Process hooks require a game restart.");
+            return;
+        }
+
         string consumerVersion = typeof(TractorBeamOverhaulSys).Assembly
             .GetName().Version.ToString(3);
         if (!AutoUtilitiesApi.TryRegisterConsumer(
@@ -76,6 +80,20 @@ public sealed class TractorBeamOverhaulSys : GameSystem
             return;
         }
 
+        if (!AutoUtilitiesApi.IsFeatureAvailable(ConsumerId,
+                RequiredUtilitiesVersion))
+        {
+            D.Err("[Tractor Beam Overhaul] AUMF {0} process hooks unavailable.",
+                RequiredUtilitiesVersion);
+            return;
+        }
+
+        InitializeProcessHooks(consumerVersion);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private void InitializeProcessHooks(string consumerVersion)
+    {
         try
         {
             onWithTrajectoryMethod = AccessTools.Method(
@@ -92,20 +110,15 @@ public sealed class TractorBeamOverhaulSys : GameSystem
                     + "or its coordinator prefix could not be resolved.");
             }
 
-            Instance = this;
-            harmony = new Harmony(HarmonyId);
-            harmony.Patch(onWithTrajectoryMethod,
-                prefix: new HarmonyMethod(prefix));
-            D.Warn("[Tractor Beam Overhaul] {0} initialized. "
-                + "Stable even-load coordination is active.",
-                consumerVersion);
+            if (!EnsureHooks("Coordination", out _,
+                    new ProcessHookPatch(onWithTrajectoryMethod, prefix,
+                        FrameworkHookKind.Prefix)))
+            {
+                return;
+            }
         }
         catch (Exception exception)
         {
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
-            onWithTrajectoryMethod = null;
-            Instance = null;
             D.LogEx(exception, "[Tractor Beam Overhaul] Initialization failed. "
                 + "Coordination will remain inactive for this session.");
             return;
@@ -113,34 +126,43 @@ public sealed class TractorBeamOverhaulSys : GameSystem
 
         try
         {
-            InitializeDiversionPatches();
-            D.Warn("[Tractor Beam Overhaul] Meteor/Asteroid nearest-edge "
-                + "diversion is active.");
+            diversionActive = InitializeDiversionPatches(out bool restart);
+            if (restart)
+            {
+                return;
+            }
+            if (diversionActive)
+            {
+                D.Warn("[Tractor Beam Overhaul] Meteor/Asteroid nearest-edge "
+                    + "diversion is active.");
+            }
         }
         catch (Exception exception)
         {
-            UnpatchDiversionMethods();
             diversionFaulted = true;
             D.LogEx(exception, "[Tractor Beam Overhaul] Meteor/Asteroid "
                 + "edge-diversion initialization failed open. Stable "
                 + "even-load coordination and Core landing-target "
                 + "behavior will remain active for this session.");
         }
+        Instance = this;
+        D.Warn("[Tractor Beam Overhaul] {0} initialized. "
+            + "Stable even-load coordination is active.", consumerVersion);
     }
 
-    private void InitializeDiversionPatches()
+    private bool InitializeDiversionPatches(out bool restart)
     {
-        meteorInfluenceMethod = AccessTools.Method(typeof(MeteorComp),
+        MethodInfo meteorInfluenceMethod = AccessTools.Method(typeof(MeteorComp),
             nameof(MeteorComp.InfluenceTrajectory),
             new[] { typeof(Vector2), typeof(float) });
-        asteroidInfluenceMethod = AccessTools.Method(typeof(AsteroidComp),
+        MethodInfo asteroidInfluenceMethod = AccessTools.Method(typeof(AsteroidComp),
             nameof(AsteroidComp.InfluenceTrajectory),
             new[] { typeof(Vector2), typeof(float) });
-        meteorOnRemoveMethod = AccessTools.Method(typeof(MeteorComp),
-            nameof(MeteorComp.OnRemove));
-        asteroidOnRemoveMethod = AccessTools.Method(typeof(AsteroidComp),
-            nameof(AsteroidComp.OnRemove));
-        tractorBeamTickProgressMethod = AccessTools.Method(
+        MethodInfo meteorOnRemoveMethod = AccessTools.Method(typeof(MeteorComp),
+            nameof(MeteorComp.OnRemove), Type.EmptyTypes);
+        MethodInfo asteroidOnRemoveMethod = AccessTools.Method(typeof(AsteroidComp),
+            nameof(AsteroidComp.OnRemove), Type.EmptyTypes);
+        MethodInfo tractorBeamTickProgressMethod = AccessTools.Method(
             typeof(TractorBeamComp), nameof(TractorBeamComp.TickProgress),
             new[] { typeof(float) });
 
@@ -171,55 +193,44 @@ public sealed class TractorBeamOverhaulSys : GameSystem
                 + "be resolved.");
         }
 
-        harmony.Patch(meteorInfluenceMethod,
-            prefix: new HarmonyMethod(meteorPrefix));
-        harmony.Patch(asteroidInfluenceMethod,
-            prefix: new HarmonyMethod(asteroidPrefix));
-        harmony.Patch(meteorOnRemoveMethod,
-            postfix: new HarmonyMethod(meteorRemovedPostfix));
-        harmony.Patch(asteroidOnRemoveMethod,
-            postfix: new HarmonyMethod(asteroidRemovedPostfix));
-        harmony.Patch(tractorBeamTickProgressMethod,
-            postfix: new HarmonyMethod(beamVisualPostfix));
-        diversionActive = true;
+        return EnsureHooks("EdgeDiversion", out restart,
+            new ProcessHookPatch(meteorInfluenceMethod, meteorPrefix,
+                FrameworkHookKind.Prefix),
+            new ProcessHookPatch(asteroidInfluenceMethod, asteroidPrefix,
+                FrameworkHookKind.Prefix),
+            new ProcessHookPatch(meteorOnRemoveMethod, meteorRemovedPostfix,
+                FrameworkHookKind.Postfix),
+            new ProcessHookPatch(asteroidOnRemoveMethod, asteroidRemovedPostfix,
+                FrameworkHookKind.Postfix),
+            new ProcessHookPatch(tractorBeamTickProgressMethod, beamVisualPostfix,
+                FrameworkHookKind.Postfix));
     }
 
-    private void UnpatchDiversionMethods()
+    private static bool EnsureHooks(string id, out bool restart,
+        params ProcessHookPatch[] patches)
     {
-        UnpatchMethod(meteorInfluenceMethod);
-        UnpatchMethod(asteroidInfluenceMethod);
-        UnpatchMethod(meteorOnRemoveMethod);
-        UnpatchMethod(asteroidOnRemoveMethod);
-        UnpatchMethod(tractorBeamTickProgressMethod);
-        meteorInfluenceMethod = null;
-        asteroidInfluenceMethod = null;
-        meteorOnRemoveMethod = null;
-        asteroidOnRemoveMethod = null;
-        tractorBeamTickProgressMethod = null;
-        diversionActive = false;
-        edgeDiversionRoutes.Clear();
-    }
-
-    private void UnpatchMethod(MethodInfo method)
-    {
-        try
+        ProcessHookResult result = AutoUtilitiesApi.EnsureProcessHooks(
+            new ProcessHookGroup(ConsumerId, id, HarmonyId, patches));
+        restart = result.RestartRequired;
+        hookRestartRequired |= restart;
+        if (result.Success)
         {
-            if (method != null)
-            {
-                harmony?.Unpatch(method, HarmonyPatchType.All, HarmonyId);
-            }
+            D.Warn("[Tractor Beam Overhaul] Hook group {0}: {1}.",
+                id, result.Status);
         }
-        catch
+        else
         {
-            // Cleanup is best-effort after partial hook initialization.
+            D.Err("[Tractor Beam Overhaul] Hook group {0}: {1}. {2}",
+                id, result.Status, result.Message);
         }
+        return result.Success;
     }
 
     internal bool TryGetEdgeDiversionTarget(IWithTrajectory projectile,
         out Vector2 target)
     {
         target = default;
-        if (!diversionActive || diversionFaulted
+        if (!diversionActive || diversionFaulted || !OwnsProjectile(projectile)
             || !IsEdgeDivertible(projectile))
         {
             return false;
@@ -286,6 +297,10 @@ public sealed class TractorBeamOverhaulSys : GameSystem
 
     internal void ForgetEdgeDiversion(IWithTrajectory projectile)
     {
+        if (!diversionActive || !OwnsProjectile(projectile))
+        {
+            return;
+        }
         try
         {
             int entityId = projectile?.Entity?.Id ?? 0;
@@ -327,7 +342,7 @@ public sealed class TractorBeamOverhaulSys : GameSystem
         ref IWithTrajectory originalCandidate)
     {
         if (!CoordinationEnabled || faulted || coordinating
-            || beam?.S == null || !IsEligible(originalCandidate))
+            || !OwnsBeam(beam) || !IsEligible(originalCandidate))
         {
             return;
         }
@@ -379,7 +394,7 @@ public sealed class TractorBeamOverhaulSys : GameSystem
             foreach (TractorBeamComp currentBeam in beams)
             {
                 IWithTrajectory assigned = currentBeam?.Projectile;
-                if (assigned?.Entity == null
+                if (!OwnsBeam(currentBeam) || !OwnsProjectile(assigned)
                     || !targetIndexByEntityId.TryGetValue(
                         assigned.Entity.Id, out int targetIndex))
                 {
@@ -655,9 +670,19 @@ public sealed class TractorBeamOverhaulSys : GameSystem
         return null;
     }
 
-    private static bool CanReassignAutomaticBeam(TractorBeamComp beam)
+    internal bool OwnsBeam(TractorBeamComp beam)
     {
-        if (beam?.S == null || beam.Entity?.IsActive != true
+        return S != null && ReferenceEquals(beam?.S, S);
+    }
+
+    private bool OwnsProjectile(IWithTrajectory projectile)
+    {
+        return S != null && ReferenceEquals(projectile?.Entity?.S, S);
+    }
+
+    private bool CanReassignAutomaticBeam(TractorBeamComp beam)
+    {
+        if (!OwnsBeam(beam) || beam.Entity?.IsActive != true
             || beam.Tile == null || !beam.Tile.IsConstructed
             || !beam.Tile.Outdoors.IsOutdoors
             || !beam.IsAutoTarget
@@ -671,9 +696,9 @@ public sealed class TractorBeamOverhaulSys : GameSystem
             && (beam.Projectile == null || IsEligible(beam.Projectile));
     }
 
-    private static bool IsEligible(IWithTrajectory candidate)
+    private bool IsEligible(IWithTrajectory candidate)
     {
-        return candidate?.Entity?.IsActive == true
+        return OwnsProjectile(candidate) && candidate.Entity.IsActive
             && candidate.CanChangeTrajectory
             && !candidate.WasAligned;
     }
@@ -685,26 +710,19 @@ public sealed class TractorBeamOverhaulSys : GameSystem
             Instance = null;
         }
 
-        harmony?.UnpatchAll(HarmonyId);
-        harmony = null;
-        onWithTrajectoryMethod = null;
         trajectoryCandidates.Clear();
         beams.Clear();
         targetLoads.Clear();
         movableAssignments.Clear();
         targetIndexByEntityId.Clear();
         edgeDiversionRoutes.Clear();
+        onWithTrajectoryMethod = null;
         assignmentArguments[0] = null;
         lastRebalancedThreatEntityId = 0;
         coordinating = false;
         faulted = false;
         diversionActive = false;
         diversionFaulted = false;
-        meteorInfluenceMethod = null;
-        asteroidInfluenceMethod = null;
-        meteorOnRemoveMethod = null;
-        asteroidOnRemoveMethod = null;
-        tractorBeamTickProgressMethod = null;
     }
 }
 
@@ -774,8 +792,11 @@ internal static class TrajectoryDiversionPatch
     internal static void BeamVisualPostfix(TractorBeamComp __instance,
         LineRenderer ___beamLine)
     {
-        TractorBeamOverhaulSys.Instance?.ApplyEdgeDiversionVisual(
-            __instance.Projectile, ___beamLine);
+        TractorBeamOverhaulSys system = TractorBeamOverhaulSys.Instance;
+        if (system?.OwnsBeam(__instance) == true)
+        {
+            system.ApplyEdgeDiversionVisual(__instance.Projectile, ___beamLine);
+        }
     }
 
     private static void TryRedirect(IWithTrajectory projectile,
