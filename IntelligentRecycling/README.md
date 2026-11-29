@@ -14,9 +14,9 @@ can also replace a Shuttle landing pad after its Shuttle is permanently lost.
 ## Requirements
 
 - Stardeus 0.15.x (rc337.3219 or newer)
-- Auto Utilities Mod Framework feature level 1.4.0
+- Auto Utilities Mod Framework feature level 1.5.0
 
-The mod declares AUMF 1.4.0 as its tested feature level through the framework's
+The mod declares AUMF 1.5.0 as its tested feature level through the framework's
 consumer compatibility handshake. Intelligent Recycling initializes its AUMF
 widget and panel only when that handshake reports a compatible framework.
 
@@ -175,6 +175,23 @@ matching facility. If no compatible facility exists during migration, the
 corresponding threshold starts at Core's existing 50% default. New facilities
 inherit the saved Intelligent Recycling threshold when construction completes.
 
+## 1.5.3
+
+- Updates the tested AUMF feature level to 1.5.0 and uses its process hook groups
+  for the existing event and processor UI postfixes. Each world initialization
+  verifies retained membership without removing and reinstalling those hooks.
+- Routes callbacks using the originating world and the active, fully initialized
+  system. Old-world events and processor sliders cannot update a later world.
+- Keeps the independent disposal safety hooks active before the AUMF handshake,
+  and preserves world listener, reminder, UI and cache cleanup during unload.
+- Save schema 15, API contract 1 and the 300-tick reconciliation remain current.
+
+Fresh-game validation is pending. Check repeated save loads and transitions
+between worlds, event-triggered recycling, biological processor sliders and
+bidirectional thresholds, then exercise guarded corpse/egg/selected-weapon work.
+A failed process-hook result keeps dependent initialization inactive. A result
+requiring restart must be resolved in a fresh process before further testing.
+
 ## 1.5.2
 
 - **Use weapon checklist** is a green On / red Off status, driven by the checked
@@ -267,7 +284,7 @@ Publication confirmed by the maintainer on 2026-10-19.
 - Uses Core's current forbidden-state contract for both recycling eligibility
   and read-only object snapshots, preserving the existing exclusion of
   forbidden objects and the API's established `Forbidden` meaning.
-- Auto Utilities Mod Framework feature level 1.4.0, save schema 13, and
+- Auto Utilities Mod Framework feature level 1.5.0, save schema 13, and
   read-only API contract 1 are unchanged.
 - Fresh runtime log review confirmed 1.3.3 loading and successful automation
   initialization on rc337.3219, with no Intelligent Recycling missing-method,

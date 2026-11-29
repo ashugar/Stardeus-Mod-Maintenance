@@ -330,6 +330,16 @@ internal static class Program {
         gearSys.SetAllowDeadMansEquipment(false);
         gearSys.CheckSelectionTick();
         Check(!manual.Cancelled, "replacement manual goal never adopted or cancelled");
+
+        var (oldSys, oldGear) = SetupSelection(false);
+        oldGear.Item.SlotId = "Torso";
+        oldGear.Origin = ItemOriginBucket.SecondHand;
+        oldGear.Quality = .3f;
+        var oldGoal = oldSys.QueueSelection(oldGear);
+        oldSys.SetAllowSecondHandEquipment(false);
+        IntelligentRecyclingSys.Create(oldSys.S);
+        oldSys.CheckSelectionTick();
+        Check(!oldGoal.Cancelled, "late old-system selection tick stays disarmed even with the same state");
     }
 
     public static void Main() {

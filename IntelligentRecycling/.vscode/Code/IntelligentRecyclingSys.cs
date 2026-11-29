@@ -11,7 +11,6 @@ using Game.Systems.BodyParts;
 using Game.Systems.Creatures;
 using Game.Systems.Items;
 using Game.Utils;
-using HarmonyLib;
 using KL.Utils;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -25,11 +24,11 @@ namespace Game.Systems.IntelligentRecycling {
         public const string SysId = "IntelligentRecyclingSys";
         public const string ModId = "IntelligentRecycling";
         public const string DisplayName = "Intelligent Recycling";
-        public const string ModVersion = "1.5.2";
+        public const string ModVersion = "1.5.3";
         private const string ConsumerId = ModId;
         internal const string ArtilleryFungusDefinitionId =
             "Obj/Plants/ArtilleryFungus";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string RequiredUtilitiesVersion = "1.5.0";
         private const string HarmonyId = "jleas.stardeus.intelligentrecycling.events";
         internal const long ScanIntervalTicks = 300;
         internal const int SaveSchemaVersion = 15;
@@ -67,7 +66,6 @@ namespace Game.Systems.IntelligentRecycling {
         private IntelligentRecyclingPanel panel;
         private static IntelligentRecyclingSys activeInstance;
         private static long apiRevision;
-        private Harmony harmony;
 
         public override string Id => SysId;
         public override bool SkipInSandbox => false;
@@ -136,6 +134,12 @@ namespace Game.Systems.IntelligentRecycling {
         }
 
         protected override void OnInitialize() {
+            // Retained callbacks must stay idle while the next world initializes,
+            // including when registration or hook verification subsequently fails.
+            eventHooksReady = false;
+            corpseInitializationReady = false;
+            activeInstance = null;
+            MarkApiRevision();
             // The native load/tick sentinel is independent of Harmony and AUMF.
             S.Sig.AfterLoadState.AddListener(OnCorpseSafetyAfterLoadState);
             CorpseDisposalGuards.Install();
@@ -147,10 +151,9 @@ namespace Game.Systems.IntelligentRecycling {
                 return;
             }
 
-            activeInstance = this;
-            MarkApiRevision();
-            harmony = new Harmony(HarmonyId);
-            harmony.PatchAll(typeof(IntelligentRecyclingSys).Assembly);
+            if (!EnsureEventHooks()) {
+                return;
+            }
             panelShortcut = AutoUtilitiesApi.RegisterShortcut(
                 new ShortcutRegistration {
                     ConsumerId = ConsumerId,
@@ -174,9 +177,16 @@ namespace Game.Systems.IntelligentRecycling {
                 });
             S.Sig.AfterLoadState.AddListener(OnAfterLoadState);
             corpseInitializationReady = true;
+            eventHooksReady = true;
+            activeInstance = this;
+            MarkApiRevision();
         }
 
         private void OnAfterLoadState(GameState state) {
+            if (!eventHooksReady || !ReferenceEquals(activeInstance, this)
+                    || state == null || !ReferenceEquals(state, S)) {
+                return;
+            }
             if (loadedState != null) {
                 loadedState.Clock.OnTick.RemoveListener(OnTick);
                 loadedState.Clock.OnTickEarly.RemoveListener(OnRecyclingSelectionTickEarly);
@@ -206,7 +216,7 @@ namespace Game.Systems.IntelligentRecycling {
             state.Sig.ConstructionCompleted.AddListener(OnConstructionCompleted);
             state.Sig.BeingDied.AddListener(OnBeingDied);
             state.Clock.OnNextUpdate(() => {
-                if (loadedState != state) {
+                if (!IsEventWorldReady(state)) {
                     return;
                 }
                 trackedGoalsReady = true;
@@ -228,6 +238,9 @@ namespace Game.Systems.IntelligentRecycling {
         }
 
         private void OnTick(long ticks) {
+            if (!IsEventWorldReady(loadedState)) {
+                return;
+            }
             // Event patches only request work. Scans are consumed here so a
             // paused game remains idle and several events collapse into one pass.
             TickAlienEggReminder(ticks);
@@ -276,20 +289,10 @@ namespace Game.Systems.IntelligentRecycling {
             }
         }
 
-        internal static void RequestEventScan() {
-            activeInstance?.RequestScan();
-        }
-
-        internal static void RequestEventScan(Obj obj) {
-            activeInstance?.RequestObjectScan(obj);
-        }
-
-        internal static void NotifyProcessorThresholdChanged(
-                DisposerComp disposer) {
-            activeInstance?.OnProcessorThresholdChanged(disposer);
-        }
-
         private void OnConstructionCompleted(Tile tile) {
+            if (!IsEventWorldReady(tile?.S)) {
+                return;
+            }
             CompleteLostShuttleReplacement(tile);
             if (tile != null
                     && tile.TryGetComponent<DisposerComp>(out DisposerComp disposer)) {
@@ -301,6 +304,9 @@ namespace Game.Systems.IntelligentRecycling {
         }
 
         private void OnBeingDied(BeingData being) {
+            if (!IsEventWorldReady(loadedState)) {
+                return;
+            }
             if (DisposeDeadCrawlers
                     && being?.Species?.IdH == SpeciesIdH.Crawler) {
                 RequestScan();
@@ -1712,6 +1718,11 @@ namespace Game.Systems.IntelligentRecycling {
         }
 
         public override void Unload() {
+            eventHooksReady = false;
+            if (ReferenceEquals(activeInstance, this)) {
+                activeInstance = null;
+                MarkApiRevision();
+            }
             ResetAlienEggReminder();
             corpseInitializationReady = false;
             S.Sig.AfterLoadState.RemoveListener(OnCorpseSafetyAfterLoadState);
@@ -1749,12 +1760,9 @@ namespace Game.Systems.IntelligentRecycling {
             trackedGoalsByBreachCapsuleId.Clear();
             lostShuttleReplacements.Clear();
             suppressedLostShuttleEntityIds.Clear();
-            if (activeInstance == this) {
-                activeInstance = null;
-                MarkApiRevision();
-            }
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
+            pendingObjectScanIds.Clear();
+            processingObjectScanIds.Clear();
+            scanRequested = false;
         }
     }
 }

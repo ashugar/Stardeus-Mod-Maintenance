@@ -14,7 +14,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         ISaveableSpecial
     {
         public const string SysId = "ColonistAndBotsAutoUpgradeSys";
-        public const string RequiredUtilitiesVersion = "1.4.0";
+        public const string RequiredUtilitiesVersion = "1.5.0";
         private const string SettingsSaveKey =
             "ColonistAndBotsAutoUpgrade.Settings";
 
