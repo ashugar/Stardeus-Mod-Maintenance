@@ -1,3 +1,11 @@
+# TACC 1.1.8 with AUMF 1.5.0
+
+Fresh startup and gameplay validation remain pending. Start a fresh game process with TACC 1.1.8 and AUMF 1.5.0. Confirm the handshake, panel, diagnostics, and first-world feature activation. During a single process, reload the same colony and open a different colony. Confirm retained hooks and active clothing automation in each world, including after a load failure. If AUMF reports a restart-required hook failure, end the test and restart the process.
+
+Exercise trait change notifications, ordinary and Thrifty clothing comparisons, equal-mood Expanded Traits ordering, the forbidden loose-equipment switch, and empty-slot urgency with manual policies and opt-outs. Check Quantum and Relay retrieval, completed and cancelled washing, and save/load with clothing policy and item identity preserved. Review the diagnostics on the actual optional dependency versions in use. Core and optional approval fingerprints in 1.1.8 carry forward the 1.1.7 reviewed identities.
+
+---
+
 # TACC 1.1.7: optional dependency approvals — runtime pending
 
 This rebuild adds exact reviewed Expanded Traits 0.1.6 and Quantum Storage 1.3.11 approval entries, retaining Core v0.15.12.3259 approvals and all behavior. The user accepted and published 1.1.6; this rebuilt artifact requires its own startup and acceptance. Core and all three embedded references are unchanged.

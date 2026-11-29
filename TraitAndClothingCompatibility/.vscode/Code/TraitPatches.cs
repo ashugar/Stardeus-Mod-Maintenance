@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Game.Components;
 using Game.CodeGen;
 using Game.Constants;
@@ -10,56 +9,53 @@ using Game.Systems.Creatures;
 using Game.Systems.Items;
 using Game.Systems.Policies;
 using Game.Systems.Traits;
-using HarmonyLib;
 
 namespace TraitAndClothingCompatibility {
     // Notifications only. Core remains responsible for applying/removing traits.
-    [HarmonyPatch(typeof(BeingTraits), nameof(BeingTraits.AddTrait))]
     internal static class TraitAddedPatch {
-        private static void Postfix() => TaccSystem.Instance?.RequestScan();
+        internal static void Postfix(BeingTraits __instance) => TaccSystem.Instance?.OnTraitChanged(__instance);
     }
-    [HarmonyPatch(typeof(BeingTraits), nameof(BeingTraits.RemoveTrait))]
     internal static class TraitRemovedPatch {
-        private static void Postfix() => TaccSystem.Instance?.RequestScan();
+        internal static void Postfix(BeingTraits __instance) => TaccSystem.Instance?.OnTraitChanged(__instance);
     }
 
-    [HarmonyPatch]
     internal static class EquipmentSearchScopePatch {
         [ThreadStatic]
-        private static int allowForbiddenDepth;
+        private static GameState forbiddenScope;
 
-        internal static bool AllowsForbidden => allowForbiddenDepth > 0;
-
-        private static IEnumerable<MethodBase> TargetMethods() {
-            yield return AccessTools.Method(typeof(AIActionFindEquipment), nameof(AIActionFindEquipment.Execute));
-            yield return AccessTools.Method(typeof(AIActionFindBestEquipment), nameof(AIActionFindBestEquipment.Execute));
+        internal struct SearchState {
+            internal GameState Previous;
+            internal bool Entered;
         }
 
-        private static void Prefix(AIAgentComp agent, out bool __state) {
-            __state = TaccSystem.Instance?.AllowsForbiddenEquipment(agent?.BeingData) == true;
-            if (__state) allowForbiddenDepth++;
+        internal static bool AllowsForbidden(GameState state) =>
+            state != null && ReferenceEquals(forbiddenScope, state) && TaccSystem.ActiveFor(state) != null;
+
+        internal static void Prefix(GameState __0, AIAgentComp agent, out SearchState __state) {
+            __state = new SearchState { Previous = forbiddenScope, Entered = true };
+            TaccSystem current = TaccSystem.ActiveFor(__0);
+            forbiddenScope = current != null && ReferenceEquals(agent?.S, __0)
+                && (ReferenceEquals(forbiddenScope, __0)
+                    || current.AllowsForbiddenEquipment(agent.BeingData)) ? __0 : null;
         }
 
-        private static Exception Finalizer(Exception __exception, bool __state) {
-            if (__state && allowForbiddenDepth > 0) allowForbiddenDepth--;
+        internal static Exception Finalizer(Exception __exception, SearchState __state) {
+            if (__state.Entered) forbiddenScope = __state.Previous;
             return __exception;
         }
     }
 
-    [HarmonyPatch(typeof(StorableObjComp), nameof(StorableObjComp.IsForbidden), MethodType.Getter)]
     internal static class EquipmentSearchForbiddenGetterPatch {
-        private static void Postfix(ref bool __result) {
-            if (EquipmentSearchScopePatch.AllowsForbidden) __result = false;
+        internal static void Postfix(StorableObjComp __instance, ref bool __result) {
+            if (EquipmentSearchScopePatch.AllowsForbidden(__instance.S)) __result = false;
         }
     }
 
-    [HarmonyPatch(typeof(InventoryItemSlot), nameof(InventoryItemSlot.BetterItem))]
-    [HarmonyBefore("ExpandedTraitsMod.Runtime.Bootstrap")]
     internal static class MoodFirstEquipmentPatch {
-        private static bool Prefix(InventoryItemSlot __instance, ObjData a, ObjData b, ref ObjData __result) {
+        internal static bool Prefix(InventoryItemSlot __instance, ObjData a, ObjData b, ref ObjData __result) {
             BeingData wearer = __instance?.Inventory?.Owner;
             if (__instance?.Type?.Worn != true || a == null || b == null
-                    || TaccSystem.Instance?.ManagesEquipment(wearer) != true) return true;
+                    || TaccSystem.ActiveFor(wearer?.Being?.S)?.ManagesEquipment(wearer) != true) return true;
             int aMood = LoadoutMood(__instance, a, wearer);
             int bMood = LoadoutMood(__instance, b, wearer);
             if (aMood == bMood) return true;
@@ -90,26 +86,26 @@ namespace TraitAndClothingCompatibility {
         }
     }
 
-    [HarmonyPatch(typeof(AINeedEquipment), nameof(AINeedEquipment.Tick))]
     internal static class ManagedEquipmentUrgencyPatch {
-        private sealed class GoalAdjustment {
+        internal sealed class GoalAdjustment {
             internal long ActivationTick = long.MinValue;
             internal bool HasAvailableCandidate;
             internal bool Adjusted;
         }
 
-        private static readonly Dictionary<uint, GoalAdjustment> Adjustments = new Dictionary<uint, GoalAdjustment>();
-
-        private static void Postfix(AINeedEquipment __instance, GameState s, BeingData data, long ticks) {
+        internal static void Postfix(AINeedEquipment __instance, GameState s, BeingData data, long ticks) {
+            TaccSystem current = TaccSystem.ActiveFor(s);
+            if (current == null || !ReferenceEquals(data?.Being?.S, s)) return;
             AIAgentComp agent = data?.Being?.AIAgent;
             if (agent == null || !agent.BB.TryNeedGoal(__instance.IdH, out AIGoal goal)) return;
 
-            bool managed = TaccSystem.Instance?.ManagesEquipment(data) == true;
+            var adjustments = current.EquipmentAdjustments;
+            bool managed = current.ManagesEquipment(data);
             bool hasEmptyWorn = managed && HasEmptyAutomaticWornSlot(s, data);
-            if (!Adjustments.TryGetValue(goal.Id, out GoalAdjustment adjustment)) {
+            if (!adjustments.TryGetValue(goal, out GoalAdjustment adjustment)) {
                 if (!managed || !hasEmptyWorn) return;
                 adjustment = new GoalAdjustment();
-                Adjustments[goal.Id] = adjustment;
+                adjustments.Add(goal, adjustment);
             }
 
             if (managed && hasEmptyWorn && data.Inventory.IsNaked
@@ -129,7 +125,7 @@ namespace TraitAndClothingCompatibility {
                 goal.WithInterrupt(1, 240);
                 adjustment.Adjusted = false;
                 adjustment.HasAvailableCandidate = false;
-                Adjustments.Remove(goal.Id);
+                adjustments.Remove(goal);
             }
         }
 
