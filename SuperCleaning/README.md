@@ -1,4 +1,4 @@
-# Super Cleaning 1.0.4
+# Super Cleaning 1.0.5
 
 Super Cleaning keeps otherwise available Cleaning Bots from remaining idle
 while safe, reachable dirt is waiting. When enabled, an idle bot starts the
@@ -55,6 +55,12 @@ Super Cleaning declares Auto Utilities Mod Framework 1.5.0 in its compatibility
 handshake. Its widget and panel use the existing framework UI APIs.
 
 ## Release history
+
+### 1.0.5
+
+- Updates the AUMF compatibility handshake to declare framework version 1.5.0.
+- The mod author confirmed in game that the widget opens and the AUMF
+  compatibility notice is gone before the version bump.
 
 ### 1.0.4
 
