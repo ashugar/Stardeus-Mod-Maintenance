@@ -57,32 +57,32 @@ namespace Game.Systems.IntelligentRecycling {
 
         [HarmonyPatch(typeof(StorageCapsuleComp), nameof(StorageCapsuleComp.Open))]
         [HarmonyPostfix]
-        private static void AfterStorageCapsuleOpened() {
-            IntelligentRecyclingSys.RequestEventScan();
+        private static void AfterStorageCapsuleOpened(StorageCapsuleComp __instance) {
+            IntelligentRecyclingSys.RequestEventScan(__instance?.S);
         }
 
         [HarmonyPatch(typeof(QuestPackageComp), nameof(QuestPackageComp.Open))]
         [HarmonyPostfix]
-        private static void AfterSafeBoxOpened() {
-            IntelligentRecyclingSys.RequestEventScan();
+        private static void AfterSafeBoxOpened(QuestPackageComp __instance) {
+            IntelligentRecyclingSys.RequestEventScan(__instance?.S);
         }
 
         [HarmonyPatch(typeof(HullpiercerComp), nameof(HullpiercerComp.Open))]
         [HarmonyPostfix]
-        private static void AfterHullpiercerOpened() {
-            IntelligentRecyclingSys.RequestEventScan();
+        private static void AfterHullpiercerOpened(HullpiercerComp __instance) {
+            IntelligentRecyclingSys.RequestEventScan(__instance?.S);
         }
 
         [HarmonyPatch(typeof(StasisPodComp), nameof(StasisPodComp.Open))]
         [HarmonyPostfix]
-        private static void AfterStasisPodOpened() {
-            IntelligentRecyclingSys.RequestEventScan();
+        private static void AfterStasisPodOpened(StasisPodComp __instance) {
+            IntelligentRecyclingSys.RequestEventScan(__instance?.S);
         }
 
         [HarmonyPatch(typeof(BreachCapsuleComp), "StartRaid", new Type[] { })]
         [HarmonyPostfix]
-        private static void AfterBreachCapsuleRaidStarted() {
-            IntelligentRecyclingSys.RequestEventScan();
+        private static void AfterBreachCapsuleRaidStarted(BreachCapsuleComp __instance) {
+            IntelligentRecyclingSys.RequestEventScan(__instance?.S);
         }
 
         [HarmonyPatch(typeof(ShuttleComp), nameof(ShuttleComp.Hide),
@@ -91,7 +91,7 @@ namespace Game.Systems.IntelligentRecycling {
         private static void AfterShuttleHidden(ShuttleComp __instance,
                 bool permanent) {
             if (permanent && __instance?.IsLost == true) {
-                IntelligentRecyclingSys.RequestEventScan();
+                IntelligentRecyclingSys.RequestEventScan(__instance.S);
             }
         }
     }
