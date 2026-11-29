@@ -20,7 +20,7 @@ public sealed class SuperCleaningSys : GameSystem, ISaveable
 {
     public const string SysId = "SuperCleaningSys";
     public const string ConsumerId = "SuperCleaning";
-    public const string RequiredUtilitiesVersion = "1.4.0";
+    public const string RequiredUtilitiesVersion = "1.5.0";
     internal const int MinimumTasksPerRequest = 24;
     internal const double DirtFractionPerRequest = 0.10d;
 
