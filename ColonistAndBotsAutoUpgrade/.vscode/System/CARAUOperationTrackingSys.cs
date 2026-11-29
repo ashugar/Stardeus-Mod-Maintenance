@@ -68,8 +68,10 @@ namespace ColonistAndBotsAutoUpgrade.Systems
 
         internal const string TrackingUnavailable = "CARAU operation tracking is unavailable.";
 
+        private bool IsCurrentWorldReady => gameReady && GameState.IsCurrent(S);
+
         internal static bool CanTrack(GameState state) =>
-            state != null && Instance?.gameReady == true &&
+            Instance?.IsCurrentWorldReady == true &&
             ReferenceEquals(Instance.S, state);
 
         public IReadOnlyList<CARAUTrackedOperation> Operations => operations;
@@ -263,21 +265,16 @@ namespace ColonistAndBotsAutoUpgrade.Systems
                 return;
             }
 
-            try
+            if (!AutoUtilitiesApi.IsFeatureAvailable(
+                    "ColonistAndBotsAutoUpgrade",
+                    ColonistAndBotsAutoUpgradeSys.RequiredUtilitiesVersion))
             {
-                var result = AutoUtilitiesApi.EnsureProcessHooks(
-                    CARAUProcessHooks.Group
-                );
-                if (!result.Success)
-                {
-                    var restart = result.RestartRequired ? " Restart Stardeus before continuing." : "";
-                    Debug.LogError($"CARAU process hooks: {result.Status}: {result.Message}{restart}");
-                    return;
-                }
+                Debug.LogError("CARAU operation tracking requires AUMF 1.5.0 process hooks.");
+                return;
             }
-            catch (Exception ex)
+
+            if (!CARAUProcessHooks.EnsureInstalled())
             {
-                Debug.LogError($"CARAU could not initialize process hooks: {ex}");
                 return;
             }
 
@@ -344,8 +341,8 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         internal static bool IsEnemyConversionPending(GameState state, Being being)
         {
             var instance = Instance;
-            return being != null && instance?.gameReady == true &&
-                state != null && ReferenceEquals(instance.S, state) &&
+            return being != null && instance?.IsCurrentWorldReady == true &&
+                ReferenceEquals(instance.S, state) &&
                 instance.operations.Any(operation =>
                 operation?.IsPending == true &&
                 operation.Purpose == CARAUOperationPurpose.EnemyConversion &&
@@ -824,7 +821,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         /// </summary>
         public void RefreshTrackedOperations()
         {
-            if (!gameReady || !ReferenceEquals(Instance, this))
+            if (!IsCurrentWorldReady || !ReferenceEquals(Instance, this))
             {
                 return;
             }
@@ -6421,7 +6418,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         )
         {
             var instance = Instance;
-            if (instance?.gameReady != true ||
+            if (instance?.IsCurrentWorldReady != true ||
                 slot == null ||
                 outcome == SurgicalOpFailureType.None)
             {
@@ -6475,11 +6472,13 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         }
 
         internal static void RecordCoreMindTransfer(
+          GameState state,
           Game.Systems.BodyParts.BodyPartSlot slot
         )
         {
             var instance = Instance;
-            if (instance?.gameReady != true || slot?.HoldsMind != true)
+            if (instance?.IsCurrentWorldReady != true ||
+                !ReferenceEquals(instance.S, state) || slot?.HoldsMind != true)
             {
                 return;
             }
@@ -6503,7 +6502,7 @@ namespace ColonistAndBotsAutoUpgrade.Systems
         )
         {
             var instance = Instance;
-            if (instance?.gameReady != true ||
+            if (instance?.IsCurrentWorldReady != true ||
                 instance.operatorlessAutomatedHubDiagnosticEmitted ||
                 slot == null ||
                 operatable == null ||

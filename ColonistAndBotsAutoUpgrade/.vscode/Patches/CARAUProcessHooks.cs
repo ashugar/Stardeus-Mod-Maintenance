@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using AutoUtilitiesModFramework;
 using Game.Components;
 using Game.Data;
@@ -9,14 +10,52 @@ using Game.Systems.Items;
 using Game.Systems.UIUX;
 using HarmonyLib;
 using KL.Randomness;
+using UnityEngine;
 
 namespace ColonistAndBotsAutoUpgrade.Patches
 {
     internal static class CARAUProcessHooks
     {
-        private static ProcessHookGroup group;
+        private static class DeclarationCache
+        {
+            internal static ProcessHookGroup Group;
+        }
 
-        internal static ProcessHookGroup Group => group ??= new ProcessHookGroup(
+        private static bool restartRequired;
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static bool EnsureInstalled()
+        {
+            if (restartRequired)
+            {
+                return false;
+            }
+
+            bool enteredEnsure = false;
+            try
+            {
+                var declaration = Group;
+                enteredEnsure = true;
+                var result = AutoUtilitiesApi.EnsureProcessHooks(declaration);
+                if (result.Success)
+                {
+                    return true;
+                }
+
+                restartRequired = result.RestartRequired;
+                var restart = restartRequired ? " Restart Stardeus before continuing." : "";
+                Debug.LogError($"CARAU process hooks: {result.Status}: {result.Message}{restart}");
+            }
+            catch (Exception ex)
+            {
+                restartRequired = enteredEnsure;
+                var restart = restartRequired ? " Restart Stardeus before continuing." : "";
+                Debug.LogError($"CARAU could not initialize process hooks: {ex}{restart}");
+            }
+            return false;
+        }
+
+        private static ProcessHookGroup Group => DeclarationCache.Group ??= new ProcessHookGroup(
             "ColonistAndBotsAutoUpgrade",
             "OperationTracking",
             "jleas.ColonistAndBotsAutoUpgrade.SurgeryOutcomeTracking",
