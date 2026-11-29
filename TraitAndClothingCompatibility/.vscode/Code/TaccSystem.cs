@@ -51,6 +51,7 @@ namespace TraitAndClothingCompatibility {
         private readonly Dictionary<uint, ManagedBeing> records = new Dictionary<uint, ManagedBeing>();
         private readonly List<BeingRow> rows = new List<BeingRow>();
         private GameState loadedState;
+        private GameState listenerState;
         private PoliciesSys policies;
         private object loadedSaveGameId;
         private bool ready;
@@ -85,14 +86,17 @@ namespace TraitAndClothingCompatibility {
                     OnClick = () => panel.Toggle(), Width = 32f, Order = 320
                 });
                 afterLoadListenerAdded = true;
-                S.Sig.AfterLoadState.AddListener(OnAfterLoad);
+                listenerState = S;
+                listenerState.Sig.AfterLoadState.AddListener(OnAfterLoad);
                 Instance = this;
             } catch {
                 ITopBarWidgetHandle failedWidget = widget;
                 TaccPanel failedPanel = panel;
                 widget = null; panel = null;
                 if (ReferenceEquals(Instance, this)) Instance = null;
-                if (afterLoadListenerAdded) CleanupInitialization(() => S?.Sig.AfterLoadState.RemoveListener(OnAfterLoad));
+                GameState failedListenerState = listenerState;
+                listenerState = null;
+                if (afterLoadListenerAdded) CleanupInitialization(() => failedListenerState?.Sig.AfterLoadState.RemoveListener(OnAfterLoad));
                 CleanupInitialization(() => failedWidget?.Dispose());
                 CleanupInitialization(() => failedPanel?.Dispose());
                 throw;
@@ -145,7 +149,7 @@ namespace TraitAndClothingCompatibility {
         internal static TaccSystem ActiveFor(GameState state) {
             TaccSystem current = Instance;
             return current != null && current.ready && !current.disposed && !current.IsDeactivated && state != null
-                && ReferenceEquals(current.loadedState, state) ? current : null;
+                && ReferenceEquals(current.S, state) && ReferenceEquals(current.loadedState, state) ? current : null;
         }
 
         internal void OnTraitChanged(BeingTraits traits) {
@@ -478,7 +482,9 @@ namespace TraitAndClothingCompatibility {
 
         public override void Unload() {
             disposed = true;
-            S?.Sig.AfterLoadState.RemoveListener(OnAfterLoad);
+            GameState previousListenerState = listenerState;
+            listenerState = null;
+            previousListenerState?.Sig.AfterLoadState.RemoveListener(OnAfterLoad);
             Detach();
             panel?.Dispose(); panel = null;
             widget?.Dispose(); widget = null;
