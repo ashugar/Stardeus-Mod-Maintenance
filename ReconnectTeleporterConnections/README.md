@@ -32,6 +32,10 @@ The AUMF DLL remains external and is not bundled in this mod.
 
 ## Release history
 
+### 1.2.0
+
+- Added a Connect button to the selected Teleporter's hotbar. It uses the Teleporter preview icon and the native Connect shortcut (E by default).
+
 ### 1.1.3
 
 - Updated the compatibility handshake for AUMF 1.5.0.
