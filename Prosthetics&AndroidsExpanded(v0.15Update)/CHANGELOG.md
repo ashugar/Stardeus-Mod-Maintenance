@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.5
+
+Fixed surgical reinstallation of the Android Quantum Nexus. Its Brain-slot body-part definition now uses Android-specific compatibility instead of robotic-only compatibility, which rejected Androids because their species intentionally remains biological.
+
+The separate robotic Quantum Nexus Core is unchanged. Native surgery, mind transfer, reservations, and body-state handling remain under Core control. Nexus reinstallation and save/load were confirmed in game before promotion to this release.
+
 ## 2.3.4
 
 Updated the emergency Android raid fallback for the Stardeus v0.15.0-rc344 raid-selection changes. The compatibility hook now targets Core's `RaiderPicker.DrawSpecies` path, preserves forced-Human raids and normal weighted faction selection, and fails closed with a bounded diagnostic if Core changes the expected instruction shape again.
