@@ -1,6 +1,6 @@
 {
     "SlotTypeId" : "Brain",
-    "Compatibility" : "Robotic",
+    "Compatibility" : "TargetSpecies",
     "TargetSpecies" : [ "Androids" ],
     "PartFlags" : [ "HoldsMind", "SupportsMindTransfer", "SupportsMLBooth" ],
 	"AddsAbilities" : [
