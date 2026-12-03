@@ -32,6 +32,10 @@ The AUMF DLL remains external and is not bundled in this mod.
 
 ## Release history
 
+### 1.3.0
+
+- A Teleporter ordered from another Teleporter's drag-build menu becomes the source's outbound destination when construction completes. The pending link survives a reload and yields to later manual changes.
+
 ### 1.2.2
 
 - Dropping a Teleporter drag on an empty floor offers unlocked, buildable Teleporter definitions, including compatible modded variants.
