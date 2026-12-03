@@ -32,6 +32,10 @@ The AUMF DLL remains external and is not bundled in this mod.
 
 ## Release history
 
+### 1.2.2
+
+- Dropping a Teleporter drag on an empty floor offers unlocked, buildable Teleporter definitions, including compatible modded variants.
+
 ### 1.2.1
 
 - Fixed an exception that prevented the normal hotbar from returning after deselection.
