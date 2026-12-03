@@ -54,6 +54,8 @@ internal static class TeleporterConnectOrderPatch
 {
     private static void Prefix(List<EntityActionData> actions)
     {
+        if (actions == null) return;
+
         int connectIndex = actions.FindIndex(action =>
             ReferenceEquals(action.Action, TeleporterConnectAction.ButtonFactory));
         if (connectIndex < 0) return;
