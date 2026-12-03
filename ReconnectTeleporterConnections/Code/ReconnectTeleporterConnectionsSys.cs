@@ -17,7 +17,7 @@ using KL.Utils;
 
 namespace ReconnectTeleporterConnections;
 
-public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
+public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
 {
     public const string SysId = "ReconnectTeleporterConnectionsSys";
     public const string ConsumerId = "ReconnectTeleporterConnections";
@@ -201,6 +201,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
 
             int restored = RestoreApplicableConnections();
             changed |= restored > 0;
+            CompleteDragBuildLinks();
         }
         catch (Exception exception)
         {
@@ -223,6 +224,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
         }
 
         HandleBuiltTeleporter(teleporter);
+        CompleteDragBuildLinks(tile.Id);
     }
 
     private void HandleBuiltTeleporter(TeleporterComp teleporter)
@@ -337,6 +339,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
 
     private void OnEntityRemoved(Entity entity)
     {
+        if (entity != null) ForgetDragBuildLinks(entity.Id);
         if (entity == null
             || !entity.TryGetComponent<TeleporterComp>(out var teleporter))
         {
@@ -437,6 +440,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
         if (loadedState == null || source?.Entity == null) return;
         int sourceEntityId = source.Entity.Id;
         if (sourceEntityId <= 0) return;
+        if (!isRestoring) CancelDragBuild(sourceEntityId);
 
         TrackedTeleporter sourceRecord = FindByEntityId(sourceEntityId)
             ?? CreateRecord(source);
@@ -1044,6 +1048,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
             records.Values.Select(record => record.Serialize()).ToArray());
         data.SetStringSet("History",
             history.Select(entry => entry.Serialize()).ToArray());
+        SaveDragBuildLinks(data);
         return data;
     }
 
@@ -1056,6 +1061,7 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
         nextDefaultLabel = 1;
         nextHistorySequence = 1;
         selectedGraphEntityId = 0;
+        LoadDragBuildLinks(data);
         if (data == null) return;
 
         nextRecordId = Math.Max(1, data.GetInt("NextRecordId", 1));
@@ -1109,6 +1115,8 @@ public sealed class ReconnectTeleporterConnectionsSys : GameSystem, ISaveable
         recordIdByEntityId.Clear();
         relocatingSourceEntityIds.Clear();
         playerRemovalEntityIds.Clear();
+        dragBuildLinks.Clear();
+        queuedDragBuilds.Clear();
         history.Clear();
         if (ReferenceEquals(Instance, this)) Instance = null;
     }

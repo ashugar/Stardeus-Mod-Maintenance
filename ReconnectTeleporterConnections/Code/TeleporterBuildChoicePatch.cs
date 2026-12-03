@@ -24,6 +24,7 @@ internal static class TeleporterBuildChoicePatch
         }
 
         GameState state = A.S;
+        Tile source = connector.Tile;
         int position = targetTile.PosIdx;
         var choices = QuickChoice.Create(T.ObjectsDevicesTeleporter);
         foreach (var def in The.Defs.Defs.Values
@@ -35,15 +36,20 @@ internal static class TeleporterBuildChoicePatch
                 Icon = def.PreviewSprite,
                 OnClick = () =>
                 {
-                    if (!GameState.IsCurrent(state) || !IsBuildChoice(state, def)
+                    if (!GameState.IsCurrent(state) || !source.IsActive
+                        || !source.IsConstructed || !IsBuildChoice(state, def)
                         || !ReferenceEquals(EntityUtils.GetTopmostParentTile(position), targetTile))
                     {
                         return;
                     }
 
                     var prototype = EntityUtils.CreatePrototype<Tile>(def);
+                    int previousOutbound = source.Teleporter.outboundId;
+                    var system = ReconnectTeleporterConnectionsSys.Instance;
+                    object intent = system?.BeginDragBuild(state, source.Id);
                     state.CmdQ.Enqueue(new CmdPlaceTile(position, prototype,
-                        warn: true, instant: A.InstantBuild));
+                        warn: true, instant: A.InstantBuild, afterPlace: placed =>
+                            system?.RememberDragBuild(state, source, placed, previousOutbound, intent)));
                 },
                 AutoClose = true,
             });
