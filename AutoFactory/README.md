@@ -931,8 +931,9 @@ without preventing Auto Factory from automating the native facility role.
   list. Owned-label refreshes visit mounted rows only.
 - Leaves production planning, inventory counting, fuel safeguards, research,
   AUMF 1.5.0 registration and the save schema unchanged.
-- Actual FPS improvement and native editing behavior require fresh in-game
-  validation; automated checks do not establish a measured frame-rate gain.
+- User validation of 1.5.7 confirmed that opening all product categories while
+  paused no longer reduced FPS, and opening or closing categories produced no
+  discernible FPS difference. Scrolling showed no issues in the reported tests.
 
 ### 1.5.6
 
