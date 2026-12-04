@@ -206,6 +206,10 @@ The panel provides:
   use ship-wide inventory and may be fulfilled by any compatible managed
   facility after its scope-specific shortage pass; they never create or
   maintain a room-local stockpile.
+- Product controls are created only while their row intersects the visible
+  scroll area. Goals and priorities remain stored independently of those
+  controls. Scrolling a focused edit out of view commits it to that product
+  before recycling its inputs.
 - A compact single-row product layout showing Item, Owned count, Goal amount,
   and a per-product Priority field.
 
@@ -915,6 +919,20 @@ recreates those source families inside `AutoCloning`. This preserves ownership
 without preventing Auto Factory from automating the native facility role.
 
 ## Release history
+
+### 1.5.7
+
+- Production Goals creates native product widgets only for rows intersecting
+  the visible scroll area. Off-screen products retain lightweight positions.
+- Keeps category expansion, filtering, global Goal/Priority values and saved
+  tables. Scrolling an edited row out of view commits that edit before its
+  controls return to the native pool.
+- Preserves continuous scrolling and keyboard navigation through the product
+  list. Owned-label refreshes visit mounted rows only.
+- Leaves production planning, inventory counting, fuel safeguards, research,
+  AUMF 1.5.0 registration and the save schema unchanged.
+- Actual FPS improvement and native editing behavior require fresh in-game
+  validation; automated checks do not establish a measured frame-rate gain.
 
 ### 1.5.6
 

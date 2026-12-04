@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace AutoFactory
 {
-    internal sealed class AutoFactoryUi : IDisposable
+    internal sealed partial class AutoFactoryUi : IDisposable
     {
         private static readonly PanelTabDefinition[] Tabs =
         {
@@ -39,6 +39,8 @@ namespace AutoFactory
         private TMP_InputField productionGoalTableNameField;
         private float savedProductionGoalTableScrollPosition = 1f;
         private float goalsScrollPosition = 1f;
+        private GoalViewport goalViewport;
+        private bool applyingGoalEdit;
 
         // Purpose: Builds and registers Auto Factory's shared panel, widget, and shortcut UI.
         internal AutoFactoryUi(AutoFactorySys system)
@@ -54,6 +56,7 @@ namespace AutoFactory
                 RememberGeometry = true,
                 OnClosed = () =>
                 {
+                    StopGoalViewport(false);
                     inventoryRows.Clear();
                     productionGoalTableNameField = null;
                     ClearGoalInputBindings();
@@ -93,7 +96,11 @@ namespace AutoFactory
         internal void RefreshState()
         {
             widget?.Refresh();
-            panel?.Refresh();
+            if (!applyingGoalEdit)
+            {
+                StopGoalViewport(false);
+                panel?.Refresh();
+            }
         }
 
         // Purpose: Updates visible owned counts without rebuilding the complete panel.
@@ -115,6 +122,7 @@ namespace AutoFactory
         // Purpose: Removes UI listeners and disposes every framework handle owned by Auto Factory.
         public void Dispose()
         {
+            StopGoalViewport(true);
             inventoryRows.Clear();
             ClearGoalInputBindings();
             productionGoalTableNameField = null;
@@ -130,7 +138,7 @@ namespace AutoFactory
         // Purpose: Rebuilds panel content when the assigned automation shortcut changes.
         private void OnShortcutStateChanged()
         {
-            panel?.Refresh();
+            RefreshPanel();
         }
 
         // Purpose: Produces the current top-bar status tooltip.
@@ -152,12 +160,17 @@ namespace AutoFactory
         // Purpose: Routes panel rendering to the currently selected Auto Factory tab.
         private void BuildPanel(PanelContentContext context)
         {
+            StopGoalViewport(false);
             // Native text fields are globally pooled. Release Auto Factory's
             // prior custom search/goal listeners before any returned field can
             // be reused for a different row in this rebuild.
             ClearGoalInputBindings();
             inventoryRows.Clear();
-            context.AddTabs(Tabs, activeTab, value => activeTab = value);
+            context.AddTabs(Tabs, activeTab, value =>
+            {
+                StopGoalViewport(true);
+                activeTab = value;
+            });
             if (activeTab == "Goals")
             {
                 BuildGoals(context);
@@ -244,7 +257,7 @@ namespace AutoFactory
                         : system.FactoryPriority;
                     system.SetFactoryPriority(priority);
                     priorityInput = system.FactoryPriority.ToString();
-                    panel.Refresh();
+                    RefreshPanel();
                 }, TMP_InputField.ContentType.IntegerNumber,
                 "Sets production and refill priority for every managed Auto "
                 + "Factory building. 6/6 gives Auto Factory work precedence "
@@ -390,6 +403,8 @@ namespace AutoFactory
             var size = scroll.Root.GetComponent<UnityEngine.UI.LayoutElement>();
             size.minHeight = 300f;
             size.preferredHeight = 620f;
+            goalViewport = scroll.Root.gameObject.AddComponent<GoalViewport>();
+            goalViewport.Initialize(this, context.Lifetime, scroll, tableNameInput, searchInput);
 
             var products = system.EligibleTargetProducts()
                 .Where(MatchesSearch)
@@ -408,6 +423,7 @@ namespace AutoFactory
                     expanded,
                     value =>
                     {
+                        StopGoalViewport(true);
                         if (value)
                         {
                             collapsedGoalCategories.Remove(group.Key);
@@ -429,7 +445,7 @@ namespace AutoFactory
                 }
                 foreach (var product in group.OrderBy(item => item.NameT))
                 {
-                    AddGoalProductRow(context, scroll.Content, row++, product);
+                    AddGoalProductSlot(scroll.Content, row++, product);
                 }
             }
         }
@@ -438,6 +454,7 @@ namespace AutoFactory
         // overwriting its globally saved values.
         private void ClearProductionGoals()
         {
+            StopGoalViewport(true);
             productionGoalTableStatusSucceeded = true;
             productionGoalTableStatus = "Cleared all goals and priorities. "
                 + "The saved table was not changed and is no longer loaded; "
@@ -448,6 +465,7 @@ namespace AutoFactory
         // Purpose: Creates a named global table from the current goal grid.
         private void CreateProductionGoalTable()
         {
+            StopGoalViewport(true);
             productionGoalTableNameInput =
                 productionGoalTableNameField?.text
                 ?? productionGoalTableNameInput;
@@ -459,7 +477,7 @@ namespace AutoFactory
             {
                 productionGoalTableNameInput = string.Empty;
             }
-            panel.Refresh();
+            RefreshPanel();
             if (!productionGoalTableStatusSucceeded)
             {
                 FocusProductionGoalTableName();
@@ -470,10 +488,11 @@ namespace AutoFactory
         // the required Create flow when no table is selected.
         private void SaveProductionGoalTable()
         {
+            StopGoalViewport(true);
             productionGoalTableStatusSucceeded =
                 system.TrySaveLoadedProductionGoalTable(
                     out productionGoalTableStatus);
-            panel.Refresh();
+            RefreshPanel();
             if (!productionGoalTableStatusSucceeded)
             {
                 FocusProductionGoalTableName();
@@ -483,19 +502,21 @@ namespace AutoFactory
         // Purpose: Replaces the current goal grid with a selected global table.
         private void LoadProductionGoalTable(string name)
         {
+            StopGoalViewport(true);
             productionGoalTableStatusSucceeded =
                 system.TryLoadProductionGoalTable(name,
                     out productionGoalTableStatus);
-            panel.Refresh();
+            RefreshPanel();
         }
 
         // Purpose: Deletes a globally saved table while preserving the active grid.
         private void DeleteProductionGoalTable(string name)
         {
+            StopGoalViewport(true);
             productionGoalTableStatusSucceeded =
                 system.TryDeleteProductionGoalTable(name,
                     out productionGoalTableStatus);
-            panel.Refresh();
+            RefreshPanel();
         }
 
         // Purpose: Builds a compact Load row with a Planning Overhaul-style
@@ -576,7 +597,7 @@ namespace AutoFactory
         }
 
         // Purpose: Builds one compact Item/Owned/Goal/Priority production-goal row.
-        private void AddGoalProductRow(PanelContentContext context,
+        private void AddGoalProductSlot(
             RectTransform parent, int siblingIndex, Def product)
         {
             var rowObject = new GameObject("AutoFactoryGoalRow",
@@ -596,14 +617,23 @@ namespace AutoFactory
             rowLayout.spacing = 6f;
 
             var row = rowObject.GetComponent<RectTransform>();
-            var info = UISpawn.Widget<WIconText2>(context.Lifetime,
+            goalViewport.AddSlot(product, row);
+        }
+
+        // Purpose: Materializes controls only after their lightweight row
+        // intersects the viewport. Each mounted row owns a disposable lifetime.
+        private MountedGoalRow MountGoalProductRow(GoalSlot slot, Lifetime life)
+        {
+            var product = slot.Product;
+            var row = slot.Rect;
+            var info = UISpawn.Widget<WIconText2>(life,
                 UIPrefabId.WContent2Text2, row, 0);
             info.Load(product.Preview, product.NameT,
                 "Owned: " + Units.Num(system.GetInventoryCount(product)));
             ConfigureGoalCell(info, 180f, 320f, 1f);
             inventoryRows[product] = info;
 
-            var target = UISpawn.Widget<WInputWithIcon>(context.Lifetime,
+            var target = UISpawn.Widget<WInputWithIcon>(life,
                 "WContent2Input", row, 1);
             target.Icon.Load("Icons/Color/AutoFactoryGoalEquals");
             target.Input.Load("Goal", system.GetProductionTarget(product)
@@ -615,7 +645,7 @@ namespace AutoFactory
             AddCommitHandler(target, product, GoalInputRole.Target);
             ConfigureGoalCell(target, 105f, 150f, 0f);
 
-            var priority = UISpawn.Widget<WInputWithIcon>(context.Lifetime,
+            var priority = UISpawn.Widget<WInputWithIcon>(life,
                 "WContent2Input", row, 2);
             priority.Icon.Load("Icons/Color/Count");
             priority.Input.Load("Priority", system.GetProductionPriority(product)
@@ -626,6 +656,7 @@ namespace AutoFactory
                 + product.NameT + ": 0 default, 1 lowest, 100 highest.");
             AddCommitHandler(priority, product, GoalInputRole.Priority);
             ConfigureGoalCell(priority, 105f, 150f, 0f);
+            return new MountedGoalRow(life, target, priority);
         }
 
         // Purpose: Assigns responsive width rules to one compact goal-row cell.
@@ -664,7 +695,7 @@ namespace AutoFactory
             var field = input.Input.InputField;
             if (!goalInputBindings.TryGetValue(field, out var binding))
             {
-                binding = new GoalInputBinding(system);
+                binding = new GoalInputBinding(this);
                 goalInputBindings[field] = binding;
             }
             binding.Input = input.Input;
@@ -680,7 +711,7 @@ namespace AutoFactory
             var field = input.Input.InputField;
             if (!goalInputBindings.TryGetValue(field, out var binding))
             {
-                binding = new GoalInputBinding(system);
+                binding = new GoalInputBinding(this);
                 goalInputBindings[field] = binding;
             }
             binding.Input = input.Input;
@@ -688,8 +719,9 @@ namespace AutoFactory
             binding.Role = GoalInputRole.Target;
             binding.CustomCommit = value =>
             {
+                StopGoalViewport(true);
                 search = value?.Trim() ?? string.Empty;
-                panel.Refresh();
+                RefreshPanel();
             };
             ReplaceCommitHandlers(input, binding);
         }
@@ -731,8 +763,10 @@ namespace AutoFactory
 
         private sealed class GoalInputBinding
         {
+            private readonly AutoFactoryUi owner;
             private readonly AutoFactorySys system;
             private int lastCommitFrame = -1;
+            private string lastCommitText;
 
             internal WInput Input;
             internal Def Product;
@@ -740,19 +774,21 @@ namespace AutoFactory
             internal Action<string> CustomCommit;
 
             // Purpose: Creates a reusable binding for either a goal row or the search row.
-            internal GoalInputBinding(AutoFactorySys system)
+            internal GoalInputBinding(AutoFactoryUi owner)
             {
-                this.system = system;
+                this.owner = owner;
+                system = owner.system;
             }
 
             // Purpose: Commits one frame-deduplicated search or production-target edit.
             internal void Commit(string text)
             {
-                if (lastCommitFrame == Time.frameCount)
+                if (lastCommitFrame == Time.frameCount && lastCommitText == text)
                 {
                     return;
                 }
                 lastCommitFrame = Time.frameCount;
+                lastCommitText = text;
                 if (CustomCommit != null)
                 {
                     CustomCommit(text);
@@ -763,17 +799,25 @@ namespace AutoFactory
                     return;
                 }
                 var value = int.TryParse(text, out var parsed) ? parsed : 0;
-                if (Role == GoalInputRole.Priority)
+                owner.applyingGoalEdit = true;
+                try
                 {
-                    system.SetProductionPriority(Product, value);
-                    Input?.SetValue(system.GetProductionPriority(Product)
-                        .ToString(), notify: false);
+                    if (Role == GoalInputRole.Priority)
+                    {
+                        system.SetProductionPriority(Product, value);
+                        Input?.SetValue(system.GetProductionPriority(Product)
+                            .ToString(), notify: false);
+                    }
+                    else
+                    {
+                        system.SetProductionTarget(Product, value);
+                        Input?.SetValue(system.GetProductionTarget(Product)
+                            .ToString(), notify: false);
+                    }
                 }
-                else
+                finally
                 {
-                    system.SetProductionTarget(Product, value);
-                    Input?.SetValue(system.GetProductionTarget(Product)
-                        .ToString(), notify: false);
+                    owner.applyingGoalEdit = false;
                 }
             }
 
