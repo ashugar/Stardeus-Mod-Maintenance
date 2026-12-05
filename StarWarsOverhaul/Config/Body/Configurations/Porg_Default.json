@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Porg",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyPorg"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadPorg"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/BeakPorg"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainPorg"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyePorg"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyePorg"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/AuditoryOrganPorg"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/AuditoryOrganPorg"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/WingJointPorg"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/WingJointPorg"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/WingPorg"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/WingPorg"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/WingtipPorg"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/WingtipPorg"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipPorg"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipPorg"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegPorg"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegPorg"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootPorg"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootPorg"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailFeathersPorg"
+    }
+  ]
+}

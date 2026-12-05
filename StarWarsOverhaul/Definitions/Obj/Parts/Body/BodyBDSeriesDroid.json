@@ -1,0 +1,27 @@
+{
+  "Layer": "FreeEntities",
+  "IgnoreMarket": true,
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Body.BodyBDSeriesDroid",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Body/BodyBDSeriesDroid"
+        }
+      ]
+    }
+  ],
+  "DescKey": "bodypart.Body.BodyBDSeriesDroid.desc"
+}

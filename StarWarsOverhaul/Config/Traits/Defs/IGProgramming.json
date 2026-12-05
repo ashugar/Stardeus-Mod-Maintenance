@@ -1,0 +1,31 @@
+{
+  "Id": "IGProgramming",
+  "TypeId": "IGProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/AttackTarget",
+  "CompatibleSpecies": [
+    "IGSeriesDroid"
+  ],
+  "LovesJobTypes": [
+    "Shooting",
+    "Melee"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Rescue",
+    "Research",
+    "Robotics"
+  ]
+}

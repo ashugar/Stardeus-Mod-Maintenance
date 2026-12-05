@@ -1,0 +1,27 @@
+{
+  "Layer": "FreeEntities",
+  "IgnoreMarket": true,
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Body.BodyAnalysisDroidGH7",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Body/BodyAnalysisDroidGH7"
+        }
+      ]
+    }
+  ],
+  "DescKey": "bodypart.Body.BodyAnalysisDroidGH7.desc"
+}

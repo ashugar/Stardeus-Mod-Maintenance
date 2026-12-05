@@ -1,0 +1,30 @@
+{
+  "Id": "ASPProgramming",
+  "TypeId": "ASPProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Hammer",
+  "CompatibleSpecies": [
+    "ASPGeneralPurposeDroid"
+  ],
+  "LovesJobTypes": [
+    "Construction"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Research",
+    "Robotics",
+    "Shooting"
+  ]
+}

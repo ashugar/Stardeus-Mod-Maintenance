@@ -1,0 +1,27 @@
+{
+  "Layer": "FreeEntities",
+  "IgnoreMarket": true,
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Body.BodyInventoryDroidAP5",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Body/BodyInventoryDroidAP5"
+        }
+      ]
+    }
+  ],
+  "DescKey": "bodypart.Body.BodyInventoryDroidAP5.desc"
+}

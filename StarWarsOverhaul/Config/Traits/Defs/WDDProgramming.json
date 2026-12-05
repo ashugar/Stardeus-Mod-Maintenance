@@ -1,0 +1,31 @@
+{
+  "Id": "WDDProgramming",
+  "TypeId": "WDDProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Research",
+  "CompatibleSpecies": [
+    "WDDAdminmech"
+  ],
+  "LovesJobTypes": [
+    "Research"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Rescue",
+    "Robotics",
+    "Shooting"
+  ]
+}

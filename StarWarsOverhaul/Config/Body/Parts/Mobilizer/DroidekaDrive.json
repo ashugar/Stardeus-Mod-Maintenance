@@ -1,0 +1,35 @@
+{
+  "SlotTypeId": "Mobilizer",
+  "Compatibility": "TargetSpecies",
+  "CompatibleBodySizes": [
+    "Medium",
+    "Large"
+  ],
+  "Tier": 2,
+  "ResistanceBase": 20.0,
+  "AddsAbilities": [
+    "Move"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "MoveSpeed",
+      "Properties": [
+        {
+          "Key": "CompoundLimit",
+          "Float": 0.825
+        },
+        {
+          "Key": "AmountPerMinute",
+          "Float": 0.825
+        },
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        }
+      ]
+    }
+  ],
+  "TargetSpecies": [
+    "Droideka"
+  ]
+}

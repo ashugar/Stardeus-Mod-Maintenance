@@ -1,0 +1,42 @@
+{
+  "Type": "Animal",
+  "Ingredients": [
+    {
+      "TypeId": "Protein",
+      "StackSize": 12
+    },
+    {
+      "TypeId": "Carbon",
+      "StackSize": 6
+    },
+    {
+      "TypeId": "Water",
+      "StackSize": 12
+    },
+    {
+      "TypeId": "StemCells",
+      "StackSize": 100
+    }
+  ],
+  "DisposableOutput": [
+    {
+      "TypeId": "Protein",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "Leather",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Water",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "StemCells",
+      "StackSize": 1
+    }
+  ],
+  "ProductDefId": "Beings/Porg01",
+  "ProductionTimeHours": 720.0,
+  "EnergyCost": 20.0
+}

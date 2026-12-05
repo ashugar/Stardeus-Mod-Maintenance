@@ -1,0 +1,30 @@
+{
+  "Id": "BDProgramming",
+  "TypeId": "BDProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Research",
+  "CompatibleSpecies": [
+    "BDSeriesDroid"
+  ],
+  "LovesJobTypes": [
+    "Research"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Rescue",
+    "Robotics",
+    "Shooting"
+  ]
+}

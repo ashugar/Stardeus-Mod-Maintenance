@@ -1,11 +1,14 @@
 {
   "Id": "StarWarsOverhaul",
   "Name": "Star Wars Overhaul",
-  "Description": "A galaxy far, far away has wandered into your spaceship. Star Wars Overhaul brings familiar equipment, alien faces, droids and building styles to Stardeus—with plenty more on the workbench!\n\nDress your crew in everything from Jedi robes to Mandalorian armor, stock the armory with blasters and lightsabers, or mix Imperial decks with Gungan, Sith Order, Kaminoan, Naboo and Genosian interiors. These are mostly native-equivalent skins and additions: a fancy helmet does not grant Force powers, and a spear still follows its Core counterpart's rules.\n\nCURRENT FEATURES\n• Star Wars equipment reskins and additions, with native slots, crafting, research and market integration.\n• Imperial/default structures plus five additional faction-style sets. Build-menu sections separate neutral and faction content while keeping other mods' buildings neutral. Mix and match freely for now!\n• Seven reskinned native robotic Being designs, 17 additional organic race families across 20 species IDs, and a gold Protocol Droid.\n• Species use Stardeus body shapes, with racial textures and heads; clothing and armor follow the game's compact, limbless style.\n• Protocol Droids start with Social primary, Hauling support, native mental-health needs and no initial combat programming. No worn equipment; native retraining and part changes remain available. Tracked and floating body appearances follow the mobilizer.\n• New random populations can include SWO races in stasis, eligible raids and supported civilian events. Humans keep 75% of eligible Human selection weight; SWO families share the remaining 25%. Suitable civilian routes give Protocol Droids 8% of that SWO share.\n• Ordinary tutorial stasis wake-ups wait until Make Stasis Area Survivable is complete. Emergency ejections still work normally.\n• Names and descriptions across 15 locales. Non-English translations are AI-assisted; native-speaker corrections are welcome.\n\nRequires Auto Utilities Mod Framework 1.5.0 or later. Scrollable Research Cards is the companion QoL mod for browsing crowded research unlocks; publication and the planned Workshop requirement are still pending. This mod is a work in progress, not a promise that every roadmap feature is already aboard.\n\nROADMAP\nCompleted creation/installation phases are crossed out. Individual in-game asset review is a separate phase.\n\n[strike]1 — Equipment reskins and names\nReskin and rename the native equipment set with Star Wars designs while retaining Core behavior.[/strike]\n\n[strike]2 — Structural reskins and names\nReskin native floors, walls, doors, foundations and exterior hulls. The Imperial/default set keeps its established definition and naming structure.[/strike]\n\n[strike]3 — Robotic Beings\nReskin the seven native robotic Being designs and add localized labels while retaining native mechanics and layer layouts. The B'omarr-inspired Mindjar remains a deliberate cross-faction exception.[/strike]\n\n[strike]4 — Additional content\nCreate additional equipment, counterparts, definitions, crafting/market/research integration and translations. Add Gungan, Sith Order, Kaminoan, Naboo and Genosian floors, walls, doors, foundations and exterior hulls alongside the Imperial/default set. Use faction-prefixed names and neutral/faction build sections, preserving other mods' neutral content. Provide complete research-unlock browsing through the separate Scrollable Research Cards QoL mod.[/strike]\n\n5 — Additional races, droids and pets\nAdd Star Wars races using native Core body shapes, racial textures and heads without body limbs. Add job-programmed droids and pets, including Porg. Use neutral/default affiliation initially; prefix faction-exclusive droids/pets for later segregation. Avoid duplicate droid families. Installed: 17 organic race families and the Protocol Droid. Remaining droids and pets are still in progress; droid candidates blocked only by failed image generation remain viable.\n\n6 — Factions\nMap Adventurer, Capitalist, Old Earth, Pirate, Scavenger, Sentinel, and Virus to the Star Wars factions that best match their roles. Start with names for the existing factions, then add additional factions. Use the neutral/default affiliation groundwork when separating factions and allegiances.\n\n7 — Immersive raiding parties\nAssociate races with suitable equipment, enforce coherent equipment sets, and prevent incompatible races or factions from sharing a raiding party. Add missing equipment where needed. Current population integration does not yet impose these faction restrictions.\n\n8 — Droid personalization\nResearch individual droid colors. Start with a random color per droid. Aim for player-selected colors from an RGB palette, with a preset palette as the fallback. Preserve individual color choices through save/load.\n\n8B — Sandbox faction tabs\nBefore Workshop publication, after Phase 6 faction mapping, organize SWO assets in Sandbox build windows under named faction tabs such as Clone Army and Remnant, replacing the mixed Spawn Object listing for those assets.\n\n9 — Reskin Buildings Per Faction\nAlter each of the buildings to reflect the Faction they come from, while retaining Core definitions so players can understand what the buildings are supposed to represent. Buildings retain original behavior, just a new skin for each Faction.\n\n10 — In-game asset verification and refinement\nAfter asset creation is complete, review each asset individually in-game, record inconsistencies, and fix them one at a time. Check all relevant poses, body types, garment/headwear coverage, head and eye placement, equipment compatibility and appearance states.\n\n11 — Code and resource cleanup\nReview code and resource lifecycles, shutdown texture warnings and residual reload retention. Investigate exact ownership before making narrowly scoped fixes; preserve native behavior, shared resources and player state. Validate any future fixes against startup, repeated reloads, menu/mod-cover use, save/load and final shutdown. Cleanup is currently deferred.\n\nThanks to JangoFett for testing, ideas and feedback!\n\nI am fully aware that some assets do not fit properly. They are on the list for individual in-game review and adjustment during Phase 10. The roadmap is subject to change at any time as I work through the various objectives I want to accomplish with this mod.",
+  "Description": "A galaxy far, far away boards Stardeus!\n\nGear up and mix six structural styles—fancy helmets still grant no Force powers!\n\nCURRENT FEATURES\n• Star Wars equipment reskins and additions, with native slots, crafting, research and market integration.\n• Imperial/default structures plus five faction sets. Build-menu sections keep neutral, faction and other-mod buildings distinct. Mix freely!\n• Seven native robotic reskins, 17 organic race families (20 species IDs), 17 added droid types and Porg.\n• Protocol: Social/Hauling, mental-health needs; no initial combat/equipment.\n• 2-1B: Medical with Research/Robotics; no initial combat/equipment.\n• Pit: Repairs/Robotics, Social, mental-health/fun needs. No initial Research/combat/equipment. Native retraining; tracks/flight follow hardware; folded when docked, treated or discharged.\n• New stasis, eligible raids and supported civilian events can include SWO races: Humans retain 75% of eligible Human weight, SWO families share 25%; Protocol Droids receive 8% of that share in suitable civilian routes.\n• GH-7: Medical/Robotics primary, Research secondary; no initial combat/equipment. Native assembly/trade/mobilizers. Shared civilian arrivals planned later; rates unchanged.\n• ASP: Construction/Hauling; no initial combat/equipment. Native parts, assembly/trade/retraining.\n• GNK: Task/Hauling. Native temporary connections supply 5 kW and 1 CPU until Ship CPU connection, one day or cancellation. No battery transfer, initial combat or worn equipment.\n• BD-series: Research with Repairs/Task/Hauling. No initial combat or equipment; native retraining. Expedition eligibility deferred; no scanning, hacking or stim powers.\n• AP-5: Hauling/Task. WDD: Research/Hauling/Task. KX: Hauling/Rescue/Task (flight needed for space rescue). No initial combat or equipment; native retraining.\n• IG-series: Shooting/Melee, Hauling support; Medical/Research initially restricted. All weapons, automatic sniper preference/fallback; player policies retained.\n• B1: Shooting/Hauling; B2: Shooting/Melee. Native rules/retraining.\n• Ordinary tutorial stasis wake-ups wait until Make Stasis Area Survivable is complete. Emergency ejections still work normally.\n• FX-7: Medical/Robotics with Rescue support; no equipment. Space rescue needs flight; patient delivery needs a hauler. Noncombat follows the FX-7 mind while its guard is active.\n• Imperial Dark Trooper: Shooting/Melee primary, Expedition secondary; all ordinary weapons, native weapon choice. Mini Jet default with fresh-spawn normalization; later damage/swaps stay native. Explicit dormant/custom-event overrides are not universally covered. Tracked packs look wrecked; flight packs remain intact.\n• BX: Shooting/Melee primary, Expedition secondary; all ordinary weapons, native weapon choice. Tracks default; flight/missing-hardware looks follow parts.\n• Porg: native companion needs, petting, beds, trade/cloning and starting-pet selection. No equipment or worker jobs; bird calls pending.\n• Names and descriptions across 15 locales. Non-English translations are AI-assisted; native-speaker corrections are welcome.\n\nRequires Auto Utilities Mod Framework 1.5.0+ and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222]Scrollable Research Cards[/url] for browsing crowded research unlocks. Roadmap features are on the workbench!\n\nROADMAP\nCompleted creation/installation phases are crossed out. Individual in-game asset review is a separate phase.\n\n[strike]1 — Equipment reskins and names\nReskin and rename the native equipment set with Star Wars designs while retaining Core behavior.[/strike]\n\n[strike]2 — Structural reskins and names\nReskin native floors, walls, doors, foundations and exterior hulls. The Imperial/default set keeps its established definition and naming structure.[/strike]\n\n[strike]3 — Robotic Beings\nReskin the seven native robotic Being designs and add localized labels while retaining native mechanics and layer layouts. The B'omarr-inspired Mindjar remains a deliberate cross-faction exception.[/strike]\n\n[strike]4 — Additional content\nCreate additional equipment, counterparts, definitions, crafting/market/research integration and translations. Add Gungan, Sith Order, Kaminoan, Naboo and Genosian floors, walls, doors, foundations and exterior hulls alongside the Imperial/default set. Use faction-prefixed names and neutral/faction build sections, preserving other mods' neutral content. Provide complete research-unlock browsing through the separate Scrollable Research Cards QoL mod.[/strike]\n\n5 — Additional races, droids and pets\nAdd Star Wars races using native Core body shapes, racial textures and heads without body limbs. Add job-programmed droids and pets, including Porg. Use neutral/default affiliation initially; prefix faction-exclusive droids/pets for later segregation. Avoid duplicate droid families. Installed: 17 organic race families, the Protocol Droid, the 2-1B Medical Droid, GH-7 Analysis Droid, Pit Droid, ASP General Purpose Droid, GNK Power Droid, BD-series Droid, AP-5-style Inventory Droid, WDD Adminmech, KX Security Droid, IG-series Droid, B1 Battle Droid, B2 Super Battle Droid, Droideka, FX-7 Medical Assistant, Imperial Dark Trooper, BX Commando Droid and Porg. Remaining droids and pets are still in progress; droid candidates blocked only by failed image generation remain viable.\n\n6 — Factions\nMap Adventurer, Capitalist, Old Earth, Pirate, Scavenger, Sentinel, and Virus to the Star Wars factions that best match their roles. Start with names for the existing factions, then add additional factions. Use the neutral/default affiliation groundwork when separating factions and allegiances.\n\n7 — Immersive raiding parties\nAssociate races with suitable equipment, enforce coherent equipment sets, and prevent incompatible races or factions from sharing a raiding party. Add missing equipment where needed. Current population integration does not yet impose these faction restrictions.\n\n8 — Droid personalization\nResearch individual droid colors. Start with a random color per droid. Aim for player-selected colors from an RGB palette, with a preset palette as the fallback. Preserve individual color choices through save/load.\n\n8B — Sandbox faction tabs\nAfter Phase 6 faction mapping, organize SWO assets in Sandbox build windows under named faction tabs such as Clone Army and Remnant, replacing the mixed Spawn Object listing for those assets.\n\n9 — Reskin Buildings Per Faction\nAlter each of the buildings to reflect the Faction they come from, while retaining Core definitions so players can understand what the buildings are supposed to represent. Buildings retain original behavior, just a new skin for each Faction.\n\n10 — In-game asset verification and refinement\nAfter asset creation is complete, review each asset individually in-game, record inconsistencies, and fix them one at a time. Check all relevant poses, body types, garment/headwear coverage, head and eye placement, equipment compatibility and appearance states.\n\n11 — Code and resource cleanup\nReview code and resource lifecycles, shutdown texture warnings and residual reload retention. Investigate exact ownership before making narrowly scoped fixes; preserve native behavior, shared resources and player state. Validate any future fixes against startup, repeated reloads, menu/mod-cover use, save/load and final shutdown. Cleanup is currently deferred.\n\nThanks to JangoFett for testing, ideas and feedback!\n\nI am fully aware that some assets do not fit properly. They are on the list for individual in-game review and adjustment during Phase 10. The roadmap is subject to change at any time as I work through the various objectives I want to accomplish with this mod.",
   "SteamWorkshop": true,
-  "ModVersion": "0.4.75",
-  "GameVersion": "0.15.12",
-  "Dependencies": ["AutoUtilitiesModFramework"],
+  "ModVersion": "0.4.97",
+  "GameVersion": "0.15.26",
+  "Dependencies": [
+    "AutoUtilitiesModFramework",
+    "ScrollableResearchCards"
+  ],
   "DLLFiles": [
     "StarWarsOverhaul.BuildMenu.dll"
   ],
@@ -108,6 +111,71 @@
     {
       "Id": "SWO_ProtocolDroid_Heads",
       "Path": "Beings/Heads/ProtocolDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_MedicalDroid21B_Heads",
+      "Path": "Beings/Heads/MedicalDroid21B/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_AnalysisDroidGH7_Heads",
+      "Path": "Beings/Heads/AnalysisDroidGH7/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_PitDroid_Heads",
+      "Path": "Beings/Heads/PitDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_PitDroid_Folded_Heads",
+      "Path": "Beings/Heads/PitDroid_Folded/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_ASPGeneralPurposeDroid_Heads",
+      "Path": "Beings/Heads/ASPGeneralPurposeDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_BDSeriesDroid_Heads",
+      "Path": "Beings/Heads/BDSeriesDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_InventoryDroidAP5_Heads",
+      "Path": "Beings/Heads/InventoryDroidAP5/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_KXSecurityDroid_Heads",
+      "Path": "Beings/Heads/KXSecurityDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_IGSeriesDroid_Heads",
+      "Path": "Beings/Heads/IGSeriesDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_B1BattleDroid_Heads",
+      "Path": "Beings/Heads/B1BattleDroid/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_Droideka_States",
+      "Path": "Beings/Droideka/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_ImperialDarkTrooper_Heads",
+      "Path": "Beings/Heads/ImperialDarkTrooper/",
+      "MipMapBias": -1.0
+    },
+    {
+      "Id": "SWO_BXCommandoDroid_Heads",
+      "Path": "Beings/Heads/BXCommandoDroid/",
       "MipMapBias": -1.0
     }
   ]
