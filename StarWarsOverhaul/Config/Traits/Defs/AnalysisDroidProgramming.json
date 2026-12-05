@@ -1,0 +1,29 @@
+{
+  "Id": "AnalysisDroidProgramming",
+  "TypeId": "AnalysisDroidProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Health",
+  "CompatibleSpecies": [
+    "AnalysisDroidGH7"
+  ],
+  "LovesJobTypes": [
+    "Medical",
+    "Robotics"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Shooting"
+  ]
+}

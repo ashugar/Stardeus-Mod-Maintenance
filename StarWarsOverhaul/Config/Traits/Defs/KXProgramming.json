@@ -1,0 +1,29 @@
+{
+  "Id": "KXProgramming",
+  "TypeId": "KXProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Haul",
+  "CompatibleSpecies": [
+    "KXSecurityDroid"
+  ],
+  "LovesJobTypes": [],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Research",
+    "Robotics",
+    "Shooting"
+  ]
+}

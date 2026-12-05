@@ -12,7 +12,7 @@ namespace Game.Systems.StarWarsOverhaul
   internal static class ProcessHookLifecycle
   {
     internal const string ConsumerId = "StarWarsOverhaul";
-    internal const string ConsumerVersion = "0.4.75";
+    internal const string ConsumerVersion = "0.4.97";
     internal static bool RestartRequired { get; private set; }
     private static bool restartReported;
 
@@ -20,7 +20,8 @@ namespace Game.Systems.StarWarsOverhaul
       MethodBase[] originals, MethodInfo[] patches, bool[] prefixes)
     {
       if (RestartRequired) return false;
-      try { return RegisterFramework() && EnsureFramework(ref declaration, group, owner, originals, patches, prefixes); }
+      try { return RegisterFramework() && EnsureFramework(ref declaration, group, owner, originals, patches,
+        prefixes.Select(value => value ? AutoUtilitiesModFramework.FrameworkHookKind.Prefix : AutoUtilitiesModFramework.FrameworkHookKind.Postfix).ToArray()); }
       catch (Exception error)
       {
         Stop("framework integration unavailable: " + error.GetBaseException().Message);
@@ -28,20 +29,27 @@ namespace Game.Systems.StarWarsOverhaul
       }
     }
 
+    internal static bool Ensure(ref object declaration, string group, string owner,
+      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds)
+    {
+      if (RestartRequired) return false;
+      try { return RegisterFramework() && EnsureFramework(ref declaration, group, owner, originals, patches, kinds); }
+      catch (Exception error) { Stop("framework integration unavailable: " + error.GetBaseException().Message); return false; }
+    }
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool RegisterFramework() => AutoUtilitiesModFramework.AutoUtilitiesApi.TryRegisterConsumer(
       ConsumerId, "Star Wars Overhaul", ConsumerVersion, "1.5.0");
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool EnsureFramework(ref object declaration, string group, string owner,
-      MethodBase[] originals, MethodInfo[] patches, bool[] prefixes)
+      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds)
     {
       if (declaration == null)
       {
         var descriptors = new AutoUtilitiesModFramework.ProcessHookPatch[originals.Length];
         for (var index = 0; index < originals.Length; index++)
           descriptors[index] = new AutoUtilitiesModFramework.ProcessHookPatch(originals[index], patches[index],
-            prefixes[index] ? AutoUtilitiesModFramework.FrameworkHookKind.Prefix : AutoUtilitiesModFramework.FrameworkHookKind.Postfix,
+            kinds[index],
             400, null, null);
         declaration = new AutoUtilitiesModFramework.ProcessHookGroup(ConsumerId, group, owner, descriptors);
       }
@@ -66,7 +74,7 @@ namespace Game.Systems.StarWarsOverhaul
       RestartRequired = true;
       if (restartReported) return;
       restartReported = true;
-      SafeWarn("[StarWarsOverhaul] AUMF-dependent build sections and headwear fitting disarmed. " +
+      SafeWarn("[StarWarsOverhaul] AUMF-dependent build sections, headwear fitting, IG weapon behavior and Droideka cannon disarmed. " +
         "Stop testing and restart Stardeus; executable cleanup is unconfirmed. " + reason);
     }
 
@@ -98,3 +106,5 @@ namespace Game.Systems.StarWarsOverhaul
     internal void Disarm() => Active = false;
   }
 }
+
+

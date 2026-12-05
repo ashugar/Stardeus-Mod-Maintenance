@@ -1,0 +1,69 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Beings/BaseBeing",
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewAnalysisDroidGH701",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Robotics/Robot"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "LightSource",
+      "Properties": [
+        {
+          "Key": "Radius",
+          "Float": 7
+        },
+        {
+          "Key": "Color",
+          "IntSet": [
+            184,
+            102,
+            204,
+            128
+          ]
+        },
+        {
+          "Key": "NeedsEnergy",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Component": "BeingNameText",
+      "Properties": [
+        {
+          "Key": "Offset",
+          "Vector2": {
+            "x": 0,
+            "y": -0.5
+          }
+        }
+      ]
+    },
+    {
+      "Component": "MobilizerVisual",
+      "Properties": [
+        {
+          "Key": "IsDefaultGrounded",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "BotDockable"
+    },
+    {
+      "Component": "Disposable",
+      "Properties": [
+        {
+          "Key": "IsBiological",
+          "Bool": false
+        }
+      ]
+    }
+  ],
+  "NameKey": "species.AnalysisDroidGH7",
+  "DescKey": "species.AnalysisDroidGH7.desc"
+}

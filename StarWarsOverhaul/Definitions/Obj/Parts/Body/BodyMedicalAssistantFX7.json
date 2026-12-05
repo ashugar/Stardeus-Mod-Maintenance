@@ -1,0 +1,27 @@
+{
+  "Layer": "FreeEntities",
+  "IgnoreMarket": true,
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Body.BodyMedicalAssistantFX7",
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Body/BodyMedicalAssistantFX7"
+        }
+      ]
+    }
+  ],
+  "DescKey": "bodypart.Body.BodyMedicalAssistantFX7.desc"
+}

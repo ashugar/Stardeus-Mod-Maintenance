@@ -1,0 +1,28 @@
+{
+  "Id": "MedicalDroidProgramming",
+  "TypeId": "MedicalDroidProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Health",
+  "CompatibleSpecies": [
+    "MedicalDroid21B"
+  ],
+  "LovesJobTypes": [
+    "Medical"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Shooting"
+  ]
+}

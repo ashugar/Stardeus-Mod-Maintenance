@@ -31,7 +31,24 @@
     "Kyuzo",
     "Chiss",
     "Bothan",
-    "ProtocolDroid"
+    "ProtocolDroid",
+    "MedicalDroid21B",
+    "AnalysisDroidGH7",
+    "PitDroid",
+    "ASPGeneralPurposeDroid",
+    "GNKPowerDroid",
+    "BDSeriesDroid",
+    "InventoryDroidAP5",
+    "WDDAdminmech",
+    "KXSecurityDroid",
+    "IGSeriesDroid",
+    "B1BattleDroid",
+    "B2SuperBattleDroid",
+    "Droideka",
+    "MedicalAssistantFX7",
+    "ImperialDarkTrooper",
+    "BXCommandoDroid",
+    "Porg"
   ],
   "RuntimeOwnershipPolicy": "Preserve native caller-assigned faction and existing ownership",
   "Consumer": "Reserved for Phase 6 classification; not loaded as a Core diplomacy faction",
@@ -87,6 +104,57 @@
     ],
     "ProtocolDroid": [
       "ProtocolDroid"
+    ],
+    "MedicalDroid21B": [
+      "MedicalDroid21B"
+    ],
+    "AnalysisDroidGH7": [
+      "AnalysisDroidGH7"
+    ],
+    "PitDroid": [
+      "PitDroid"
+    ],
+    "ASPGeneralPurposeDroid": [
+      "ASPGeneralPurposeDroid"
+    ],
+    "GNKPowerDroid": [
+      "GNKPowerDroid"
+    ],
+    "BDSeriesDroid": [
+      "BDSeriesDroid"
+    ],
+    "InventoryDroidAP5": [
+      "InventoryDroidAP5"
+    ],
+    "WDDAdminmech": [
+      "WDDAdminmech"
+    ],
+    "KXSecurityDroid": [
+      "KXSecurityDroid"
+    ],
+    "IGSeriesDroid": [
+      "IGSeriesDroid"
+    ],
+    "B1BattleDroid": [
+      "B1BattleDroid"
+    ],
+    "B2SuperBattleDroid": [
+      "B2SuperBattleDroid"
+    ],
+    "Droideka": [
+      "Droideka"
+    ],
+    "MedicalAssistantFX7": [
+      "MedicalAssistantFX7"
+    ],
+    "ImperialDarkTrooper": [
+      "ImperialDarkTrooper"
+    ],
+    "BXCommandoDroid": [
+      "BXCommandoDroid"
+    ],
+    "Porg": [
+      "Porg"
     ]
   }
 }

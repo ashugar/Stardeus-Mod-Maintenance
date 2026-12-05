@@ -1,0 +1,29 @@
+{
+  "Id": "PitDroidProgramming",
+  "TypeId": "PitDroidProgramming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/Wrench2",
+  "CompatibleSpecies": [
+    "PitDroid"
+  ],
+  "LovesJobTypes": [
+    "Repairs",
+    "Robotics"
+  ],
+  "IncapableJobTypes": [
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Research",
+    "Shooting"
+  ]
+}

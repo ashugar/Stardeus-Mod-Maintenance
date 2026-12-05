@@ -11,7 +11,7 @@
     <RootNamespace>Game.Systems.StarWarsOverhaul.BuildMenu</RootNamespace>
     <AssemblyName>StarWarsOverhaul.BuildMenu</AssemblyName>
     <OutputPath>Libraries</OutputPath>
-    <VersionPrefix>0.4.75.0</VersionPrefix>
+    <VersionPrefix>0.4.97.0</VersionPrefix>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -36,6 +36,7 @@
     <Reference Include="Game.I18n" HintPath="$(StardeusManagedPath)/Game.I18n.dll" Private="False" />
     <Reference Include="Game.Utils" HintPath="$(StardeusManagedPath)/Game.Utils.dll" Private="False" />
     <Reference Include="KLUnityUtils" HintPath="$(StardeusManagedPath)/KLUnityUtils.dll" Private="False" />
+    <Reference Include="UnityEngine.MathematicsModule" HintPath="$(StardeusManagedPath)/UnityEngine.MathematicsModule.dll" Private="False" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(StardeusManagedPath)/UnityEngine.CoreModule.dll" Private="False" />
     <Reference Include="UnityEngine.UI" HintPath="$(StardeusManagedPath)/UnityEngine.UI.dll" Private="False" />
     <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(StardeusManagedPath)/UnityEngine.TextRenderingModule.dll" Private="False" />
@@ -46,6 +47,7 @@
     <Reference Include="System.Core" HintPath="$(StardeusManagedPath)/System.Core.dll" Private="False" />
   </ItemGroup>
 </Project>
+
 
 
 

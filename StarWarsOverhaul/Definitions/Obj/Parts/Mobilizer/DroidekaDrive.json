@@ -1,0 +1,31 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Mobilizer.DroidekaDrive",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Robotics/PartsImproved"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic2"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Mobilizer/DroidekaDrive"
+        }
+      ]
+    }
+  ],
+  "DescKey": "bodypart.Mobilizer.DroidekaDrive.desc"
+}

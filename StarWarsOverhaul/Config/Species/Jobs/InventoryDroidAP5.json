@@ -1,0 +1,85 @@
+{
+  "Id": "InventoryDroidAP5",
+  "StartingSkillCurves": [
+    {
+      "LevelCurve": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "AgeSkillCurves": [
+    {
+      "LevelCurve": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "StartingJobs": [
+    {
+      "Job": "Social"
+    },
+    {
+      "Job": "Hauling"
+    },
+    {
+      "Job": "Task"
+    },
+    {
+      "Job": "Cleaning"
+    },
+    {
+      "Job": "Construction"
+    },
+    {
+      "Job": "Cooking"
+    },
+    {
+      "Job": "Crafting"
+    },
+    {
+      "Job": "Demolition"
+    },
+    {
+      "Job": "Expedition"
+    },
+    {
+      "Job": "Firefighting"
+    },
+    {
+      "Job": "Medical"
+    },
+    {
+      "Job": "Melee"
+    },
+    {
+      "Job": "Mining"
+    },
+    {
+      "Job": "Piloting"
+    },
+    {
+      "Job": "Plants"
+    },
+    {
+      "Job": "Repairs"
+    },
+    {
+      "Job": "Rescue"
+    },
+    {
+      "Job": "Research"
+    },
+    {
+      "Job": "Robotics"
+    },
+    {
+      "Job": "Shooting"
+    }
+  ]
+}

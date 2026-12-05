@@ -1,0 +1,321 @@
+{
+  "BaseOffset": -0.3,
+  "PreviewRot": "D",
+  "PreviewScale": 0.95,
+  "BodyPreviewRot": "D",
+  "HeadPreviewRot": "D",
+  "BodyPreviewYShift": 0,
+  "BodyPreviewScaleMul": 0.65,
+  "BarOffset": {
+    "x": 0,
+    "y": -0.33
+  },
+  "PreviewOffset": {
+    "x": 0.0,
+    "y": -0.15
+  },
+  "SelectOffset": {
+    "x": 0,
+    "y": 0
+  },
+  "SelectSize": {
+    "x": 1.05,
+    "y": 1.25
+  },
+  "CarryOffset": {
+    "x": 0,
+    "y": 0.7
+  },
+  "BubbleOffset": {
+    "x": 0.5,
+    "y": 0.8
+  },
+  "WeaponOffsets": [
+    {
+      "x": -0.3,
+      "y": -0.3
+    },
+    {
+      "x": -0.2,
+      "y": 0.3
+    },
+    {
+      "x": 0.4,
+      "y": 0.3
+    },
+    {
+      "x": 0.4,
+      "y": -0.2
+    }
+  ],
+  "CarriedObjSortOrders": [
+    "Weapon",
+    "Weapon",
+    "Weapon",
+    "Weapon"
+  ],
+  "CarryZOffsets": [
+    -0.5,
+    -0.5,
+    -0.5,
+    -0.5
+  ],
+  "BodyPartSlotViewOffsets": {
+    "Core": {
+      "x": 0,
+      "y": 270
+    },
+    "Eye": {
+      "x": -215,
+      "y": 170
+    },
+    "Implant": {
+      "x": 215,
+      "y": 170
+    },
+    "Battery_1": {
+      "x": -270,
+      "y": 0
+    },
+    "Battery_2": {
+      "x": 270,
+      "y": 0
+    },
+    "Body": {
+      "x": 0,
+      "y": 270
+    },
+    "Shoulder_L": {
+      "x": 215,
+      "y": 170
+    },
+    "Shoulder_R": {
+      "x": -215,
+      "y": 170
+    },
+    "Arm_L": {
+      "x": 270,
+      "y": 0
+    },
+    "Arm_R": {
+      "x": -270,
+      "y": 0
+    },
+    "Hand_L": {
+      "x": 215,
+      "y": -170
+    },
+    "Hand_R": {
+      "x": -215,
+      "y": -170
+    },
+    "Mobilizer": {
+      "x": 0,
+      "y": -270
+    }
+  },
+  "BodyPartSlotLines": {
+    "Core": [
+      {
+        "x": 0,
+        "y": 270
+      },
+      {
+        "x": 0,
+        "y": 160
+      },
+      {
+        "x": 19,
+        "y": 70
+      }
+    ],
+    "Eye": [
+      {
+        "x": -170,
+        "y": 170
+      },
+      {
+        "x": -100,
+        "y": 170
+      },
+      {
+        "x": -30,
+        "y": -18.3
+      }
+    ],
+    "Implant": [
+      {
+        "x": 170,
+        "y": 170
+      },
+      {
+        "x": 100,
+        "y": 170
+      },
+      {
+        "x": 46,
+        "y": 57
+      }
+    ],
+    "Battery_1": [
+      {
+        "x": -270,
+        "y": 0
+      },
+      {
+        "x": -150,
+        "y": 0
+      },
+      {
+        "x": -38,
+        "y": -45
+      }
+    ],
+    "Battery_2": [
+      {
+        "x": 270,
+        "y": 0
+      },
+      {
+        "x": 150,
+        "y": 0
+      },
+      {
+        "x": 38,
+        "y": -45
+      }
+    ],
+    "Body": [
+      {
+        "x": 0,
+        "y": 270
+      },
+      {
+        "x": 0,
+        "y": 90
+      }
+    ],
+    "Shoulder_L": [
+      {
+        "x": 215,
+        "y": 150
+      },
+      {
+        "x": 215,
+        "y": 100
+      },
+      {
+        "x": 65,
+        "y": 37
+      }
+    ],
+    "Shoulder_R": [
+      {
+        "x": -215,
+        "y": 150
+      },
+      {
+        "x": -215,
+        "y": 100
+      },
+      {
+        "x": -65,
+        "y": 37
+      }
+    ],
+    "Arm_L": [
+      {
+        "x": 260,
+        "y": 0
+      },
+      {
+        "x": 150,
+        "y": 0
+      },
+      {
+        "x": 89,
+        "y": -30
+      }
+    ],
+    "Arm_R": [
+      {
+        "x": -260,
+        "y": 0
+      },
+      {
+        "x": -150,
+        "y": 0
+      },
+      {
+        "x": -89,
+        "y": -30
+      }
+    ],
+    "Hand_L": [
+      {
+        "x": 215,
+        "y": -150
+      },
+      {
+        "x": 215,
+        "y": -100
+      },
+      {
+        "x": 73,
+        "y": -67
+      }
+    ],
+    "Hand_R": [
+      {
+        "x": -212,
+        "y": -150
+      },
+      {
+        "x": -212,
+        "y": -100
+      },
+      {
+        "x": -73,
+        "y": -67
+      }
+    ],
+    "Mobilizer": [
+      {
+        "x": 0,
+        "y": -270
+      },
+      {
+        "x": 0,
+        "y": -85
+      }
+    ]
+  },
+  "PartDefs": [
+    {
+      "PartType": "Shadow",
+      "PositionFilter": "",
+      "Offset": {
+        "x": 0,
+        "y": -0.2
+      },
+      "Scale": 1.3,
+      "MobilizerAffected": true,
+      "MobilizerDefaultHidden": true
+    },
+    {
+      "PartType": "Body",
+      "PositionFilter": "",
+      "RenderSorted": true,
+      "Offset": {
+        "x": 0,
+        "y": 0.17
+      },
+      "Scale": 1.1,
+      "MobilizerAffected": true,
+      "MobilizerAltPosFilter": "DroneHover",
+      "MobilizerLooksDefault": "MedicalAssistantFX7",
+      "MobilizerLooksAlt": "MedicalAssistantFX7_NoTracks",
+      "MobilizerLooksEmpty": "MedicalAssistantFX7_NoMobilizer"
+    }
+  ]
+}

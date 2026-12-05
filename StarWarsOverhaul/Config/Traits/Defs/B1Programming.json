@@ -1,0 +1,31 @@
+{
+  "Id": "B1Programming",
+  "TypeId": "B1Programming",
+  "Rarity": 1.0,
+  "IconId": "Icons/Color/AttackTarget",
+  "CompatibleSpecies": [
+    "B1BattleDroid"
+  ],
+  "LovesJobTypes": [
+    "Shooting"
+  ],
+  "IncapableJobTypes": [
+    "Social",
+    "Cleaning",
+    "Construction",
+    "Cooking",
+    "Crafting",
+    "Demolition",
+    "Expedition",
+    "Firefighting",
+    "Medical",
+    "Melee",
+    "Mining",
+    "Piloting",
+    "Plants",
+    "Repairs",
+    "Rescue",
+    "Research",
+    "Robotics"
+  ]
+}

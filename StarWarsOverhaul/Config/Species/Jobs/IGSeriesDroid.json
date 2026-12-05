@@ -1,0 +1,123 @@
+{
+  "Id": "IGSeriesDroid",
+  "StartingSkillCurves": [
+    {
+      "Jobs": [
+        "Shooting"
+      ],
+      "LevelCurve": [
+        0.0,
+        7,
+        0.33,
+        7,
+        0.34,
+        8,
+        0.66,
+        8,
+        0.67,
+        9,
+        1.0,
+        9
+      ]
+    },
+    {
+      "Jobs": [
+        "Melee"
+      ],
+      "LevelCurve": [
+        0.0,
+        7,
+        0.33,
+        7,
+        0.34,
+        8,
+        0.66,
+        8,
+        0.67,
+        9,
+        1.0,
+        9
+      ]
+    },
+    {
+      "LevelCurve": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "AgeSkillCurves": [
+    {
+      "LevelCurve": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "StartingJobs": [
+    {
+      "Job": "Social"
+    },
+    {
+      "Job": "Hauling"
+    },
+    {
+      "Job": "Task"
+    },
+    {
+      "Job": "Cleaning"
+    },
+    {
+      "Job": "Construction"
+    },
+    {
+      "Job": "Cooking"
+    },
+    {
+      "Job": "Crafting"
+    },
+    {
+      "Job": "Demolition"
+    },
+    {
+      "Job": "Expedition"
+    },
+    {
+      "Job": "Firefighting"
+    },
+    {
+      "Job": "Medical"
+    },
+    {
+      "Job": "Melee"
+    },
+    {
+      "Job": "Mining"
+    },
+    {
+      "Job": "Piloting"
+    },
+    {
+      "Job": "Plants"
+    },
+    {
+      "Job": "Repairs"
+    },
+    {
+      "Job": "Rescue"
+    },
+    {
+      "Job": "Research"
+    },
+    {
+      "Job": "Robotics"
+    },
+    {
+      "Job": "Shooting"
+    }
+  ]
+}

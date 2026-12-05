@@ -12,3 +12,15 @@ This mod is a published Workshop release mirror, not a per-edit development feed
 - Repository archival, static validation and a merged PR do not certify gameplay, save/load or every asset's in-game fit. Retain the Phase 10 review and Phase 11 cleanup deferrals.
 
 No recurring automation is created by this policy. A future mirror requires the publication trigger and the seven-day minimum interval, unless the user explicitly revises this policy.
+
+## Published snapshot — 0.4.97
+
+The user confirmed publication of SWO 0.4.97 and the Scrollable Research Cards Required Items relationship on 5 December 2026. This snapshot mirrors that published payload, including the added droid batches and Porg, the required SRC dependency, and current Phase 10/11 documentation. Existing release documents are preserved as published snapshots; pre-publication wording within them records their preparation state rather than undoing the user-confirmed publication.
+
+The user explicitly authorized a one-time early mirror on 5 December 2026, following the initial 29 November mirror. The normal maximum of one mirror per seven days, triggered only by a Workshop publication, remains in force for subsequent updates. No recurring automation is created.
+
+Only the published Phase 6 default-affiliation planning file is retained. Unfinished experimental planning, private progress workbooks, diagnostic captures, backups and build caches remain outside the repository. Source, runtime assets, translations, metadata, and promotional images are mirrored without rebuilding gameplay binaries. GitHub archival does not establish new gameplay or save/load validation.
+
+### Repository-only privacy preservation
+
+The pre-commit privacy guard rejected workstation paths embedded in the PNG `File` text metadata of 48 copied native robot-shadow files (four unique images reused across droids). The reviewed repository sanitizer removes only those offending text chunks from the repository copies. All image pixels, ordered image-data chunks, dimensions and other PNG chunks are preserved. Live and Workshop assets remain unchanged. These 48 metadata-only differences are intentional; all other selected published files retain exact byte parity. No unsafe candidate commit was created or pushed before correction.
