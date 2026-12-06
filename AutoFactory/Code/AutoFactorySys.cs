@@ -112,6 +112,8 @@ namespace AutoFactory
         private readonly Dictionary<MatType, int> lastInventoryCounts = new();
         private readonly Dictionary<Def, int> lastObjectInventoryCounts = new();
         private readonly Dictionary<Def, int> lastBeingCounts = new();
+        private readonly BeingCountGroups beingCountGroups = new();
+        private readonly HashSet<Def> roboticCountProducts = new();
         private readonly HashSet<Def> nonDeliveryBeingCountChanges = new();
         private readonly Dictionary<string, int> productionTargets =
             new(StringComparer.Ordinal);
@@ -340,6 +342,8 @@ namespace AutoFactory
             pendingDeliveries.Clear();
             pendingObjectDeliveries.Clear();
             pendingBeingDeliveries.Clear();
+            beingCountGroups.Clear();
+            roboticCountProducts.Clear();
             fallbackOrderRoots.Clear();
             productionGoalOrders.Clear();
             manualOrders.Clear();
@@ -694,21 +698,41 @@ namespace AutoFactory
             var count = 0;
             foreach (var being in all.Values)
             {
-                if (being?.Species?.Def != product
-                    || !IsAvailableRoboticBeingRecord(being))
-                {
-                    continue;
-                }
-
-                var coreSlot = being.Body.MindSlot;
-                var isCoreless = coreSlot == null || coreSlot.IsPartRemoved
-                    || coreSlot.InstalledDef == null;
-                if (isCoreless || IsLivePlayerBeing(being))
+                if (IsOwnedRoboticBeingRecord(product, being))
                 {
                     count++;
                 }
             }
             return count;
+        }
+
+        // Purpose: Evaluates current eligibility in registry order for one exact product.
+        internal static int CountOwnedRoboticBeingProduct(
+            Def product, List<BeingData> records)
+        {
+            var count = 0;
+            foreach (var being in records)
+            {
+                if (IsOwnedRoboticBeingRecord(product, being))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        // Purpose: Shares the original ownership predicate without boxing collection enumerators.
+        internal static bool IsOwnedRoboticBeingRecord(Def product, BeingData being)
+        {
+            if (being?.Species?.Def != product
+                || !IsAvailableRoboticBeingRecord(being))
+            {
+                return false;
+            }
+            var coreSlot = being.Body.MindSlot;
+            var isCoreless = coreSlot == null || coreSlot.IsPartRemoved
+                || coreSlot.InstalledDef == null;
+            return isCoreless || IsLivePlayerBeing(being);
         }
 
         // Purpose: Excludes robotic bodies that are no longer available to ship inventory.
@@ -2288,45 +2312,98 @@ namespace AutoFactory
             return counts;
         }
 
+        // Purpose: Groups registry membership once, retaining product-time species and eligibility reads.
+        private int CountPlanningBeingProduct(Def product)
+        {
+            if (roboticCountProducts.Count <= 1)
+            {
+                return CountOwnedBeingProduct(product);
+            }
+            if (product?.IsBeing != true)
+            {
+                return 0;
+            }
+            var species = Species.ForDef(product.IdH);
+            if (species?.IsBiological != false)
+            {
+                return S?.Beings == null ? 0 : S.Beings.CountByDef(product);
+            }
+            if (S == null)
+            {
+                return 0;
+            }
+            if (!beingCountGroups.IsBuilt)
+            {
+                var all = S.Query.AllBeingData.Ask();
+                beingCountGroups.Build(all?.Values, roboticCountProducts);
+            }
+            return CountOwnedRoboticBeingProduct(product,
+                beingCountGroups.GetRecords(product));
+        }
+
         // Purpose: Refreshes biological active counts and available robotic chassis counts.
         private void RefreshBeingCounts()
         {
             var changed = false;
-            foreach (var product in planningRelevantBeingProducts)
+            try
             {
-                lastBeingCounts.TryGetValue(product, out var previous);
-                var current = CountOwnedBeingProduct(product);
-                var isNonDeliveryChange = nonDeliveryBeingCountChanges
-                    .Remove(product);
-                if (previous == current && lastBeingCounts.ContainsKey(product))
+                foreach (var product in planningRelevantBeingProducts)
                 {
-                    continue;
-                }
-
-                changed = true;
-                TrackDirtyProduct(product);
-                var delivered = isNonDeliveryChange
-                    ? 0 : Math.Max(0, current - previous);
-                if (delivered > 0
-                    && pendingBeingDeliveries.TryGetValue(product,
-                        out var pending))
-                {
-                    var remaining = pending - delivered;
-                    if (remaining > 0)
+                    if (product?.IsBeing == true
+                        && Species.ForDef(product.IdH)?.IsBiological == false)
                     {
-                        pendingBeingDeliveries[product] = remaining;
-                    }
-                    else
-                    {
-                        pendingBeingDeliveries.Remove(product);
+                        roboticCountProducts.Add(product);
                     }
                 }
-                lastBeingCounts[product] = current;
+                foreach (var product in planningRelevantBeingProducts)
+                {
+                    lastBeingCounts.TryGetValue(product, out var previous);
+                    var current = CountPlanningBeingProduct(product);
+                    if (ReconcileBeingCount(product, previous, current))
+                    {
+                        changed = true;
+                    }
+                }
+            }
+            finally
+            {
+                beingCountGroups.Clear();
+                roboticCountProducts.Clear();
             }
             if (changed)
             {
                 inventoryUiRefreshPending = true;
             }
+        }
+
+        // Purpose: Applies the existing delivery accounting to one freshly counted product.
+        internal bool ReconcileBeingCount(Def product, int previous, int current)
+        {
+            var isNonDeliveryChange = nonDeliveryBeingCountChanges
+                .Remove(product);
+            if (previous == current && lastBeingCounts.ContainsKey(product))
+            {
+                return false;
+            }
+            TrackDirtyProduct(product);
+            var delivered = isNonDeliveryChange
+                ? 0 : Math.Max(0, current - previous);
+            if (delivered > 0
+                && pendingBeingDeliveries.TryGetValue(product,
+                    out var pending))
+            {
+                var remaining = pending - delivered;
+                if (remaining > 0)
+                {
+                    pendingBeingDeliveries[product] = remaining;
+                }
+                else
+                {
+                    pendingBeingDeliveries.Remove(product);
+                }
+            }
+            lastBeingCounts[product] = current;
+            return true;
         }
 
         // Purpose: Refreshes visible owned counts at most once per game tick.

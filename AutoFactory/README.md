@@ -920,6 +920,22 @@ without preventing Auto Factory from automating the native facility role.
 
 ## Release history
 
+### 1.5.8
+
+- Groups eligible robotic Being records by exact product definition in one
+  registry traversal per planning refresh. Existing product and record order
+  is retained when applying ownership checks. Zero/one robotic-product
+  refreshes retain the original direct scan.
+- Preserves stored coreless chassis, active living player robots, biological
+  and unresolved-species counting, zero counts, pending-delivery credit, and
+  non-delivery Core changes. Counts remain fresh on every planning refresh.
+- Reuses grouping buffers and clears their BeingData references after each
+  refresh and during unload. The direct single-product fallback remains.
+- Keeps Production Goals UI behavior, saved tables, fuel safeguards, AUMF
+  1.5.0 requirements, and the save schema unchanged.
+- Automated correctness and isolated performance checks are separate from
+  fresh in-game performance and save/load validation.
+
 ### 1.5.7
 
 - Production Goals creates native product widgets only for rows intersecting
