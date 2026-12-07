@@ -20,6 +20,7 @@ namespace AutoFactory
         private readonly long frequency;
         private readonly HashSet<Type> seen = new HashSet<Type>();
         private readonly HashSet<MethodBase> attemptedMethods = new HashSet<MethodBase>();
+        private readonly Dictionary<MethodBase, IlObservation.Progress> methodProgress = new Dictionary<MethodBase, IlObservation.Progress>();
         private bool disposed, finished, observing;
         private long started;
         private int nextSeconds = 5;
@@ -67,9 +68,11 @@ namespace AutoFactory
                     + " approval=unchanged provenance=unobserved metadataOnly=true limits=cooperative completePEValidation=Unavailable transitiveEffects=unobserved DynamicMethodBodies=unobserved futureEmission=unverified");
                 Observe(text, ref sampleBudget);
                 remainingOperands -= before - sampleBudget;
+                var pendingBodies = 0;
+                foreach (var progress in methodProgress.Values) if (!progress.Finished) pendingBodies++;
                 text.Finish("native-observer end sample=" + SampleCount + " worldOperandAttempts=" + OperandCount
-                    + " cumulativeMethodAttempts=" + attemptedMethods.Count
-                    + " finished=" + (finished ? "true" : "false")
+                    + " cumulativeMethodAttempts=" + attemptedMethods.Count + " pendingMethodBodies=" + pendingBodies
+                    + " priorFinishedBodiesRechecked=false finished=" + (finished ? "true" : "false")
                     + " completePEValidation=Unavailable transitiveEffects=unobserved DynamicMethodBodies=unobserved futureEmission=unverified");
                 write(text.ToString());
             }
@@ -89,6 +92,8 @@ namespace AutoFactory
             var targets = new List<KeyValuePair<Type, Type>>();
             var freshTypes = new HashSet<Type>();
             var inspectedTypes = 0;
+            var unrelated = 0;
+            var unmapped = 0;
             var watch = Stopwatch.StartNew();
             for (var i = 0; i < count; i++)
             {
@@ -115,7 +120,7 @@ namespace AutoFactory
                     var candidates = new List<Type>();
                     var candidateCount = Math.Min(types.Length, 512);
                     for (var c = 0; c < candidateCount; c++) candidates.Add(types[c]);
-                    candidates.Sort((a, b) => seen.Contains(a).CompareTo(seen.Contains(b)));
+                    candidates.Sort((a, b) => { var p = CandidatePriority(a).CompareTo(CandidatePriority(b)); return p != 0 ? p : seen.Contains(a).CompareTo(seen.Contains(b)); });
                     if (types.Length > candidateCount) text.Add("messagepack incomplete=true reason=type-candidate-limit max=512");
                     text.Add("messagepack typeCandidates=" + candidateCount + " metadataTypeLimit=" + MaxTypes);
                     foreach (var type in candidates)
@@ -134,9 +139,10 @@ namespace AutoFactory
                                 == "MessagePack.Formatters.IMessagePackFormatter`1")
                             { target = contract.GetGenericArguments()[0]; break; }
                         }
-                        if (target == null) { text.Add("formatter type=" + Clean(type.FullName) + " target=unavailable"); continue; }
+                        if (target == null) { unmapped++; continue; }
                         var fresh = seen.Add(type);
                         if (fresh) freshTypes.Add(type);
+                        if (!Relevant(target)) { unrelated++; continue; }
                         text.Add("formatter type=" + Clean(type.FullName) + " target=" + Clean(target.FullName)
                             + " newlyObserved=" + (fresh ? "true" : "false") + " receiverFlow=unverified");
                         targets.Add(new KeyValuePair<Type, Type>(type, target));
@@ -146,7 +152,9 @@ namespace AutoFactory
                 { text.Add("native-observer incomplete=true reason=assembly-metadata error=" + error.GetType().Name); }
             }
             if (all.Length > count) text.Add("native-observer incomplete=true reason=assembly-limit total=" + all.Length);
-            // Inventory precedes bounded target details. Critical inventory types lead.
+            text.Add("messagepack inventory relevant=" + targets.Count + " unrelated=" + unrelated + " unmapped=" + unmapped
+                + " inspectedTypes=" + inspectedTypes + " unrelatedDetails=omitted focusSelection=bounded-name-hint-and-exact-interface-target");
+            // Detailed operands are reserved for exact relevant formatter targets.
             targets.Sort((a, b) => { var n = freshTypes.Contains(b.Key).CompareTo(freshTypes.Contains(a.Key)); return n != 0 ? n : Priority(a.Value).CompareTo(Priority(b.Value)); });
             var methods = 0;
             var repeated = 0;
@@ -163,21 +171,29 @@ namespace AutoFactory
                     declared.Sort((a, b) => MethodPriority(a).CompareTo(MethodPriority(b)));
                     foreach (var method in declared)
                     {
-                        if (attemptedMethods.Contains(method)) { repeated++; continue; }
+                        methodProgress.TryGetValue(method, out var progress);
+                        if (progress != null && progress.Finished) { repeated++; continue; }
                         if (methods >= MaxMethods) { text.Add("messagepack incomplete=true reason=method-limit max=" + MaxMethods); return; }
                         if (sampleBudget <= 0) { text.Add("messagepack incomplete=true reason=sample-operand-limit totalTargets=" + targets.Count); return; }
                         if (text.Full || watch.ElapsedMilliseconds > 250) { text.Add("messagepack incomplete=true reason=report-or-time-budget"); return; }
                         methods++;
+                        var priorAttempt = attemptedMethods.Contains(method);
+                        if (progress == null)
+                        {
+                            if (methodProgress.Count >= MaxMethods * MaxSamples) { text.Add("messagepack incomplete=true reason=world-method-state-limit"); return; }
+                            progress = new IlObservation.Progress(); methodProgress.Add(method, progress);
+                        }
                         attemptedMethods.Add(method);
                         text.Add("formatter-method target=" + Clean(pair.Value.FullName)
-                            + " method=" + Clean(method.ToString()) + " priorAttempt=false cumulativeMethodAttempts="
+                            + " method=" + Clean(method.ToString()) + " priorAttempt=" + (priorAttempt ? "true" : "false") + " nextOperand=" + progress.NextOperand + " cumulativeMethodAttempts="
                             + attemptedMethods.Count + " execution=unobserved");
-                        var quota = Math.Min(sampleBudget, 8);
+                        var quota = sampleBudget;
                         var originalQuota = quota;
-                        var complete = IlObservation.Observe(method, text.Add, ref quota);
+                        var complete = IlObservation.Observe(method, text.Add, ref quota, progress, text.TryAdd);
                         sampleBudget -= originalQuota - quota;
                         text.Add("formatter-method operandCoverage=" + (complete ? "resolved-observed-operands" : "incomplete")
-                            + " perMethodQuota=8 effects=unverified");
+                            + " pendingOperands=" + (!progress.Finished ? "true" : "false")
+                            + " attempts=" + progress.Attempts + " emitted=" + progress.Emitted + " resolved=" + progress.Resolved + " effects=unverified");
                     }
                 }
                 catch (Exception error)
@@ -188,11 +204,19 @@ namespace AutoFactory
                 + " priorBodiesRechecked=false");
         }
 
-        private static int Priority(Type type)
+        private static bool Relevant(Type type)
         {
+            var name = type.FullName;
+            return name == "Game.Data.Obj" || name == "Game.Data.Being" || name == "Game.Systems.Items.ObjDataData";
+        }
+        private static int Priority(Type type) => Relevant(type) ? 0 : 1;
+        private static int CandidatePriority(Type type)
+        {
+            // Selection hint only; interface target must still match Relevant exactly.
             var name = type.FullName ?? "";
-            return name == "Game.Data.Obj" || name == "Game.Data.Being" || name.EndsWith(".ObjData", StringComparison.Ordinal)
-                || name.EndsWith(".ObjDataData", StringComparison.Ordinal) ? 0 : 1;
+            return name.StartsWith("MessagePack.Formatters.Game_Data_ObjFormatter", StringComparison.Ordinal)
+                || name.StartsWith("MessagePack.Formatters.Game_Data_BeingFormatter", StringComparison.Ordinal)
+                || name.StartsWith("MessagePack.Formatters.Game_Systems_Items_ObjDataDataFormatter", StringComparison.Ordinal) ? 0 : 1;
         }
         private static int MethodPriority(MethodBase method)
         { return method.Name == "Deserialize" ? 0 : method.Name == "Serialize" ? 1 : 2; }
@@ -205,18 +229,20 @@ namespace AutoFactory
         }
 
         public void Dispose()
-        { disposed = true; finished = true; seen.Clear(); attemptedMethods.Clear(); }
+        { disposed = true; finished = true; seen.Clear(); attemptedMethods.Clear(); methodProgress.Clear(); }
 
         private sealed class ObservationText
         {
             private readonly StringBuilder text = new StringBuilder();
             internal bool Full { get; private set; }
-            internal void Add(string line)
+            internal void Add(string line) { TryAdd(line); }
+            internal bool TryAdd(string line)
             {
-                if (Full) return;
+                if (Full) return false;
                 if (text.Length + line.Length > 40000)
-                { Full = true; text.Append("native-observer incomplete=true reason=text-limit\n"); return; }
+                { Full = true; text.Append("native-observer incomplete=true reason=text-limit\n"); return false; }
                 text.Append(line).Append('\n');
+                return true;
             }
             internal void Finish(string line) { text.Append(line).Append('\n'); }
             public override string ToString() => text.ToString();

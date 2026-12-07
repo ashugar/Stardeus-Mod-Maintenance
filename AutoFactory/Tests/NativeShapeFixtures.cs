@@ -76,12 +76,13 @@ internal static class NativeShapeFixtures
                 ? new MethodBodyStreamEncoder(il).AddMethodBody(enc, mutation == "body-max-stack" ? 9 : 8, default,
                     mutation == "body-init-locals" ? MethodBodyAttributes.InitLocals : MethodBodyAttributes.None, true)
                 : new MethodBodyStreamEncoder(il).AddMethodBody(enc, 1);
-            var signature = new byte[] { 0x10, 0x01, 0x00, mutation == "return-type" ? (byte)0x0a : (byte)0x08 };
-            var method = md.AddMethodDefinition(MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig,
-                MethodImplAttributes.IL | MethodImplAttributes.Managed,
-                md.GetOrAddString("GetManagedSizeHelper"), md.GetOrAddBlob(signature), offset,
+            var signature = new byte[] { mutation == "calling-convention" ? (byte)0x15 : (byte)0x10, 0x01, 0x00, mutation == "return-type" ? (byte)0x0a : (byte)0x08 };
+            if (mutation == "parameter-count") signature = new byte[] { 0x10, 0x01, 0x01, 0x08, 0x08 };
+            var method = md.AddMethodDefinition((mutation == "method-attributes" ? MethodAttributes.Private : MethodAttributes.Public) | MethodAttributes.Static | MethodAttributes.HideBySig,
+                MethodImplAttributes.IL | MethodImplAttributes.Managed | (mutation == "implementation-flags" ? MethodImplAttributes.NoInlining : 0),
+                md.GetOrAddString(mutation == "method-name" ? "Renamed" : "GetManagedSizeHelper"), md.GetOrAddBlob(signature), offset,
                 MetadataTokens.ParameterHandle(1));
-            md.AddGenericParameter(method, GenericParameterAttributes.None, md.GetOrAddString("T"), 0);
+            md.AddGenericParameter(method, mutation == "generic-attributes" ? GenericParameterAttributes.ReferenceTypeConstraint : GenericParameterAttributes.None, md.GetOrAddString("T"), 0);
             methods++;
         }
         if (mutation == "extra-method" || mutation == "constructor")
@@ -94,7 +95,7 @@ internal static class NativeShapeFixtures
             var ma = MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig;
             if (mutation == "constructor") ma = MethodAttributes.Private | MethodAttributes.Static
                 | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName;
-            md.AddMethodDefinition(ma, MethodImplAttributes.IL | MethodImplAttributes.Managed,
+            md.AddMethodDefinition(ma, MethodImplAttributes.IL | MethodImplAttributes.Managed | (mutation == "implementation-flags" ? MethodImplAttributes.NoInlining : 0),
                 md.GetOrAddString(mutation == "constructor" ? ".cctor" : "Unexpected"),
                 md.GetOrAddBlob(new byte[] { 0x00, 0x00, 0x01 }), offset, MetadataTokens.ParameterHandle(1));
             methods++;
