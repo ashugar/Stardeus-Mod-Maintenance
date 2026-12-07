@@ -36,6 +36,7 @@
       ],
       "IncludeFiles": [
         "ModInfo.json",
+        "ObjectIndexScope.modules",
         "AutoFactoryOff.jpg",
         "AutoFactoryOn.jpg",
         "ModCover.jpg",

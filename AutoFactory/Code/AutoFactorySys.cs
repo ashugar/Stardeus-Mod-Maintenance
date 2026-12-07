@@ -131,6 +131,9 @@ namespace AutoFactory
         private readonly HashSet<MatType> planningRelevantMaterials = new();
         private readonly HashSet<Def> planningRelevantObjectProducts = new();
         private readonly HashSet<Def> mindHolderObjectProducts = new();
+        private readonly ObjectCandidateIndex objectCandidateIndex = new();
+        private ObjectIndexScope objectIndexScope;
+        private bool objectCountBuildActive;
         private readonly HashSet<Def> planningRelevantBeingProducts = new();
         private readonly List<Def> cachedEligibleTargetProducts = new();
         private readonly HashSet<MatType> cachedEligibleTargetMaterials = new();
@@ -271,6 +274,8 @@ namespace AutoFactory
             try
             {
                 Instance = this;
+                objectIndexScope?.Dispose();
+                objectIndexScope = new ObjectIndexScope();
                 AutoFactoryRecipeRegistry.ResetRuntimeTraceState();
                 if (harmony == null)
                 {
@@ -335,6 +340,10 @@ namespace AutoFactory
             S?.Clock?.OnTick.RemoveListener(OnTick);
             ui?.Dispose();
             ui = null;
+            objectIndexScope?.Dispose();
+            objectIndexScope = null;
+            objectCandidateIndex.Clear();
+            objectCountBuildActive = false;
             managedFactories.Clear();
             automatedFactories.Clear();
             activeDeficits.Clear();
@@ -1704,6 +1713,7 @@ namespace AutoFactory
                     if (fallbackDue)
                     {
                         fallbackPlanningPasses++;
+                        objectCandidateIndex.Clear();
                         InvalidateAllPlannerCaches(
                             preserveGoalRouteFailures: true);
                         RecordPlanningDirtyOrigin(
@@ -2135,6 +2145,7 @@ namespace AutoFactory
         // Purpose: Caches products and ingredients whose inventory can change a plan.
         private void CachePlanningRelevantInventory()
         {
+            objectCandidateIndex.Clear();
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
             mindHolderObjectProducts.Clear();
@@ -2297,6 +2308,52 @@ namespace AutoFactory
             {
                 counts[product] = 0;
             }
+            var scopeGeneration = objectIndexScope?.Generation ?? -1;
+            if (!objectCountBuildActive && objectCandidateIndex.TryGetCandidates(
+                    allObjects, mindHolderObjectProducts, ObjData.LastId,
+                    objectIndexScope?.IsSupported == true, out var candidateIds))
+            {
+                if (!objectIndexScope.IsCurrentGeneration(scopeGeneration))
+                {
+                    // No ownership getter has run: a scope change during the
+                    // seed can safely select the original scan for this query.
+                    objectCandidateIndex.Clear();
+                }
+                else
+                {
+                    objectCountBuildActive = true;
+                    try
+                    {
+                        objectIndexScope.ValidateUnchanged(scopeGeneration);
+                        foreach (var id in candidateIds)
+                        {
+                            allObjects.TryGetValue(id, out var obj);
+                            var product = obj?.Def;
+                            if (product != null
+                                && mindHolderObjectProducts.Contains(product)
+                                && IsCoreCountedObject(obj, allBeings)
+                                && !IsHostileMind(obj.Mind))
+                            {
+                                counts[product]++;
+                            }
+                            // Ownership getters can dispatch synchronous callbacks.
+                            // Match a registry enumerator's invalidation, even when
+                            // the callback occurs on the final candidate.
+                            objectCandidateIndex.ValidateUnchanged(ObjData.LastId);
+                            objectIndexScope.ValidateUnchanged(scopeGeneration);
+                        }
+                        objectCandidateIndex.ValidateUnchanged(ObjData.LastId);
+                        objectIndexScope.ValidateUnchanged(scopeGeneration);
+                        return counts;
+                    }
+                    finally
+                    {
+                        objectCountBuildActive = false;
+                    }
+                }
+            }
+            // Unsupported builds, mutation scopes and nested evaluations retain
+            // the original registry traversal and ownership evaluation order.
             foreach (var obj in allObjects.Values)
             {
                 var product = obj?.Def;
