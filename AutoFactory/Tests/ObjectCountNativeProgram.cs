@@ -199,6 +199,16 @@ internal static class Program
         internal Dictionary<Def, int> Pending;
     }
 
+    private static object CreateScopeForTest()
+    {
+        var root = Environment.GetEnvironmentVariable("SCOPE_DIAGNOSTIC_TEST_ROOT")
+            ?? System.IO.Path.Combine(System.IO.Path.GetTempPath(), "AF-ScopeNative-" + Guid.NewGuid().ToString("N"));
+        var file = System.IO.Path.Combine(root, Guid.NewGuid().ToString("N"), "ObjectIndexScope.log");
+        var constructor = scopeType.GetConstructor(Flags, null, new[] { typeof(string) }, null);
+        if (constructor == null) throw new Exception("Candidate is missing the isolated diagnostic-path constructor");
+        return constructor.Invoke(new object[] { file });
+    }
+
     private static Fixture NewFixture(bool indexed = false)
     {
         var fixture = new Fixture { System = RuntimeHelpers.GetUninitializedObject(systemType), State = U<GameState>() };
@@ -415,7 +425,7 @@ internal static class Program
             Check(!(bool)Field(fixture.System, "objectCountBuildActive"), "callback failure releases busy guard indexed=" + indexed);
         }
         fixture = NewFixture(true); product = U<Def>(); fixture.Products.Add(product); fixture.Holders.Add(product);
-        var liveScope = Activator.CreateInstance(scopeType, true);
+        var liveScope = CreateScopeForTest();
         Set(liveScope, "generation", 0); Set(liveScope, "checkedGeneration", 0);
         Set(liveScope, "supported", true); Set(liveScope, "reviewedModules", new HashSet<Guid>());
         Set(fixture.System, "objectIndexScope", liveScope); calls = 0;
@@ -493,7 +503,7 @@ internal static class Program
         Check(!Parse(new[] { Guid.Empty.ToString("D") }, out parsed), "empty module identity rejected");
         Check(!Parse(new[] { known.ToString("D"), known.ToString("D") }, out parsed), "duplicate module identity rejected");
         Check(!Parse(new[] { known.ToString("N") }, out parsed), "noncanonical identity rejected");
-        var scope = Activator.CreateInstance(scopeType, true);
+        var scope = CreateScopeForTest();
         var supportedProperty = scopeType.GetProperty("IsSupported", Flags);
         var generationProperty = scopeType.GetProperty("Generation", Flags);
         var reviewed = scopeType.GetMethod("IsReviewedModule", Flags);

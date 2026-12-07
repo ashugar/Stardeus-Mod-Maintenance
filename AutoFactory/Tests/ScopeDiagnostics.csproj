@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ScopeDiagnosticsProgram.cs" />
+    <Compile Include="../Code/ScopeDiagnostics.cs" Link="ScopeDiagnostics.cs" />
+    <Compile Include="../Code/ObjectIndexScope.cs" Link="ObjectIndexScope.cs" />
+    <ProjectReference Include="ScopeDiagnosticFixture.csproj" />
+  </ItemGroup>
+</Project>

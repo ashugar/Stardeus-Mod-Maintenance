@@ -928,6 +928,22 @@ reviewed profiler updates without a cycle of DLL identity changes.
 
 ## Release history
 
+### 1.5.10
+
+- Adds the reviewed StarWarsOverhaul BuildMenu 0.4.112 executable identity and
+  retains the reviewed Optimization Mod 0.1.44 identity in the scope table.
+- Records changed scope rejections and bounded assembly snapshots, including
+  dynamic and non-dynamic in-memory metadata, in the private
+  `Logs/ObjectIndexScope.log`. Diagnostics do not write to Player.log.
+- Limits records and snapshot work per world, caps output and rotates one
+  previous file. Reflection and file errors remain local to diagnostics.
+- Keeps full-scan fallback for unreviewed or unidentified generated code.
+  No HarmonySharedState or dynamic-assembly approval is introduced, and
+  counting, pending deliveries, AUMF requirements and saved state are unchanged.
+- The new DLL identity requires a reviewed profiler update before another
+  object-phase performance capture. These diagnostics identify blockers;
+  they do not establish index activation or an in-game performance gain.
+
 ### 1.5.9
 
 - Reuses an ordered, world-local index of Brain/Core object candidates instead
