@@ -35,6 +35,7 @@ namespace AutoFactory
         private bool snapshotLimitReported;
         private int lastSnapshotGeneration;
         private bool reporting;
+        private NativeObservation nativeObservation;
 
         internal int DecisionCount { get; private set; }
         internal int SnapshotCount { get; private set; }
@@ -120,6 +121,22 @@ namespace AutoFactory
             }
         }
 
+        internal void MaybeObserveNative(int generation)
+        {
+            if (disposed || Disabled || reporting) return;
+            reporting = true;
+            try
+            {
+                if (nativeObservation == null)
+                    nativeObservation = new NativeObservation(content => Write(
+                        "observer-context world=" + worldId + " afVersion=" + ownVersion
+                        + " afMvid=" + ownMvid + "\n" + content), snapshot);
+                nativeObservation.MaybeSample(generation);
+                if (nativeObservation.Disabled) Disabled = true;
+            }
+            catch (Exception) { Disabled = true; }
+            finally { reporting = false; }
+        }
         private string BuildSnapshot(int generation)
         {
             var text = new BoundedText(MaxSnapshotChars);
@@ -515,6 +532,8 @@ namespace AutoFactory
         public void Dispose()
         {
             disposed = true;
+            nativeObservation?.Dispose();
+            nativeObservation = null;
             lastDecision = null;
         }
 

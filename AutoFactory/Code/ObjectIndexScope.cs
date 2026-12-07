@@ -79,6 +79,7 @@ namespace AutoFactory
                 {
                     return false;
                 }
+                ObserveNative();
                 if (reviewedModules == null)
                 {
                     if (!missingTableReported)
@@ -150,6 +151,17 @@ namespace AutoFactory
             }
         }
 
+        private void ObserveNative()
+        {
+            if (diagnosticsDisabled || disposed) return;
+            try
+            {
+                if (diagnostics == null)
+                    diagnostics = new ScopeDiagnostics(diagnosticPath, generationProvider: () => Generation);
+                diagnostics.MaybeObserveNative(Generation);
+            }
+            catch (Exception) { diagnosticsDisabled = true; }
+        }
         private void ReportDecision(Assembly assembly, Module module,
             int ordinal, int observed)
         {

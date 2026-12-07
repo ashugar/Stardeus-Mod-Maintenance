@@ -15,8 +15,8 @@
         <RootNamespace>AutoFactory</RootNamespace>
         <AssemblyName>AutoFactory</AssemblyName>
         <OutputPath>../Libraries</OutputPath>
-        <VersionPrefix>1.5.10</VersionPrefix>
-        <InformationalVersion>1.5.10</InformationalVersion>
+        <VersionPrefix>1.5.11</VersionPrefix>
+        <InformationalVersion>1.5.11</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
         <!-- do not generate or embed a pdb file -->

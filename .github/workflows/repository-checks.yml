@@ -144,6 +144,7 @@ jobs:
             'OrbotronUpgrade(v0.15Update)/Tests/BatchRecoveryTests.csproj'
             'ScrollableResearchCards/Tests/HookLifecycle.Tests.csproj'
             'AutoFactory/Tests/ScopeDiagnostics.csproj'
+            'AutoFactory/Tests/NativeObservation.csproj'
           )
           foreach ($project in $projects) {
             $name = [IO.Path]::GetFileNameWithoutExtension($project)

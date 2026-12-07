@@ -928,6 +928,25 @@ reviewed profiler updates without a cycle of DLL identity changes.
 
 ## Release history
 
+### 1.5.11
+
+- Adds observer-only runtime metadata checks for HarmonySharedState and the
+  MonoMod managed-size helper. Reflected shape results remain separate from
+  complete PE validation, which reflection cannot establish by itself.
+- Samples MessagePack formatter types and their write/call targets without
+  invoking serializers, methods, field values, attributes or callbacks.
+  Unresolved tokens, truncated coverage and unobserved DynamicMethod paths are
+  recorded explicitly rather than treated as approval.
+- Observes initially and at bounded later opportunities near 5 and 15 seconds
+  of active scope checks, including cached checks. This can reveal additions
+  to an existing dynamic assembly without another assembly-load event.
+- Keeps all observations in the bounded private `Logs/ObjectIndexScope.log`,
+  with quiet failures and no Player.log fallback. These observations never
+  change scope approvals or the full-scan fallback for generated code.
+- Counting, pending deliveries, saved state and AUMF requirements are unchanged.
+  Fresh native observation and any later performance capture remain separate
+  from automated fixtures; the rebuilt DLL requires reviewed profiler hooks.
+
 ### 1.5.10
 
 - Adds the reviewed StarWarsOverhaul BuildMenu 0.4.112 executable identity and
