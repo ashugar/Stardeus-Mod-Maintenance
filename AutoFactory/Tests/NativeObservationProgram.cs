@@ -30,6 +30,16 @@ public sealed class ObservationHolder<T>
     public void OnBeforeSerialize() { NativeObservationProgram.Executions++; }
 }
 
+namespace Game.Data
+{
+    public sealed class Obj
+    {
+        public string Def;
+        public string Value { get { NativeObservationProgram.Executions++; return Def; } }
+        public void OnAfterDeserialize() { NativeObservationProgram.Executions++; }
+    }
+    public sealed class Being { public string LateDef; }
+}
 public sealed class LateObservationTarget
 {
     public string LateDef;
@@ -59,12 +69,18 @@ internal static class NativeObservationProgram
         try
         {
             FixedShapes();
+            HelperPredicateDetails();
+            SignatureFailureOrder();
+            OperandProgress();
+            RelevantTargetsUnderPressure();
             OpcodeForms();
             InvalidIlAndBounds();
             ResolvedTargets();
             SchedulingAndGrowth();
             NewTargetsUnderPressure();
             StableTargetsUnderPressure();
+            RelevantContinuation();
+
             DelaysFailuresAndDispose();
             ReentrantAndUnicode();
             ScopeIntegration();
@@ -120,6 +136,84 @@ internal static class NativeObservationProgram
             "inaccessible reflection metadata is unavailable, not native verification");
     }
 
+    private static void HelperPredicateDetails()
+    {
+        var family = "MonoMod.Utils.GetManagedSizeHelper";
+        var positive = NativeShapeValidation.Inspect(NativeShapeFixtures.Build(true), family);
+        foreach (var label in new[] { "helper-name", "helper-method-attributes", "helper-implementation-flags",
+            "helper-calling-convention", "helper-return-type", "helper-generic-definition", "helper-parameter-count",
+            "helper-method-custom-attributes", "helper-return-attributes", "helper-return-custom-attributes",
+            "helper-return-optional-modifiers", "helper-return-required-modifiers" })
+            Check(positive.Details.Contains("predicate=" + label + " result=Match"), "exact positive predicate " + label);
+        foreach (var entry in new[] { ("method-name", "helper-name"), ("method-attributes", "helper-method-attributes"),
+            ("calling-convention", "helper-calling-convention"), ("return-type", "helper-return-type"),
+            ("implementation-flags", "helper-implementation-flags"), ("parameter-count", "helper-parameter-count") })
+        {
+            var result = NativeShapeValidation.Inspect(NativeShapeFixtures.Build(true, entry.Item1), family);
+            File.AppendAllText(Path.Combine(root, "helper-negative-details.txt"), entry.Item1 + " " + result.Status + " " + result.Details + "\n");
+            if (entry.Item1 == "calling-convention" && result.Status == "Unavailable")
+            {
+                Check(result.Details.Contains("metadata-error=ReflectionTypeLoadException"), "generic varargs fixture unavailable at host type loader");
+                File.AppendAllText(Path.Combine(root, "fixture-limitations.txt"), "Generic varargs helper rejected by host type loader; negative calling-convention predicate not exercised.\n");
+                continue;
+            }
+            Check(result.Status == "Rejected", "helper diagnostic preserves strict refusal " + entry.Item1);
+            Check(result.Details.Contains("predicate=" + entry.Item2 + " result=Rejected"), "exact failed predicate " + entry.Item2);
+            Check(result.CompletePEValidation == "Unavailable", "predicate detail cannot promote PE approval");
+        }
+        var generic = NativeShapeValidation.Inspect(NativeShapeFixtures.Build(true, "generic-attributes"), family);
+        Check(generic.Status == "Rejected" && generic.Details.Contains("failed=helper-generic-parameter"), "generic flags remain strict");
+    }
+
+    private static void SignatureFailureOrder()
+    {
+        var evaluator = typeof(NativeShapeValidation).GetMethod("Signature", BindingFlags.Static | BindingFlags.NonPublic).MakeGenericMethod(typeof(int));
+        foreach (var unavailableFirst in new[] { false, true })
+        {
+            var facets = new List<string>(); string first = null; var reads = 0;
+            foreach (var unavailable in new[] { unavailableFirst, !unavailableFirst })
+            {
+                object[] args = { "fixture", (Func<int>)(() => { reads++; if (unavailable) throw new NotSupportedException(); return 1; }),
+                    (Func<int, bool>)(_ => false), (Func<int, string>)(n => n.ToString()), facets, first };
+                evaluator.Invoke(null, args); first = (string)args[5];
+            }
+            Check(first == (unavailableFirst ? "Unavailable" : "Rejected"), "first helper predicate failure retains ordered status");
+            Check(reads == 2, "each helper predicate metadata read occurs once");
+        }
+        foreach (var matches in new[] { true, false })
+        {
+            var facets = new List<string>(); object[] args = { "fixture", (Func<int>)(() => 1),
+                (Func<int, bool>)(_ => matches), (Func<int, string>)(_ => throw new NotSupportedException()), facets, null };
+            evaluator.Invoke(null, args);
+            Check((string)args[5] == (matches ? null : "Rejected"), "actual-value formatting failure cannot alter predicate status");
+            Check(facets.Single().Contains("result=" + (matches ? "Match" : "Rejected")), "actual-value failure retains exact predicate result label");
+        }
+    }
+    private static void RelevantTargetsUnderPressure()
+    {
+        var module = NewModule("MessagePack.Resolvers.DynamicObjectResolver");
+        for (var i = 0; i < 180; i++) EmitFormatter(module, "UnrelatedFormatter" + i, typeof(ObservationTarget));
+        EmitFormatter(module, "Game_Data_ObjFormatterSpoof", typeof(ObservationTarget));
+        foreach (var name in new[] { "Game.Data.Obj", "Game.Data.Being", "Game.Systems.Items.ObjDataData" })
+        {
+            var target = module.DefineType(name, TypeAttributes.Public);
+            target.DefineField("Def", typeof(string), FieldAttributes.Public);
+            EmitFormatter(module, name.Replace(".", "_") + "Formatter", target.CreateType());
+        }
+        long now = 0; var output = new List<string>();
+        using var observer = new NativeObservation(output.Add, () => new[] { module.Assembly }, () => now, 1000);
+        observer.MaybeSample(0);
+        var report = string.Join("\n", output);
+        File.WriteAllText(Path.Combine(root, "relevant-pressure.txt"), report);
+        foreach (var name in new[] { "Game.Data.Obj", "Game.Data.Being", "Game.Systems.Items.ObjDataData" })
+            Check(report.Contains("owner=" + name + " member=System.String Def"), "late exact relevant write not starved " + name);
+        Check(!report.Contains("owner=ObservationTarget "), "formatter name hint cannot approve an unrelated interface target");
+        Check(report.Contains("reason=type-limit max=128"), "relevance selection retains explicit metadata inspection cap");
+        Check(observer.OperandCount <= 512, "relevance ordering preserves world operand budget");
+        now = 5000; observer.MaybeSample(0); now = 15000; observer.MaybeSample(0);
+        Check(observer.SampleCount == 3 && observer.OperandCount <= 512, "three relevant samples retain total budgets");
+        Check(output.All(s => System.Text.Encoding.UTF8.GetByteCount(s) <= 128 * 1024), "relevance reports retain UTF8 text cap");
+    }
     private static void OpcodeForms()
     {
         var seen = new HashSet<ushort>();
@@ -241,7 +335,7 @@ internal static class NativeObservationProgram
         observer.MaybeSample(0);
         Check(observer.SampleCount == 1, "first sample immediately");
         var initial = string.Join("\n", output);
-        Check(initial.Contains("FirstFormatter") && initial.Contains("ObservationTarget"), "formatter-to-T mapping observed");
+        Check(initial.Contains("FirstFormatter") && initial.Contains("Game.Data.Obj"), "formatter-to-T mapping observed");
         Check(initial.Contains("completePEValidation=Unavailable"), "sample never promotes reflected metadata to complete PE proof");
         var lines = output.Count; now = 4999; observer.MaybeSample(0);
         Check(observer.SampleCount == 1 && output.Count == lines, "deadline gate does no early reflection/write");
@@ -295,7 +389,7 @@ internal static class NativeObservationProgram
         using var observer = new NativeObservation(output.Add, () => new[] { module.Assembly }, () => now, 1000);
         observer.MaybeSample(0);
         var count = output.Count;
-        EmitFormatter(module, "LateUniqueFormatter", typeof(LateObservationTarget));
+        EmitFormatter(module, "LateUniqueFormatter", typeof(Game.Data.Being));
         now = 5000; observer.MaybeSample(0);
         var later = string.Join("\n", output.Skip(count));
         Check(later.Contains("LateUniqueFormatter"), "late formatter inventory not hidden behind prior methods");
@@ -319,10 +413,51 @@ internal static class NativeObservationProgram
         var first = string.Join("\n", output); var count = output.Count;
         now = 5000; observer.MaybeSample(0);
         var later = string.Join("\n", output.Skip(count));
-        Check(Enumerable.Range(0, 60).Any(i => !first.Contains("owner=StableTarget" + i + " ")
-            && later.Contains("owner=StableTarget" + i + " ")), "later sample covers previously unattempted stable formatter writes");
-        Check(later.Contains("priorAttempt=false"), "later stable-method attempts expose prior-attempt state");
+        Check(!later.Contains("owner=StableTarget"), "unrelated stable formatter targets receive aggregate-only inventory");
         Check(observer.OperandCount <= 512, "stable formatter pressure preserves world operand bound");
+    }
+    private static void RelevantContinuation()
+    {
+        var module = NewModule("MessagePack.Resolvers.DynamicObjectResolver");
+        var targetBuilder = module.DefineType("Game.Data.Obj", TypeAttributes.Public);
+        for (var i = 0; i < 230; i++) targetBuilder.DefineField("Field" + i.ToString("D3"), typeof(string), FieldAttributes.Public);
+        var target = targetBuilder.CreateType();
+        var formatter = module.DefineType("MessagePack.Formatters.LongRelevant", TypeAttributes.Public);
+        formatter.AddInterfaceImplementation(typeof(MessagePack.Formatters.IMessagePackFormatter<>).MakeGenericType(target));
+        var serialize = formatter.DefineMethod("Serialize", MethodAttributes.Public | MethodAttributes.Virtual, typeof(void), new[] { target });
+        serialize.GetILGenerator().Emit(OpCodes.Ret);
+        var deserialize = formatter.DefineMethod("Deserialize", MethodAttributes.Public | MethodAttributes.Virtual, target, Type.EmptyTypes);
+        var il = deserialize.GetILGenerator();
+        foreach (var field in target.GetFields()) { il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Stfld, field); }
+        il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Ret); formatter.CreateType();
+        long now = 0; var output = new List<string>();
+        using var observer = new NativeObservation(output.Add, () => new[] { module.Assembly }, () => now, 1000);
+        observer.MaybeSample(0); var first = string.Join("\n", output); var count = output.Count;
+        Check(first.Contains("Field000") && !first.Contains("Field229"), "long relevant body stops at original sample budget");
+        now = 5000; observer.MaybeSample(0); var next = string.Join("\n", output.Skip(count));
+        Check(next.Contains("Field229"), "next sample resumes pending relevant operands");
+        Check(!next.Contains("member=System.String Field000 "), "continuation does not repeat early relevant operands");
+        Check(observer.OperandCount <= 512, "continuation remains within original world operand budget");
+    }
+    private static void OperandProgress()
+    {
+        var bytes = new byte[] { 0x7d, 1, 0, 0, 4, 0x7d, 2, 0, 0, 4, 0x7d, 3, 0, 0, 4, 0x2a };
+        var progress = new IlObservation.Progress(); var output = new List<string>(); var calls = 0; var remaining = 3;
+        var complete = IlObservation.Analyze(bytes, (t, k) => { calls++; return "field=" + t; }, output.Add, ref remaining, progress, _ => false);
+        Check(!complete && !progress.Finished && progress.NextOperand == 0, "rejected output retains incomplete unprinted operand cursor");
+        Check(calls == 1 && remaining == 2, "rejected text still consumes one resolution attempt");
+        remaining = 1;
+        IlObservation.Analyze(bytes, (t, k) => "field=" + t, output.Add, ref remaining, progress, _ => true);
+        Check(progress.NextOperand == 1 && !progress.Finished && remaining == 0, "accepted bounded output advances exactly one operand");
+        remaining = 2;
+        complete = IlObservation.Analyze(bytes, (t, k) => "field=" + t, output.Add, ref remaining, progress, _ => true);
+        Check(complete && progress.Finished && progress.NextOperand == 3, "later bounded pass completes remaining operands");
+        var method = typeof(ObservationTarget).GetMethod("OnAfterDeserialize"); var observed = new IlObservation.Progress(); remaining = 20;
+        IlObservation.Observe(method, output.Add, ref remaining, observed, _ => true);
+        observed.Body[0] ^= 1; observed.Signature = "changed fixture snapshot"; observed.NextOperand = 999;
+        remaining = 20; output.Clear(); IlObservation.Observe(method, output.Add, ref remaining, observed, _ => true);
+        Check(output.Any(s => s.Contains("reason=body-or-signature-changed cursorReset=true")) && observed.NextOperand < 999,
+            "changed body/signature snapshot resets continuation before observation");
     }
     private static void ReentrantAndUnicode()
     {
@@ -413,7 +548,7 @@ internal static class NativeObservationProgram
 
     private static void EmitFormatter(ModuleBuilder module, string name, Type target = null)
     {
-        target ??= typeof(ObservationTarget);
+        target ??= typeof(Game.Data.Obj);
         var type = module.DefineType("MessagePack.Formatters." + name, TypeAttributes.Public | TypeAttributes.Sealed);
         type.AddInterfaceImplementation(typeof(MessagePack.Formatters.IMessagePackFormatter<>).MakeGenericType(target));
         type.DefineDefaultConstructor(MethodAttributes.Public);
@@ -421,7 +556,7 @@ internal static class NativeObservationProgram
             typeof(void), new[] { target });
         var il = serialize.GetILGenerator();
         il.Emit(OpCodes.Ldarg_1); il.Emit(OpCodes.Ldstr, "unexecuted"); il.Emit(OpCodes.Stfld, target.GetField("Def") ?? target.GetField("LateDef"));
-        if (target == typeof(ObservationTarget))
+        if (target.GetProperty("Value") != null)
         {
             il.Emit(OpCodes.Ldarg_1); il.Emit(OpCodes.Callvirt, target.GetProperty("Value").GetMethod); il.Emit(OpCodes.Pop);
             il.Emit(OpCodes.Ldarg_1); il.Emit(OpCodes.Call, target.GetMethod("OnAfterDeserialize"));

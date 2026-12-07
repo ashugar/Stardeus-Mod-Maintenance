@@ -928,6 +928,17 @@ reviewed profiler updates without a cycle of DLL identity changes.
 
 ## Release history
 
+### 1.5.12
+
+- Reports individual managed-size helper signature checks, keeping mismatches and
+  unavailable metadata distinct without changing scope approvals.
+- Focuses bounded MessagePack method detail on Obj, Being and ObjDataData formatters,
+  with compact inventory and explicit partial coverage within the existing budget.
+  Partial operands can continue at later samples after checking unchanged method
+  body bytes and signature; changed bodies reset their progress.
+- Retains full-scan fallback, private-only diagnostics and existing counting rules.
+  Fresh native validation and any performance benefit remain separate checks.
+
 ### 1.5.11
 
 - Adds observer-only runtime metadata checks for HarmonySharedState and the

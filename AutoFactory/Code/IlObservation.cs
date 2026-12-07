@@ -10,8 +10,20 @@ namespace AutoFactory
         internal const int MaxBodyBytes = 16384;
         internal const int MaxInstructions = 4096;
 
+        internal sealed class Progress
+        {
+            internal byte[] Body;
+            internal string Signature;
+            internal int NextOperand, Attempts, Emitted, Resolved;
+            internal bool Finished, ResolutionIncomplete;
+        }
+
         internal static bool Observe(MethodBase method, Action<string> emit,
             ref int remainingOperands)
+        { return Observe(method, emit, ref remainingOperands, new Progress(), null); }
+
+        internal static bool Observe(MethodBase method, Action<string> emit,
+            ref int remainingOperands, Progress progress, Func<string, bool> accept)
         {
             try
             {
@@ -22,6 +34,21 @@ namespace AutoFactory
                     return false;
                 }
                 var bytes = body.GetILAsByteArray() ?? Array.Empty<byte>();
+                if (bytes.Length <= MaxBodyBytes)
+                {
+                    var signature = method.ToString();
+                    if (signature == null || signature.Length > 4096)
+                    { emit("il incomplete=true reason=signature-snapshot-limit max=4096 resumable=false"); return false; }
+                    var unchanged = progress.Body != null && progress.Signature == signature && progress.Body.Length == bytes.Length;
+                    if (unchanged) for (var i = 0; i < bytes.Length; i++) if (progress.Body[i] != bytes[i]) { unchanged = false; break; }
+                    if (!unchanged)
+                    {
+                        if (progress.Body != null) emit("il incomplete=true reason=body-or-signature-changed cursorReset=true");
+                        progress.Body = (byte[])bytes.Clone(); progress.Signature = signature;
+                        progress.NextOperand = 0; progress.Attempts = 0; progress.Emitted = 0; progress.Resolved = 0;
+                        progress.Finished = false; progress.ResolutionIncomplete = false;
+                    }
+                }
                 var types = method.DeclaringType?.GetGenericArguments() ?? Type.EmptyTypes;
                 var args = method.IsGenericMethod ? method.GetGenericArguments() : Type.EmptyTypes;
                 return Analyze(bytes, (token, kind) =>
@@ -33,7 +60,7 @@ namespace AutoFactory
                     else if (kind == "signature") { var signature = method.Module.ResolveSignature(token); if (signature.Length > 64) throw new NotSupportedException("Signature byte limit"); return "signature=" + BitConverter.ToString(signature); }
                     else member = method.Module.ResolveMember(token, types, args);
                     return Describe(member);
-                }, emit, ref remainingOperands);
+                }, emit, ref remainingOperands, progress, accept);
             }
             catch (Exception error)
             {
@@ -65,6 +92,10 @@ namespace AutoFactory
 
         internal static bool Analyze(byte[] bytes, Func<int, string, string> resolver,
             Action<string> emit, ref int remainingOperands)
+        { return Analyze(bytes, resolver, emit, ref remainingOperands, new Progress(), null); }
+
+        internal static bool Analyze(byte[] bytes, Func<int, string, string> resolver,
+            Action<string> emit, ref int remainingOperands, Progress progress, Func<string, bool> accept = null)
         {
             if (bytes == null)
             {
@@ -76,7 +107,7 @@ namespace AutoFactory
                 emit("il incomplete=true reason=body-byte-limit length=" + bytes.Length);
                 return false;
             }
-            var complete = true;
+            var complete = !progress.ResolutionIncomplete;
             var offset = 0;
             var instructions = 0;
             var pending = new List<Operand>();
@@ -124,14 +155,17 @@ namespace AutoFactory
             // Inspect writes/addresses before ordinary calls so a small quota cannot
             // be consumed entirely by repeated reader/writer helper calls.
             pending.Sort((a, b) => { var p = Priority(a).CompareTo(Priority(b)); return p != 0 ? p : a.Offset.CompareTo(b.Offset); });
-            foreach (var item in pending)
+            for (var operandIndex = progress.NextOperand; operandIndex < pending.Count; operandIndex++)
             {
+                var item = pending[operandIndex];
                 if (remainingOperands <= 0)
                 {
-                    emit("il incomplete=true reason=operand-quota omitted=" + pending.Count);
+                    emit("il incomplete=true reason=operand-quota remaining=" + (pending.Count - operandIndex)
+                        + " nextOperand=" + progress.NextOperand + " resumable=true decodedBody=true");
                     return false;
                 }
                 remainingOperands--;
+                progress.Attempts++;
                 var line = "operand offset=" + item.Offset + " opcode=" + item.Name + " category=" + item.Category;
                 if (item.Kind != null)
                 {
@@ -140,14 +174,22 @@ namespace AutoFactory
                     {
                         var target = resolver?.Invoke(item.Token, item.Kind);
                         if (target == null) { complete = false; line += " resolved=false reason=unavailable"; }
-                        else line += " resolved=true " + Clean(target);
+                        else { line += " resolved=true " + Clean(target); progress.Resolved++; }
                     }
                     catch (Exception error) { complete = false; line += " resolved=false error=" + error.GetType().Name; }
                 }
                 else line += " resolved=not-applicable indirectTarget=unobserved";
                 if (item.Code == 0x29) { line += " indirectTarget=unobserved signatureOnly=true"; complete = false; }
-                emit(line);
+                progress.ResolutionIncomplete |= !complete;
+                if (accept != null ? !accept(line) : !Emit(emit, line))
+                {
+                    emit("il incomplete=true reason=operand-output-limit nextOperand=" + progress.NextOperand + " resumable=true");
+                    return false;
+                }
+                progress.Emitted++;
+                progress.NextOperand = operandIndex + 1;
             }
+            progress.Finished = true;
             emit("il decodedInstructions=" + instructions + " bytes=" + bytes.Length
                 + " complete=" + (complete ? "true" : "false")
                 + " dataFlow=unproven execution=unobserved transitiveCalls=unobserved");
@@ -159,6 +201,8 @@ namespace AutoFactory
             internal int Offset, Code, Token;
             internal string Name, Category, Kind;
         }
+        private static bool Emit(Action<string> emit, string line) { emit(line); return true; }
+
         private static int Priority(Operand operand)
         {
             return operand.Category == "call-or-function-target" ? 2 : operand.Category == "constructor" ? 1 : 0;

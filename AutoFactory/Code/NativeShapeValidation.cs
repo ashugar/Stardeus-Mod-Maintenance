@@ -62,7 +62,7 @@ namespace AutoFactory
                     && type.GetCustomAttributesData().Count == 0, "type-shape");
                 facets.Add("exact-type-flags-base-no-extras");
                 if (expectedFamily == Holder) CheckHolder(type);
-                else CheckSize(type, module);
+                else CheckSize(type, module, facets);
                 facets.Add(expectedFamily == Holder ? "three-fields-zero-methods" : "generic-sizeof-method-body");
                 return Result("Match", string.Join(",", facets));
             }
@@ -98,23 +98,27 @@ namespace AutoFactory
             }
         }
 
-        private static void CheckSize(Type type, Module module)
+        private static void CheckSize(Type type, Module module, List<string> facets)
         {
             Require(type.GetFields(Members).Length == 0, "helper-fields");
             var methods = type.GetMethods(Members);
             Require(methods.Length == 1, "helper-method-count");
             var method = methods[0];
-            Require(method.Name == "GetManagedSizeHelper"
-                && method.Attributes == (MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig)
-                && method.GetMethodImplementationFlags() == MethodImplAttributes.IL
-                && method.CallingConvention == CallingConventions.Standard
-                && method.ReturnType == typeof(int) && method.IsGenericMethodDefinition
-                && method.GetParameters().Length == 0
-                && method.GetCustomAttributesData().Count == 0
-                && method.ReturnParameter.Attributes == ParameterAttributes.None
-                && method.ReturnParameter.GetCustomAttributesData().Count == 0
-                && method.ReturnParameter.GetOptionalCustomModifiers().Length == 0
-                && method.ReturnParameter.GetRequiredCustomModifiers().Length == 0, "helper-method-signature");
+            string firstFailure = null;
+            Signature("helper-name", () => method.Name, value => value == "GetManagedSizeHelper", value => value, facets, ref firstFailure);
+            Signature("helper-method-attributes", () => method.Attributes, value => value == (MethodAttributes.Public | MethodAttributes.Static | MethodAttributes.HideBySig), value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-implementation-flags", () => method.GetMethodImplementationFlags(), value => value == MethodImplAttributes.IL, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-calling-convention", () => method.CallingConvention, value => value == CallingConventions.Standard, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-return-type", () => method.ReturnType, value => value == typeof(int), value => value.FullName, facets, ref firstFailure);
+            Signature("helper-generic-definition", () => method.IsGenericMethodDefinition, value => value, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-parameter-count", () => method.GetParameters().Length, value => value == 0, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-method-custom-attributes", () => method.GetCustomAttributesData().Count, value => value == 0, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-return-attributes", () => method.ReturnParameter.Attributes, value => value == ParameterAttributes.None, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-return-custom-attributes", () => method.ReturnParameter.GetCustomAttributesData().Count, value => value == 0, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-return-optional-modifiers", () => method.ReturnParameter.GetOptionalCustomModifiers().Length, value => value == 0, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-return-required-modifiers", () => method.ReturnParameter.GetRequiredCustomModifiers().Length, value => value == 0, value => value.ToString(), facets, ref firstFailure);
+            Require(firstFailure != "Rejected", "helper-method-signature");
+            if (firstFailure == "Unavailable") throw new InvalidOperationException("helper-signature-metadata-unavailable");
             var args = method.GetGenericArguments();
             Require(args.Length == 1 && args[0].Name == "T" && args[0].GenericParameterPosition == 0
                 && args[0].DeclaringMethod == method
@@ -130,6 +134,28 @@ namespace AutoFactory
             Require(operand != null && operand.IsGenericParameter
                 && operand.GenericParameterPosition == 0 && operand.DeclaringMethod == method
                 && operand == args[0], "helper-sizeof-operand");
+        }
+
+        private static void Signature<T>(string label, Func<T> read, Func<T, bool> predicate,
+            Func<T, string> describe, List<string> facets, ref string firstFailure)
+        {
+            string outcome;
+            string actual;
+            try
+            {
+                var value = read();
+                outcome = predicate(value) ? "Match" : "Rejected";
+                try
+                {
+                    actual = describe(value) ?? "null";
+                    if (actual.Length > 256) actual = actual.Substring(0, 256) + "<truncated>";
+                    actual = actual.Replace('\r', ' ').Replace('\n', ' ');
+                }
+                catch (Exception error) { actual = "Unavailable(" + error.GetType().Name + ")"; }
+            }
+            catch (Exception error) { outcome = "Unavailable"; actual = "metadata-error(" + error.GetType().Name + ")"; }
+            if (firstFailure == null && outcome != "Match") firstFailure = outcome;
+            facets.Add("predicate=" + label + " result=" + outcome + " actual=" + actual);
         }
 
         private static bool IsCore(AssemblyName name)
