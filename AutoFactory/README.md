@@ -918,7 +918,30 @@ excluded from the Nano Fabricator product-wide, while the Nano Cloning Pod
 recreates those source families inside `AutoCloning`. This preserves ownership
 without preventing Auto Factory from automating the native facility role.
 
+The Brain/Core candidate index is a runtime cache, not saved inventory. Its
+`ObjectIndexScope.modules` file contains reviewed executable module identities.
+It is read once for each world; missing or invalid data, changed assemblies,
+or unknown executable code retain the original full scan. Update this table
+only after reviewing the changed mutation paths. It is package configuration,
+not a security boundary. Keeping it outside the DLL allows independently
+reviewed profiler updates without a cycle of DLL identity changes.
+
 ## Release history
+
+### 1.5.9
+
+- Reuses an ordered, world-local index of Brain/Core object candidates instead
+  of searching the full object registry on every inventory callback. Ownership,
+  equipment state, Mind and hostility are still evaluated on every rebuild.
+- Reseeds when the registry or product catalog changes and retains periodic
+  reconciliation. Sustained object churn suspends index construction until the
+  registry becomes stable again. Unsupported runtime or assembly identities use the original
+  full scan; this optimization never substitutes stale ownership counts.
+- Preserves ordinary object counts, pending-delivery credit, diplomacy handling,
+  robotic Being counts, Production Goals editing and saved tables. No save
+  migration or AUMF requirement change is introduced.
+- Offline differential checks and microbenchmarks are separate from fresh
+  in-game correctness, save/load and performance acceptance.
 
 ### 1.5.8
 
