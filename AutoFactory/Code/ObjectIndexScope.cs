@@ -16,15 +16,26 @@ namespace AutoFactory
         private bool supported;
         private bool disposed;
         private readonly HashSet<Guid> reviewedModules;
+        private readonly string diagnosticPath;
+        private ScopeDiagnostics diagnostics;
+        private bool diagnosticsDisabled;
+        private bool missingTableReported;
 
         internal string Reason { get; private set; } = "Not checked";
 
-        internal ObjectIndexScope()
+        internal ObjectIndexScope() : this(null)
+        {
+        }
+
+        // The alternate path is used only by isolated diagnostic fixtures.
+        internal ObjectIndexScope(string diagnosticLogPath)
         {
             try
             {
                 var libraryDirectory = Path.GetDirectoryName(
                     typeof(ObjectIndexScope).Assembly.Location);
+                diagnosticPath = diagnosticLogPath ?? Path.Combine(
+                    libraryDirectory ?? "", "..", "Logs", "ObjectIndexScope.log");
                 var file = Path.Combine(libraryDirectory ?? "", "..",
                     "ObjectIndexScope.modules");
                 if (!TryParseModules(File.ReadAllLines(file), out reviewedModules))
@@ -64,8 +75,17 @@ namespace AutoFactory
         {
             get
             {
-                if (disposed || reviewedModules == null)
+                if (disposed)
                 {
+                    return false;
+                }
+                if (reviewedModules == null)
+                {
+                    if (!missingTableReported)
+                    {
+                        missingTableReported = true;
+                        ReportDecision(null, null, -1, Generation);
+                    }
                     return false;
                 }
                 var observed = Volatile.Read(ref generation);
@@ -74,11 +94,17 @@ namespace AutoFactory
                     return supported;
                 }
                 supported = false;
+                Assembly inspectedAssembly = null;
+                Module inspectedModule = null;
+                var ordinal = -1;
                 try
                 {
                     var ownAssembly = typeof(ObjectIndexScope).Assembly;
                     foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
                     {
+                        ordinal++;
+                        inspectedAssembly = assembly;
+                        inspectedModule = null;
                         if (ReferenceEquals(assembly, ownAssembly))
                         {
                             continue;
@@ -87,14 +113,17 @@ namespace AutoFactory
                         {
                             Reason = "Dynamic assembly";
                             checkedGeneration = observed;
+                            ReportDecision(assembly, null, ordinal, observed);
                             return false;
                         }
                         foreach (var module in assembly.GetModules())
                         {
+                            inspectedModule = module;
                             if (!IsReviewedModule(module.ModuleVersionId))
                             {
                                 Reason = "Unreviewed executable module";
                                 checkedGeneration = observed;
+                                ReportDecision(assembly, module, ordinal, observed);
                                 return false;
                             }
                         }
@@ -102,19 +131,45 @@ namespace AutoFactory
                     if (observed != Volatile.Read(ref generation))
                     {
                         Reason = "Assembly set changed during review";
+                        ReportDecision(null, null, -1, observed);
                         return false;
                     }
                     supported = true;
                     Reason = "Reviewed executable scope";
                     checkedGeneration = observed;
+                    ReportDecision(null, null, -1, observed);
                     return true;
                 }
                 catch (Exception)
                 {
                     Reason = "Executable scope could not be checked";
                     checkedGeneration = observed;
+                    ReportDecision(inspectedAssembly, inspectedModule, ordinal, observed);
                     return false;
                 }
+            }
+        }
+
+        private void ReportDecision(Assembly assembly, Module module,
+            int ordinal, int observed)
+        {
+            if (diagnosticsDisabled || disposed)
+            {
+                return;
+            }
+            try
+            {
+                if (diagnostics == null)
+                {
+                    diagnostics = new ScopeDiagnostics(diagnosticPath,
+                        generationProvider: () => Generation);
+                }
+                diagnostics.Report(Reason, assembly, module, ordinal, observed);
+            }
+            catch (Exception)
+            {
+                // Diagnostics must not escape into the system's game-log path.
+                diagnosticsDisabled = true;
             }
         }
 
@@ -157,6 +212,8 @@ namespace AutoFactory
             disposed = true;
             supported = false;
             AppDomain.CurrentDomain.AssemblyLoad -= OnAssemblyLoad;
+            diagnostics?.Dispose();
+            diagnostics = null;
         }
 
     }
