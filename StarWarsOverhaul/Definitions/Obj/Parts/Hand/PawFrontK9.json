@@ -1,0 +1,32 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Hand.PawFrontK9",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Robotics/PartsAdvanced"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic3"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Hand/PawFrontK9"
+        }
+      ]
+    }
+  ],
+  "IgnoreMarket": true,
+  "DescKey": "bodypart.Hand.PawFrontK9.desc"
+}

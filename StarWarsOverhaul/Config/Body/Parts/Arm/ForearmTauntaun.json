@@ -1,0 +1,21 @@
+{
+  "SlotTypeId": "Arm",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "Tauntaun"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Animal"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ],
+  "PartFlags": [
+    "Biological"
+  ],
+  "ResistanceBase": 4.0,
+  "Tier": 1,
+  "AddsAbilities": [],
+  "ProvidesStats": []
+}

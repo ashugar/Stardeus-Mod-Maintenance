@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Charhound",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyCharhound"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadCharhound"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawCharhound"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainCharhound"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeCharhound"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeCharhound"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarCharhound"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarCharhound"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderCharhound"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderCharhound"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontCharhound"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontCharhound"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/PawFrontCharhound"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/PawFrontCharhound"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipCharhound"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipCharhound"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearCharhound"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearCharhound"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/PawRearCharhound"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/PawRearCharhound"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailCharhound"
+    }
+  ]
+}

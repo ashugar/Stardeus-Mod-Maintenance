@@ -1,0 +1,98 @@
+{
+  "SpeciesType": "K9",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyK9"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadK9"
+    },
+    {
+      "Slot": "Core",
+      "Part": "Core/K9Core"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeK9"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeK9"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarK9"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarK9"
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawK9"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderK9"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderK9"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontK9"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontK9"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/PawFrontK9"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/PawFrontK9"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipK9"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipK9"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearK9"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearK9"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/PawRearK9"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/PawRearK9"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailK9"
+    },
+    {
+      "Slot": "Battery_1",
+      "Part": "Battery/MiniCell"
+    }
+  ]
+}

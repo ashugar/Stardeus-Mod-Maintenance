@@ -1,0 +1,32 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Obj/Parts/BasePartRobotic",
+  "NameKey": "bodypart.Leg.LegRearK9",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Robotics/PartsBasic"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "ObjGraphics",
+      "Properties": [
+        {
+          "Key": "Graphic",
+          "String": "Obj/BodyParts/Robotic1"
+        }
+      ]
+    },
+    {
+      "Component": "BodyPart",
+      "Properties": [
+        {
+          "Key": "BodyPartDefId",
+          "String": "Leg/LegRearK9"
+        }
+      ]
+    }
+  ],
+  "IgnoreMarket": true,
+  "DescKey": "bodypart.Leg.LegRearK9.desc"
+}

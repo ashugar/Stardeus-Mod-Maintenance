@@ -1,0 +1,57 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Beings/BaseBeing",
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewConvor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/LifeSupport/CloneCat"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "BeingNameText",
+      "Properties": [
+        {
+          "Key": "Offset",
+          "Vector2": {
+            "x": 0,
+            "y": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.3
+        },
+        {
+          "Key": "FireChance",
+          "Float": 0.3
+        }
+      ]
+    },
+    {
+      "Component": "Pettable"
+    },
+    {
+      "Component": "BedUser"
+    },
+    {
+      "Component": "Disposable",
+      "Properties": [
+        {
+          "Key": "IsBiological",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "ConvorVisual"
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Beings.Convor01",
+  "DescKey": "StarWarsOverhaul.Beings.Convor01.desc"
+}

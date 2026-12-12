@@ -1,6 +1,6 @@
 # Phase 10 — In-game asset verification and refinement
 
-Current review list: 4 December 2026, installed SWO **0.4.97**. This is pending work, not a claim that all assets have been tested or that every listed concern is a confirmed runtime defect.
+Current review list: 11 December 2026, SWO **0.5.0**. This is pending work, not a claim that all assets have been tested or that every listed concern is a confirmed runtime defect.
 
 Older release notes call this asset-review phase “Phase 9.” Those historical references now map here. Phase 9 is **Reskin Buildings Per Faction**, retaining native building behavior. The full plan is in [ROADMAP.md](ROADMAP.md).
 
@@ -24,7 +24,7 @@ Older release notes call this asset-review phase “Phase 9.” Those historical
 
 ## Current Porg validation
 
-Porg is installed in 0.4.97. The approved whole-creature appearance, hidden `H_D` feet and viewer-facing `H_U` were retained. Static canvas, alpha, reference and file checks passed; actual movement, floor contact, downed/resting presentation, scene lighting, pet bed use and anatomy UI have not been established in-game.
+Porg was installed in 0.4.97. The approved whole-creature appearance, hidden `H_D` feet and viewer-facing `H_U` were retained. Static canvas, alpha, reference and file checks passed; actual movement, floor contact, downed/resting presentation, scene lighting, pet bed use and anatomy UI have not been established in-game.
 
 Check the current Porg icon, all eight poses, scale beside Core pets, petting, pet-bowl eating, sleeping, cloning, trader availability, starting-pet setup and save/load. Silent vocal events are intentional in the current release; no Porg call recordings are included. Adapted native pet anatomy and movement contributions are an engine scaffold, not new bird physiology or flight mechanics. A failed in-game observation should be recorded before choosing a correction.
 
@@ -37,3 +37,7 @@ Separate visual acceptance from startup, research/crafting/trade discovery, nati
 The user confirmed visible Droideka rolling on completed floors and accepted its final animation pace. Keep that acceptance; firing, docking/repair and save/load still need independent scenario coverage.
 
 No Phase 10 repair is authorized merely by this list. Preserve Core behavior, player state, approved racial positioning and unaffected artwork while reviewing one issue at a time.
+
+## Phase 5 follow-up
+
+Review all 19 pets in standing and resting poses. Check K-9 charging and repair, Massiff and Puffer Pig pet interactions, and Falumpaset hauling with a healthy base speed of 75% and capacity of 20. Verify save/load and revisit scale after the Core pet update.

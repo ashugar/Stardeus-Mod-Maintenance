@@ -1,0 +1,50 @@
+{
+  "SlotTypeId": "Jaw",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "Tauntaun"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ],
+  "ResistanceBase": 6.0,
+  "Tier": 2,
+  "AddsAbilities": [
+    "Chew",
+    "Carry",
+    "Vocalize"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "CarryCapacity",
+      "Properties": [
+        {
+          "Key": "Amount",
+          "Float": 10
+        },
+        {
+          "Key": "CompoundLimit",
+          "Float": 0
+        },
+        {
+          "Key": "StateMul",
+          "Float": 0.6
+        }
+      ]
+    },
+    {
+      "Component": "HungerSatisfyRate",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "AmountPerHour",
+          "Float": 2.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "SlotTypeId": "Brain",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "TookaLothCat"
+  ],
+  "PartFlags": [
+    "HoldsMind",
+    "SupportsMindTransfer"
+  ],
+  "ResistanceBase": 2.0,
+  "AddsAbilities": [
+    "DumbLabor"
+  ],
+  "Tier": 2
+}

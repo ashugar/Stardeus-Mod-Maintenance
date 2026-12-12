@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "PufferPig",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyPufferPig"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadPufferPig"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawPufferPig"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainPufferPig"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyePufferPig"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyePufferPig"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarPufferPig"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarPufferPig"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderPufferPig"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderPufferPig"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontPufferPig"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontPufferPig"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/TrotterFrontPufferPig"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/TrotterFrontPufferPig"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipPufferPig"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipPufferPig"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearPufferPig"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearPufferPig"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/TrotterRearPufferPig"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/TrotterRearPufferPig"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailPufferPig"
+    }
+  ]
+}

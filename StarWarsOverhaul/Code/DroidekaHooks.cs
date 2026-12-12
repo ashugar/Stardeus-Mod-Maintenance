@@ -118,7 +118,11 @@ namespace Game.Systems.StarWarsOverhaul
         throw new InvalidOperationException("native static/instance contract changed");
       identities=true;
     }
-    private static bool Compatible() => originals!=null && originals.All(method=>ProcessHookLifecycle.Compatible(method,Owner));
+    private static bool Compatible() => originals!=null && originals.All(method=> {
+      var info=Harmony.GetPatchInfo(method); return info==null ||
+        info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers)
+          .All(p=>p.owner==Owner || RancorHabitatSys.ReviewedRancor(method,p));
+    });
     private static bool Membership()
     {
       if (originals==null) return false;

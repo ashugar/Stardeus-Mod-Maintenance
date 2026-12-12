@@ -1,0 +1,17 @@
+{
+  "SlotTypeId": "Core",
+  "Compatibility": "TargetSpecies",
+  "PartFlags": [
+    "HoldsMind",
+    "SupportsMLBooth",
+    "SupportsMindTransfer"
+  ],
+  "AddsAbilities": [
+    "DumbLabor"
+  ],
+  "ResistanceBase": 6.0,
+  "Tier": 3,
+  "TargetSpecies": [
+    "K9"
+  ]
+}

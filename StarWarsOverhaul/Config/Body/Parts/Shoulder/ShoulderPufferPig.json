@@ -1,0 +1,16 @@
+{
+  "SlotTypeId": "Shoulder",
+  "Compatibility": "Biological",
+  "Tier": 1,
+  "ResistanceBase": 5.0,
+  "TargetSpecies": [
+    "PufferPig"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Animal"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ]
+}

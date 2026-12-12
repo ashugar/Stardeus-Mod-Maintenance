@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
 using Game.Components;
 using Game.Constants;
 using Game.Data;
@@ -22,6 +24,9 @@ namespace Game.Systems.StarWarsOverhaul
     private static readonly ConditionalWeakTable<AnimatedSpriteSet, FitOwner> ownership = new ConditionalWeakTable<AnimatedSpriteSet, FitOwner>();
     private static object declaration;
     private static MethodInfo targetMethod;
+    private static MethodInfo adjustMethod;
+    private static readonly CompatibilityRevision compatibility = new CompatibilityRevision();
+    private static bool compatibilityModeReported;
     private static bool warned;
     private FitBinding binding;
     private static WeakReference<FitBinding> current;
@@ -55,12 +60,25 @@ namespace Game.Systems.StarWarsOverhaul
         if (target == null || target.ReturnType != typeof(void) ||
             accessor == null || accessor.ReturnType != typeof(AnimatedSpriteSet))
           throw new MissingMethodException("BeingLooksComp directional sprite-set contract changed");
-        var patches = Harmony.GetPatchInfo(target);
-        if (patches != null && patches.Owners.Any(id => id != Owner))
+        var own = AccessTools.DeclaredMethod(typeof(LasatCapFitSys), nameof(Adjust),
+          new[] { typeof(BeingLooksComp), typeof(Facing.Type), typeof(bool) });
+        if (own == null || !own.IsStatic || own.ReturnType != typeof(void))
+          throw new MissingMethodException("cap fitting callback contract changed");
+        if (!ReviewedPatchCompatibility.Prepare(target, own, Owner, ReviewedPatchCompatibility.Policy.Headwear))
           throw new InvalidOperationException("another mod changes directional sprite-set construction");
         targetMethod = target;
+        adjustMethod = own;
         if (!ProcessHookLifecycle.Ensure(ref declaration, "SpeciesHeadwear", Owner,
-          new MethodBase[] { target }, new[] { AccessTools.DeclaredMethod(typeof(LasatCapFitSys), nameof(Adjust)) }, new[] { false })) { Disarm(); return; }
+          new MethodBase[] { target }, new[] { own }, new[] { false })) { Disarm(); return; }
+        compatibility.Initialize(targetMethod);
+        if (!Compatible()) throw new InvalidOperationException("headwear hook membership changed");
+        if (!compatibilityModeReported)
+        {
+          compatibilityModeReported = true;
+          ProcessHookLifecycle.SafeInfo(compatibility.FastAvailable
+            ? "[StarWarsOverhaul] SpeciesHeadwear compatibility fast path armed; unchanged target revisions reuse strict validation."
+            : "[StarWarsOverhaul] SpeciesHeadwear compatibility uses strict fallback; target revision cache unavailable.");
+        }
         if (binding != null && binding.World.Matches(S)) return;
         Disarm();
         if (current != null && current.TryGetTarget(out var prior)) Cleanup(prior);
@@ -73,6 +91,121 @@ namespace Game.Systems.StarWarsOverhaul
       {
         Disarm();
         Warn(error.Message);
+      }
+    }
+
+    private static bool Compatible() => compatibility.Check();
+
+    private static bool FullCompatible() => ReviewedPatchCompatibility.Check(targetMethod,
+      adjustMethod, Owner, ReviewedPatchCompatibility.Policy.Headwear);
+
+    // Only code metadata is retained. A fresh target entry is published by this
+    // exact Harmony build on each normal patch/unpatch; unchanged entries need
+    // no repeated deserialization. Unknown private contracts use strict checks.
+    private sealed class CompatibilityRevision
+    {
+      private readonly object gate = new object();
+      private Dictionary<MethodBase, byte[]> registry;
+      private MethodBase target;
+      private byte[] snapshot;
+      private bool hasSnapshot, verdict;
+      private long epoch;
+
+      internal bool FastAvailable { get { lock (gate) return registry != null; } }
+
+      internal void Initialize(MethodBase value)
+      {
+        long reset;
+        lock (gate)
+        {
+          reset = ++epoch;
+          registry = null;
+          target = value;
+          snapshot = null;
+          hasSnapshot = verdict = false;
+        }
+        var table = ReviewedRegistry();
+        lock (gate) if (epoch == reset) registry = table;
+      }
+
+      private static Dictionary<MethodBase, byte[]> ReviewedRegistry()
+      {
+        try
+        {
+          var assembly = typeof(Harmony).Assembly;
+          if (assembly.GetName().Name != "0Harmony" || assembly.GetName().Version != new Version(2, 2, 2, 0) ||
+              assembly.ManifestModule.ModuleVersionId != new Guid("25541468-9d34-4b13-85ae-719f6cce8c55")) return null;
+          using (var input = File.OpenRead(assembly.Location))
+          using (var sha = SHA256.Create())
+            if (BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "") !=
+                "D04EC5B2590DD1BBB57F0F11DC417B1A5BEBBB36B1F97006D35F2D87C3A2A69F") return null;
+          var type = assembly.GetType("HarmonyLib.HarmonySharedState", false);
+          if (type == null) return null;
+          var field = type.GetField("state", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+          var version = type.GetField("actualVersion", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+          if (field == null || !field.IsStatic || !field.IsInitOnly ||
+              field.FieldType != typeof(Dictionary<MethodBase, byte[]>) || version == null ||
+              !version.IsStatic || version.FieldType != typeof(int) || (int)version.GetValue(null) != 102) return null;
+          return field.GetValue(null) as Dictionary<MethodBase, byte[]>;
+        }
+        catch { return null; }
+      }
+
+      private static bool Read(Dictionary<MethodBase, byte[]> table, MethodBase method, out byte[] value)
+      {
+        value = null;
+        try { lock (table) table.TryGetValue(method, out value); return true; }
+        catch { return false; }
+      }
+
+      // Called only with gate held. Invalidate any concurrent in-flight check.
+      private void StrictFallback()
+      {
+        ++epoch;
+        registry = null;
+        snapshot = null;
+        hasSnapshot = verdict = false;
+      }
+
+      internal bool Check()
+      {
+        Dictionary<MethodBase, byte[]> table;
+        MethodBase method;
+        byte[] before = null;
+        long revision;
+        lock (gate)
+        {
+          table = registry; method = target; revision = epoch;
+          if (table != null && method != null)
+          {
+            if (!Read(table, method, out before)) { StrictFallback(); table = null; }
+            else if (hasSnapshot && ReferenceEquals(before, snapshot)) return verdict;
+          }
+        }
+        if (table == null || method == null)
+        {
+          try { return FullCompatible(); }
+          catch { return false; }
+        }
+        bool result;
+        // Never hold the registry or cache lock while Harmony takes its patch lock.
+        try { result = FullCompatible(); }
+        catch
+        {
+          lock (gate) if (epoch == revision) { snapshot = null; hasSnapshot = verdict = false; }
+          return false;
+        }
+        lock (gate)
+        {
+          if (epoch != revision || !ReferenceEquals(registry, table) || !Equals(target, method)) return false;
+          if (!Read(table, method, out var after)) { StrictFallback(); return false; }
+          if (!ReferenceEquals(before, after))
+          { snapshot = null; hasSnapshot = verdict = false; return false; }
+          snapshot = after;
+          verdict = result;
+          hasSnapshot = true;
+          return result;
+        }
       }
     }
 
@@ -89,7 +222,7 @@ namespace Game.Systems.StarWarsOverhaul
       {
         var state = __instance?.S;
         if (state == null || !bindings.TryGetValue(state, out var owner) || !owner.World.Matches(state) ||
-            !ProcessHookLifecycle.Compatible(targetMethod, Owner))
+            !Compatible())
         {
           if (state != null && bindings.TryGetValue(state, out var stale)) Cleanup(stale);
           return;

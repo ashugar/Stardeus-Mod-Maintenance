@@ -1,0 +1,32 @@
+{
+  "SlotTypeId": "Arm",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "K9"
+  ],
+  "PartFlags": [],
+  "ResistanceBase": 4.0,
+  "Tier": 1,
+  "AddsAbilities": [
+    "Move"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "MoveSpeed",
+      "Properties": [
+        {
+          "Key": "CompoundLimit",
+          "Float": 0.66
+        },
+        {
+          "Key": "AmountPerMinute",
+          "Float": 0.165
+        },
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        }
+      ]
+    }
+  ]
+}

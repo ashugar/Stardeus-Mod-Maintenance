@@ -1,0 +1,10 @@
+{
+  "SlotTypeId": "Hand",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "K9"
+  ],
+  "Tier": 1,
+  "ResistanceBase": 4.0,
+  "AddsAbilities": []
+}

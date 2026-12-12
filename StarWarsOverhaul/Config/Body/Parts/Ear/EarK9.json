@@ -1,0 +1,12 @@
+{
+  "SlotTypeId": "Ear",
+  "Compatibility": "TargetSpecies",
+  "TargetSpecies": [
+    "K9"
+  ],
+  "Tier": 2,
+  "ResistanceBase": 3.0,
+  "AddsAbilities": [
+    "Hear"
+  ]
+}

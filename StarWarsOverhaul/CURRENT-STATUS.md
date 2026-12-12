@@ -1,24 +1,257 @@
 # Star Wars Overhaul — current status
 
-Updated 4 December 2026. Current installed release: **0.4.97**. Porg installation, file parity and rollback verification are complete. Fresh startup/gameplay/save-load remain pending. The user has not yet reported publishing this Workshop update; GitHub mirroring remains on hold.
+Current release **0.5.0** · 11 December 2026
+
+## Phase 5 complete
+
+Phase 5 is complete. SWO adds 17 organic families (20 species IDs), 17 droid types and 19 pets. The seven native robot reskins belong to Phase 3.
+
+Phase 6 covers faction mapping. Shared civilian-droid arrivals and reserve candidates remain separate proposals. Revisit pet sizes and roles after the Core pet update. Phase 10 retains individual asset review and Phase 11 cleanup remains deferred.
+
+Startup, gameplay and save/load checks for 0.5.0 remain pending. Earlier tests cover their recorded versions and scenarios.
+
+## Phase 5 release history
+
+## 0.4.122 — Falumpaset
+
+- 19 added pets and 17 added droids. Falumpaset uses native Pig jobs plus Hauling at 75% normal base movement speed and twice the base carrying capacity (20), pet beds, petting, pet trade and Clone Pig research. No equipment or random stasis allocation.
+- Eight poses, Sandbox icon, organic anatomy and 30 entries per language across 15 languages.
+- Startup, spawning, movement, resting, cloning, pet interactions and save/load await gameplay validation. K-9 and Massiff runtime checks remain pending. GitHub mirroring and Phase 11 cleanup remain on hold.
+
+## 0.4.121 — Puffer Pig
+
+- 18 added pets and 17 added droids. Puffer Pig uses native Pig jobs, pet beds, petting, pet trade and Clone Pig research. No equipment or random stasis allocation.
+- Eight poses, Sandbox icon, organic anatomy and 30 entries per language across 15 languages.
+- Startup, spawning, movement, resting, cloning, pet interactions and save/load await gameplay validation. K-9 and Massiff runtime checks remain pending. GitHub mirroring and Phase 11 cleanup remain on hold.
+
+## 0.4.120 — Massiff
+
+- 17 added pets and 17 added droids. Massiff uses native Dog jobs, pet beds, petting, pet trade and Clone Dog research. No equipment or random stasis allocation.
+- Eight poses, Sandbox icon, organic anatomy and 30 entries per language across 15 languages.
+- Startup, spawning, movement, resting, cloning, pet interactions and save/load await gameplay validation. K-9 runtime checks remain pending. GitHub mirroring and Phase 11 cleanup remain on hold.
+
+## 0.4.119 — K-9 robotic Pet
+
+Adds K-9 as the sixteenth Pet addition, using the approved eight-pose mechanical canine artwork fitted alongside Core Dog at native canvas scale. Its native Dog-style Hauling/Melee/Rescue/Social/Task profile uses a small four-legged Robotic/Animal/Pet body, no equipment inventory and no humanoid work specialties.
+
+K-9 has a torso control core and one MiniCell battery. Native Electricity/Maintenance/Temperature needs, charging, Bot Dock use and robotic repair replace biological food, organs and pet-bed sleep. The control unit is MiniCore-derived hardware with basic DumbLabor programming; its replacement recipe retains the native DumbCore manufacturing template. It is assembled under existing robotic research and uses native Pet trade gates, including the nonbiological colony-size condition. Existing Rancor any-Pet consumption rules remain applicable. No new AI hook, dependency, population share, raid selection or faction restriction is added; neutral/default Phase 6 planning metadata only gains K9.
+
+The 71 approved fitting files are retained exactly: 47 JSON, 15 existing-language CSV additions and 9 PNGs. Source/data/art checks and independent fitting review passed, and the user approved installation. The DLL rebuild changes only the release version token from 0.4.118 to 0.4.119; the accepted Rancor validation cache, notices, species cap offsets and H&H compatibility logic are preserved. Prior 0.4.118 active-Rancor FPS and notification validation remains evidence for that prior build, not new K-9 runtime acceptance.
+
+Controlled installation/rollback and build evidence are recorded separately. Fresh definition load, assembly/trade visibility, movement and horizontal/medical presentation, charging/depletion/dock assignment, repair, petting/Fun, absence of unwanted food/sleep actions, part replacement and save/load remain pending. Translations are not native-speaker proofread. GitHub mirroring stays on hold until Workshop publication; Phase 11 cleanup remains deferred.
+
+## Compatibility restoration checklist — Items 1–10 complete
+
+| Item | Completed scope |
+| --- | --- |
+| 1 | Species-specific cap fitting with H&H 1.0.260, retaining approved offsets and the revision-cache performance fix. |
+| 2 | Crafting-order/local-stock compatibility. |
+| 3 | Bar-crafting compatibility. |
+| 4 | Guest combat-target protection. |
+| 5 | Rescue-target protection. |
+| 6 | Rescue combat-start protection. |
+| 7 | Exact active-drink transfer compatibility rule. |
+| 8 | Habitat preparation and composed compatibility wiring. |
+| 9 | Release identity synchronized at 0.4.118 across manifest, project, runtime consumer and compiled assembly/file/product versions. |
+| 10 | README, current status and roadmap reconciled with installed content and scoped user validation. |
+
+The user confirmed stable foreground FPS through Items 1–8. After the active-Rancor validation repair in 0.4.118, the user restarted Stardeus and reported 150+ FPS at 1× and 99+ FPS at 3× with a Rancor in a correctly equipped enclosure. Pet consumption/removal, its fanfare and the Rancor Log entry are user-confirmed working. This validates that reported scenario; it does not establish every enclosure transition, feeding relationship, H&H guest/rescue interaction, combat/stun case, repeated reload or save/load behavior. Those broader gameplay checks remain pending, together with the existing Phase 10 asset review and Phase 11 cleanup.
+
+The 0.4.118 validated DLL was retained without rebuilding for the earlier documentation closeout. The 0.4.119 K-9 batch above has its own version-only rebuild. GitHub mirroring remains on hold until the user publishes a Workshop update; this release has not been published by the assistant.
+
+## 0.4.118 — Active Rancor validation and consumption notices
+
+The user confirmed stable foreground FPS through isolated compatibility Items 1–8 and successful pet consumption/removal. Once a Rancor was active, FPS fell to about 1 at 3× and 4 at 1× while paused FPS remained 160+. Source review found full Harmony validation repeated before the readiness tick-cache return (60+ GetPatchInfo calls per Ready invocation), plus repeated guest metadata reads. This identifies avoidable work, not a measured attribution of all slowdown.
+
+This release reuses strict Rancor hook validation and guest patch metadata only while exact reviewed Harmony target revisions remain unchanged. Same-tick changes revalidate; races/errors refuse, and unavailable private capability falls back to strict checks. Current world/actors, housing, combat-pattern flags and actual H&H policy decisions remain live. The accepted species cap fast path is unchanged, H&H stays optional, and Items 1–8 remain included.
+
+Successful native pet elimination now records the named pet in the Rancor Log and sends a native fanfare. Failed elimination emits neither notice; reporting errors cannot change successful removal. No corpse/byproduct behavior changes. New text is provided in all 15 existing languages.
+
+Build and 342 focused diagnostic checks passed; controlled installation and independent complete file/rollback parity were verified. The user confirmed a fresh 0.4.118 restart, stable active-Rancor FPS and successful consumption notices. Broader gameplay and save/load validation remain pending. GitHub mirroring remains on hold until Workshop publication; Phase 11 cleanup remains deferred.
+
 
 ## Installed content
 
 - Phases 1–4 complete for the approved scope: native equipment/structure reskins, seven native robotic Being reskins, additional equipment and five additional faction structural sets.
-- Phase 5 in progress: 17 organic race families / 20 organic species IDs plus Protocol Droid, 2-1B Medical Droid, GH-7 Analysis Droid, Pit Droid, ASP General Purpose Droid, GNK Power Droid, BD-series Droid, AP-5-style Inventory Droid, WDD Adminmech, KX Security Droid, IG-series Droid, B1 Battle Droid, B2 Super Battle Droid, Droideka, FX-7 Medical Assistant, Imperial Dark Trooper and BX Commando Droid, plus Porg as the first added pet. Human and native robotic baselines retained. All 17 included main-list droid additions are installed. Loader Droid remains on a separate model/family-overlap hold. HK-series Assassin Droid and IG-100 MagnaGuard are excluded by the user because enough battle droids are present; R-series is not duplicated. Fifteen main pet candidates and three reserves remain unimplemented. Prior image-generation failure alone is not a droid exclusion.
+- Phase 5 is complete. SWO adds 17 organic families (20 species IDs), 17 droid types and 19 pets. The seven native robot reskins belong to Phase 3.
+- Pets include Porg, Tooka/Loth-cat, Voorpak, Convor, Kowakian Monkey-Lizard, Charhound, Vulptex, Kaadu, Eopie, Bantha, Tauntaun, Blurrg, Varactyl, Nexu, Rancor, K-9, Massiff, Puffer Pig and Falumpaset.
 - Catalogued promotional selections: 76 Clothing-slot, 32 Hat-slot, 83 Helmet-slot, 121 Weapon-slot, 84 Suit-slot items, including reskinned Core counterparts. Names such as “helmet” do not override the native equipment-slot classification.
 - Added race families: Wookiee, Ewok, Jawa, Gungan, Kaminoan, Twi'lek, Lasat, Geonosian, Umbaran, Trandoshan, Pau'an, Kel Dor, Zabrak, Pantoran, Kyuzo, Chiss and Bothan. Variants and candidate exclusions remain in the Phase 5 checklist.
 - Neutral/default affiliation groundwork is planning metadata; full faction restrictions and raid equipment segregation remain Phases 6–7.
 - Population selection and tutorial stasis safety installed in 0.4.73/0.4.74; AUMF 1.5.0 build-menu/headwear lifecycle integration installed in 0.4.75. Requires AUMF 1.5.0. Do not confuse these separate feature scopes.
 - [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) is now a required separate dependency, alongside AUMF 1.5.0. The user previously confirmed its scrolling feature works; dependency declaration does not imply every current asset has been tested.
 
-This documentation audit checked AUMF 1.5.0 and Scrollable Research Cards 1.1.0. The manifest GameVersion label is 0.15.26, matching the inspected Core build family (0.15.26.3276); the label is not a hard minimum-version gate or proof of gameplay testing. Dependency IDs and SWO release 0.4.97 are separate version surfaces. Existing Player.log loading lines identify the 0.4.97 SWO DLL and SRC 1.1.0 on Core 0.15.26.3276; those lines do not establish a completed startup or Porg feature test, and the newly declared mandatory dependency still needs a fresh load check.
+SWO 0.5.0 requires AUMF and Scrollable Research Cards. Workshop publication and GitHub mirroring remain pending.
 
 ## Current validation boundaries
 
 The 0.4.97 installation copied 70 selected files: 23 replacements with verified rollback copies and 47 additions. Complete installed-file parity passed; all 12,460 unselected files were preserved. Source changes in the release build were version-only. This is installation evidence, not a game-startup, gameplay or save-safety guarantee.
 
 User-confirmed Droideka acceptance covers visible rolling on completed floors and the final animation pace (six times the original phase rate). Firing, docking/repair and save/load still need their separate checks. Release-specific testing statements below retain their historical state.
+
+## Earlier compatibility and release notes
+
+At 0.4.119, the approved Rancor content and active-map/direct-participant guards are retained in 0.4.119, with reviewed H&H compatibility, revision-based hook validation and success-only consumption notices. Installation, rollback and the user-confirmed FPS/notification scenario are recorded separately. The main pet candidate list is covered, while Phase 5 remains in progress for the shared civilian-droid pool, research reserves and pending validation. Historical entries below retain their exact earlier wording.
+
+## 0.4.116 — Rancor activity applicability
+
+Rancor activity checks use the native component index for the entire active map, including open space, and reject unrelated actors, targets and food deliveries before costly compatibility or habitat validation. Relevant encounters retain fresh safety and GuestDeck checks; first introduction and already-admitted transaction cleanup remain separate. No native social/needs behavior is replaced.
+
+The 0.4.115 user test reported about 165 FPS paused, about 45 FPS at 3x initially, and later spikes to 10–15 FPS. This repair requires fresh startup, comparable FPS, Rancor gameplay and save/load checks; controlled validation is not evidence that those spikes are resolved. Texture cleanup remains deferred to Phase 11, and GitHub mirroring remains held until Workshop publication.
+
+## 0.4.115 — No-Rancor encounter fast path
+
+The 0.4.114 startup markers confirmed integration activation, but user testing then reported roughly70FPS falling to10–15FPS at3x before any Rancor was introduced. Source and installed Harmony inspection identified avoidable global work: ordinary combat callbacks repeatedly entered Rancor validation, including metadata deserialization and population traversal.
+
+The encounter accessor now uses Core's exact-world component index to bypass this work when no Rancor habitat components exist, after settling any residual owned encounter state once. No custom registry or periodic polling is introduced. Introduction readiness still works before the first animal exists, and positive-presence compatibility, guest/rescue truce and safety checks remain intact. Admitted conversion-suppression frames survive cleanup until their existing native finalizers unwind; fresh encounter eligibility does not survive cleanup. No asset, definition, fitting, save-schema or balance change.
+
+Build and isolated tests must be recorded against the final artifact; they do not establish recovered FPS. A matched user-started test with the same no-Rancor save, camera, focus and3x speed remains required. Actual Rancor gameplay, GuestDeck interactions and real save/load remain pending. GitHub mirroring stays held; texture/resource cleanup remains Phase11.
+
+## 0.4.114 — Narrow GuestDeck compatibility
+
+Repairs SWO's overly exclusive Rancor introduction checks for the reviewed GuestDeck bar and local-stock prefixes, and accepts the current reviewed spa appearance callback alongside the earlier supported tuple. Each exception is restricted to exact targets, callback kind, owner, signature, assembly identity, binary hash, module identity, token and ordering. Unknown or changed integrations still require review; no automatic fingerprint refresh or global guard bypass is added.
+
+The same review identified GuestDeck target and combat-start protections shared with Rancor safety. Scoped peer checks preserve those protections before encounter preparation and direct pet consumption, including current-world validation and refusal on unavailable or changed policy. GuestDeck remains unmodified; its bar decisions, stock binding, guest/rescue truce, clothing offsets and hidden-hat behavior retain ownership. Existing species cap adjustments and other SWO features are preserved.
+
+This addresses the 0.4.113 startup refusal, not proof of successful loading of the repaired build. Fresh startup must confirm introduction/habitat hooks and the final world binding before introducing Rancors. GuestDeck/Rancor interactions, cap/spa appearance and real save/load still need user-started validation. Native gameplay and all existing asset-review boundaries remain; texture cleanup stays Phase 11. GitHub mirroring remains held until user Workshop publication.
+
+## 0.4.113 — Rancor confined companion
+
+Adds eight approved fitted Rancor views and an icon, thirty-slot Pig-derived anatomy and thirteen own part families. Two legs preserve the native .55 healthy movement budget; arms do not add locomotion. Bite and hand melee, tougher physical skin and native biological stun handling are retained. Artwork and anatomy callouts use provisional Core Pig scale/offsets pending the Core Pet Update review. Fifteen locales append 33 keys each while preserving all prior bytes; native-language proofreading remains pending.
+
+The assigned native bed determines an enclosed room of any shape containing at least 64 tiles and a reachable compatible pet food bowl. Self-directed movement and attacks remain in the enclosure; invalid housing warns and waits near the last valid bed, with a spawn fallback before first housing. External carrying/storage/expeditions stay native. Active suitable-food delivery to any compatible bowl in that room protects the worker; only positive accepted transfer earns friendship. Friendship is not permanent immunity. Other pets are consumed by native elimination at reachable close contact without a new corpse, organs or materials from that transaction; existing unrelated drops remain untouched.
+
+Custom registered native combat supports peaceful and active-combat encounters while preserving factions, native scheduling, real manual orders, retaliation and bounded retry behavior. Reviewed Droideka shared hooks and the exact current LocalLog observer are allowed narrowly. No broad foreign-owner exemption or other-mod change. Native training/jobs, needs, trade/cloning and pet discovery remain, with no equipment or new arrival rates.
+
+Fitted artwork and controlled rollback installation are user approved. Source review, build, selected binary/API and bounded automated checks passed on the approved candidate; this release rebuild changes only version tokens in code/project. Actual Harmony emission and owners, room/bed/bowl transitions, delivery/aggression/clean predation, native stun, medical presentation and real save/load remain pending. Missing behavior/bootstrap cannot guarantee confinement: verify fresh startup readiness before introducing Rancors. File rollback does not migrate saves containing new species or part identities. GitHub mirroring remains held until user Workshop publication; texture cleanup stays Phase 11.
+
+Fifteen added pets now cover the main pet candidate list. Phase 5 remains in progress for the deferred shared civilian-droid pool, research reserves and outstanding validation; it is not marked complete automatically.
+
+## 0.4.112 — Nexu companion
+
+Adds eight approved fitted Nexu sprites and preview icon, thirty-slot native Cat-derived anatomy, thirteen own part families, three native name lists and thirty appended keys in each of fifteen locales. Provisional native Cat scale (.7) and offsets remain selected until the Core Pet Update review. Native Melee/Social/Task jobs, Carnivore diet and IdleHide/RideBot/AnimalEat behavior remain intact, alongside native needs, Bite, FreeWill, sounds, trade, cloning, pet discovery and zero stasis weight. Eleven terminal anatomy-preview callout endpoints are adjusted; labels, intermediate routes and anatomy remain native. No new equipment slots, powers or arrival frequency are introduced. Source changes are release-version tokens only; current weapon/headwear and Convor fixes remain intact.
+
+Fourteen added pets are included; Rancor is the remaining main candidate, with Massiff, Puffer Pig and Falumpaset as research reserves. Fitted artwork and controlled installation are user approved. Independent staged checks establish data/art/reference evidence only. Fresh .112 startup, movement/injury, petting, bed/carry/medical fit, native jobs and eating, trade, cloning and save/load remain pending, alongside native-speaker proofreading. Phase 11 cleanup remains deferred. GitHub mirroring stays held until user Workshop publication; this private candidate is unpublished.
+
+## 0.4.111 — Varactyl companion
+
+Adds eight approved fitted Varactyl sprites and preview icon, thirty-slot native Dog-derived anatomy with thirteen own part families, three native name lists and thirty appended keys in each of fifteen locales. Refined L/R overhead cameras and exact H_D-derived resting rotations preserve the approved appearance. Provisional native Dog scale and offsets remain selected; size and function review is deferred until the Core Pet Update. Long-tail frame fitting makes the torso smaller than Dog; adult lore scale is not claimed.
+
+Native Dog needs, Hauling/Melee/Rescue/Social/Task jobs, four .165 locomotor contributors with .66 cap, Bite, carry capacity, FreeWill, sounds, generic food behavior, trade, cloning, pet discovery and zero stasis weight are retained. Body compatibility remains native TargetSpecies; other native biological gates are preserved. Thirty terminal anatomy-preview callout endpoints are fitted, retaining label positions and intermediate routes. No riding, climbing, flight, herbivore-only diet, new event rate or equipment slots. Neutral/default affiliation remains planning metadata. Source changes are release-version tokens only; current weapon/headwear and Convor fixes remain intact.
+
+Thirteen added pets are included; two main candidates remain: Nexu and Rancor, plus Massiff, Puffer Pig and Falumpaset as research reserves. Fitted artwork and controlled installation are user approved. Independent staged data/art/reference checks passed; these do not establish game loading, medical/surgery behavior or save/load. Fresh .111 startup, movement/injury, petting, bed/carry/medical fit, trade, cloning and save/load remain pending, along with native-speaker proofreading. Phase 11 cleanup remains deferred. GitHub mirroring stays held until user Workshop publication; this private candidate is unpublished.
+
+## 0.4.110 — Blurrg companion
+
+Adds the approved eight fitted Blurrg sprites and preview icon, Pig-based companion definitions, three native name lists and 24 appended keys in each of fifteen locales. The true two-leg body has 24 slots and no front shoulder/arm/hand chains. Each Blurrg hind leg contributes .275 nominal movement with .55 source cap, preserving the healthy Pig aggregate; loss of one leg removes half that nominal contribution. Compensated legs are Blurrg-only donors; other custom part families retain native Biological compatibility. Native donor legs retain their own values, with no surgery override or automatic stat repair.
+
+Pig needs, native jobs, FreeWill/Bite, sounds, trade, cloning, pet discovery and zero stasis weight remain as staged. No riding, hauling extension, new event rate or equipment slots. Neutral/default affiliation remains planning metadata. Source changes are release-version tokens only; all current weapon/headwear compatibility fixes are preserved.
+
+Twelve added pets are included; three main candidates remain: Varactyl, Nexu and Rancor, plus Massiff, Puffer Pig and Falumpaset as research reserves. Fitted artwork and controlled installation are user approved. Prior 0.4.109 startup verified the weapon/headwear hook groups; equipment selection, cap/spa appearance and save/load gameplay remain pending. This rebuilt 0.4.110 binary requires fresh startup and Blurrg movement, injury/surgery, petting, bed/carry/medical fit, trade, cloning and save/load checks. Locales await native-speaker proofreading. All pet sizes/functions remain subject to review after an actual Core Pet Update. Phase 11 cleanup remains deferred. GitHub mirroring stays held until user Workshop publication; this private candidate is unpublished.
+
+## 0.4.109 — Scoped weapon and species-headwear compatibility
+
+Restores the guarded SWO weapon integration alongside the exact reviewed Expanded Traits and Trait and Clothing Compatibility prefixes. IG, Imperial Dark Trooper and BX retain their established humanoid-weapon permission; sniper preference remains IG-only. SWO defers when another prefix skipped the native comparison, preserving that mod's chosen result. Native equipment quality, slot rules, player policies and all other species remain unchanged.
+
+Permits the exact reviewed Hotel and Hospitality spa-position postfix alongside SWO's approved eight-species hat adjustments. Hospitality owns Clothing offsets; SWO continues to own only its fitted Hat offset. Existing directional deltas, idempotence, weak ownership and conditional restoration remain unchanged; Hospitality's intentional spa headwear hiding is preserved.
+
+Approval is restricted to reviewed handler identities, binaries and registration metadata on these two targets. Unknown/changed patches still disable the affected group. The shared global compatibility helper and process/world lifecycle remain unchanged; no foreign mod is modified. The existing combined weapon group remains conservative: an unknown comparison patch can still disable both legality and preference, with native illegal-weapon drops possible. Runtime acceptance is pending for this candidate, including fresh startup, equipment selection, caps/spa appearance and save/load.
+
+The prior 0.4.108 clean-session log verified successful startup and removal of the Convor missing-component failure; it does not validate this new binary or Convor gameplay. Asset counts, definitions, translations, dependencies and the Workshop Description remain unchanged. Texture/resource cleanup stays deferred to Phase 11. GitHub mirroring remains held until the user publishes a Workshop update. Installation parity and rollback are recorded separately.
+
+## 0.4.108 — Convor component definition repair
+
+Corrects the Convor Being definition's component reference from `ConvorVisualComp` to Core's registered ID `ConvorVisual`. The compiled class and its SelfInit prototype registration were already present. Core removes the `Comp` suffix when naming a BaseComponent, as also used by SWO's Pit Droid and Droideka definitions. This single data-key mismatch caused the observed 0.4.107 Convor definition error, marked SWO runtime-broken and led to skipped patches and misleading later dependency-resolution messages. AUMF and Scrollable Research Cards had loaded successfully in that captured session.
+
+No presentation, flight, ground fallback, anatomy, assets, population, recipes, translations, dependency or lifecycle behavior is intentionally changed. Existing C#/project edits are release-version tokens only. The ModInfo Description, including its embedded full roadmap, remains unchanged. ROADMAP.md receives this hotfix note; phase scope and content counts are unchanged. Installed content remains eleven added pets and four main pet candidates plus three reserves. Historical release entries are preserved exactly.
+
+This is a native component-ID repair, not proof of fresh startup or Convor movement. After controlled installation, a new user-started process must load SWO without the missing-component error and exercise Convor ground/flight appearance and save/load. IG-weapon and directional cap-fitting guard warnings remain separate findings; deferred shutdown texture/resource cleanup is not changed. GitHub mirroring remains held until user Workshop publication. File parity, backups and completion are recorded by the installation receipt rather than inferred from this prepared release entry.
+
+## 0.4.107 — Tauntaun noncombat cold-adapted hauler
+
+Adds eight fitted whole-pet sprites and an icon using the approved reference-based, face-corrected design. L/R use refined overhead views; D has the overlapping caption removed without shortening the tail. U and all resting poses retain the approved source. Full 256-pixel RGBA frames use native Dog scale/offsets and uniform silhouette fitting. Long-tail fitting makes the torso smaller; physical height relative to Humans and engine/bed/carried/medical fit remain unverified. Review all pet sizes/functions after an actual Core Pet Update; no release timing or future dependency is assumed.
+
+The native Dog-derived anatomy retains all 30 slots: two small forearms, two hindlegs and tail. Forearms provide no locomotion; each hindleg supplies .40 with a .80 source compound limit versus Dog's four .165 sources totaling .66 (about21% greater nominal contribution, not measured travel speed or a universal prosthetic cap). The torso has nonzero Celsius temperature-comfort sources −80/+15, with native state/quality and temperature conditions retained. This is cold adaptation and heat susceptibility, not immunity. Altered torso, forearm, hindleg and jaw parts are species-scoped. Unlisted health, costs, organ functions and native replacement behavior remain unchanged.
+
+Starting jobs are Hauling/Social/Task. Native Pacifist is forced for generated minds, Flee is the default, jaw Bite is removed, gear is unavailable; Carry10, Chew/Vocalize and DumbLabor remain. Noncombat follows the native generated mind/body profile, not an immutable ban after foreign mind/trait/part changes. Generic Pet/start/trade and CloneDog integration, neutral/default planning, stasis0, native needs/petting/beds and Dog sounds are retained. No riding, custom audio, new event rates, functional C#/Harmony or cleanup changes. Fifteen locales append 30 keys each, preserving prior bytes; proofreading remains pending.
+
+Fitting/profile and installation are user approved; this private release is prepared for controlled installation, with the live receipt authoritative for completion. Source/static checks passed (164 native/source/locale, 308 graph/model/pin and387 independent assertions). Existing C#/project changes are exact-byte version replacements only. Fresh startup, actual movement/injury/hauling/combat refusal/temperature exposure, poses/tint/icon, trade/cloning, medical/surgery, save/load and language fluency remain pending. GitHub mirroring stays held until user Workshop publication; latest confirmed publication/mirror remains0.4.97, PR#123.
+
+## 0.4.106 — Bantha native Pig companion
+
+Adds eight fitted whole-pet poses and a dedicated icon. Approved v6 artwork supplies D/U and H_D/H_U/H_R, retaining four north-pointing H_R legs and the approved head orientation. Refined L/R use overhead views; H_L uses a separate soles-visible four-leg resting source. Its paw-like pads are visible in the user-approved fitted preview. Full 256-pixel RGBA frames preserve native Pig scale/offsets through uniform fitting. Apparent size, engine poses and floor/bed/carried/medical fit remain pending.
+
+Native Pig Melee/Social/Task programming, needs, sounds, four-limb anatomy (30 slots), 13 part identities, 11 grow-part recipes and ClonePig research/costs are retained. Equipment remains unavailable. Fifteen locales append 30 keys each while preserving prior bytes. Neutral/default planning and stasis0 follow existing SWO pet policy. Generic Pet/start/trade eligibility is source-supported; stasis-bound wakeup selection and the Cat-specific pet event are not expanded. No riding, hauling role, manufactured-food production, horn attack or functional code change. Revisit pet sizes/functions after the future Core Pet Update arrives; no release date or dependency is assumed.
+
+Fitting and installation are approved; this private release is prepared for controlled installation, with the live receipt authoritative for completion. Static checks passed (164 native/source/locale, 248 graph/integration and 341 independent assertions). Existing C#/project changes are exact-byte version replacements only. Fresh startup, poses/tint/icon, pet needs/tasks/sounds, trade/cloning, medical/surgery and save/load remain pending, as does native-speaker proofreading. GitHub mirroring stays held until user Workshop publication; latest confirmed publication/mirror remains0.4.97, PR#123.
+
+## 0.4.105 — Eopie native Pig companion
+
+Adds the approved eight whole-pet poses and dedicated icon. Refined active side views use the overhead camera and horizontal views lie on their flank. Full 256-pixel RGBA frames retain native Pig scale/offsets; the longer neck occupies more of the frame, so the torso appears smaller. Actual floor, bed, carried and medical-overlay fit remains pending.
+
+Native Pig Melee/Social/Task programming, needs, sounds, four-limb anatomy (30 slots), 13 part identities, 11 grow-part recipes and ClonePig research/costs are retained. Equipment remains unavailable. Fifteen locales append 30 keys each while preserving prior bytes. Neutral/default planning and stasis0 follow existing SWO pet policy. Generic Pet/start/trade selection expands; stasis-bound wakeup selection and the Cat-specific pet event are not expanded. No riding, hauling role, new powers or functional code change.
+
+Fitting and installation are approved; this private release is prepared for controlled installation, with the live receipt authoritative for completion. Static checks passed (164 native/source/locale, 248 graph/integration and 299 independent assertions). Existing C#/project changes are exact-byte version replacements only. Fresh startup, poses/tint/icon, pet needs/tasks, trade/cloning, medical/surgery and save/load remain pending, as does native-speaker proofreading. GitHub mirroring stays held until user Workshop publication; latest confirmed publication/mirror remains0.4.97, PR#123.
+
+## 0.4.104 — Kaadu two-legged native Dog companion
+
+Adds the approved eight whole-pet poses and icon, including corrected overhead D/U and static side-view foot-reference fitting. Native Dog Hauling/Melee/Rescue/Social/Task programming, Carry10, DumbLabor, calls, needs, petting/beds, trade and CloneDog research/costs are retained. Two real Hip→Leg→Foot chains give 23 anatomy slots with no shoulder/arm/hand/tail placeholders. Nine retained part identities and seven native grow-part recipes preserve native global sizes, health/resistance and corresponding costs/time/energy.
+
+Each new Kaadu leg contributes .33 instead of native Dog's four .165 sources, keeping the native .66 cap and StateMul1. TargetSpecies compatibility restricts these adjusted legs to Kaadu, containing the movement change; other retained parts keep native compatibility and incoming replacements retain their own rules/stats. Hip loss disables the descendant leg; foot loss has no direct leg-source movement effect, as in Dog. These are source-reviewed contracts and contribution models, not final engine speed or surgery proof. Reduced anatomy is not equal biomass; no compensatory size, health or cost changes are added. No riding, special power, physical2m guarantee or functional code change.
+
+Twenty-two new keys in each of fifteen locales preserve prior bytes and anatomical fallback rules; proofreading remains pending. Neutral/default planning and stasis0 follow existing SWO added-pet policy. Generic Pet discovery expands without a new dedicated event/raider/civilian rate patch.
+
+Fitting and installation are approved. This private release is prepared for controlled installation; the live receipt records completion and file parity. Source/static checks passed (146 native/source, 227 graph/model and 112 independent assertions). Existing code/project changes are exact-byte version replacements only. Fresh startup, corrected poses/ground/bed/carried fit, medical connectors, actual movement/injury/surgery, compatible replacements/prosthetics, native companion tasks, cloning/trade and save/load remain pending. GitHub mirroring stays held until user Workshop publication; latest confirmed publication/mirror remains0.4.97, PR#123.
+
+## 0.4.103 — Vulptex native Dog companion
+
+Adds eight approved crystal-fox whole-pet poses and a dedicated icon, native Dog Hauling/Melee/Rescue/Social/Task programming, carrying, physical and companion needs, sounds, petting/beds, trade, cloning and eligible random starting-pet selection. Native Dog anatomy, jaw Carry10, brain DumbLabor and injury/movement stats remain native. Eleven compatible Dog grow-part recipes and CloneDog costs/research are preserved. Equipment stays unavailable. The crystalline coat is artwork only: no armor, resistance, resource output, special shader or lore power is added. Reference-source default tint resolves white; engine appearance remains pending.
+
+Thirty lookup keys in each of fifteen locales preserve prior translation bytes. Anatomical descriptions use native descriptions or localized part labels, never species companion prose. Native-speaker proofreading remains pending. Neutral/default affiliation metadata is future groundwork, not Rebel-exclusive ownership. Stasis chance is deliberately zero under SWO's added-pet policy instead of Core Dog0.05; generic Pet discovery expands without a new event/raider/civilian rate edit.
+
+Fitting and installation are approved. This private release is prepared for controlled installation; the live receipt records completion and file parity. Static/source checks passed (164 native/source, 253 graph and 391 independent assertions); they do not establish gameplay. Existing code/project changes are exact-byte version replacements only. Fresh startup, active/rest poses, native pet mechanics, medical connector alignment, trade/cloning/grow-part operations and save/load remain pending. GitHub mirroring remains held until the user publishes the Workshop update; latest confirmed publication/mirror remains0.4.97, PR#123.
+
+## 0.4.102 — Charhound native Dog companion
+
+Adds eight approved whole-pet poses and a dedicated icon, native Dog Hauling/Melee/Rescue/Social/Task programming, physical and companion needs, carrying, petting/beds, trade, cloning and eligible random starting-pet selection. Native Dog sounds, jaw Carry10, brain DumbLabor and injury/movement properties are retained. Eleven Dog grow-part recipe counterparts and CloneDog research/costs stay native. Equipment remains unavailable. No fire breath, heat immunity, custom shader, armor bonus or new gameplay code is added; ember markings are artwork only.
+
+Thirty new lookup keys in each of fifteen locales preserve prior translation bytes. Anatomical description fallback uses localized part labels, never companion prose; native-speaker proofreading remains pending. Neutral/default affiliation metadata is groundwork only. Stasis chance is deliberately zero under SWO's added-pet policy rather than Core Dog0.05; generic Pet discovery expands without a new event/raider/civilian pool or rate edit.
+
+Fitting and installation are approved. This private release is prepared for controlled installation; the live receipt records completion and file parity. Static/source checks passed (164 native/source, 253 graph and 391 independent assertions); they do not establish gameplay. Existing code/project changes are byte-preserving release-version replacements only. Fresh startup, active/rest poses, native pet hauling/rescue/carrying and other mechanics, medical connector alignment, trade/cloning/grow-part operations and save/load remain pending. GitHub mirroring stays held until the user publishes the Workshop update; the latest confirmed publication/mirror remains0.4.97, PR#123.
+
+## 0.4.101 — Kowakian Monkey-Lizard companion pet
+
+Adds eight approved whole-pet poses and a dedicated icon, native Cat companion Melee/Social/Task programming, needs, petting/beds, trade, cloning and eligible random starting-pet selection. Two arm/hand chains, two leg/foot chains and tail retain native Cat functional anatomy; eleven native grow-part recipe counterparts keep native costs. Equipment slots stay empty and no worker profile, special mischief code or population rate edit is added. Direct stasis weight remains zero; generic pet discovery expands naturally.
+
+Thirty lookup keys per locale across fifteen locales preserve prior translation bytes. Missing native anatomical descriptions now fall back to localized anatomical labels rather than species companion prose; the reviewed correction covers 108 descriptions in twelve locales. Cat-specific calls are silent and generic flesh impacts remain. Native-speaker proofreading remains pending.
+
+The user approved fitting and installation with rollback. This release is privately prepared for controlled installation; installation/parity evidence is recorded separately. Data/static checks passed (130 native-copy, 253 graph and 107 independent-authored validation checks), with an independent final manifest/translation review. No new gameplay code is added; the existing DLL is rebuilt only to synchronize release metadata. Fresh startup, eight-pose rendering, native pet mechanics, medical connector alignment, trade/cloning, body-part operations and save/load remain pending. GitHub mirroring is held until the user publishes the Workshop update. The latest user-confirmed publication/mirror remains 0.4.97, PR #123.
+
+## 0.4.100 — Convor native-flight companion pet
+
+Adds approved Convor ground/rest and flight artwork, native companion needs, petting/beds, cloning/trade and starting-pet eligibility. Native flight remains available while able; legs-only ground fallback has one-quarter healthy movement budget before native modifiers. Partial wing damage follows Core ability aggregation. No equipment or worker jobs are added.
+
+ConvorVisualComp and ConvorMotionSample provide presentation only, with no new Harmony hooks or Droideka edits. Native two-phase distance animation owns wing cadence. Sampled takeoff discovery may wait until the next tick; a silent still-moving stall may retain wings until the second tick without displacement. Pause/stalls provide no hard wall-time guarantee. Native save-root normalization is source/policy reviewed; actual save/load remains pending.
+
+653 data assertions and 133 actual-source policy assertions passed in staged preparation, separate from gameplay. Fresh startup/atlas loading, animation/scale, injuries and ground fallback, blocked/teleport/carry/rest states, previews/surgery, lifecycle/world reload, save/load and locale fluency remain pending. Fitting and installation are user approved with rollback; this package is privately prepared and not yet installed. Prior 0.4.99 is installed, unpublished. Published 0.4.97 was mirrored through PR #123; 0.4.98/0.4.99/0.4.100 remain under the GitHub hold until Workshop publication.
+
+## 0.4.99 — Voorpak six-legged companion pet
+
+Adds the approved Voorpak appearance: eight transparent 256-pixel poses and a dedicated Sandbox icon. Six real whole-leg slots (Leg_L1/L2/L3 and Leg_R1/R2/R3) attach through native fallback to Body, without Hip, Shoulder, Arm, Hand, Foot or Tail slots. Each leg includes its visible bird-like foot. Six movement contributions retain the healthy 0.88 cap and normalized aggregate limb hit weight; injury thresholds, surgery units and hit distribution differ from Cat. This is not exact Cat injury or combat equivalence. Native medical-card layout still needs in-game review.
+
+Native Cat Melee/Social/Task jobs and curves, biological Animal/Pet needs, petting and beds are retained. Jaw Bite is the only supplied attack; generic AnimalEat, empty equipment slots and no worker profile are used. No Scratch multiplication, Carnivore, IdleHide, RideBot or special powers are added. Attack/pain vocal lists are intentionally empty; generic impact sounds remain. Five part-growing recipes preserve their native peer costs, and whole-pet cloning preserves CloneCat costs and research. Body/Head recipes are not invented where Core has no peer.
+
+Native Cat trade values are retained. Voorpak joins native random starting-pet eligibility; direct stasis weight remains zero and dedicated species-request events remain deferred. Neutral/default affiliation is Phase 6 planning metadata. Eighteen new populated lookup keys in each of fifteen locales preserve prior translation bytes; three ordinary Cat name pools are namespaced for Voorpak. Native-speaker fluency remains pending.
+
+Source/data/art and independent staged reviews passed (258 final native-data assertions). The user approved fitting and installation with rollback. Fresh startup, atlas/icon loading, eight poses, medical UI, six-leg injury/removal/replacement and movement, feeding/needs/petting/beds, trade/cloning and save/load remain pending. Installation/parity evidence is separate. Version-only lifecycle handshake metadata is rebuilt; no gameplay C# is added. The user-published 0.4.97 snapshot was mirrored through PR #123; 0.4.98 and 0.4.99 await Workshop publication, and GitHub mirroring remains on hold.
+
+## 0.4.98 — Tooka / Loth-cat companion pet
+
+Adds the approved single Tooka / Loth-cat whole-creature appearance as a separate neutral companion pet. Eight transparent 256-pixel poses and a dedicated Sandbox icon preserve the approved cream/spotted fur, fuller tail, long ears, flat muzzle, bird-like feet and corrected horizontal head directions. Native Cat scale, offsets and functional anatomy remain intact; the approved lateral projections differ from Core's shallower overhead presentation.
+
+Native Cat Melee/Social/Task, needs, petting, beds, IdleHide, RideBot, AnimalEat, Carnivore and Cat sounds are retained. No equipment or worker profile is added. Trade uses native Cat Pet stock settings and cloning reuses native CloneCat costs and research. Core's random starting-pet pool includes the new species; direct stasis weight remains zero and dedicated species-request events are not added. Thirteen species-targeted Cat body-part counterparts retain native mechanics, with front/rear foot labels reflecting the artwork. Neutral/default affiliation remains planning metadata.
+
+Thirty lookup rows in each of fifteen locales preserve prior translation bytes, and three native Cat name pools are retained under the new species namespace. Source/data/art and independent reviews passed; the user approved fitting and installation. Fresh startup/atlas loading, movement/horizontal states, needs/interactions, anatomy display, cloning/trade and save/load remain pending, as does localization fluency. Installation/parity/rollback evidence is separate. GitHub mirroring remains on hold until the user publishes the next Workshop update.
 
 ## 0.4.97 — Porg companion pet
 

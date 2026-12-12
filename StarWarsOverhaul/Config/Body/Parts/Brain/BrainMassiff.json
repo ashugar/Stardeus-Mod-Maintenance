@@ -1,0 +1,16 @@
+{
+  "SlotTypeId": "Brain",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Massiff"
+  ],
+  "PartFlags": [
+    "HoldsMind",
+    "SupportsMindTransfer"
+  ],
+  "AddsAbilities": [
+    "DumbLabor"
+  ],
+  "ResistanceBase": 2.0,
+  "Tier": 2
+}

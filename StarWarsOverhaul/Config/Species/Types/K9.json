@@ -1,0 +1,172 @@
+{
+  "Looks": "K9",
+  "DefId": "Beings/K901",
+  "StasisWakeUpChance": 0.0,
+  "LifeExpectancyYears": 40,
+  "BeingValueBase": 5000,
+  "Trade": {
+    "Group": "Pet",
+    "ChanceInStock": 0.05,
+    "MaxInStock": 1,
+    "LivingPremium": 1500,
+    "SellWreck": true
+  },
+  "BaseCombatStrength": 0.25,
+  "CustomMindWeight": 1.5,
+  "SpawnAgeCurve": [
+    0.0,
+    1,
+    0.1,
+    3,
+    0.2,
+    6,
+    0.3,
+    8,
+    0.4,
+    10,
+    0.5,
+    12,
+    0.6,
+    14,
+    0.7,
+    18,
+    0.8,
+    20,
+    0.9,
+    30,
+    1.0,
+    40
+  ],
+  "CombatBehavior": "FreeWill",
+  "FunRepetitionCurve": "Beings/FunRepetition_NoveltyAnimal",
+  "AddsNeeds": [
+    "MentalHealth",
+    "Fun",
+    "Faction"
+  ],
+  "AddsAbilities": [],
+  "ProvidesStats": [
+    {
+      "Component": "FunDropRate",
+      "Properties": [
+        {
+          "Key": "AmountPerHour",
+          "Float": 0.01
+        }
+      ]
+    },
+    {
+      "Component": "FunIncreaseRate",
+      "Properties": [
+        {
+          "Key": "AmountPerHour",
+          "Float": 0.15
+        }
+      ]
+    }
+  ],
+  "AgePhases": [
+    {
+      "AgeFrom": 0,
+      "Phase": "Childhood"
+    },
+    {
+      "AgeFrom": 5,
+      "Phase": "YoungAdult"
+    },
+    {
+      "AgeFrom": 15,
+      "Phase": "MidLife"
+    },
+    {
+      "AgeFrom": 30,
+      "Phase": "Retirement"
+    }
+  ],
+  "Flags": [
+    "Robotic",
+    "Animal",
+    "Pet"
+  ],
+  "BloodSpriteRoot": "Dirt/OilSplash",
+  "NameChanceWeights": [
+    1.0
+  ],
+  "NameParts": [
+    {
+      "Type": "PetName",
+      "Paths": [
+        "Dog/Neutral"
+      ],
+      "Chances": [
+        1.0
+      ]
+    },
+    {
+      "Type": "PetName",
+      "Paths": [
+        "Dog/Neutral"
+      ],
+      "Chances": [
+        0.1
+      ]
+    }
+  ],
+  "AttackSounds": [
+    "FX/Dog_Bark_01",
+    "FX/Dog_Bark_02",
+    "FX/Dog_Bark_01",
+    "FX/Dog_Growl_01",
+    "FX/Dog_Growl_02",
+    "FX/Dog_Growl_01"
+  ],
+  "PainSounds": [
+    "FX/Dog_Whimper_01",
+    "FX/Dog_Whimper_02",
+    "FX/Dog_Whimper_01"
+  ],
+  "TakeDamageSounds": [
+    "FX/PunchMetal_01",
+    "FX/PunchMetal_02",
+    "FX/PunchMetal_03",
+    "FX/PunchMetal_04",
+    "FX/PunchMetal_05"
+  ],
+  "BodySize": "Small",
+  "BodyPartSlotTypes": [
+    "Body",
+    "Head",
+    "Core",
+    "Implant",
+    "Eye_L",
+    "Eye_R",
+    "Ear_L",
+    "Ear_R",
+    "Jaw",
+    "Shoulder_L",
+    "Shoulder_R",
+    "Arm_L",
+    "Arm_R",
+    "Hand_L",
+    "Hand_R",
+    "Hip_L",
+    "Hip_R",
+    "Leg_L",
+    "Leg_R",
+    "Foot_L",
+    "Foot_R",
+    "Tail",
+    "Battery_1"
+  ],
+  "InventorySlotTypes": [],
+  "RaidTierWeights": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "SelectSounds": [
+    "FX/RobotSelect_01",
+    "FX/RobotSelect_02",
+    "FX/RobotSelect_03"
+  ]
+}

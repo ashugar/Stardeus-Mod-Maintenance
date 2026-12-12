@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Varactyl",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyVaractyl"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadVaractyl"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawVaractyl"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainVaractyl"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeVaractyl"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeVaractyl"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarVaractyl"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarVaractyl"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderVaractyl"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderVaractyl"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontVaractyl"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontVaractyl"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/PawFrontVaractyl"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/PawFrontVaractyl"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipVaractyl"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipVaractyl"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearVaractyl"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearVaractyl"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/PawRearVaractyl"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/PawRearVaractyl"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailVaractyl"
+    }
+  ]
+}

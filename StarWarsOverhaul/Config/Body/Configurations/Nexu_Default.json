@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Nexu",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyNexu"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadNexu"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawNexu"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainNexu"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeNexu"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeNexu"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarNexu"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarNexu"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderNexu"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderNexu"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontNexu"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontNexu"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/PawFrontNexu"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/PawFrontNexu"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipNexu"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipNexu"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearNexu"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearNexu"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/PawRearNexu"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/PawRearNexu"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailNexu"
+    }
+  ]
+}
