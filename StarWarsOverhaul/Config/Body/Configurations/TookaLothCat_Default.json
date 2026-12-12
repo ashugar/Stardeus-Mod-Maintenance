@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "TookaLothCat",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyTookaLothCat"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadTookaLothCat"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawTookaLothCat"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainTookaLothCat"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeTookaLothCat"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeTookaLothCat"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarTookaLothCat"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarTookaLothCat"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderTookaLothCat"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderTookaLothCat"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontTookaLothCat"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontTookaLothCat"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/PawFrontTookaLothCat"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/PawFrontTookaLothCat"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipTookaLothCat"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipTookaLothCat"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearTookaLothCat"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearTookaLothCat"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/PawRearTookaLothCat"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/PawRearTookaLothCat"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailTookaLothCat"
+    }
+  ]
+}

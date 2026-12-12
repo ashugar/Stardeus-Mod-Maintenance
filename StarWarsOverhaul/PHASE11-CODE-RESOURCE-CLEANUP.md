@@ -1,6 +1,6 @@
 # Phase 11 — Code and resource cleanup
 
-Status: **deferred by the user**, 4 December 2026. Installed SWO is **0.4.97**. This document records future work; it does not authorize or claim a new cleanup implementation.
+Status: **deferred by the user**, 4 December 2026. Cleanup remains deferred in SWO **0.5.0**. This document records future work; it does not authorize or claim a new cleanup implementation.
 
 ## Why this remains on the roadmap
 

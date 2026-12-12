@@ -1,0 +1,61 @@
+{
+  "SlotTypeId": "Hand",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Rancor"
+  ],
+  "Tier": 1,
+  "ResistanceBase": 8.0,
+  "AddsAbilities": [],
+  "AddsAttackMethods": [
+    {
+      "Component": "Punch",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Melee"
+        },
+        {
+          "Key": "DPS",
+          "Float": 6.0
+        },
+        {
+          "Key": "AttackType",
+          "String": "Blunt"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 3.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.05
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 0.22
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.27
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.1
+        },
+        {
+          "Key": "FatalHitChanceMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "InternalHitChanceMul",
+          "Float": 0.0
+        }
+      ]
+    }
+  ]
+}

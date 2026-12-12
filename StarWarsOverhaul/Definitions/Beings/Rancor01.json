@@ -1,0 +1,57 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Beings/BaseBeing",
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewRancor01",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/LifeSupport/ClonePig"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "BeingNameText",
+      "Properties": [
+        {
+          "Key": "Offset",
+          "Vector2": {
+            "x": 0,
+            "y": -0.4
+          }
+        }
+      ]
+    },
+    {
+      "Component": "Flammable",
+      "Properties": [
+        {
+          "Key": "SpreadIntoChance",
+          "Float": 0.15
+        },
+        {
+          "Key": "FireChance",
+          "Float": 0.15
+        }
+      ]
+    },
+    {
+      "Component": "Pettable"
+    },
+    {
+      "Component": "BedUser"
+    },
+    {
+      "Component": "Disposable",
+      "Properties": [
+        {
+          "Key": "IsBiological",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Component": "RancorHabitat"
+    }
+  ],
+  "NameKey": "StarWarsOverhaul.Beings.Rancor01",
+  "DescKey": "StarWarsOverhaul.Beings.Rancor01.desc"
+}

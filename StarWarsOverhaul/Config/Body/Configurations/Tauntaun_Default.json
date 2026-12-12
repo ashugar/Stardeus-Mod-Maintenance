@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Tauntaun",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyTauntaun"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadTauntaun"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawTauntaun"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainTauntaun"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeTauntaun"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeTauntaun"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarTauntaun"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarTauntaun"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderTauntaun"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderTauntaun"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/ForearmTauntaun"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/ForearmTauntaun"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/HandTauntaun"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/HandTauntaun"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipTauntaun"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipTauntaun"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/HindlegTauntaun"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/HindlegTauntaun"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/FootTauntaun"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/FootTauntaun"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailTauntaun"
+    }
+  ]
+}

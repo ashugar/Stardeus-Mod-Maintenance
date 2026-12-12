@@ -1,0 +1,25 @@
+{
+  "Type": "Organics2",
+  "ProductDefId": "Obj/Parts/Brain/BrainKowakianMonkeyLizard",
+  "ProductionTimeHours": 504,
+  "EnergyCost": 35,
+  "IgnoreMarket": true,
+  "Ingredients": [
+    {
+      "TypeId": "Protein",
+      "StackSize": 3
+    },
+    {
+      "TypeId": "Water",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "Carbon",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "StemCells",
+      "StackSize": 3
+    }
+  ]
+}

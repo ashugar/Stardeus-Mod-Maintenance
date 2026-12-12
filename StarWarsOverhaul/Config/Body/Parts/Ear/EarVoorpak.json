@@ -1,0 +1,13 @@
+{
+  "SlotTypeId": "Ear",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Voorpak"
+  ],
+  "PartFlags": [],
+  "ResistanceBase": 3.0,
+  "Tier": 2,
+  "AddsAbilities": [
+    "Hear"
+  ]
+}

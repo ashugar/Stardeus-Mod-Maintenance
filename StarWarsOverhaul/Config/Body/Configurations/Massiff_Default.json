@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Massiff",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyMassiff"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadMassiff"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawMassiff"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainMassiff"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeMassiff"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeMassiff"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarMassiff"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarMassiff"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderMassiff"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderMassiff"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontMassiff"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontMassiff"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/PawFrontMassiff"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/PawFrontMassiff"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipMassiff"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipMassiff"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearMassiff"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearMassiff"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/PawRearMassiff"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/PawRearMassiff"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailMassiff"
+    }
+  ]
+}

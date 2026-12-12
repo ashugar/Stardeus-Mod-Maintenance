@@ -1,0 +1,16 @@
+{
+  "SlotTypeId": "Hip",
+  "Compatibility": "Biological",
+  "ResistanceBase": 5.0,
+  "Tier": 1,
+  "TargetSpecies": [
+    "Convor"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Animal"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ]
+}

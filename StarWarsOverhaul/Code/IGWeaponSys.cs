@@ -43,7 +43,7 @@ namespace Game.Systems.StarWarsOverhaul
         betterTarget = AccessTools.DeclaredMethod(typeof(InventoryItemSlot), "BetterItem", new[] { typeof(ObjData), typeof(ObjData) });
         if (allowedTarget == null || allowedTarget.ReturnType != typeof(bool) || betterTarget == null || betterTarget.ReturnType != typeof(ObjData))
           throw new MissingMethodException("IG weapon target contract changed");
-        if (!Compatible()) throw new InvalidOperationException("another mod changes IG weapon integration targets");
+        if (!PrepareCompatibility()) throw new InvalidOperationException("another mod changes IG weapon integration targets");
         if (!ProcessHookLifecycle.Ensure(ref declaration, "IGWeapons", Owner,
           new MethodBase[] { allowedTarget, betterTarget },
           new[] { AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Allow)), AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Prefer)) }, new[] { false, false })) return;
@@ -99,7 +99,12 @@ namespace Game.Systems.StarWarsOverhaul
       current = new WeakReference<Binding>(binding);
       ProcessHookLifecycle.SafeInfo("[StarWarsOverhaul] IG/Dark/BX weapon world binding armed for current native identity.");
     }
-    private static bool Compatible() => ProcessHookLifecycle.Compatible(allowedTarget, Owner) && ProcessHookLifecycle.Compatible(betterTarget, Owner);
+    private static bool PrepareCompatibility() =>
+      ReviewedPatchCompatibility.Prepare(allowedTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Allow)), Owner, ReviewedPatchCompatibility.Policy.Legality) &&
+      ReviewedPatchCompatibility.Prepare(betterTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Prefer)), Owner, ReviewedPatchCompatibility.Policy.Comparison);
+    private static bool Compatible() =>
+      ReviewedPatchCompatibility.Check(allowedTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Allow)), Owner, ReviewedPatchCompatibility.Policy.Legality) &&
+      ReviewedPatchCompatibility.Check(betterTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Prefer)), Owner, ReviewedPatchCompatibility.Policy.Comparison);
     private static bool HasPostfix(MethodBase target, string name) => Harmony.GetPatchInfo(target)?.Postfixes.Any(p => p.owner == Owner && p.PatchMethod == AccessTools.DeclaredMethod(typeof(IGWeaponSys), name)) == true;
     private static Binding Eligible()
     {
@@ -120,8 +125,9 @@ namespace Game.Systems.StarWarsOverhaul
       }
       catch (Exception error) { Fail(error); }
     }
-    private static void Prefer(InventoryItemSlot __instance, ObjData a, ObjData b, ref ObjData __result)
+    private static void Prefer(InventoryItemSlot __instance, ObjData a, ObjData b, ref ObjData __result, bool __runOriginal)
     {
+      if (!__runOriginal) return;
       try
       {
         var being = __instance?.Inventory?.Owner;

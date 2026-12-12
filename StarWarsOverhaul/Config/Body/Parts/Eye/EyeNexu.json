@@ -1,0 +1,34 @@
+{
+  "SlotTypeId": "Eye",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Nexu"
+  ],
+  "Tier": 2,
+  "ResistanceBase": 1.0,
+  "Resistances": [
+    {
+      "DamageType": "Blunt",
+      "Resistance": 6.0
+    }
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "Sight",
+      "Properties": [
+        {
+          "Key": "CompoundLimit",
+          "Float": 3.0
+        },
+        {
+          "Key": "Amount",
+          "Float": 1.5
+        },
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        }
+      ]
+    }
+  ]
+}

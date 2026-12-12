@@ -1,0 +1,41 @@
+{
+  "Layer": "FreeEntities",
+  "ParentId": "Beings/BaseBeing",
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewK901",
+  "NameKey": "species.K9",
+  "DescKey": "species.K9.desc",
+  "Researchable": {
+    "Prerequisites": [
+      "Research/Robotics/Robot"
+    ]
+  },
+  "Components": [
+    {
+      "Component": "BeingNameText",
+      "Properties": [
+        {
+          "Key": "Offset",
+          "Vector2": {
+            "x": 0,
+            "y": -0.4
+          }
+        }
+      ]
+    },
+    {
+      "Component": "Pettable"
+    },
+    {
+      "Component": "BotDockable"
+    },
+    {
+      "Component": "Disposable",
+      "Properties": [
+        {
+          "Key": "IsBiological",
+          "Bool": false
+        }
+      ]
+    }
+  ]
+}

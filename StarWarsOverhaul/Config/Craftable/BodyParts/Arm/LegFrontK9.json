@@ -1,0 +1,31 @@
+{
+  "Type": "Robotics1",
+  "ProductDefId": "Obj/Parts/Arm/LegFrontK9",
+  "ProductionTimeHours": 120,
+  "EnergyCost": 20,
+  "IgnoreMarket": true,
+  "Ingredients": [
+    {
+      "TypeId": "TitaniumPlate",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Transistor",
+      "StackSize": 5
+    },
+    {
+      "TypeId": "Microchip",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "Gears",
+      "StackSize": 10
+    }
+  ],
+  "DisposableOutput": [
+    {
+      "TypeId": "ScrapMetal",
+      "StackSize": 1
+    }
+  ]
+}

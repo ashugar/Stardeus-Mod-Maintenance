@@ -1,0 +1,9 @@
+{
+  "SlotTypeId": "Hip",
+  "Compatibility": "TargetSpecies",
+  "ResistanceBase": 6.0,
+  "Tier": 1,
+  "TargetSpecies": [
+    "K9"
+  ]
+}

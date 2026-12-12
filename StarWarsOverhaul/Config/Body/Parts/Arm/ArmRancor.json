@@ -1,0 +1,21 @@
+{
+  "SlotTypeId": "Arm",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Rancor"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Animal"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ],
+  "PartFlags": [
+    "Biological"
+  ],
+  "ResistanceBase": 8.0,
+  "Tier": 1,
+  "AddsAbilities": [],
+  "ProvidesStats": []
+}

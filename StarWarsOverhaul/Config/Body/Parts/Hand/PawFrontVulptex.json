@@ -1,0 +1,10 @@
+{
+  "SlotTypeId": "Hand",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Vulptex"
+  ],
+  "Tier": 1,
+  "ResistanceBase": 4.0,
+  "AddsAbilities": []
+}

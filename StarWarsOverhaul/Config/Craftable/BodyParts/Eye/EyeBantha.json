@@ -1,0 +1,25 @@
+{
+  "Type": "Organics2",
+  "ProductDefId": "Obj/Parts/Eye/EyeBantha",
+  "ProductionTimeHours": 336,
+  "EnergyCost": 10,
+  "IgnoreMarket": true,
+  "Ingredients": [
+    {
+      "TypeId": "Protein",
+      "StackSize": 3
+    },
+    {
+      "TypeId": "Water",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "Carbon",
+      "StackSize": 2
+    },
+    {
+      "TypeId": "StemCells",
+      "StackSize": 1
+    }
+  ]
+}

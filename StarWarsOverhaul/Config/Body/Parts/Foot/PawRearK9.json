@@ -1,0 +1,9 @@
+{
+  "SlotTypeId": "Foot",
+  "Compatibility": "TargetSpecies",
+  "Tier": 1,
+  "ResistanceBase": 3.0,
+  "TargetSpecies": [
+    "K9"
+  ]
+}

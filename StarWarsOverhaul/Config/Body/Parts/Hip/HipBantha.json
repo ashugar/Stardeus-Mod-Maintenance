@@ -1,0 +1,16 @@
+{
+  "SlotTypeId": "Hip",
+  "Compatibility": "Biological",
+  "ResistanceBase": 6.0,
+  "Tier": 1,
+  "TargetSpecies": [
+    "Bantha"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Animal"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "SlotTypeId": "Shoulder",
+  "Compatibility": "Biological",
+  "Tier": 1,
+  "ResistanceBase": 8.0,
+  "TargetSpecies": [
+    "Rancor"
+  ],
+  "CompatibleSpeciesFlags": [
+    "Animal"
+  ],
+  "CompatibleBodySizes": [
+    "Small",
+    "Medium"
+  ]
+}

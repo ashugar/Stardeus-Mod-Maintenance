@@ -1,0 +1,126 @@
+{
+  "SpeciesType": "Eopie",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyEopie"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadEopie"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawEopie"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainEopie"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungMedium"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartMedium"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachMedium"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneyMedium"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverMedium"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesMedium"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeEopie"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeEopie"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarEopie"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarEopie"
+    },
+    {
+      "Slot": "Shoulder_L",
+      "Part": "Shoulder/ShoulderEopie"
+    },
+    {
+      "Slot": "Shoulder_R",
+      "Part": "Shoulder/ShoulderEopie"
+    },
+    {
+      "Slot": "Arm_L",
+      "Part": "Arm/LegFrontEopie"
+    },
+    {
+      "Slot": "Arm_R",
+      "Part": "Arm/LegFrontEopie"
+    },
+    {
+      "Slot": "Hand_L",
+      "Part": "Hand/TrotterFrontEopie"
+    },
+    {
+      "Slot": "Hand_R",
+      "Part": "Hand/TrotterFrontEopie"
+    },
+    {
+      "Slot": "Hip_L",
+      "Part": "Hip/HipEopie"
+    },
+    {
+      "Slot": "Hip_R",
+      "Part": "Hip/HipEopie"
+    },
+    {
+      "Slot": "Leg_L",
+      "Part": "Leg/LegRearEopie"
+    },
+    {
+      "Slot": "Leg_R",
+      "Part": "Leg/LegRearEopie"
+    },
+    {
+      "Slot": "Foot_L",
+      "Part": "Foot/TrotterRearEopie"
+    },
+    {
+      "Slot": "Foot_R",
+      "Part": "Foot/TrotterRearEopie"
+    },
+    {
+      "Slot": "Tail",
+      "Part": "Tail/TailEopie"
+    }
+  ]
+}

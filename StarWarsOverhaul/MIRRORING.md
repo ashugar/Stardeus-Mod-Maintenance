@@ -24,3 +24,9 @@ Only the published Phase 6 default-affiliation planning file is retained. Unfini
 ### Repository-only privacy preservation
 
 The pre-commit privacy guard rejected workstation paths embedded in the PNG `File` text metadata of 48 copied native robot-shadow files (four unique images reused across droids). The reviewed repository sanitizer removes only those offending text chunks from the repository copies. All image pixels, ordered image-data chunks, dimensions and other PNG chunks are preserved. Live and Workshop assets remain unchanged. These 48 metadata-only differences are intentional; all other selected published files retain exact byte parity. No unsafe candidate commit was created or pushed before correction.
+
+## Phase 5 snapshot — 0.5.0
+
+On 11 December 2026 the owner authorized a one-time mirror before Workshop publication and within the seven-day interval. Future mirrors retain both standing rules. Workshop publication and runtime checks for this build are pending.
+
+The snapshot covers 13,538 selected files, including the existing 48 metadata-only PNG differences. The DLL SHA-256 is BB3930CDF0A01F4E22DDA26B445E3B25EA3D927D84DA649F07D11B57B5BB1902. The private selected-file manifest SHA-256 is 92FF7511B0C364078DBB67D4A605AF87D5922BA6F0AB185AE4F05A08859C4C44.

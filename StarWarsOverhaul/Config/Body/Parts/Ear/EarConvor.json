@@ -1,0 +1,13 @@
+{
+  "SlotTypeId": "Ear",
+  "Compatibility": "Biological",
+  "TargetSpecies": [
+    "Convor"
+  ],
+  "PartFlags": [],
+  "ResistanceBase": 3.0,
+  "Tier": 2,
+  "AddsAbilities": [
+    "Hear"
+  ]
+}

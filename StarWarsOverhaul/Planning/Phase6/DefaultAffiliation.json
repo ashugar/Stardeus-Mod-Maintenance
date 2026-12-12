@@ -48,7 +48,25 @@
     "MedicalAssistantFX7",
     "ImperialDarkTrooper",
     "BXCommandoDroid",
-    "Porg"
+    "Porg",
+    "TookaLothCat",
+    "Voorpak",
+    "Convor",
+    "KowakianMonkeyLizard",
+    "Charhound",
+    "Vulptex",
+    "Kaadu",
+    "Eopie",
+    "Bantha",
+    "Tauntaun",
+    "Blurrg",
+    "Varactyl",
+    "Nexu",
+    "Rancor",
+    "K9",
+    "Massiff",
+    "PufferPig",
+    "Falumpaset"
   ],
   "RuntimeOwnershipPolicy": "Preserve native caller-assigned faction and existing ownership",
   "Consumer": "Reserved for Phase 6 classification; not loaded as a Core diplomacy faction",
@@ -155,6 +173,60 @@
     ],
     "Porg": [
       "Porg"
+    ],
+    "TookaLothCat": [
+      "TookaLothCat"
+    ],
+    "Voorpak": [
+      "Voorpak"
+    ],
+    "Convor": [
+      "Convor"
+    ],
+    "KowakianMonkeyLizard": [
+      "KowakianMonkeyLizard"
+    ],
+    "Charhound": [
+      "Charhound"
+    ],
+    "Vulptex": [
+      "Vulptex"
+    ],
+    "Kaadu": [
+      "Kaadu"
+    ],
+    "Eopie": [
+      "Eopie"
+    ],
+    "Bantha": [
+      "Bantha"
+    ],
+    "Tauntaun": [
+      "Tauntaun"
+    ],
+    "Blurrg": [
+      "Blurrg"
+    ],
+    "Varactyl": [
+      "Varactyl"
+    ],
+    "Nexu": [
+      "Nexu"
+    ],
+    "Rancor": [
+      "Rancor"
+    ],
+    "K9": [
+      "K9"
+    ],
+    "Massiff": [
+      "Massiff"
+    ],
+    "PufferPig": [
+      "PufferPig"
+    ],
+    "Falumpaset": [
+      "Falumpaset"
     ]
   }
 }

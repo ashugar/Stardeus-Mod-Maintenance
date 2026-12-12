@@ -1,0 +1,98 @@
+{
+  "SpeciesType": "Voorpak",
+  "IsDefault": true,
+  "Parts": [
+    {
+      "Slot": "Body",
+      "Part": "Body/BodyVoorpak"
+    },
+    {
+      "Slot": "Head",
+      "Part": "Head/HeadVoorpak"
+    },
+    {
+      "Slot": "Implant",
+      "Empty": true
+    },
+    {
+      "Slot": "Jaw",
+      "Part": "Jaw/JawVoorpak"
+    },
+    {
+      "Slot": "Brain",
+      "Part": "Brain/BrainVoorpak"
+    },
+    {
+      "Slot": "Lung_L",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Lung_R",
+      "Part": "Lung/LungSmall"
+    },
+    {
+      "Slot": "Heart",
+      "Part": "Heart/HeartSmall"
+    },
+    {
+      "Slot": "Stomach",
+      "Part": "Stomach/StomachSmall"
+    },
+    {
+      "Slot": "Kidney_L",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Kidney_R",
+      "Part": "Kidney/KidneySmall"
+    },
+    {
+      "Slot": "Liver",
+      "Part": "Liver/LiverSmall"
+    },
+    {
+      "Slot": "Intestines",
+      "Part": "Intestines/IntestinesSmall"
+    },
+    {
+      "Slot": "Eye_L",
+      "Part": "Eye/EyeVoorpak"
+    },
+    {
+      "Slot": "Eye_R",
+      "Part": "Eye/EyeVoorpak"
+    },
+    {
+      "Slot": "Ear_L",
+      "Part": "Ear/EarVoorpak"
+    },
+    {
+      "Slot": "Ear_R",
+      "Part": "Ear/EarVoorpak"
+    },
+    {
+      "Slot": "Leg_L1",
+      "Part": "Leg/LegVoorpak"
+    },
+    {
+      "Slot": "Leg_L2",
+      "Part": "Leg/LegVoorpak"
+    },
+    {
+      "Slot": "Leg_L3",
+      "Part": "Leg/LegVoorpak"
+    },
+    {
+      "Slot": "Leg_R1",
+      "Part": "Leg/LegVoorpak"
+    },
+    {
+      "Slot": "Leg_R2",
+      "Part": "Leg/LegVoorpak"
+    },
+    {
+      "Slot": "Leg_R3",
+      "Part": "Leg/LegVoorpak"
+    }
+  ]
+}
