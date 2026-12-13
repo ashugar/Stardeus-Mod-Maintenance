@@ -918,15 +918,23 @@ excluded from the Nano Fabricator product-wide, while the Nano Cloning Pod
 recreates those source families inside `AutoCloning`. This preserves ownership
 without preventing Auto Factory from automating the native facility role.
 
-The Brain/Core candidate index is a runtime cache, not saved inventory. Its
-`ObjectIndexScope.modules` file contains reviewed executable module identities.
-It is read once for each world; missing or invalid data, changed assemblies,
-or unknown executable code retain the original full scan. Update this table
-only after reviewing the changed mutation paths. It is package configuration,
-not a security boundary. Keeping it outside the DLL allows independently
-reviewed profiler updates without a cycle of DLL identity changes.
+Brain/Core counts use the full registry in its original order. The module
+inventory provides diagnostic context only. Even a complete inventory match
+cannot enable the previous ID shortcut. During up to three observer samples,
+a temporary comparison checks the current definition reference and catalog
+membership at each registry position. All counts use the live result.
+The comparison never stores minds or ownership and skips registries above
+131,072 rows. It is cleared on catalog reset, completion or world disposal.
 
 ## Release history
+
+### 1.5.13
+
+- Check the managed-size helper against the runtime's ordinary return parameter
+  convention, including Mono's exact Retval flag.
+- Compare definition membership during full scans without depending on the
+  identity of generated formatters. Summaries stay in Logs/ObjectIndexScope.log.
+- Preserve ownership and pending deliveries. No performance gain is assumed.
 
 ### 1.5.12
 

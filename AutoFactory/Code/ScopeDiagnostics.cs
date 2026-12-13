@@ -137,6 +137,23 @@ namespace AutoFactory
             catch (Exception) { Disabled = true; }
             finally { reporting = false; }
         }
+        internal int NativeSample => nativeObservation?.SampleCount ?? 0;
+        internal bool NativeFinished => nativeObservation?.Finished == true;
+
+        internal void ReportMembership(int sample, string summary)
+        {
+            if (disposed || Disabled || reporting) return;
+            reporting = true;
+            try
+            {
+                Write("membership-trial world=" + worldId + " afVersion=" + ownVersion
+                    + " afMvid=" + ownMvid + " sample=" + sample
+                    + " authoritative=full-scan " + summary + "\n");
+            }
+            catch (Exception) { Disabled = true; }
+            finally { reporting = false; }
+        }
+
         private string BuildSnapshot(int generation)
         {
             var text = new BoundedText(MaxSnapshotChars);

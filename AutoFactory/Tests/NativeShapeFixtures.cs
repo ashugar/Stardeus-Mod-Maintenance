@@ -82,6 +82,9 @@ internal static class NativeShapeFixtures
                 MethodImplAttributes.IL | MethodImplAttributes.Managed | (mutation == "implementation-flags" ? MethodImplAttributes.NoInlining : 0),
                 md.GetOrAddString(mutation == "method-name" ? "Renamed" : "GetManagedSizeHelper"), md.GetOrAddBlob(signature), offset,
                 MetadataTokens.ParameterHandle(1));
+            if (mutation == "return-retval" || mutation == "return-extra")
+                md.AddParameter(mutation == "return-retval" ? ParameterAttributes.Retval
+                    : ParameterAttributes.Retval | ParameterAttributes.Out, default, 0);
             md.AddGenericParameter(method, mutation == "generic-attributes" ? GenericParameterAttributes.ReferenceTypeConstraint : GenericParameterAttributes.None, md.GetOrAddString("T"), 0);
             methods++;
         }
