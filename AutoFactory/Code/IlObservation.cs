@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using System.Collections.Generic;
 
 namespace AutoFactory
@@ -12,82 +11,8 @@ namespace AutoFactory
 
         internal sealed class Progress
         {
-            internal byte[] Body;
-            internal string Signature;
             internal int NextOperand, Attempts, Emitted, Resolved;
             internal bool Finished, ResolutionIncomplete;
-        }
-
-        internal static bool Observe(MethodBase method, Action<string> emit,
-            ref int remainingOperands)
-        { return Observe(method, emit, ref remainingOperands, new Progress(), null); }
-
-        internal static bool Observe(MethodBase method, Action<string> emit,
-            ref int remainingOperands, Progress progress, Func<string, bool> accept)
-        {
-            try
-            {
-                var body = method.GetMethodBody();
-                if (body == null)
-                {
-                    emit("il incomplete=true reason=no-managed-body");
-                    return false;
-                }
-                var bytes = body.GetILAsByteArray() ?? Array.Empty<byte>();
-                if (bytes.Length <= MaxBodyBytes)
-                {
-                    var signature = method.ToString();
-                    if (signature == null || signature.Length > 4096)
-                    { emit("il incomplete=true reason=signature-snapshot-limit max=4096 resumable=false"); return false; }
-                    var unchanged = progress.Body != null && progress.Signature == signature && progress.Body.Length == bytes.Length;
-                    if (unchanged) for (var i = 0; i < bytes.Length; i++) if (progress.Body[i] != bytes[i]) { unchanged = false; break; }
-                    if (!unchanged)
-                    {
-                        if (progress.Body != null) emit("il incomplete=true reason=body-or-signature-changed cursorReset=true");
-                        progress.Body = (byte[])bytes.Clone(); progress.Signature = signature;
-                        progress.NextOperand = 0; progress.Attempts = 0; progress.Emitted = 0; progress.Resolved = 0;
-                        progress.Finished = false; progress.ResolutionIncomplete = false;
-                    }
-                }
-                var types = method.DeclaringType?.GetGenericArguments() ?? Type.EmptyTypes;
-                var args = method.IsGenericMethod ? method.GetGenericArguments() : Type.EmptyTypes;
-                return Analyze(bytes, (token, kind) =>
-                {
-                    MemberInfo member;
-                    if (kind == "field") member = method.Module.ResolveField(token, types, args);
-                    else if (kind == "method") member = method.Module.ResolveMethod(token, types, args);
-                    else if (kind == "type") member = method.Module.ResolveType(token, types, args);
-                    else if (kind == "signature") { var signature = method.Module.ResolveSignature(token); if (signature.Length > 64) throw new NotSupportedException("Signature byte limit"); return "signature=" + BitConverter.ToString(signature); }
-                    else member = method.Module.ResolveMember(token, types, args);
-                    return Describe(member);
-                }, emit, ref remainingOperands, progress, accept);
-            }
-            catch (Exception error)
-            {
-                emit("il incomplete=true reason=body-unavailable error=" + error.GetType().Name);
-                return false;
-            }
-        }
-
-        internal static string Describe(MemberInfo member)
-        {
-            if (member == null) return null;
-            var role = "member";
-            if (member is ConstructorInfo) role = "constructor";
-            else if (member is MethodInfo)
-            {
-                if (member.Name.StartsWith("set_", StringComparison.Ordinal)) role = "setter";
-                else if (member.Name.StartsWith("get_", StringComparison.Ordinal)) role = "getter";
-                else if (member.Name == "OnAfterDeserialize" || member.Name == "OnBeforeSerialize") role = "serialization-callback";
-                else if (member.Name == "GetFormatter" || member.Name == "GetFormatterWithVerify") role = "formatter-resolver";
-                else if (member.Name == "Serialize" || member.Name == "Deserialize") role = "formatter-call";
-                else role = "method";
-            }
-            else if (member is FieldInfo) role = "field";
-            else if (member is Type) role = "type";
-            return "role=" + role + " owner=" + Clean(member.DeclaringType?.FullName)
-                + " member=" + Clean(member.ToString()) + " module=" + Clean(member.Module.Name)
-                + " moduleMvid=" + member.Module.ModuleVersionId.ToString("D");
         }
 
         internal static bool Analyze(byte[] bytes, Func<int, string, string> resolver,

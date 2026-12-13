@@ -6,12 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="NativeObservationProgram.cs" />
-    <Compile Include="NativeShapeFixtures.cs" />
-    <Compile Include="../Code/NativeObservation.cs" Link="NativeObservation.cs" />
-    <Compile Include="../Code/NativeShapeValidation.cs" Link="NativeShapeValidation.cs" />
     <Compile Include="../Code/IlObservation.cs" Link="IlObservation.cs" />
     <Compile Include="../Code/IlOpcodeTable.cs" Link="IlOpcodeTable.cs" />
-    <Compile Include="../Code/ScopeDiagnostics.cs" Link="ScopeDiagnostics.cs" />
     <Compile Include="../Code/ObjectIndexScope.cs" Link="ObjectIndexScope.cs" />
   </ItemGroup>
 </Project>

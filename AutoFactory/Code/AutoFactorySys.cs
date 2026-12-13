@@ -134,9 +134,7 @@ namespace AutoFactory
         // Reuse only live, revalidated negative product lookups.
         private ObjectIndexScope objectIndexScope;
         private bool objectCountBuildActive;
-        private RowMembershipTrial membershipTrial;
         private RowMembershipCache rowMembershipCache;
-        private int lastMembershipSample;
         private readonly HashSet<Def> planningRelevantBeingProducts = new();
         private readonly List<Def> cachedEligibleTargetProducts = new();
         private readonly HashSet<MatType> cachedEligibleTargetMaterials = new();
@@ -279,9 +277,7 @@ namespace AutoFactory
                 Instance = this;
                 objectIndexScope?.Dispose();
                 objectIndexScope = new ObjectIndexScope(null, MembershipMethodPatched);
-                membershipTrial = new RowMembershipTrial();
                 rowMembershipCache = new RowMembershipCache();
-                lastMembershipSample = 0;
                 AutoFactoryRecipeRegistry.ResetRuntimeTraceState();
                 if (harmony == null)
                 {
@@ -348,8 +344,6 @@ namespace AutoFactory
             ui = null;
             objectIndexScope?.Dispose();
             objectIndexScope = null;
-            membershipTrial?.Clear();
-            membershipTrial = null;
             rowMembershipCache?.Clear();
             rowMembershipCache = null;
             objectCountBuildActive = false;
@@ -382,7 +376,6 @@ namespace AutoFactory
             lastRoomInventoryCounts.Clear();
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
-            membershipTrial?.Clear();
             rowMembershipCache?.Clear();
             mindHolderObjectProducts.Clear();
             planningRelevantBeingProducts.Clear();
@@ -2158,7 +2151,6 @@ namespace AutoFactory
         {
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
-            membershipTrial?.Clear();
             rowMembershipCache?.Clear();
             mindHolderObjectProducts.Clear();
             planningRelevantBeingProducts.Clear();
@@ -2330,26 +2322,8 @@ namespace AutoFactory
                 && scope.CanReuse(typeof(ObjData), mindHolderObjectProducts);
             var scopeGeneration = scope?.Generation ?? -1;
             if (!objectCountBuildActive && !reusable) rowMembershipCache?.Clear();
-            // Always traverse the live registry in order. The three diagnostic
-            // passes independently recompute membership without consulting the cache.
-            var sample = scope?.NativeSample ?? 0;
-            RowMembershipTrial trial = null;
-            if (scope == null || scope.ObservationUnavailable)
-                membershipTrial?.Clear();
-            else if (!objectCountBuildActive && membershipTrial != null && sample > lastMembershipSample)
-            {
-                lastMembershipSample = sample;
-                try
-                {
-                    if (membershipTrial.Begin(allObjects, allObjects.Count))
-                        trial = membershipTrial;
-                    else
-                        scope.ReportMembership(sample, "incomplete=true reason=capacity-or-budget");
-                }
-                catch (Exception) { membershipTrial.Clear(); }
-            }
-            // Nested evaluations and diagnostic samples always use live lookups.
-            if (reusable && trial == null && rowMembershipCache != null)
+            // Nested evaluations always use live lookups.
+            if (reusable && rowMembershipCache != null)
             {
                 var cache = rowMembershipCache;
                 var slots = cache.Begin(allObjects, allObjects.Count, mindHolderObjectProducts, scope, scopeGeneration);
@@ -2418,39 +2392,14 @@ namespace AutoFactory
                     }
                 }
             }
-            var completed = false;
-            if (trial != null) objectCountBuildActive = true;
-            try
+            foreach (var obj in allObjects.Values)
             {
-                foreach (var obj in allObjects.Values)
-                {
-                    var product = obj?.Def;
-                    var member = product != null && mindHolderObjectProducts.Contains(product);
-                    trial?.Visit(product, member);
-                    if (member && IsCoreCountedObject(obj, allBeings) && !IsHostileMind(obj.Mind))
-                        counts[product]++;
-                }
-                completed = true;
-                return counts;
+                var product = obj?.Def;
+                if (product != null && mindHolderObjectProducts.Contains(product)
+                    && IsCoreCountedObject(obj, allBeings) && !IsHostileMind(obj.Mind))
+                    counts[product]++;
             }
-            finally
-            {
-                if (trial != null)
-                {
-                    objectCountBuildActive = false;
-                    try
-                    {
-                        var summary = trial.Finish(completed);
-                        if (rowMembershipCache != null)
-                            summary += " activeCompletedHits=" + rowMembershipCache.Hits
-                                + " activeCompletedMisses=" + rowMembershipCache.Misses
-                                + " activeFallbacks=" + rowMembershipCache.Fallbacks;
-                        scope.ReportMembership(sample, summary);
-                        if (scope.NativeFinished || scope.ObservationUnavailable) trial.Clear();
-                    }
-                    catch (Exception) { trial.Clear(); }
-                }
-            }
+            return counts;
         }
 
         // Purpose: Groups registry membership once, retaining product-time species and eligibility reads.

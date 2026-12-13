@@ -6,19 +6,17 @@ using System.Threading;
 
 namespace AutoFactory
 {
-    // Only the membership lookup can be reused. Loaded assemblies are diagnostic
-    // context, never proof that an object will retain its definition.
+    // Assembly loads invalidate previous rows. Every scan reads each live definition.
     internal sealed class ObjectIndexScope : IDisposable
     {
         private int generation;
         private bool disposed;
         private readonly string diagnosticPath;
         private readonly Func<MethodBase, bool> isPatched;
-        private ScopeDiagnostics diagnostics;
+        private int refusalCount;
         private bool diagnosticsDisabled;
         private Type checkedRecord, checkedProduct;
         private MethodBase[] dependencies;
-        private int reportedGeneration = -1;
         private string reportedReason;
 
         internal string Reason { get; private set; } = "Not checked";
@@ -49,44 +47,43 @@ namespace AutoFactory
         internal bool CanReuse<T>(Type record, HashSet<T> products) where T : class
         {
             if (disposed) return false;
-            ObserveNative();
             try
             {
                 if (record == null || products == null || products.GetType() != typeof(HashSet<T>)
                     || !ReferenceEquals(products.Comparer, EqualityComparer<T>.Default))
-                    return Decide(false, "Unsupported membership catalog or comparer", record);
+                    return Decide(false, "Unsupported membership catalog or comparer");
                 if (dependencies == null || checkedRecord != record || checkedProduct != typeof(T))
                 {
                     dependencies = null;
                     var failure = Resolve<T>(record, products.Comparer, out var methods);
-                    if (failure != null) return Decide(false, failure, record);
+                    if (failure != null) return Decide(false, failure);
                     checkedRecord = record;
                     checkedProduct = typeof(T);
                     dependencies = methods;
                 }
                 if (!MethodsUnchanged()) return false;
-                return Decide(true, "Eligible for live negative membership checks", record);
+                return Decide(true, "Eligible for live negative membership checks");
             }
             catch (Exception)
             {
-                return Decide(false, "Membership metadata unavailable", record);
+                return Decide(false, "Membership metadata unavailable");
             }
         }
 
         internal bool MethodsUnchanged()
         {
             if (disposed || dependencies == null) return false;
-            if (isPatched == null) return Decide(false, "Membership patch state unavailable", checkedRecord);
+            if (isPatched == null) return Decide(false, "Membership patch state unavailable");
             try
             {
                 foreach (var method in dependencies)
                     if (isPatched(method))
-                        return Decide(false, "Patched membership method " + method.DeclaringType.Name + "." + method.Name, checkedRecord);
+                        return Decide(false, "Patched membership method " + method.DeclaringType.Name + "." + method.Name);
                 return true;
             }
             catch (Exception)
             {
-                return Decide(false, "Membership patch state unavailable", checkedRecord);
+                return Decide(false, "Membership patch state unavailable");
             }
         }
 
@@ -167,62 +164,31 @@ namespace AutoFactory
             }, _ => { }, ref budget, new IlObservation.Progress(), callsOnly: true) && matches == 1;
         }
 
-        private bool Decide(bool eligible, string reason, Type record)
+        // Only contract refusals warrant a private message. Never sample registries
+        // or enumerate modules, and keep file failures independent of the decision.
+        private bool Decide(bool eligible, string reason)
         {
             Reason = reason;
-            var current = Generation;
-            if (reportedReason != reason || reportedGeneration != current)
-            {
-                reportedGeneration = current;
-                reportedReason = reason;
-                try { ReportDecision(record?.Assembly, record?.Module, -1, current); }
-                catch (Exception) { diagnosticsDisabled = true; }
-            }
-            return eligible;
-        }
-
-        internal bool ObservationUnavailable => disposed || diagnosticsDisabled || diagnostics == null || diagnostics.Disabled;
-        internal int NativeSample => diagnostics?.NativeSample ?? 0;
-        internal bool NativeFinished => diagnostics?.NativeFinished == true;
-        internal void ReportMembership(int sample, string summary)
-        {
-            if (!disposed && !diagnosticsDisabled) diagnostics?.ReportMembership(sample, summary);
-        }
-
-        private void ObserveNative()
-        {
-            if (diagnosticsDisabled || disposed) return;
+            if (eligible || diagnosticsDisabled || refusalCount >= 8 || reportedReason == reason)
+                return eligible;
+            reportedReason = reason;
+            refusalCount++;
             try
             {
-                if (diagnostics == null)
-                    diagnostics = new ScopeDiagnostics(diagnosticPath, generationProvider: () => Generation);
-                diagnostics.MaybeObserveNative(Generation);
+                var line = DateTime.UtcNow.ToString("O") + " membership reuse disabled: " + reason
+                    + Environment.NewLine;
+                Directory.CreateDirectory(Path.GetDirectoryName(diagnosticPath));
+                using (var stream = new FileStream(diagnosticPath, FileMode.Append, FileAccess.Write, FileShare.Read))
+                {
+                    var bytes = System.Text.Encoding.UTF8.GetBytes(line);
+                    if (stream.Length + bytes.Length <= 1024 * 1024)
+                        stream.Write(bytes, 0, bytes.Length);
+                    else diagnosticsDisabled = true;
+                }
             }
             catch (Exception) { diagnosticsDisabled = true; }
+            return false;
         }
-        private void ReportDecision(Assembly assembly, Module module,
-            int ordinal, int observed)
-        {
-            if (diagnosticsDisabled || disposed)
-            {
-                return;
-            }
-            try
-            {
-                if (diagnostics == null)
-                {
-                    diagnostics = new ScopeDiagnostics(diagnosticPath,
-                        generationProvider: () => Generation);
-                }
-                diagnostics.Report(Reason, assembly, module, ordinal, observed);
-            }
-            catch (Exception)
-            {
-                // Diagnostics must not escape into the system's game-log path.
-                diagnosticsDisabled = true;
-            }
-        }
-
 
         public void Dispose()
         {
@@ -233,8 +199,6 @@ namespace AutoFactory
             disposed = true;
             dependencies = null;
             AppDomain.CurrentDomain.AssemblyLoad -= OnAssemblyLoad;
-            diagnostics?.Dispose();
-            diagnostics = null;
         }
 
     }
