@@ -35,6 +35,10 @@ become available again.
 
 ## Runtime validation
 
+In gameplay testing of the 1.2.0 feature before the version bump, a blown
+Fuse triggered a replacement order in its original slot. Removing a Fuse
+manually left the slot empty with no replacement order.
+
 Version 1.1.0 completed focused in-game acceptance on Stardeus 0.15.0. The
 validated scenarios cover exact-slot recovery after damage destruction and
 automatic rebuilding, saving and loading while recovery is unresolved,
@@ -47,6 +51,12 @@ Upgrade** job for the exact vacated slot. The returned module was recovered
 through Core's normal inventory, worker, and installation rules.
 
 ## Release history
+
+### 1.2.0
+
+- Queues an **Install Upgrade** job in the same slot when a Fuse blows
+  during a power spike or other malfunction.
+- Requires a spare Fuse and respects manual removal and existing orders.
 
 ### 1.1.0
 
