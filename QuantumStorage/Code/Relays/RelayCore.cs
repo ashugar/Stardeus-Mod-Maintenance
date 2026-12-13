@@ -118,7 +118,8 @@ namespace Game.Systems.QuantumStorage.Relays
             var d = StorageRelaySys.LocalContents(s);
             return type != null && d != null && d.TryGetValue(type, out int n) ? n : 0;
         }
-        private static void OwnedStart(out Scope __state) => __state = new Scope(true);
+        private static void OwnedStart(GameSystem __instance, out Scope __state) =>
+            __state = StorageRelaySys.Get(__instance.S) != null ? new Scope(true) : null;
         private static void LocalStart(MatStorageComp __instance, out Scope __state) => __state = Is(__instance) ? Local() : null;
         private static void Removing(MatStorageComp __instance, out Scope __state)
         {

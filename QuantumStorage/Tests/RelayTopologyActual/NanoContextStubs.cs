@@ -5,7 +5,14 @@ using System.Collections.Generic;
 using System.Reflection;
 using Game.Data;
 using Game.Systems.Inventory;
-namespace Game.Systems.AI { public sealed class AIGoal { } }
+namespace Game.Systems.QuantumStorage
+{
+    internal static class QuantumLifecycleStatus
+    {
+        internal static void Report(string format, params object[] args) { }
+    }
+}
+namespace Game.Systems.AI { public sealed class AIGoal { public object Target; } }
 namespace Game.Components
 {
     public interface IMatRequester { }
@@ -34,21 +41,20 @@ namespace Game.Systems.Inventory
 }
 namespace Game.Systems.QuantumStorage
 {
-    internal static class MaterialPanelContractFingerprint
+    // Controlled contract substitute: this suite tests scoped lifecycle behavior.
+    // The separate BehavioralContracts executable tests the actual compiled guard.
+    internal sealed class BehaviorContractResult
+    {
+        internal bool Accepted;
+        internal string Method, Predicate;
+    }
+    internal static class NanobotAdvisoryBehaviorContract
     {
         internal static bool Match;
-        internal static string Hash(MethodInfo method)
-        {
-            if(!Match)return "fixture_unreviewed_body";
-            string key=method.Name=="TryFindCandidate"?"candidate":"decision";
-            foreach(var field in typeof(Relays.NanobotCandidateQueries).GetFields(BindingFlags.Static|BindingFlags.NonPublic))
-                if(field.IsLiteral&&field.FieldType==typeof(string)&&field.Name.IndexOf(key,StringComparison.OrdinalIgnoreCase)>=0&&
-                    (field.Name.IndexOf("hash",StringComparison.OrdinalIgnoreCase)>=0||field.Name.IndexOf("fingerprint",StringComparison.OrdinalIgnoreCase)>=0))return (string)field.GetRawConstantValue();
-            throw new InvalidOperationException("Fixture hash constant not found for "+key);
-        }
+        internal static BehaviorContractResult Validate(MethodInfo candidate, MethodInfo decision, FieldInfo state)
+            => new BehaviorContractResult { Accepted = Match, Method = "fixture", Predicate = Match ? "verified" : "fixture-refused" };
     }
-}
-namespace KL.Utils { public static class D { public static readonly List<string> Lines=new();public static void Warn(string line)=>Lines.Add(line); } }
+}namespace KL.Utils { public static class D { public static readonly List<string> Lines=new();public static void Warn(string line)=>Lines.Add(line);public static void Log(string line)=>Lines.Add(line); } }
 namespace HarmonyLib
 {
     public sealed class HarmonyMethod

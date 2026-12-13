@@ -4,7 +4,17 @@ Quantum Storage provides ten compact late-game storage endpoints. Matching endpo
 
 The first endpoint supplies a fixed initial capacity. Each additional endpoint of the same type doubles the network total.
 
-## Current release — 1.3.12 Nanobot material-query optimization
+## Version 1.3.13 — method-specific compatibility checks
+
+This candidate replaces the material-panel and Nanobot planning optimizations' whole-method hash approvals with separate behavioral contracts. Harmless metadata renumbering, generated closure names, local ordering, branch encodings and unrelated diagnostic instructions no longer need a new approval hash. Missing, changed, ambiguous or unsupported required behavior disables only the affected optimization: the panel uses its complete native builder, and Relay queries retain strict validation.
+
+Panel validation follows native row construction, lifetime replacement, storage/material bindings and the actual action delegates. It checks current quantity choices, per-option captures, returned-pile policy and Eject All ownership/order. Native controls and callbacks remain Core-owned. Nanobot validation checks requester planning and claim-decision control/data flow, including synchronous CheckDoable, allowFailed revalidation, current request/inventory provenance and the claim verdict conditions. Pile/storage-destination planning is explicitly kept strict; it still runs through Core unchanged. Paired finalizers, current-world/thread checks, epochs, nesting and native reservations remain in place.
+
+The repository baseline also includes the previously Workshop-published 1.3.12 process-hook lifecycle correction, which was present in the installed build but missing from repository main. Successful hooks remain installed across reloads while world listeners, networks, scopes and owned operations are cleaned up. Fresh loading/reloading and Nanobot activation were confirmed for that earlier artifact. Those results do not validate this rebuilt candidate on a newer Core, and collection-wide memory gains are not assigned specifically to Quantum Storage.
+
+Version 1.3.13 introduces no research, capacity, recipe, settings or save-format change and adds no framework dependency. Automated method-contract, mutation, row-cache and scope checks are separate from actual Unity rendering/actions. Fresh candidate startup, panel refresh/eject actions and Nanobot advisory-versus-strict gameplay checks remain pending user validation; no Workshop publication is claimed for this candidate. See [COMPATIBILITY-TESTING.md](COMPATIBILITY-TESTING.md) and [UI-PERFORMANCE-TESTING.md](UI-PERFORMANCE-TESTING.md).
+
+## Previous release — 1.3.12 Nanobot material-query optimization
 
 Version 1.3.12 reduces repeated Relay network-validation work while Nanobot Hives plan construction, refill and crafting-material jobs. Recognized native candidate planning and its matching MatClaimGate checks reuse the original tick/event-refreshed topology read view. Both native material queries still execute; material quantities, positive availability, Forbidden policy, provider order, endpoint eligibility and fresh reservations remain authoritative. Other query contexts, active-operation revalidation and uncertain native contracts retain the stricter validation path.
 

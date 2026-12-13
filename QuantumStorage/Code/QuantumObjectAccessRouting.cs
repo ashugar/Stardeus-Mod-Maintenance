@@ -77,7 +77,7 @@ namespace Game.Systems.QuantumStorage
             out ObjStorageComp storage)
         {
             storage = null;
-            if (data == null || state == null || agent == null || data.State != ObjState.Stored)
+            if (data == null || state == null || agent == null || !ReferenceEquals(agent.S, state) || data.State != ObjState.Stored)
             {
                 return false;
             }

@@ -53,9 +53,11 @@ internal static class Program
         scopeType = assembly.GetType("AutoFactory.ObjectIndexScope", true);
         Bind();
         Membership();
+        RowMembership(assembly.GetType("AutoFactory.RowMembershipTrial", true));
         Ownership();
         BuilderAndDelivery(false);
         BuilderAndDelivery(true);
+        TrialIntegration();
         Callbacks();
         Adaptive();
         Scope();
@@ -135,6 +137,62 @@ internal static class Program
         being.Mind.Faction.IsPlayer = player; being.Mind.Faction.IsBlank = !player;
         Set(being, "lastEffectiveFaction", being.Mind.Faction);
         return being;
+    }
+
+    private static void RowMembership(Type type)
+    {
+        object Fresh() => Activator.CreateInstance(type, true);
+        var trial = Fresh();
+        var registry = new object();
+        var p = U<Def>(); var q = U<Def>();
+        bool Begin(int size) => (bool)type.GetMethod("Begin", Flags).Invoke(trial, new object[] { registry, size });
+        void Visit(Def product, bool member) =>
+            type.GetMethod("Visit", Flags).Invoke(trial, new object[] { product, member });
+        string Finish(bool completed) =>
+            (string)type.GetMethod("Finish", Flags).Invoke(trial, new object[] { completed });
+        void Sample(string label, int hits, int mismatches, int added, int removed,
+            params (Def product, bool member)[] rows)
+        {
+            Check(Begin(rows.Length), label + " accepted");
+            foreach (var row in rows) Visit(row.product, row.member);
+            var report = Finish(true);
+            var tokens = report.Split(' ');
+            foreach (var expected in new[] { $"rows={rows.Length}", $"hits={hits}",
+                $"misses={rows.Length - hits}", $"mismatches={mismatches}", $"added={added}", $"removed={removed}" })
+                Check(tokens.Contains(expected), $"{label} expected {expected} in {report}");
+        }
+
+        Sample("cold duplicate rows", 0, 0, 4, 0, (p, true), (q, false), (p, true), (null, false));
+        Sample("swap, change eligibility and grow", 2, 1, 1, 0,
+            (q, false), (p, false), (p, false), (null, false), (q, false));
+        Sample("shrink using refreshed eligibility", 3, 0, 0, 2, (q, false), (p, false), (p, false));
+        Check(!Begin(3), "fourth sample rejected");
+
+        trial = Fresh();
+        Sample("initial registry", 0, 0, 1, 0, (p, true));
+        registry = new object();
+        Sample("replacement registry", 0, 0, 1, 0, (p, true));
+        type.GetMethod("Clear", Flags).Invoke(trial, null);
+        Sample("cleared registry", 0, 0, 1, 0, (p, true));
+        Check(!Begin(1), "clear preserves sample limit");
+
+        foreach (var completed in new[] { false, true })
+        {
+            trial = Fresh();
+            Sample("before interruption", 0, 0, 1, 0, (p, true));
+            Check(Begin(completed ? 2 : 1), "interrupted sample accepted");
+            Visit(p, false);
+            Check(Finish(completed).Contains("incomplete=true"), "aborted or short scan reported");
+            Sample("interruption discards baseline", 0, 0, 1, 0, (p, true));
+        }
+
+        trial = Fresh();
+        Sample("before oversize", 0, 0, 1, 0, (p, true));
+        Check(!Begin(131073), "oversized registry rejected");
+        Sample("oversize discards baseline", 0, 0, 1, 0, (p, true));
+        trial = Fresh();
+        Check(Begin(131072), "exact row limit accepted");
+        Finish(false);
     }
 
     private static void Membership()
@@ -399,6 +457,53 @@ internal static class Program
         wearer.Being.Components = new IComponent[] { component };
         Set(wearer, "lastEffectiveFaction", null);
         fixture.Beings[1] = wearer; ObjData.LastId = 1;
+    }
+
+    private static void TrialIntegration()
+    {
+        var fixture = NewFixture();
+        var product = U<Def>();
+        var ordinary = U<Def>();
+        fixture.Products.UnionWith(new[] { product, ordinary });
+        fixture.Holders.Add(product);
+        var scope = CreateScopeForTest();
+        using var lifetime = (IDisposable)scope;
+        Set(fixture.System, "objectIndexScope", scope);
+        var trial = Activator.CreateInstance(systemType.Assembly.GetType("AutoFactory.RowMembershipTrial", true), true);
+        Set(fixture.System, "membershipTrial", trial);
+        int calls = 0;
+        CallbackOwner(fixture, product, () =>
+        {
+            calls++;
+            fixture.Records[2].Def = product;
+            Check(build(fixture.System, null)[product] == 2, "nested scan sees in-place change");
+        });
+        fixture.Records[2] = Obj(2, ordinary);
+        Check(build(fixture.System, null)[product] == 2 && calls == 1, "later row read after callback exactly once");
+        var observer = Field(Field(scope, "diagnostics"), "nativeObservation");
+        var path = (string)Field(scope, "diagnosticPath");
+        fixture.Records[2].Def = ordinary;
+        Set(observer, "started", Stopwatch.GetTimestamp() - 6L * Stopwatch.Frequency);
+        Check(build(fixture.System, null)[product] == 1, "previously eligible definition leaves in place");
+        fixture.Holders.Add(ordinary);
+        Set(observer, "started", Stopwatch.GetTimestamp() - 16L * Stopwatch.Frequency);
+        Check(build(fixture.System, null)[ordinary] == 1, "live catalog wins even on a same-reference mismatch");
+        var lines = System.IO.File.ReadAllLines(path).Where(x => x.StartsWith("membership-trial ")).ToArray();
+        Check(lines.Length == 3 && lines[1].Contains("misses=1") && lines[2].Contains("mismatches=1"),
+            "one private summary per sample, nested access never contributes");
+        Check(Field(trial, "domain") == null && Counter(Field(fixture.System, "objectCandidateIndex"), "Seeds") == 0,
+            "terminal observation releases references and never seeds ID index");
+
+        using var second = (IDisposable)CreateScopeForTest();
+        var pending = Activator.CreateInstance(trial.GetType(), true);
+        Set(fixture.System, "objectIndexScope", second);
+        Set(fixture.System, "membershipTrial", pending);
+        Set(fixture.System, "lastMembershipSample", 0);
+        build(fixture.System, null);
+        Check(Field(pending, "domain") != null, "first comparison retained for next sample");
+        Set(Field(second, "diagnostics"), "<Disabled>k__BackingField", true);
+        Check(build(fixture.System, null)[product] == 1 && Field(pending, "domain") == null,
+            "disabled sink discards earlier sample without losing counts");
     }
 
     private static void Callbacks()

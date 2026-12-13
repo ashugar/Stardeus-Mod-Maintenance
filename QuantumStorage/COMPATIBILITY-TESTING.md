@@ -1,3 +1,33 @@
+# Quantum Storage 1.3.13 — behavioral guard validation
+
+## Current candidate scope
+
+The panel and Nanobot advisory gates now validate separate method-specific behavioral contracts. No DLL/version/MVID/token/whole-method hash is an approval list. Current-module tokens resolve the actual referenced methods and fields; artifact hashes identify the binary under test only. Missing, ambiguous or unsupported required contracts refuse the affected optimization, with its complete native panel or strict Relay-query fallback.
+
+The panel contract follows native row construction, current contents lifetimes, material bindings, actual delegate/capture origins, quantity-menu options and actions, returned-pile policy, and current-tab Eject All behavior. Runtime capture/reuse still checks the actual widget hierarchy, sibling positions, text/icon values and lifetime identity. Native callbacks and controls are retained, not replaced.
+
+The advisory contract proves requester planning versus allowFailed revalidation and the claim decision's argument provenance, verdict conditions and short-circuit behavior. Eligibility explicitly excludes pile/storage-destination targets; Core still executes their planning through the strict path. Every candidate, including an ineligible one, pushes a scoped frame so it cannot inherit an outer advisory context. Prefix/finalizer pairing, thread/current-world checks, epochs, serial matching, nesting limits and native stock/reservation checks remain.
+
+## Automated evidence and limits
+
+Run the maintained panel/cache harness, the separate actual-Core behavioral mutation harness in `Tests/BehavioralContracts`, and the actual-source Nanobot lifecycle/adapter harness. The mutation executable checks both optimization outcomes for every fixture, pins the candidate, and keeps rewritten game assemblies outside tracked and live content. Positive cases include metadata/closure/local/branch/compiler changes and known harmless diagnostics; negative cases cover material/storage/quantity/action/lifetime changes, query-gate and verdict changes, output provenance, scope effects and unsupported analysis.
+
+These are bounded contract checks and authored regression cases, not a general semantic-equivalence theorem. Unknown relevant calls, unsupported signatures/control flow or ambiguous ownership refuse rather than guess. Desktop fixtures do not execute Unity widget callbacks, real Harmony detours or saved-world cleanup. Current-Core build/static evidence does not transfer historical gameplay acceptance to this new DLL.
+
+## Pending user-operated checks
+
+- Start a fresh process with the intended candidate. Confirm the panel behavior-contract setup verdict, retained hooks on reload, and explicit Nanobot advisory activation after the affected save loads.
+- On a material storage panel, exercise quantity refresh, sorting, material-type additions/removals, closing/reopening and structural native rebuilds. Check current labels/icons and action ownership rather than FPS alone.
+- Open a quantity menu after stock changes; exercise partial/full material ejection and Eject All. Compare returned-pile policy, native controls, tab reload and reservations with Core's own manual-action rules.
+- Exercise ordinary requester planning and strict revalidation/active work separately. Keep native provider quantities, fresh reservations and stock actions authoritative. Pile planning must remain strict.
+- Exercise save reload, a different save, interruption and relevant power/removal/relocation cases. No broader save-safety, memory or FPS result is claimed until actually observed.
+
+The repository/live difference was reconciled before editing: the installed 1.3.12 lifecycle/status correction was already published by the user and is retained. Its earlier acceptance is historical evidence, not acceptance of 1.3.13. Settings, inventories, research and save formats are unchanged.
+
+## Historical evidence before 1.3.13
+
+The notes below describe earlier artifacts and the retired fingerprint mechanism; their compatibility approval policy is superseded by the method-specific contracts above.
+
 # Quantum Storage 1.3.12 — Nanobot material-query optimization
 
 ## Current release scope — 1.3.12

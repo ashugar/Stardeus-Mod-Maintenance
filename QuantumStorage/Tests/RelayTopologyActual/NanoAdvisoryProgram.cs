@@ -51,12 +51,23 @@ static partial class NanoAdvisoryProgram
         { candidate=NanobotCandidateQueries.EnterCandidate(w.State,allowFailed);decision=NanobotCandidateQueries.EnterDecision(w.Inventory); }
         public void Dispose() { if(disposed)return;disposed=true;NanobotCandidateQueries.ExitDecision(decision);NanobotCandidateQueries.ExitCandidate(candidate); }
     }
+    // A fixture reset simulates a NEW PROCESS. Ordinary world transitions below
+    // deliberately do not reset process hook state or Harmony metadata.
+    static void ResetProcessFixture()
+    {
+        var type=typeof(NanobotCandidateQueries);const BindingFlags f=BindingFlags.NonPublic|BindingFlags.Static;
+        type.GetMethod("RemoveHooks",f).Invoke(null,null);
+        foreach(var name in new[]{"installed","compatible","cleanupUnconfirmed","prepared","preparationOverflow","installationFailed"})
+            type.GetField(name,f).SetValue(null,false);
+        type.GetField("world",f).SetValue(null,null);type.GetField("ownerThread",f).SetValue(null,0);
+        var worlds=(WeakReference[])type.GetField("preparedWorlds",f).GetValue(null);Array.Clear(worlds,0,worlds.Length);
+        type.GetMethod("AdvanceEpoch",f).Invoke(null,null);
+        HarmonyLib.Harmony.Reset();NanobotAdvisoryBehaviorContract.Match=true;
+    }
     static void Enable(World w)
     {
         G.IsDemoMode=false;G.HasEnteredGame=true;
-        var old=(GameState)typeof(NanobotCandidateQueries).GetField("world",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
-        NanobotCandidateQueries.Unload(old);
-        MaterialPanelContractFingerprint.Match=true;HarmonyLib.Harmony.Reset();
+        ResetProcessFixture();
         NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
         Must(HarmonyLib.Harmony.Active.Count==2,"recognized fixture contracts install exactly two context hooks");
     }
@@ -174,16 +185,17 @@ static partial class NanoAdvisoryProgram
         var c=NanobotCandidateQueries.EnterCandidate(w.State,false);var d=NanobotCandidateQueries.EnterDecision(w.Inventory);
         Must(NanobotCandidateQueries.IsAdvisory(w.Inventory),"pre-unload context active");NanobotCandidateQueries.Unload(w.State);
         Must(!NanobotCandidateQueries.IsAdvisory(w.Inventory),"world unload immediately suppresses all outstanding context");NanobotCandidateQueries.ExitDecision(d);NanobotCandidateQueries.ExitCandidate(c);
-        MaterialPanelContractFingerprint.Match=false;NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
+        ResetProcessFixture();NanobotAdvisoryBehaviorContract.Match=false;NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
         using(var unknown=new Selection(w))Must(!NanobotCandidateQueries.IsAdvisory(w.Inventory),"unknown native content falls back to strict without a version guess");
         Must(HarmonyLib.Harmony.Active.Count==0,"unknown content installs no partial hooks");
+        ResetProcessFixture();
         var target=HarmonyLib.AccessTools.DeclaredMethod(typeof(Game.Systems.Nanobots.NanobotHaulingController),"TryFindCandidate");
         var foreign=new HarmonyLib.Harmony("fixture.foreign");foreign.Patch(target,prefix:new HarmonyLib.HarmonyMethod(typeof(NanoAdvisoryProgram),nameof(ForeignPrefix)));
-        MaterialPanelContractFingerprint.Match=true;NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
+        NanobotAdvisoryBehaviorContract.Match=true;NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
         using(var conflict=new Selection(w))Must(!NanobotCandidateQueries.IsAdvisory(w.Inventory),"foreign candidate hook retains strict query behavior");
         Must(HarmonyLib.Harmony.Active.Count==1&&HarmonyLib.Harmony.GetPatchInfo(target).Prefixes[0].owner=="fixture.foreign","optional feature refusal preserves unrelated hook owner");
         foreign.UnpatchAll("fixture.foreign");
-        MaterialPanelContractFingerprint.Match=true;HarmonyLib.Harmony.Reset();HarmonyLib.Harmony.ThrowOnMethod="Decide";NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
+        ResetProcessFixture();HarmonyLib.Harmony.ThrowOnMethod="Decide";NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
         using(var failed=new Selection(w))Must(!NanobotCandidateQueries.IsAdvisory(w.Inventory),"second optional hook failure leaves normal strict behavior");
         Must(HarmonyLib.Harmony.Active.Count==0&&HarmonyLib.Harmony.UnpatchCalls>0,"optional patch transaction rolls back its first hook");
     }
@@ -193,11 +205,11 @@ static partial class NanoAdvisoryProgram
         var w=new World();w.Relay(5);w.Build();Enable(w);var type=typeof(NanobotCandidateQueries);const BindingFlags f=BindingFlags.Static|BindingFlags.NonPublic;
         var before=type.GetMethod("CandidateBefore",f);var after=type.GetMethod("CandidateAfter",f);var decisionBefore=type.GetMethod("DecisionBefore",f);var decisionAfter=type.GetMethod("DecisionAfter",f);
         Must(before.ReturnType==typeof(void)&&decisionBefore.ReturnType==typeof(void),"both prefixes are markers and cannot skip original native methods");
-        object[] candidateArgs={w.State,false,null};before.Invoke(null,candidateArgs);object[] decisionArgs={w.Inventory,null};decisionBefore.Invoke(null,decisionArgs);
+        object[] candidateArgs={w.State,new Game.Systems.AI.AIGoal{Target=new RequesterTarget()},false,null};before.Invoke(null,candidateArgs);object[] decisionArgs={w.Inventory,null};decisionBefore.Invoke(null,decisionArgs);
         Must(NanobotCandidateQueries.IsAdvisory(w.Inventory),"actual prefix methods establish the scoped context");
         var sentinel=new InvalidOperationException("original caller exception");
         Must(ReferenceEquals(sentinel,decisionAfter.Invoke(null,new object[]{sentinel,decisionArgs[1]})),"decision finalizer returns exact original exception");
-        Must(ReferenceEquals(sentinel,after.Invoke(null,new object[]{sentinel,candidateArgs[2]}))&&!NanobotCandidateQueries.IsAdvisory(w.Inventory),"candidate finalizer returns exception and clears its marker");
+        Must(ReferenceEquals(sentinel,after.Invoke(null,new object[]{sentinel,candidateArgs[3]}))&&!NanobotCandidateQueries.IsAdvisory(w.Inventory),"candidate finalizer returns exception and clears its marker");
         using(var selected=new Selection(w))using(var read=w.Sys.BeginAdvisoryMaterialRead())
         {
             Must(read.Pool(w.Inventory.Storages[0] as MatStorageComp)!=null,"advisory read before unload");NanobotCandidateQueries.Unload(w.State);
@@ -208,7 +220,7 @@ static partial class NanoAdvisoryProgram
     {
         var old=(GameState)typeof(NanobotCandidateQueries).GetField("world",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);NanobotCandidateQueries.Unload(old);
         var w=new World();w.Relay(10);w.Build();w.State.Current=false;G.HasEnteredGame=false;
-        MaterialPanelContractFingerprint.Match=true;HarmonyLib.Harmony.Reset();NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
+        ResetProcessFixture();NanobotCandidateQueries.Install();NanobotCandidateQueries.WorldLoaded(w.State);
         using(var loading=new Selection(w))Must(!NanobotCandidateQueries.IsAdvisory(w.Inventory),"loaded but not-current/not-entered world stays strict");
         w.State.Current=true;G.HasEnteredGame=true;
         using(var entered=new Selection(w))
@@ -240,11 +252,11 @@ static partial class NanoAdvisoryProgram
         pending.State.Current=true;
         using(var next=new Selection(pending))Must(NanobotCandidateQueries.IsAdvisory(pending.Inventory),"next prepared world activates through retained hooks without reinstall or a second load event");
         NanobotCandidateQueries.Unload(pending.State);
-        Must(HarmonyLib.Harmony.Active.Count==0,"last prepared world unload removes owned hooks");
+        Must(HarmonyLib.Harmony.Active.Count==2,"last prepared world unload retains passive owned hooks");
     }
     static void Main()
     {
-        PoolDiagnosticChecks();StrictAndAdvisoryWork();TickEventsAndOriginalTemporalPolicy();LocalPowerAndReservations();RepeatedClaimQueriesRemainFresh();ContextBarriersAndStrictAncestor();LoadEntryAndEpochBoundaries();NativeHookExceptionIdentity();LifecycleAndOptionalFallback();
-        Console.WriteLine("Actual Nano context/adapter/scope advisory restoration passed: "+assertions+" assertions. Original advisory temporal policy is explicit; normal strict tests retained. Native/Harmony/fingerprint bodies are substitutes, not Unity/Mono/FPS or save acceptance.");
+        IndependentEligibilityChecks();PoolDiagnosticChecks();StrictAndAdvisoryWork();TickEventsAndOriginalTemporalPolicy();LocalPowerAndReservations();RepeatedClaimQueriesRemainFresh();ContextBarriersAndStrictAncestor();LoadEntryAndEpochBoundaries();NativeHookExceptionIdentity();LifecycleAndOptionalFallback();ProcessLifetimeChecks();
+        Console.WriteLine("Actual Nano context/adapter/scope advisory restoration passed: "+assertions+" assertions. Original advisory temporal policy is explicit; normal strict tests retained. Native/Harmony/contract bodies are substitutes, not Unity/Mono/FPS or save acceptance.");
     }
 }

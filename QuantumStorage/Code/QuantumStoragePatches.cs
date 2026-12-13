@@ -91,6 +91,7 @@ namespace Game.Systems.QuantumStorage
 
             if (__state.MaterialSystem != null)
             {
+                if (!ReferenceEquals(QuantumStorageNetworkSys.Get(__instance.S), __state.MaterialSystem)) return;
                 try
                 {
                     __state.MaterialSystem.HandleDamageFeedback(
@@ -110,6 +111,7 @@ namespace Game.Systems.QuantumStorage
 
             if (__state.ObjectSystem != null)
             {
+                if (!ReferenceEquals(QuantumObjectStorageNetworkSys.Get(__instance.S), __state.ObjectSystem)) return;
                 try
                 {
                     __state.ObjectSystem.HandleDamageFeedback(
@@ -159,7 +161,11 @@ namespace Game.Systems.QuantumStorage
 
         private static void Postfix(ObjStorageComp __instance, bool wasLoaded)
         {
-            Ready.When(ObjsReady, () => QuantumObjectStorageNetworkSys.Get(__instance.S)?.Attach(__instance));
+            var system = QuantumObjectStorageNetworkSys.Get(__instance.S);
+            if (system == null) return;
+            Ready.When(ObjsReady, () => {
+                if (ReferenceEquals(QuantumObjectStorageNetworkSys.Get(__instance.S), system)) system.Attach(__instance);
+            });
         }
     }
 
@@ -173,7 +179,11 @@ namespace Game.Systems.QuantumStorage
         {
             if (message == ConstructionFinishedMessage)
             {
-                Ready.When(ObjsReady, () => QuantumObjectStorageNetworkSys.Get(__instance.S)?.Attach(__instance));
+                var system = QuantumObjectStorageNetworkSys.Get(__instance.S);
+                if (system == null) return;
+                Ready.When(ObjsReady, () => {
+                    if (ReferenceEquals(QuantumObjectStorageNetworkSys.Get(__instance.S), system)) system.Attach(__instance);
+                });
             }
         }
     }
@@ -361,8 +371,8 @@ namespace Game.Systems.QuantumStorage
     [HarmonyPatch(typeof(ObjStorage), "StoreObj", new[] { typeof(ObjData), typeof(ObjStorageComp) })]
     internal static class ObjStorageStoreObjPatch
     {
-        private static void Prefix(ObjData objData, ObjStorageComp storage, out QuantumObjectMutationState __state) =>
-            __state = QuantumObjectStorageNetworkSys.Get(storage?.S ?? A.S)?.BeginObjectMutation(objData, storage);
+        private static void Prefix(ObjData objData, ObjStorageComp storage, GameState ___S, out QuantumObjectMutationState __state) =>
+            __state = QuantumObjectStorageNetworkSys.Get(___S)?.BeginObjectMutation(objData, storage);
 
         private static void Postfix(QuantumObjectMutationState __state) => __state?.Complete();
 
@@ -373,9 +383,9 @@ namespace Game.Systems.QuantumStorage
     [HarmonyPatch(typeof(ObjStorage), "UnstoreObj", new[] { typeof(ObjData), typeof(ObjStorageComp) })]
     internal static class ObjStorageUnstoreObjPatch
     {
-        private static void Prefix(ObjData objData, ObjStorageComp storage, out QuantumObjectMutationState __state)
+        private static void Prefix(ObjData objData, ObjStorageComp storage, GameState ___S, out QuantumObjectMutationState __state)
         {
-            QuantumObjectStorageNetworkSys system = QuantumObjectStorageNetworkSys.Get(storage?.S ?? A.S);
+            QuantumObjectStorageNetworkSys system = QuantumObjectStorageNetworkSys.Get(___S);
             __state = system?.BeginObjectMutation(objData, storage);
             if (__state == null) { return; }
             __state.RestoreOwnerOnFailure = true;

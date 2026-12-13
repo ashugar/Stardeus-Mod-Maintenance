@@ -73,6 +73,7 @@ namespace Game.Systems.QuantumStorage
         private static int reconcileGoalCursor;
 
         public static bool HasActiveOps => ActiveOps.Count != 0;
+        internal static bool OwnsWorld(GameState value) => ReferenceEquals(state, value) && QuantumStorageNetworkSys.Get(value) != null;
 
         public static bool BindingsAvailable => WorkingHivesField != null && MarkHaulingWorkedMethod != null;
 
@@ -98,13 +99,15 @@ namespace Game.Systems.QuantumStorage
 
         public static void BeginCoreTick(GameState gameState)
         {
-            BindState(gameState);
+            if (QuantumStorageNetworkSys.Get(gameState) == null) return;
+            if (state == null && GameState.IsCurrent(gameState)) BindState(gameState);
+            if (!OwnsWorld(gameState)) return;
             HivesUsedByCore.Clear();
         }
 
         public static bool BeforeCoreWork(NanobotHiveComp hive)
         {
-            if (hive == null)
+            if (hive == null || QuantumStorageNetworkSys.Get(hive.S) == null || !ReferenceEquals(state, hive.S))
             {
                 return true;
             }
@@ -120,7 +123,7 @@ namespace Game.Systems.QuantumStorage
 
         public static void RegisterGoal(StorableObjComp storable, AIGoal goal)
         {
-            if (storable == null || goal == null)
+            if (storable == null || goal == null || !OwnsWorld(storable.S))
             {
                 return;
             }
@@ -147,12 +150,13 @@ namespace Game.Systems.QuantumStorage
 
         public static void OnNanobotTick(NanobotSys nanobotSystem, long ticks)
         {
-            if (!BindingsAvailable || nanobotSystem?.S == null)
+            if (!BindingsAvailable || nanobotSystem?.S == null || QuantumStorageNetworkSys.Get(nanobotSystem.S) == null)
             {
                 return;
             }
 
-            BindState(nanobotSystem.S);
+            if (state == null && GameState.IsCurrent(nanobotSystem.S)) BindState(nanobotSystem.S);
+            if (!OwnsWorld(nanobotSystem.S)) return;
             List<NanobotHiveComp> workingHives = GetWorkingHives(nanobotSystem);
             bool haulingEnabled = state.Query.IsNanobotsJobEnabled.Ask(JobTypeIdH.Hauling);
             if (!disabledForSession)
@@ -242,6 +246,7 @@ namespace Game.Systems.QuantumStorage
 
         public static void Load(GameState gameState, ComponentData data)
         {
+            if (QuantumStorageNetworkSys.Get(gameState) == null) return;
             disabledForSession = false;
             BindState(gameState, true);
             LoadedOps.Clear();
@@ -264,6 +269,9 @@ namespace Game.Systems.QuantumStorage
 
         public static void AfterLoad(GameState gameState)
         {
+            if (QuantumStorageNetworkSys.Get(gameState) == null) return;
+            if (state == null) BindState(gameState);
+            if (!OwnsWorld(gameState)) return;
             disabledForSession = false;
             if (!BindingsAvailable)
             {
@@ -284,14 +292,22 @@ namespace Game.Systems.QuantumStorage
             LoadedOps.Clear();
         }
 
-        public static void Reset()
+        public static void Reset(GameState expectedWorld)
         {
-            TaccReset();
+            if (!ReferenceEquals(state, expectedWorld)) return;
+            Reset();
+        }
+
+        private static void Reset()
+        {
+            Exception failure = null;
+            try { TaccReset(); } catch (Exception ex) { failure = ex; }
             QuantumNanobotObjectHaulOp[] ops = new QuantumNanobotObjectHaulOp[ActiveOps.Count];
             ActiveOps.Values.CopyTo(ops, 0);
             for (int i = 0; i < ops.Length; i++)
             {
-                ReleaseObject(ops[i], true);
+                try { ReleaseObject(ops[i], true); }
+                catch (Exception ex) { if (failure == null) failure = ex; }
             }
 
             ActiveOps.Clear();
@@ -302,6 +318,7 @@ namespace Game.Systems.QuantumStorage
             LoadedOps.Clear();
             state = null;
             disabledForSession = false;
+            if (failure != null) throw new InvalidOperationException("Quantum world operation cleanup failed.", failure);
         }
 
         public static void DisableForSession(Exception exception, string operation)
@@ -341,6 +358,7 @@ namespace Game.Systems.QuantumStorage
                 return;
             }
 
+            if (state != null && !ReferenceEquals(state, gameState)) Reset();
             TaccStateReset();
             ActiveOps.Clear();
             ActiveOpsByHive.Clear();
@@ -391,6 +409,7 @@ namespace Game.Systems.QuantumStorage
 
         public static void InvalidateStorageSettings(ObjHaulTargetComp haulTarget)
         {
+            if (haulTarget == null || !OwnsWorld(haulTarget.S)) return;
             QuantumObjectStorageNetworkSys objectSystem = QuantumObjectStorageNetworkSys.Get(haulTarget?.S ?? state);
             if (haulTarget?.Storage != null && objectSystem != null &&
                 objectSystem.TryGetNetwork(haulTarget.Storage, out QuantumObjectStorageNetwork network))
@@ -1467,6 +1486,7 @@ namespace Game.Systems.QuantumStorage
         [HarmonyPriority(HarmonyLib.Priority.Last)]
         private static void Postfix(NanobotSys __instance)
         {
+            if (!QuantumNanobotObjectHauling.OwnsWorld(__instance.S)) return;
             try
             {
                 QuantumNanobotObjectHauling.OnTickProgress(__instance.S.Clock.TicksPerUpdate, G.Ticks);
@@ -1508,8 +1528,9 @@ namespace Game.Systems.QuantumStorage
     [HarmonyPatch(typeof(NanobotSys), nameof(NanobotSys.Save))]
     internal static class NanobotSysSaveQuantumObjectPatch
     {
-        private static void Postfix(ref ComponentData __result)
+        private static void Postfix(NanobotSys __instance, ref ComponentData __result)
         {
+            if (!QuantumNanobotObjectHauling.OwnsWorld(__instance.S)) return;
             try
             {
                 QuantumNanobotObjectHauling.Save(ref __result);
@@ -1540,11 +1561,11 @@ namespace Game.Systems.QuantumStorage
     [HarmonyPatch(typeof(NanobotSys), nameof(NanobotSys.Unload))]
     internal static class NanobotSysUnloadQuantumObjectPatch
     {
-        private static void Prefix()
+        private static void Prefix(NanobotSys __instance)
         {
             try
             {
-                QuantumNanobotObjectHauling.Reset();
+                QuantumNanobotObjectHauling.Reset(__instance.S);
             }
             catch (Exception ex)
             {

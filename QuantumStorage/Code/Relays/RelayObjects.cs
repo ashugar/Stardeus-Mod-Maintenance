@@ -20,7 +20,7 @@ namespace Game.Systems.QuantumStorage.Relays
         private static readonly System.Reflection.FieldInfo objectUsed = AccessTools.Field(typeof(ObjStorageComp), "usedCapacity");
         private static readonly System.Reflection.MethodInfo objectStats = AccessTools.DeclaredMethod(typeof(ObjStorageComp), "UpdateStats", Type.EmptyTypes);
 
-        internal static bool IsRelay(ObjStorageComp storage) => storage?.Entity != null && storage.Entity.TryGetComponent<StorageRelayNodeComp>(out _);
+        internal static bool IsRelay(ObjStorageComp storage) => Get(storage?.S) != null && storage.Entity != null && storage.Entity.TryGetComponent<StorageRelayNodeComp>(out _);
         internal static int LocalCapacity(ObjStorageComp storage) => storage.Entity.GetComponent<StorageRelayNodeComp>().Capacity;
         internal ObjStorageComp ObjectNode(int id) => objectNodes.TryGetValue(id, out var s) ? s : null;
 

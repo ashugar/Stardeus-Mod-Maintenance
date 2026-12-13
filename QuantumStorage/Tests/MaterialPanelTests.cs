@@ -25,65 +25,13 @@ static partial class Program
         int firstCheck = checks;
         var patch = ModAssembly.GetType("Game.Systems.QuantumStorage.QuantumMaterialPanelPatch", true);
         var coreMethod = AccessTools.DeclaredMethod(typeof(Game.Systems.UIUX.MatStorageTab), "BuildContentsList", Type.EmptyTypes);
-        string reviewed = (string)patch.GetField("ReviewedBodyHash", BindingFlags.NonPublic | BindingFlags.Static).GetRawConstantValue();
-        string actual = (string)AccessTools.Method(patch, "BodyHash").Invoke(null, new object[] { coreMethod });
-        Check(reviewed == actual, "exact installed Core material list body is reviewed");
-        Check((bool)AccessTools.Method(patch, "Prepare").Invoke(null, null), "optional UI patch enables on installed Core");
-        Check((bool)AccessTools.Method(patch, "IsReviewedBody").Invoke(null, new object[] { coreMethod }),
-            "production body guard accepts the reviewed installed method");
-        Check(!(bool)AccessTools.Method(patch, "IsReviewedBody").Invoke(null, new object[] { null }),
-            "missing Core method fails closed");
-        Check(!(bool)AccessTools.Method(patch, "IsReviewedBody").Invoke(null,
-            new object[] { AccessTools.Method(typeof(Program), "PrintUiHash") }),
-            "production body guard rejects an unreviewed implementation");
-        Check((bool)AccessTools.Method(patch, "IsReviewedContract").Invoke(null, new object[] { coreMethod }),
-            "production guard accepts the reviewed root and complete native action contract");
-        Check(!(bool)AccessTools.Method(patch, "IsReviewedContract").Invoke(null, new object[] { null }),
-            "missing root cannot enable the callback contract");
-        var callbacks = PanelTypes(typeof(Game.Systems.UIUX.MatStorageTab))
-            .SelectMany(t => t.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static |
-                BindingFlags.Public | BindingFlags.NonPublic))
-            .Where(m => m.Name.StartsWith("<BuildContentsList>", StringComparison.Ordinal)).ToArray();
-        Check(callbacks.Length == 3, "all three native contents actions are guarded");
-        Check(callbacks.All(m => !m.IsStatic && !m.IsGenericMethod && m.ReturnType == typeof(void) &&
-            m.GetParameters().Length == 0), "reviewed native callback signatures are exact instance actions");
-        var fingerprints = callbacks.Select(m => new KeyValuePair<string, string>(
-            m.DeclaringType.FullName + "::" + m.Name,
-            (string)AccessTools.Method(patch, "BodyHash").Invoke(null, new object[] { m }))).ToArray();
-        bool Matches(IEnumerable<KeyValuePair<string, string>> candidate) =>
-            (bool)AccessTools.Method(patch, "MatchesReviewedCallbacks").Invoke(null, new object[] { candidate });
-        Check(Matches(fingerprints), "current callback identities and bodies match the production guard");
-        Check(Matches(fingerprints.Reverse()), "reflection enumeration order does not affect the contract");
-        for (int i = 0; i < fingerprints.Length; i++)
-        {
-            var changedCallback = fingerprints.ToArray();
-            changedCallback[i] = new(fingerprints[i].Key, "UNREVIEWED CALLBACK BODY");
-            Check(!Matches(changedCallback), "callback-only body change fails closed while the root is unchanged");
-            Check(!Matches(fingerprints.Where((_, index) => index != i)), "missing native action fails closed");
-            changedCallback[i] = new(fingerprints[i].Key + "(changed signature)", fingerprints[i].Value);
-            Check(!Matches(changedCallback), "changed callback identity fails closed");
-        }
-        Check(!Matches(null), "missing callback discovery fails closed");
-        Check(!Matches(Array.Empty<KeyValuePair<string, string>>()), "empty callback discovery fails closed");
-        Check(!Matches(fingerprints.Append(fingerprints[0])), "duplicate callback discovery fails closed");
-        Check(!Matches(fingerprints.Append(new("unknown callback", fingerprints[0].Value))),
-            "additional unreviewed action fails closed");
-        Check(!Matches(fingerprints.Append(new(null, fingerprints[0].Value))), "invalid callback signature fails closed");
-        var unavailableBody = fingerprints.ToArray();
-        unavailableBody[0] = new(unavailableBody[0].Key, null);
-        Check(!Matches(unavailableBody), "unavailable callback body cannot match its approved fingerprint");
-        Check(AccessTools.Method(patch, "CallbackKey").Invoke(null,
-            new object[] { AccessTools.Method(typeof(Program), "PrintUiHash") }) == null,
-            "static methods cannot masquerade as reviewed instance action callbacks");
-        foreach (string name in new[] { "WithParameter", "WithReturnValue", "Generic" })
-            Check(AccessTools.Method(patch, "CallbackKey").Invoke(null,
-                new object[] { typeof(UnreviewedCallbacks).GetMethod(name) }) == null,
-                "changed action signature fails closed: " + name);
-        MaterialPanelCoreContractTests();
-        MaterialPanelContractFingerprintTests();
-        Check((string)AccessTools.Method(patch, "BodyHash").Invoke(null, new object[] { AccessTools.Method(typeof(Program), "PrintUiHash") }) != reviewed,
-            "unreviewed method body does not match UI gate");
-
+        Check((bool)AccessTools.Method(patch, "Prepare").Invoke(null, null), "optional UI behavior contract enables on installed Core");
+        Check((bool)AccessTools.Method(patch, "IsReviewedContract").Invoke(null, new object[] { coreMethod }), "production behavioral guard accepts installed native method and discovered Action callbacks");
+        Check(!(bool)AccessTools.Method(patch, "IsReviewedContract").Invoke(null, new object[] { null }), "missing root fails closed");
+        Check(!(bool)AccessTools.Method(patch, "IsReviewedContract").Invoke(null, new object[] { AccessTools.Method(typeof(Program), "PrintUiHash") }), "unrelated method cannot satisfy exact root signature");
+        Check(ModAssembly.GetType("Game.Systems.QuantumStorage.MaterialPanelContractFingerprint", false) == null, "obsolete whole-body fingerprint gate removed");
+        // Actual-binary Action discovery and changed/harmless IL discrimination
+        // are exercised in the separate BehavioralContracts mutation harness.
         var source = Enumerable.Range(0, 1000).ToDictionary(i => $"Material {i:D4}", i => i + 1);
         var sorted = source.OrderBy(p => p.Key).ToList();
         var rows = sorted.Select(p => new PanelTestRow { Key = p.Key, Count = p.Value }).ToList();

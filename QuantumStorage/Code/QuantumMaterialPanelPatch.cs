@@ -20,26 +20,8 @@ namespace Game.Systems.QuantumStorage
     [HarmonyPatch(typeof(MatStorageTab), "BuildContentsList", new Type[] { })]
     internal static class QuantumMaterialPanelPatch
     {
-        // Reviewed native contract: rc342.3224. These are resolved-contract hashes,
-        // not a version gate or raw IL tokens: equivalent reference renumbering is
-        // accepted, but changed instructions/signatures/locals/EH/actions are not.
-        // Core retains current quantities, general forbidden-item notification,
-        // callbacks and filter lifetimes. Unknown contracts use the full native UI.
-        internal const string ReviewedBodyHash = "7BF9F70836798FDB76908C53D4A8E84DE046AB2632EF0A1CDAFF15C4F5272FF1";
-        private const BindingFlags DeclaredMethods = BindingFlags.Public | BindingFlags.NonPublic |
-            BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
-        private static readonly Dictionary<string, string> ReviewedCallbackHashes = new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            // Eject All: native DumpContents(true), then ReloadTab.
-            { "Game.Systems.UIUX.MatStorageTab+<>c__DisplayClass22_0::<BuildContentsList>b__0",
-                "1E6C7F0749C4D6C419B5BCEBCF078E31C2EACDAC450318AF7DFCF050F088232C" },
-            // Row click: current contents, native quantity options/labels and menu.
-            { "Game.Systems.UIUX.MatStorageTab+<>c__DisplayClass22_1::<BuildContentsList>b__1",
-                "27C248DCB493928093B47AFB98B5AAD042670BF2CA8CD228EF693EDD832FD2B9" },
-            // Quantity click: native eject and returned-pile policy; no row mutation.
-            { "Game.Systems.UIUX.MatStorageTab+<>c__DisplayClass22_2::<BuildContentsList>b__2",
-                "FE5A1FDBA00F454128265127B65792F3AC0C72122F3D35DEAE81A4F847771B39" }
-        };
+        // Validate the native behavior relied on by unchanged-row reuse during setup.
+        private const BindingFlags DeclaredMethods = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
         private static FieldInfo Label;
         private static FieldInfo Icon;
         private static FieldInfo CountLabel;
@@ -105,7 +87,7 @@ namespace Game.Systems.QuantumStorage
                     DeclaredField(typeof(MatStorageTab), "storage", typeof(MatStorageComp), FieldAttributes.Private, "tab-storage") != null &&
                     DeclaredField(typeof(MatStorageTab), "contentsBlock", typeof(WGroup), FieldAttributes.Private, "tab-block") != null &&
                     DeclaredField(typeof(MatStorageTab), "contentsLifetime", typeof(Lifetime), FieldAttributes.Private, "tab-lifetime") != null &&
-                    HasReviewedClosureFields() && IsReviewedContract(method);
+                    IsReviewedContract(method);
                 if (reviewed) { Label = label; Icon = icon; CountLabel = countLabel; }
             }
             // An unavailable/refactored optional UI contract must not fail mod startup.
@@ -124,8 +106,9 @@ namespace Game.Systems.QuantumStorage
             {
                 try { QuantumPanelDiagnostics.GuardRefusal(firstFailure ?? guardStage ?? "prepare"); }
                 catch (Exception) { }
-                D.Warn("Quantum Storage material-panel optimization disabled: reviewed UI contract could not be verified; using the complete native panel.");
+                try { D.Warn("Quantum Storage material-panel optimization disabled (" + (firstFailure ?? guardStage ?? "prepare") + "); using the complete native panel."); } catch (Exception) { }
             }
+            if (reviewed) { QuantumLifecycleStatus.Report("Quantum Storage: material-panel behavior contract verified; native callbacks retained."); }
             return reviewed;
         }
 
@@ -142,125 +125,13 @@ namespace Game.Systems.QuantumStorage
             return CheckGuard(IsExpectedField(field, owner, fieldType, access), stage) ? field : null;
         }
 
-        private static bool HasReviewedClosureFields()
+        internal static bool IsReviewedBody(MethodInfo method) => IsReviewedContract(method);
+
+        internal static bool IsReviewedContract(MethodInfo method)
         {
-            var root = typeof(MatStorageTab);
-            guardStage = "closure-types";
-            var all = root.GetNestedType("<>c__DisplayClass22_0", BindingFlags.NonPublic);
-            var material = root.GetNestedType("<>c__DisplayClass22_1", BindingFlags.NonPublic);
-            var quantity = root.GetNestedType("<>c__DisplayClass22_2", BindingFlags.NonPublic);
-            return CheckGuard(all != null && material != null && quantity != null &&
-                all.GetFields(DeclaredMethods).Length == 2 && material.GetFields(DeclaredMethods).Length == 2 &&
-                quantity.GetFields(DeclaredMethods).Length == 2, "closure-schema") &&
-                DeclaredField(all, "comp", typeof(MatStorageComp), FieldAttributes.Public, "closure-storage") != null &&
-                DeclaredField(all, "<>4__this", root, FieldAttributes.Public, "closure-tab") != null &&
-                DeclaredField(material, "matType", typeof(MatType), FieldAttributes.Public, "closure-material") != null &&
-                DeclaredField(material, "CS$<>8__locals1", all, FieldAttributes.Public, "closure-chain-one") != null &&
-                DeclaredField(quantity, "num", typeof(int), FieldAttributes.Public, "closure-quantity") != null &&
-                DeclaredField(quantity, "CS$<>8__locals2", material, FieldAttributes.Public, "closure-chain-two") != null;
+            var result = MaterialPanelBehaviorContract.Validate(method);
+            return CheckGuard(result.Accepted, result.Method + "/" + result.Predicate);
         }
-
-        internal static bool IsReviewedBody(MethodInfo method) =>
-            CheckGuard(method != null && method.DeclaringType == typeof(MatStorageTab) && method.Name == "BuildContentsList" &&
-            IsActionSignature(method), "root-signature") &&
-            CheckGuard(ReviewedHash(method, "root", ReviewedBodyHash) == ReviewedBodyHash, "root-digest");
-
-        // Only called during patch preparation. No reflection/hash work is added to
-        // contents notifications, and Core continues to own every action callback.
-        internal static bool IsReviewedContract(MethodInfo method) => IsReviewedBody(method) &&
-            MatchesReviewedCallbacks(ContentsCallbacks(method.DeclaringType).Select(FingerprintCallback));
-
-        private static KeyValuePair<string, string> FingerprintCallback(MethodInfo callback)
-        {
-            guardStage = "callback-signature";
-            string key = CallbackKey(callback);
-            string hash;
-            if (QuantumPanelDiagnostics.Enabled)
-            {
-                string slot = key == "Game.Systems.UIUX.MatStorageTab+<>c__DisplayClass22_0::<BuildContentsList>b__0" ? "eject-all" :
-                    key == "Game.Systems.UIUX.MatStorageTab+<>c__DisplayClass22_1::<BuildContentsList>b__1" ? "menu" :
-                    key == "Game.Systems.UIUX.MatStorageTab+<>c__DisplayClass22_2::<BuildContentsList>b__2" ? "quantity" : "unreviewed-callback";
-                ReviewedCallbackHashes.TryGetValue(key ?? "", out var expected);
-                hash = ReviewedHash(callback, slot, expected);
-            }
-            else { hash = BodyHash(callback); }
-            return new KeyValuePair<string, string>(key, hash);
-        }
-
-        private static bool IsActionSignature(MethodInfo method) => !method.IsStatic && !method.IsGenericMethod &&
-            method.ReturnType == typeof(void) && method.GetParameters().Length == 0;
-
-        private static string CallbackKey(MethodInfo method) => IsActionSignature(method) ?
-            method.DeclaringType.FullName + "::" + method.Name : null;
-
-        private static IEnumerable<MethodInfo> ContentsCallbacks(Type type)
-        {
-            foreach (var method in type.GetMethods(DeclaredMethods))
-            {
-                if (method.Name.StartsWith("<BuildContentsList>", StringComparison.Ordinal)) { yield return method; }
-            }
-            foreach (var nested in type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic))
-            {
-                foreach (var method in ContentsCallbacks(nested)) { yield return method; }
-            }
-        }
-
-        internal static bool MatchesReviewedCallbacks(IEnumerable<KeyValuePair<string, string>> callbacks)
-        {
-            guardStage = "callback-discovery";
-            if (callbacks == null) { return CheckGuard(false, "callback-discovery"); }
-            var seen = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var callback in callbacks)
-            {
-                // Keep the original short-circuit order, without printing arbitrary
-                // discovered names. Only fixed refusal stages enter diagnostics.
-                if (callback.Key == null) { return CheckGuard(false, "callback-signature"); }
-                if (!seen.Add(callback.Key)) { return CheckGuard(false, "callback-duplicate"); }
-                if (!ReviewedCallbackHashes.TryGetValue(callback.Key, out var reviewed))
-                { return CheckGuard(false, "callback-unreviewed"); }
-                if (callback.Value != reviewed) { return CheckGuard(false, "callback-digest"); }
-            }
-            return CheckGuard(seen.Count == ReviewedCallbackHashes.Count, "callback-count");
-        }
-
-        internal static string BodyHash(MethodInfo method) => MaterialPanelContractFingerprint.Hash(method);
-
-        private static string ReviewedHash(MethodInfo method, string slot, string expected)
-        {
-            guardStage = "fingerprint-entry";
-            if (!QuantumPanelDiagnostics.Enabled) { return BodyHash(method); }
-            MaterialPanelContractFingerprint.DiagnosticResult result;
-            try { result = MaterialPanelContractFingerprint.HashDiagnostic(method); }
-            catch (Exception ex)
-            {
-                // Includes helper static initialization before Hash's own catch.
-                // If diagnostics itself cannot start, preserve the original path.
-                GuardException("fingerprint-entry", ex);
-                return BodyHash(method);
-            }
-            string hash = result.Hash;
-            // A failed sink/format operation cannot alter a computed hash/verdict.
-            try
-            {
-                string N(int value) => value.ToString(CultureInfo.InvariantCulture);
-                GuardDetail("fingerprint slot=" + slot + " result=" +
-                    (hash == null ? result.Reason : hash == expected ? "matched" : "digest-mismatch") +
-                    " stage=" + result.Stage + " expected=" + (expected ?? "unreviewed") +
-                    " actual=" + (hash ?? "null") + " body=" + (result.HasBody ? "yes" : "no") +
-                    " il=" + N(result.IlBytes) + " flags=" + (result.HasBodyFlags ? N(result.MethodFlags) + "/" + N(result.ImplementationFlags) : "not-read") +
-                    " init=" + (result.HasBodyFlags ? result.InitLocals ? "yes" : "no" : "not-read") +
-                    " stack=" + (result.HasBodyFlags ? N(result.MaxStack) : "not-read") +
-                    " locals=" + (result.HasBodyFlags ? N(result.Locals) : "not-read") +
-                    " eh=" + (result.HasExceptionClauses ? N(result.Clauses) : "not-read") + " offset=" + N(result.Offset) +
-                    " table=" + N(result.TokenTable) + " depth=" + N(result.SignatureDepth) +
-                    " exception=" + (result.ExceptionType ?? "none") + "/" + N(result.ExceptionHResult) +
-                    " inner=" + (result.InnerType ?? "none") + "/" + N(result.InnerHResult) +
-                    " inner2=" + (result.InnerInnerType ?? "none") + "/" + N(result.InnerInnerHResult));
-            }
-            catch (Exception) { }
-            return hash;
-        }
-
         private static bool Managed(MatStorageComp storage)
         {
             return storage != null && (QuantumStorageNetworkSys.TryGetNode(storage, out _) || StorageRelaySys.IsRelay(storage));
