@@ -134,6 +134,8 @@ namespace AutoFactory
         private readonly ObjectCandidateIndex objectCandidateIndex = new();
         private ObjectIndexScope objectIndexScope;
         private bool objectCountBuildActive;
+        private RowMembershipTrial membershipTrial;
+        private int lastMembershipSample;
         private readonly HashSet<Def> planningRelevantBeingProducts = new();
         private readonly List<Def> cachedEligibleTargetProducts = new();
         private readonly HashSet<MatType> cachedEligibleTargetMaterials = new();
@@ -276,6 +278,8 @@ namespace AutoFactory
                 Instance = this;
                 objectIndexScope?.Dispose();
                 objectIndexScope = new ObjectIndexScope();
+                membershipTrial = new RowMembershipTrial();
+                lastMembershipSample = 0;
                 AutoFactoryRecipeRegistry.ResetRuntimeTraceState();
                 if (harmony == null)
                 {
@@ -342,6 +346,8 @@ namespace AutoFactory
             ui = null;
             objectIndexScope?.Dispose();
             objectIndexScope = null;
+            membershipTrial?.Clear();
+            membershipTrial = null;
             objectCandidateIndex.Clear();
             objectCountBuildActive = false;
             managedFactories.Clear();
@@ -373,6 +379,7 @@ namespace AutoFactory
             lastRoomInventoryCounts.Clear();
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
+            membershipTrial?.Clear();
             mindHolderObjectProducts.Clear();
             planningRelevantBeingProducts.Clear();
             cachedEligibleTargetProducts.Clear();
@@ -2148,6 +2155,7 @@ namespace AutoFactory
             objectCandidateIndex.Clear();
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
+            membershipTrial?.Clear();
             mindHolderObjectProducts.Clear();
             planningRelevantBeingProducts.Clear();
             foreach (var recipe in Craftable.All.Where(
@@ -2354,19 +2362,51 @@ namespace AutoFactory
             }
             // Unsupported builds, mutation scopes and nested evaluations retain
             // the original registry traversal and ownership evaluation order.
-            foreach (var obj in allObjects.Values)
+            var scope = objectIndexScope;
+            var sample = scope?.NativeSample ?? 0;
+            RowMembershipTrial trial = null;
+            if (scope == null || scope.ObservationUnavailable)
+                membershipTrial?.Clear();
+            else if (!objectCountBuildActive && membershipTrial != null && sample > lastMembershipSample)
             {
-                var product = obj?.Def;
-                if (product == null
-                    || !mindHolderObjectProducts.Contains(product)
-                    || !IsCoreCountedObject(obj, allBeings)
-                    || IsHostileMind(obj.Mind))
+                lastMembershipSample = sample;
+                try
                 {
-                    continue;
+                    if (membershipTrial.Begin(allObjects, allObjects.Count))
+                        trial = membershipTrial;
+                    else
+                        scope.ReportMembership(sample, "incomplete=true reason=capacity-or-budget");
                 }
-                counts[product]++;
+                catch (Exception) { membershipTrial.Clear(); }
             }
-            return counts;
+            var completed = false;
+            if (trial != null) objectCountBuildActive = true;
+            try
+            {
+                foreach (var obj in allObjects.Values)
+                {
+                    var product = obj?.Def;
+                    var member = product != null && mindHolderObjectProducts.Contains(product);
+                    trial?.Visit(product, member);
+                    if (member && IsCoreCountedObject(obj, allBeings) && !IsHostileMind(obj.Mind))
+                        counts[product]++;
+                }
+                completed = true;
+                return counts;
+            }
+            finally
+            {
+                if (trial != null)
+                {
+                    objectCountBuildActive = false;
+                    try
+                    {
+                        scope.ReportMembership(sample, trial.Finish(completed));
+                        if (scope.NativeFinished || scope.ObservationUnavailable) trial.Clear();
+                    }
+                    catch (Exception) { trial.Clear(); }
+                }
+            }
         }
 
         // Purpose: Groups registry membership once, retaining product-time species and eligibility reads.

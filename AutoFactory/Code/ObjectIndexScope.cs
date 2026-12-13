@@ -135,11 +135,12 @@ namespace AutoFactory
                         ReportDecision(null, null, -1, observed);
                         return false;
                     }
-                    supported = true;
-                    Reason = "Reviewed executable scope";
+                    // The module inventory is evidence only. No stored identity
+                    // establishes that future in-place definition writes are safe.
+                    Reason = "Full scan required during membership trial";
                     checkedGeneration = observed;
                     ReportDecision(null, null, -1, observed);
-                    return true;
+                    return false;
                 }
                 catch (Exception)
                 {
@@ -149,6 +150,14 @@ namespace AutoFactory
                     return false;
                 }
             }
+        }
+
+        internal bool ObservationUnavailable => disposed || diagnosticsDisabled || diagnostics == null || diagnostics.Disabled;
+        internal int NativeSample => diagnostics?.NativeSample ?? 0;
+        internal bool NativeFinished => diagnostics?.NativeFinished == true;
+        internal void ReportMembership(int sample, string summary)
+        {
+            if (!disposed && !diagnosticsDisabled) diagnostics?.ReportMembership(sample, summary);
         }
 
         private void ObserveNative()

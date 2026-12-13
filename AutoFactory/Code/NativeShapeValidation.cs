@@ -113,7 +113,25 @@ namespace AutoFactory
             Signature("helper-generic-definition", () => method.IsGenericMethodDefinition, value => value, value => value.ToString(), facets, ref firstFailure);
             Signature("helper-parameter-count", () => method.GetParameters().Length, value => value == 0, value => value.ToString(), facets, ref firstFailure);
             Signature("helper-method-custom-attributes", () => method.GetCustomAttributesData().Count, value => value == 0, value => value.ToString(), facets, ref firstFailure);
-            Signature("helper-return-attributes", () => method.ReturnParameter.Attributes, value => value == ParameterAttributes.None, value => value.ToString(), facets, ref firstFailure);
+            Signature("helper-return-attributes", () =>
+            {
+                var target = method.ReturnParameter;
+                var probe = typeof(NativeShapeValidation).GetMethod(nameof(PlainReturn),
+                    BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.DeclaredOnly,
+                    null, Type.EmptyTypes, null);
+                Require(probe != null && probe.IsPrivate && !probe.IsGenericMethod && probe.ReturnType == typeof(int),
+                    "return-probe-shape");
+                var baseline = probe.ReturnParameter;
+                return new
+                {
+                    target.Attributes, target.Position,
+                    Mono = typeof(object).Assembly.GetType("Mono.Runtime", false, false) != null,
+                    ProbeAttributes = baseline.Attributes, ProbePosition = baseline.Position
+                };
+            }, value => MatchesPlainReturn(value.Mono, value.ProbePosition, value.ProbeAttributes,
+                value.Position, value.Attributes), value => value.Attributes + " position=" + value.Position
+                + " mono=" + value.Mono + " probe=" + value.ProbeAttributes + " probe-position=" + value.ProbePosition,
+                facets, ref firstFailure);
             Signature("helper-return-custom-attributes", () => method.ReturnParameter.GetCustomAttributesData().Count, value => value == 0, value => value.ToString(), facets, ref firstFailure);
             Signature("helper-return-optional-modifiers", () => method.ReturnParameter.GetOptionalCustomModifiers().Length, value => value == 0, value => value.ToString(), facets, ref firstFailure);
             Signature("helper-return-required-modifiers", () => method.ReturnParameter.GetRequiredCustomModifiers().Length, value => value == 0, value => value.ToString(), facets, ref firstFailure);
@@ -134,6 +152,16 @@ namespace AutoFactory
             Require(operand != null && operand.IsGenericParameter
                 && operand.GenericParameterPosition == 0 && operand.DeclaringMethod == method
                 && operand == args[0], "helper-sizeof-operand");
+        }
+
+        // Reflected only. Mono can synthesize Retval even without a return annotation.
+        private static int PlainReturn() => 0;
+
+        internal static bool MatchesPlainReturn(bool mono, int probePosition, ParameterAttributes probe,
+            int position, ParameterAttributes attributes)
+        {
+            var expected = mono ? ParameterAttributes.Retval : ParameterAttributes.None;
+            return probePosition == -1 && position == -1 && probe == expected && attributes == expected;
         }
 
         private static void Signature<T>(string label, Func<T> read, Func<T, bool> predicate,
