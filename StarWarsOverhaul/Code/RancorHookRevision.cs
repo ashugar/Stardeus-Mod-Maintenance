@@ -1,15 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Security.Cryptography;
 using HarmonyLib;
 
 namespace Game.Systems.StarWarsOverhaul
 {
   // Code metadata only. Never cache world, actor, room or foreign policy results.
-  // Exact native Harmony publishes new serialized arrays for normal patch changes.
+  // Validated Harmony publishes new serialized arrays for normal patch changes.
   internal sealed class RancorHookRevision<T>
   {
     readonly object gate = new object();
@@ -33,24 +31,7 @@ namespace Game.Systems.StarWarsOverhaul
       var table=selected!=null && selected.Length!=0 ? ReviewedRegistry() : null;
       lock(gate) if(epoch==revision) { targets=selected; registry=table; }
     }
-    static Dictionary<MethodBase,byte[]> ReviewedRegistry()
-    {
-      try
-      {
-        var assembly=typeof(Harmony).Assembly;
-        if(assembly.GetName().Name!="0Harmony" || assembly.GetName().Version!=new Version(2,2,2,0) ||
-          assembly.ManifestModule.ModuleVersionId!=new Guid("25541468-9d34-4b13-85ae-719f6cce8c55")) return null;
-        using(var input=File.OpenRead(assembly.Location)) using(var sha=SHA256.Create())
-          if(BitConverter.ToString(sha.ComputeHash(input)).Replace("-","")!="D04EC5B2590DD1BBB57F0F11DC417B1A5BEBBB36B1F97006D35F2D87C3A2A69F") return null;
-        var type=assembly.GetType("HarmonyLib.HarmonySharedState",false);
-        var field=type?.GetField("state",BindingFlags.Static|BindingFlags.NonPublic|BindingFlags.DeclaredOnly);
-        var version=type?.GetField("actualVersion",BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly);
-        if(field==null || !field.IsStatic || !field.IsInitOnly || field.FieldType!=typeof(Dictionary<MethodBase,byte[]>) ||
-          version==null || !version.IsStatic || version.FieldType!=typeof(int) || (int)version.GetValue(null)!=102) return null;
-        return field.GetValue(null) as Dictionary<MethodBase,byte[]>;
-      }
-      catch { return null; }
-    }
+    static Dictionary<MethodBase,byte[]> ReviewedRegistry() => HarmonyRegistryContract.Get();
     static bool Same(Dictionary<MethodBase,byte[]> table,MethodBase[] methods,byte[][] values)
     {
       lock(table) for(int i=0;i<methods.Length;i++)

@@ -1,6 +1,14 @@
 # Star Wars Overhaul
 
-Current release **0.5.0** · 11 December 2026
+Current release **0.5.1** · 13 December 2026
+
+## 0.5.1 — Performance and compatibility
+
+Species headwear and Rancor integrations reuse strict compatibility checks while the relevant Harmony entries stay unchanged. When a tracked entry changes, SWO checks it again. If the registry cannot be verified, SWO runs fresh checks.
+
+This update also handles late TACC registration, separates equipment eligibility from preference and checks the relevant Expanded Traits, LocalLog and Hotel and Hospitality callbacks individually. The optional mods retain control of their own behavior.
+
+Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged. Further faction rules remain scheduled for Phase 6A.4 and later.
 
 ## Phase 5 complete
 
@@ -8,7 +16,11 @@ Phase 5 is complete. SWO adds 17 organic families (20 species IDs), 17 droid typ
 
 Phase 6 covers faction mapping. Shared civilian-droid arrivals and reserve candidates remain separate proposals. Revisit pet sizes and roles after the Core pet update. Phase 10 retains individual asset review and Phase 11 cleanup remains deferred.
 
-Startup, gameplay and save/load checks for 0.5.0 remain pending. Earlier tests cover their recorded versions and scenarios.
+## Optional mod compatibility · 13 December 2026
+
+Equipment eligibility, IG preference, species headwear and Rancor safety have separate checks. Expanded Traits, TACC, LocalLog and Hotel and Hospitality remain optional. SWO checks the behavior and ordering of the callbacks it relies on. A late TACC registration can temporarily leave IG preference inactive while equipment eligibility remains available.
+
+If Harmony registry caching is unavailable, SWO repeats strict checks. Check the subsequent readiness messages in Player.log to see which integrations are active. See [current status](CURRENT-STATUS.md) for the combined regression results. Older release notes describe earlier compatibility rules.
 
 ## Phase 5 release history
 
@@ -76,13 +88,7 @@ See [current status](CURRENT-STATUS.md) for installed content, promotional artwo
 
 Requires **Auto Utilities Mod Framework 1.5.0** and the separate **[Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222)** mod. Both dependencies must be installed and enabled. Some assets fit imperfectly and remain scheduled for [Phase 10](PHASE10-ASSET-REVIEW.md). The roadmap may change as the project develops.
 
-SWO 0.5.0 requires AUMF and Scrollable Research Cards. Workshop publication and GitHub mirroring remain pending.
-
-## Workshop publication check
-
-The last confirmed Workshop release was 0.4.97, mirrored in PR #123. Version 0.5.0 is local. GitHub mirroring remains on hold until Workshop publication.
-
-Publication remains the user's action. Keep GitHub mirroring on hold until that Workshop update is published, and mirror no more than once every seven days.
+SWO 0.5.1 requires AUMF and Scrollable Research Cards. Workshop publication is pending.
 
 ## Current installation and review status
 

@@ -107,7 +107,7 @@ namespace Game.Systems.StarWarsOverhaul
       {
         Build();
         ReviewedPatchCompatibility.PrepareMaterialTake(originals[13]);
-        RancorCombatPeer.Prepare(originals[15]);
+
         RancorGuestPeer.Prepare();
         RancorAvailability.Ensure(ref availabilityDeclaration);
         RancorAggressionPatch.Validate(originals[14]);
@@ -187,10 +187,11 @@ namespace Game.Systems.StarWarsOverhaul
     // Permit only the exact callbacks declared by this candidate's other feature.
     static bool Compatible()=>originals!=null && originals.All(m=> {
       var info=Harmony.GetPatchInfo(m); if(info==null) return true;
+      bool observerSeen=false;
       return ReviewedPatchCompatibility.SafetyPrefixMembership(m,info) && ReviewedPatchCompatibility.MaterialTakeMembership(m,info) &&
         info.Prefixes.All(p=>p.owner==Owner || ReviewedDroideka(m,p) || ReviewedPatchCompatibility.SafetyPrefix(m,p) || ReviewedPatchCompatibility.MaterialTakePrefix(m,p)) &&
         info.Transpilers.Concat(info.Finalizers).All(p=>p.owner==Owner || ReviewedDroideka(m,p)) &&
-        info.Postfixes.All(p=>p.owner==Owner || ReviewedDroideka(m,p) || RancorCombatPeer.Allows(m,p)); });
+        info.Postfixes.All(p=>p.owner==Owner || ReviewedDroideka(m,p) || RancorCombatPeer.Allows(m,p,ref observerSeen)); });
     static bool ReviewedDroideka(MethodBase m,Patch p)
     {
       if(p.owner!="jleas.stardeus.starwarsoverhaul.droideka") return false;

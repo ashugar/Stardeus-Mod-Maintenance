@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
 using Game.Components;
 using Game.Constants;
 using Game.Data;
@@ -100,7 +98,7 @@ namespace Game.Systems.StarWarsOverhaul
       adjustMethod, Owner, ReviewedPatchCompatibility.Policy.Headwear);
 
     // Only code metadata is retained. A fresh target entry is published by this
-    // exact Harmony build on each normal patch/unpatch; unchanged entries need
+    // validated Harmony registry on each normal patch/unpatch; unchanged entries need
     // no repeated deserialization. Unknown private contracts use strict checks.
     private sealed class CompatibilityRevision
     {
@@ -128,28 +126,7 @@ namespace Game.Systems.StarWarsOverhaul
         lock (gate) if (epoch == reset) registry = table;
       }
 
-      private static Dictionary<MethodBase, byte[]> ReviewedRegistry()
-      {
-        try
-        {
-          var assembly = typeof(Harmony).Assembly;
-          if (assembly.GetName().Name != "0Harmony" || assembly.GetName().Version != new Version(2, 2, 2, 0) ||
-              assembly.ManifestModule.ModuleVersionId != new Guid("25541468-9d34-4b13-85ae-719f6cce8c55")) return null;
-          using (var input = File.OpenRead(assembly.Location))
-          using (var sha = SHA256.Create())
-            if (BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "") !=
-                "D04EC5B2590DD1BBB57F0F11DC417B1A5BEBBB36B1F97006D35F2D87C3A2A69F") return null;
-          var type = assembly.GetType("HarmonyLib.HarmonySharedState", false);
-          if (type == null) return null;
-          var field = type.GetField("state", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-          var version = type.GetField("actualVersion", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-          if (field == null || !field.IsStatic || !field.IsInitOnly ||
-              field.FieldType != typeof(Dictionary<MethodBase, byte[]>) || version == null ||
-              !version.IsStatic || version.FieldType != typeof(int) || (int)version.GetValue(null) != 102) return null;
-          return field.GetValue(null) as Dictionary<MethodBase, byte[]>;
-        }
-        catch { return null; }
-      }
+      private static Dictionary<MethodBase, byte[]> ReviewedRegistry() => HarmonyRegistryContract.Get();
 
       private static bool Read(Dictionary<MethodBase, byte[]> table, MethodBase method, out byte[] value)
       {
