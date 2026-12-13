@@ -918,9 +918,10 @@ excluded from the Nano Fabricator product-wide, while the Nano Cloning Pod
 recreates those source families inside `AutoCloning`. This preserves ownership
 without preventing Auto Factory from automating the native facility role.
 
-Brain/Core counts use the full registry in its original order. The module
-inventory provides diagnostic context only. Even a complete inventory match
-cannot enable the previous ID shortcut. During up to three observer samples,
+Brain/Core counts use the full registry in its original order. The cache checks the
+live Def field contract, reference equality and the default set lookup methods.
+Unsupported contracts and unavailable or patched methods use ordinary lookups.
+Assembly loads invalidate prior slots. Module identities are diagnostic only. During up to three observer samples,
 a temporary comparison checks the current definition reference and catalog
 membership at each registry position. These samples use live catalog lookups.
 Between samples, a row can skip a negative catalog lookup only when the current
@@ -932,6 +933,14 @@ The comparison never stores minds or ownership and skips registries above
 131,072 rows. It is cleared on catalog reset, completion or world disposal.
 
 ## Release history
+
+### 1.5.15
+
+- Retired the sparse Brain/Core ID index and module approval table.
+- Check each live definition before skipping a previously negative lookup.
+  Recheck the catalog and method patch state after eligibility callbacks.
+  Unrelated rebuilds require no approval updates.
+- Preserved registry order, eligibility, pending deliveries and planner timing.
 
 ### 1.5.14
 

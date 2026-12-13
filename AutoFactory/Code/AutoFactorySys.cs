@@ -131,7 +131,7 @@ namespace AutoFactory
         private readonly HashSet<MatType> planningRelevantMaterials = new();
         private readonly HashSet<Def> planningRelevantObjectProducts = new();
         private readonly HashSet<Def> mindHolderObjectProducts = new();
-        private readonly ObjectCandidateIndex objectCandidateIndex = new();
+        // Reuse only live, revalidated negative product lookups.
         private ObjectIndexScope objectIndexScope;
         private bool objectCountBuildActive;
         private RowMembershipTrial membershipTrial;
@@ -278,7 +278,7 @@ namespace AutoFactory
             {
                 Instance = this;
                 objectIndexScope?.Dispose();
-                objectIndexScope = new ObjectIndexScope();
+                objectIndexScope = new ObjectIndexScope(null, MembershipMethodPatched);
                 membershipTrial = new RowMembershipTrial();
                 rowMembershipCache = new RowMembershipCache();
                 lastMembershipSample = 0;
@@ -352,7 +352,6 @@ namespace AutoFactory
             membershipTrial = null;
             rowMembershipCache?.Clear();
             rowMembershipCache = null;
-            objectCandidateIndex.Clear();
             objectCountBuildActive = false;
             managedFactories.Clear();
             automatedFactories.Clear();
@@ -1725,7 +1724,6 @@ namespace AutoFactory
                     if (fallbackDue)
                     {
                         fallbackPlanningPasses++;
-                        objectCandidateIndex.Clear();
                         rowMembershipCache?.Clear();
                         InvalidateAllPlannerCaches(
                             preserveGoalRouteFailures: true);
@@ -2158,7 +2156,6 @@ namespace AutoFactory
         // Purpose: Caches products and ingredients whose inventory can change a plan.
         private void CachePlanningRelevantInventory()
         {
-            objectCandidateIndex.Clear();
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
             membershipTrial?.Clear();
@@ -2296,6 +2293,9 @@ namespace AutoFactory
             return changed;
         }
 
+        private static bool MembershipMethodPatched(System.Reflection.MethodBase method)
+            => Harmony.GetPatchInfo(method) != null;
+
         // Purpose: Replaces Core's aggregate count only for mind-holding body
         // parts, retaining every ordinary object count unchanged.
         private Dictionary<Def, int> BuildOwnedObjectProductCounts(
@@ -2310,6 +2310,7 @@ namespace AutoFactory
             }
             if (mindHolderObjectProducts.Count == 0 || S == null)
             {
+                rowMembershipCache?.Clear();
                 return counts;
             }
 
@@ -2317,59 +2318,20 @@ namespace AutoFactory
             var allBeings = S.Query.AllBeingData.Ask();
             if (allObjects == null)
             {
+                rowMembershipCache?.Clear();
                 return counts;
             }
             foreach (var product in mindHolderObjectProducts)
             {
                 counts[product] = 0;
             }
-            var scopeGeneration = objectIndexScope?.Generation ?? -1;
-            if (!objectCountBuildActive && objectCandidateIndex.TryGetCandidates(
-                    allObjects, mindHolderObjectProducts, ObjData.LastId,
-                    objectIndexScope?.IsSupported == true, out var candidateIds))
-            {
-                if (!objectIndexScope.IsCurrentGeneration(scopeGeneration))
-                {
-                    // No ownership getter has run: a scope change during the
-                    // seed can safely select the original scan for this query.
-                    objectCandidateIndex.Clear();
-                }
-                else
-                {
-                    objectCountBuildActive = true;
-                    try
-                    {
-                        objectIndexScope.ValidateUnchanged(scopeGeneration);
-                        foreach (var id in candidateIds)
-                        {
-                            allObjects.TryGetValue(id, out var obj);
-                            var product = obj?.Def;
-                            if (product != null
-                                && mindHolderObjectProducts.Contains(product)
-                                && IsCoreCountedObject(obj, allBeings)
-                                && !IsHostileMind(obj.Mind))
-                            {
-                                counts[product]++;
-                            }
-                            // Ownership getters can dispatch synchronous callbacks.
-                            // Match a registry enumerator's invalidation, even when
-                            // the callback occurs on the final candidate.
-                            objectCandidateIndex.ValidateUnchanged(ObjData.LastId);
-                            objectIndexScope.ValidateUnchanged(scopeGeneration);
-                        }
-                        objectCandidateIndex.ValidateUnchanged(ObjData.LastId);
-                        objectIndexScope.ValidateUnchanged(scopeGeneration);
-                        return counts;
-                    }
-                    finally
-                    {
-                        objectCountBuildActive = false;
-                    }
-                }
-            }
+            var scope = objectIndexScope;
+            var reusable = !objectCountBuildActive && scope != null
+                && scope.CanReuse(typeof(ObjData), mindHolderObjectProducts);
+            var scopeGeneration = scope?.Generation ?? -1;
+            if (!objectCountBuildActive && !reusable) rowMembershipCache?.Clear();
             // Always traverse the live registry in order. The three diagnostic
             // passes independently recompute membership without consulting the cache.
-            var scope = objectIndexScope;
             var sample = scope?.NativeSample ?? 0;
             RowMembershipTrial trial = null;
             if (scope == null || scope.ObservationUnavailable)
@@ -2387,10 +2349,10 @@ namespace AutoFactory
                 catch (Exception) { membershipTrial.Clear(); }
             }
             // Nested evaluations and diagnostic samples always use live lookups.
-            if (!objectCountBuildActive && trial == null && rowMembershipCache != null)
+            if (reusable && trial == null && rowMembershipCache != null)
             {
                 var cache = rowMembershipCache;
-                var slots = cache.Begin(allObjects, allObjects.Count, mindHolderObjectProducts);
+                var slots = cache.Begin(allObjects, allObjects.Count, mindHolderObjectProducts, scope, scopeGeneration);
                 if (slots != null)
                 {
                     objectCountBuildActive = true;
@@ -2403,6 +2365,11 @@ namespace AutoFactory
                         foreach (var obj in allObjects.Values)
                         {
                             var product = obj?.Def;
+                            if (slots != null && !scope.IsCurrentGeneration(scopeGeneration))
+                            {
+                                cache.Clear();
+                                slots = null;
+                            }
                             if (slots != null)
                             {
                                 ref var excluded = ref slots[row++];
@@ -2431,7 +2398,10 @@ namespace AutoFactory
                                 slots = null;
                             }
                             else if (slots != null && (!ReferenceEquals(cache, rowMembershipCache)
-                                || !cache.SameCatalog(mindHolderObjectProducts)))
+                                || !ReferenceEquals(scope, objectIndexScope)
+                                || !cache.IsAttached(slots, mindHolderObjectProducts)
+                                || !scope.IsCurrentGeneration(scopeGeneration)
+                                || !scope.MethodsUnchanged()))
                             {
                                 cache.Clear();
                                 slots = null;
