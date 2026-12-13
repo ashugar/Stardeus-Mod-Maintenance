@@ -69,6 +69,7 @@ internal static class NativeObservationProgram
         try
         {
             FixedShapes();
+            ReturnConventions();
             HelperPredicateDetails();
             SignatureFailureOrder();
             OperandProgress();
@@ -136,6 +137,24 @@ internal static class NativeObservationProgram
             "inaccessible reflection metadata is unavailable, not native verification");
     }
 
+    private static void ReturnConventions()
+    {
+        var none = ParameterAttributes.None;
+        var retval = ParameterAttributes.Retval;
+        var flags = new[] { none, retval, ParameterAttributes.Out, retval | ParameterAttributes.Optional,
+            retval | ParameterAttributes.In, (ParameterAttributes)0x40, retval | (ParameterAttributes)0x40 };
+        foreach (var mono in new[] { false, true })
+        foreach (var probe in flags)
+        foreach (var target in flags)
+        {
+            var valid = mono ? probe == retval && target == retval : probe == none && target == none;
+            Check(NativeShapeValidation.MatchesPlainReturn(mono, -1, probe, -1, target) == valid,
+                $"return convention mono={mono} probe={probe} target={target}");
+            Check(!NativeShapeValidation.MatchesPlainReturn(mono, 0, probe, -1, target), "invalid probe position");
+            Check(!NativeShapeValidation.MatchesPlainReturn(mono, -1, probe, -2, target), "invalid target position");
+        }
+    }
+
     private static void HelperPredicateDetails()
     {
         var family = "MonoMod.Utils.GetManagedSizeHelper";
@@ -147,6 +166,7 @@ internal static class NativeObservationProgram
             Check(positive.Details.Contains("predicate=" + label + " result=Match"), "exact positive predicate " + label);
         foreach (var entry in new[] { ("method-name", "helper-name"), ("method-attributes", "helper-method-attributes"),
             ("calling-convention", "helper-calling-convention"), ("return-type", "helper-return-type"),
+            ("return-retval", "helper-return-attributes"), ("return-extra", "helper-return-attributes"),
             ("implementation-flags", "helper-implementation-flags"), ("parameter-count", "helper-parameter-count") })
         {
             var result = NativeShapeValidation.Inspect(NativeShapeFixtures.Build(true, entry.Item1), family);
