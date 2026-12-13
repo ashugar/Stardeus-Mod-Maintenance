@@ -226,32 +226,17 @@ static partial class Program
         text = Format(new TypeInitializationException(loaderPath, new FileNotFoundException(loaderPath)));
         Check(text.StartsWith("TypeInitializationException:", StringComparison.Ordinal) && text.Contains("/FileNotFoundException:") &&
             !text.Contains("private") && !text.Contains(loaderPath), "known nested loader errors are categorized without their message, path or type-initializer name");
-        var hashType = ModAssembly.GetType("Game.Systems.QuantumStorage.MaterialPanelContractFingerprint", true);
-        var hash = hashType.GetMethod("Hash", DiagnosticStatic);
-        var diagnosticHash = hashType.GetMethod("HashDiagnostic", DiagnosticStatic);
+        var contract = ModAssembly.GetType("Game.Systems.QuantumStorage.MaterialPanelBehaviorContract", true).GetMethod("Validate", DiagnosticStatic);
         var core = typeof(Game.Systems.UIUX.MatStorageTab).GetMethod("BuildContentsList", DiagnosticInstance);
-        object result = diagnosticHash.Invoke(null, new object[] { core });
-        string Value(object value, string name) => (string)value.GetType().GetField(name, DiagnosticInstance).GetValue(value);
-        Check(Value(result, "Hash") == (string)hash.Invoke(null, new object[] { core }) && Value(result, "Reason") == "hashed",
-            "detailed production hash preserves the ordinary reviewed contract fingerprint");
-        result = diagnosticHash.Invoke(null, new object[] { null });
-        Check(Value(result, "Hash") == null && Value(result, "Reason") == "missing-method",
-            "detailed missing-method evidence preserves the ordinary fail-closed null result");
-        // DynamicMethod has no inspectable MethodBody here. It is never emitted,
-        // delegated or executed; this tests a real reflection refusal boundary.
+        bool Accepted(object value) => (bool)value.GetType().GetField("Accepted", DiagnosticInstance).GetValue(value);
+        string Predicate(object value) => (string)value.GetType().GetField("Predicate", DiagnosticInstance).GetValue(value);
+        Check(Accepted(contract.Invoke(null, new object[] { core })), "behavioral contract accepts installed Core without a stored digest");
+        var missing = contract.Invoke(null, new object[] { null });
+        Check(!Accepted(missing) && Predicate(missing) == "signature", "missing root has bounded signature refusal");
         var unavailable = new System.Reflection.Emit.DynamicMethod("DiagnosticMetadataRefusal", typeof(void), Type.EmptyTypes);
-        result = diagnosticHash.Invoke(null, new object[] { unavailable });
-        Check(Value(result, "Hash") == null && Value(result, "Reason") == "exception" && Value(result, "Stage") == "body" &&
-            Value(result, "ExceptionType") == "InvalidOperationException",
-            "unavailable reflection body produces bounded failure category and stage without becoming accepted");
-        Check((string)hash.Invoke(null, new object[] { unavailable }) == null,
-            "detailed reflection refusal preserves the ordinary exception-to-null contract");
-        Check((string)hash.Invoke(null, new object[] { core }) == Value(diagnosticHash.Invoke(null, new object[] { core }), "Hash"),
-            "prior refusal evidence cannot contaminate a later successful hash");
-        Check(!(bool)hashType.GetField("tracing", DiagnosticStatic).GetValue(null),
-            "diagnostic hash restores thread-local tracing after success and refusal");
+        Check(!Accepted(contract.Invoke(null, new object[] { unavailable })), "unavailable or unrelated reflection bodies refuse without throwing");
+        Check(Accepted(contract.Invoke(null, new object[] { core })), "prior refusal cannot contaminate later successful behavior validation");
     }
-
     static void PanelDiagnosticSinkFaultTests()
     {
         // Fault-inject the logging boundary in a temporary test COPY. No production

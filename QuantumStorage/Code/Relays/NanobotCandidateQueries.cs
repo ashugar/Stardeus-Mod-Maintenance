@@ -18,9 +18,8 @@ namespace Game.Systems.QuantumStorage.Relays
     {
         internal const string Owner = "QuantumStorage.NanobotAdvisoryRead";
         private const int DepthLimit = 32;
-        private const string CandidateHash = "2B7D8E97CEAE851FEB8933AD24199E8217DF7AC2B9665B1A2C01B64B93E75655";
-        private const string DecisionHash = "86E7E2E97F5D529C23F576B8227C5B31634A68092CC1165785129EBCE86451CD";
         private static Harmony harmony;
+        private static string contractFailure = "setup";
         private static MethodInfo candidateTarget, decisionTarget;
         private static bool installed, compatible, cleanupUnconfirmed, prepared, preparationOverflow, installationFailed;
         private static readonly WeakReference[] preparedWorlds = new WeakReference[16];
@@ -56,8 +55,10 @@ namespace Game.Systems.QuantumStorage.Relays
                     new[] { typeof(InventorySys), typeof(IMatRequester), typeof(MatRequest), typeof(int), typeof(long) });
                 var state = controller?.GetField("S", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
                 if (!ReviewedContracts(candidateTarget, decisionTarget, state)) throw new InvalidOperationException();
+                contractFailure = "hook-census";
                 if (!CompatibleHooks(candidateTarget, null, null) || !CompatibleHooks(decisionTarget, null, null))
                     throw new InvalidOperationException();
+                contractFailure = "hook-install";
                 harmony = new Harmony(Owner);
                 harmony.Patch(candidateTarget,
                     prefix: new HarmonyMethod(typeof(NanobotCandidateQueries), nameof(CandidateBefore)) { priority = HarmonyLib.Priority.First },
@@ -71,12 +72,13 @@ namespace Game.Systems.QuantumStorage.Relays
             {
                 installationFailed = true;
                 RemoveHooks();
-                Report("Quantum Storage: Nanobot advisory read optimization unavailable; strict Relay query validation retained.");
+                Report("Quantum Storage: Nanobot advisory read optimization unavailable (" + contractFailure + "); strict Relay query validation retained.");
             }
         }
 
         internal static bool ReviewedContracts(MethodInfo candidateMethod, MethodInfo decisionMethod, FieldInfo state)
         {
+            contractFailure = "signature";
             if (candidateMethod == null || candidateMethod.IsStatic || candidateMethod.IsGenericMethod || candidateMethod.ReturnType != typeof(bool) ||
                 decisionMethod == null || !decisionMethod.IsStatic || decisionMethod.IsGenericMethod || decisionMethod.ReturnType != typeof(MatClaimVerdict) ||
                 state == null || state.Name != "S" || !state.IsPrivate || state.IsStatic || state.FieldType != typeof(GameState) || state.DeclaringType != candidateMethod.DeclaringType) return false;
@@ -88,8 +90,9 @@ namespace Game.Systems.QuantumStorage.Relays
                 decisionMethod.Name != "Decide" || decisionMethod.DeclaringType != typeof(MatClaimGate) || second.Length != 5 ||
                 second[0].ParameterType != typeof(InventorySys) || second[1].ParameterType != typeof(IMatRequester) ||
                 second[2].ParameterType != typeof(MatRequest) || second[3].ParameterType != typeof(int) || second[4].ParameterType != typeof(long)) return false;
-            return string.Equals(MaterialPanelContractFingerprint.Hash(candidateMethod), CandidateHash, StringComparison.Ordinal) &&
-                string.Equals(MaterialPanelContractFingerprint.Hash(decisionMethod), DecisionHash, StringComparison.Ordinal);
+            var contract = NanobotAdvisoryBehaviorContract.Validate(candidateMethod, decisionMethod, state);
+            contractFailure = contract.Method + "/" + contract.Predicate;
+            return contract.Accepted;
         }
 
         // This is a setup/load compatibility census, not a hot-path patch census.
@@ -194,10 +197,10 @@ namespace Game.Systems.QuantumStorage.Relays
         private static bool WorldIsUsable() => installed && compatible && !cleanupUnconfirmed && world != null &&
             Thread.CurrentThread.ManagedThreadId == ownerThread && !G.IsDemoMode && G.HasEnteredGame && GameState.IsCurrent(world);
 
-        internal static CandidateState EnterCandidate(GameState state, bool allowFailed)
+        internal static CandidateState EnterCandidate(GameState state, bool allowFailed, bool eligible = true)
         {
             // AfterLoad can precede IsCurrent/HasEnteredGame. Re-arm once the
-            // prepared world becomes live, without rehashing or patch census.
+            // prepared world becomes live, without repeating setup analysis or patch census.
             if (candidate.Depth == 0 && decision.Depth == 0 && !ReferenceEquals(world, state) && installed && compatible &&
                 !cleanupUnconfirmed && !preparationOverflow && state != null &&
                 !G.IsDemoMode && G.HasEnteredGame && GameState.IsCurrent(state) &&
@@ -206,7 +209,7 @@ namespace Game.Systems.QuantumStorage.Relays
             var previous = candidate;
             int id = NextSerial();
             candidate = new Frame { World = state, Serial = id, Depth = previous.Depth + 1, Epoch = epoch,
-                Revalidation = allowFailed || previous.Revalidation, Enabled = !allowFailed && previous.Depth < DepthLimit &&
+                Revalidation = allowFailed || previous.Revalidation, Enabled = eligible && !allowFailed && previous.Depth < DepthLimit &&
                     (previous.Depth == 0 || previous.Enabled) &&
                     WorldIsUsable() && ReferenceEquals(state, world) };
             return new CandidateState { Previous = previous, Serial = id, Epoch = epoch };
@@ -247,10 +250,10 @@ namespace Game.Systems.QuantumStorage.Relays
             ReferenceEquals(decision.Inventory, inventory) && ReferenceEquals(decision.World, world) && WorldIsUsable() &&
             ReferenceEquals(inventory, world.Sys?.Inventory);
 
-        private static void CandidateBefore(GameState ___S, bool __1, out CandidateState __state)
+        private static void CandidateBefore(GameState ___S, AIGoal __0, bool __1, out CandidateState __state)
         {
             __state = default;
-            try { __state = EnterCandidate(___S, __1); }
+            try { __state = EnterCandidate(___S, __1, __0?.Target is IMatRequester && !(__0.Target is UnstoredMatComp)); }
             catch (Exception) { candidate = default; }
         }
         private static Exception CandidateAfter(Exception __exception, CandidateState __state)

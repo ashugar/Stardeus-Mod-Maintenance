@@ -9,6 +9,7 @@
     <Error Condition="!Exists('$(MonoCecilPath)')" Text="Set MonoCecilPath to a locally available Mono.Cecil.dll (for example from ILSpy)." />
   </Target>
   <ItemGroup>
+    <Compile Remove="BehavioralContracts/**/*.cs" />
     <Compile Remove="RelayQueryBaseline/**/*.cs" />
     <Compile Remove="RelayFocusedQuery/**/*.cs" />
     <Compile Remove="RelayMaterialQuery/**/*.cs" />

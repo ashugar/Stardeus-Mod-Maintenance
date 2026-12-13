@@ -1,3 +1,13 @@
+# Quantum Storage 1.3.13 — panel and advisory contract repair
+
+The compatibility repair replaces four panel and two Nanobot whole-method hash approvals with independently validated behavioral contracts. It retains the row cache, native action callbacks, process-retained hooks, native inventories/reservations and strict/native fallbacks. Requester advisory planning remains separate from strict revalidation and active work; pile/storage planning is now explicitly strict.
+
+This is not a new FPS or memory measurement. Current automated fixtures exercise guard acceptance/refusal, row refresh/reorder/structural fallback, and nested advisory eligibility/cleanup. Actual Unity panel refresh/actions, current-Core startup and same/different-save behavior remain pending the user-operated checks in [COMPATIBILITY-TESTING.md](COMPATIBILITY-TESTING.md). No long capture, temporary recorder, profiler setting or forced GC is enabled by the candidate.
+
+Historical whole-method fingerprint results below describe older releases only. They are not runtime approval criteria for 1.3.13. Earlier collection-wide churn/memory improvement reported by the user is not assigned as a Quantum-specific byte saving.
+
+## Historical performance and compatibility evidence
+
 # Quantum Storage performance and diagnostic closeout
 
 ## Release 1.3.12 — Nanobot planning optimization
