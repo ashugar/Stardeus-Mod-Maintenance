@@ -153,18 +153,18 @@ namespace AutoFactory
         }
 
         // Check the dependency edges we rely on, independent of offsets or binary identity.
-        private static bool Calls(MethodBase caller, MethodBase expected)
+        internal static bool Calls(MethodBase caller, MethodBase expected)
         {
             if (expected == null) return false;
-            var found = false;
+            var matches = 0;
             var budget = 128;
             var context = caller.DeclaringType.GetGenericArguments();
             return IlObservation.Analyze(caller.GetMethodBody()?.GetILAsByteArray(), (token, kind) =>
             {
                 if (kind == "method" && expected.Equals(
-                    caller.Module.ResolveMethod(token, context, Type.EmptyTypes))) found = true;
+                    caller.Module.ResolveMethod(token, context, Type.EmptyTypes))) matches++;
                 return "checked";
-            }, _ => { }, ref budget) && found;
+            }, _ => { }, ref budget, new IlObservation.Progress(), callsOnly: true) && matches == 1;
         }
 
         private bool Decide(bool eligible, string reason, Type record)

@@ -95,7 +95,8 @@ namespace AutoFactory
         { return Analyze(bytes, resolver, emit, ref remainingOperands, new Progress(), null); }
 
         internal static bool Analyze(byte[] bytes, Func<int, string, string> resolver,
-            Action<string> emit, ref int remainingOperands, Progress progress, Func<string, bool> accept = null)
+            Action<string> emit, ref int remainingOperands, Progress progress, Func<string, bool> accept = null,
+            bool callsOnly = false)
         {
             if (bytes == null)
             {
@@ -142,7 +143,7 @@ namespace AutoFactory
                 if (size < 0 || bytes.Length - offset < size)
                     return Invalid(emit, start, "truncated-operand");
                 var category = Category(code);
-                if (category != null)
+                if (category != null && (!callsOnly || code == 0x28 || code == 0x6f))
                 {
                     var tokenKind = kind == 12 ? "field" : kind == 13 ? "method"
                         : kind == 14 ? "type" : kind == 16 ? "signature" : kind == 17 ? "token" : null;

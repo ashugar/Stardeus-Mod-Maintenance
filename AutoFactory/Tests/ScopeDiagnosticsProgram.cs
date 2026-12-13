@@ -27,8 +27,18 @@ internal static class Program
         return Path.Combine(directory, "ObjectIndexScope.log");
     }
 
+    private static void Target() { }
+    private static Action PointerOnly() => Target;
+    private static void SingleCall() => Target();
+    private static void DuplicateCall() { Target(); Target(); }
+
     private static void Main()
     {
+        MethodInfo Fixture(string name) => typeof(Program).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);
+        var target = Fixture(nameof(Target));
+        Check(ObjectIndexScope.Calls(Fixture(nameof(SingleCall)), target), "direct call accepted");
+        Check(!ObjectIndexScope.Calls(Fixture(nameof(PointerOnly)), target), "function pointer rejected");
+        Check(!ObjectIndexScope.Calls(Fixture(nameof(DuplicateCall)), target), "duplicate calls rejected");
         root = Environment.GetEnvironmentVariable("SCOPE_DIAGNOSTIC_TEST_ROOT")
             ?? Path.Combine(Path.GetTempPath(), "AF-ScopeDiagnostics-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
