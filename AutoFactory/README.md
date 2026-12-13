@@ -922,11 +922,26 @@ Brain/Core counts use the full registry in its original order. The module
 inventory provides diagnostic context only. Even a complete inventory match
 cannot enable the previous ID shortcut. During up to three observer samples,
 a temporary comparison checks the current definition reference and catalog
-membership at each registry position. All counts use the live result.
+membership at each registry position. These samples use live catalog lookups.
+Between samples, a row can skip a negative catalog lookup only when the current
+definition is the same reference and the catalog is unchanged. Every row is
+visited. Ownership and hostility are always evaluated live for eligible products.
+The private log includes cumulative hit and miss totals for completed cached
+passes and a fallback count. It does not measure FPS.
 The comparison never stores minds or ownership and skips registries above
 131,072 rows. It is cleared on catalog reset, completion or world disposal.
 
 ## Release history
+
+### 1.5.14
+
+- Reduce repeated Brain/Core catalog lookups while preserving registry order,
+  ownership checks and pending deliveries. Nested calls and registries above
+  131,072 rows use the original traversal.
+- Temporarily stop caching when most lookups miss, the catalog repeatedly
+  changes or too many rows require ownership checks. Discard stale results
+  after catalog rebuilds, reconciliation, interrupted scans and world changes.
+- Cold scans allocate the row buffer. No save migration or settings change.
 
 ### 1.5.13
 

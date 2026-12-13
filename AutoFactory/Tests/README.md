@@ -17,6 +17,22 @@ Run `dotnet run --project BeingCountGroups.csproj -c Release` from this folder. 
 
 The native harness also benchmarks the independent original concrete registry loop against the candidate's grouping and ownership helpers on identical immutable real-type records. It checks each product's output and record order before timing, separates fresh scratch from warmed reusable scratch, alternates order, and excludes setup/output. Zero/one-product measurements are same-loop controls for the retained direct path; twenty-product measurements invoke the candidate helpers through prebound compiled delegates. Product classification and delivery accounting are excluded. Report elapsed time and allocated bytes separately; the group build retains a small warm allocation from enumerating its product set. This is a .NET microbenchmark, not observed game FPS. For consistent JIT behavior, set `DOTNET_TieredCompilation=0` before running.
 
+## Live definition membership benchmark
+
+Run the ObjectCountNative harness below with DOTNET_TieredCompilation=0.
+Use the rowBench records for the active cache. The older ID-index measurements
+exercise a synthetic supported scope only. The row benchmark alternates seven
+paired runs of the same compiled builder with caching disabled and enabled.
+It times 50 calls per leg (500 for the small case), checking every result against
+the original traversal outside timing. It reports median milliseconds and
+thread allocations per scan, the median paired time ratio, and aggregate counters.
+A forced cold pass clears the cache before timing. The 44-change case toggles
+ordinary definition references to approximate observed row turnover. It does
+not replay a save. Registry size, eligible density, definition distribution and
+catalog churn are synthetic. The member-heavy case and changing catalog exercise
+adaptive fallback. Completed-pass counters omit partial passes that backed off.
+These .NET timings do not establish Unity performance or FPS.
+
 ## Brain/Core candidate index
 
 `ObjectCountNative.csproj` is an optional isolated actual-DLL harness. Supply the same installed-game reference property and `MANAGED_ROOT`, `MOD_DLL`, and `LIVE_MODS` environment variables described above, then run:

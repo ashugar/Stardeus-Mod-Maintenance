@@ -58,10 +58,12 @@ internal static class Program
         BuilderAndDelivery(false);
         BuilderAndDelivery(true);
         TrialIntegration();
+        ActiveRows();
         Callbacks();
         Adaptive();
         Scope();
         Bench();
+        RowBench();
         Console.WriteLine($"PASS {checks} actual candidate DLL assertions. Runtime={Environment.Version}; "
             + "dictionary mutation behavior here is .NET, not Unity Mono. See separate installed-Mono audit. Native faction-getter/component-message callbacks are exercised in this isolated process; Unity lifecycle is not.");
     }
@@ -485,10 +487,15 @@ internal static class Program
         fixture.Records[2].Def = ordinary;
         Set(observer, "started", Stopwatch.GetTimestamp() - 6L * Stopwatch.Frequency);
         Check(build(fixture.System, null)[product] == 1, "previously eligible definition leaves in place");
+        EnableRows(fixture);
+        Check(build(fixture.System, null)[product] == 1 && build(fixture.System, null)[product] == 1,
+            "ordinary counts between independent sample passes");
         fixture.Holders.Add(ordinary);
         Set(observer, "started", Stopwatch.GetTimestamp() - 16L * Stopwatch.Frequency);
         Check(build(fixture.System, null)[ordinary] == 1, "live catalog wins even on a same-reference mismatch");
         var lines = System.IO.File.ReadAllLines(path).Where(x => x.StartsWith("membership-trial ")).ToArray();
+        Check(lines.Length == 3 && lines[2].Contains("activeCompletedHits=1")
+            && lines[2].Contains("activeCompletedMisses=3"), "private summary includes only completed active traversals");
         Check(lines.Length == 3 && lines[1].Contains("misses=1") && lines[2].Contains("mismatches=1"),
             "one private summary per sample, nested access never contributes");
         Check(Field(trial, "domain") == null && Counter(Field(fixture.System, "objectCandidateIndex"), "Seeds") == 0,
@@ -628,6 +635,184 @@ internal static class Program
         var absent = RuntimeHelpers.GetUninitializedObject(scopeType);
         Check(!(bool)supportedProperty.GetValue(absent), "missing scope table refuses optimization");
     }
+    private static object EnableRows(Fixture fixture)
+    {
+        var cache = Activator.CreateInstance(systemType.Assembly.GetType("AutoFactory.RowMembershipCache", true), true);
+        Set(fixture.System, "rowMembershipCache", cache);
+        return cache;
+    }
+
+    private static void ActiveRows()
+    {
+        var fixture = NewFixture();
+        var cache = EnableRows(fixture);
+        var p = U<Def>(); var q = U<Def>(); var r = U<Def>();
+        fixture.Products.UnionWith(new[] { p, q, r });
+        fixture.Holders.UnionWith(new[] { p, r });
+        fixture.Records[1] = Obj(1, p);
+        fixture.Records[2] = Obj(2, q);
+        fixture.Records[3] = Obj(3, r);
+        void Verify(string label) => Equal(Original(fixture, null), build(fixture.System, null), label);
+        Verify("cold rows");
+        Verify("warm rows");
+        Check(Counter(cache, "Hits") > 0, "warm nonmember reused");
+        fixture.Records[2].Def = p;
+        Verify("same record enters in place");
+        fixture.Records[2].Def = q;
+        Verify("same record exits in place");
+        fixture.Holders.Remove(r); fixture.Holders.Add(q);
+        Verify("unchanged row references with same-size catalog swap");
+        fixture.Holders.Remove(q); fixture.Holders.Add(r);
+        Verify("restore catalog before callback");
+        int calls = 0;
+        CallbackOwner(fixture, p, () =>
+        {
+            calls++;
+            fixture.Holders.Remove(r); fixture.Holders.Add(q);
+            var nested = build(fixture.System, null);
+            Check(nested[p] == 1 && nested[q] == 1 && nested[r] == 0, "nested scan reads new catalog");
+        });
+        var result = build(fixture.System, null);
+        Check(calls == 1 && result[p] == 1 && result[q] == 1 && result[r] == 0,
+            "callback replaces catalog entry before warmed negative row without replay");
+        Verify("after nested access");
+        fixture.Holders.Remove(q); fixture.Holders.Add(r);
+        Verify("warm before definition callback");
+        CallbackOwner(fixture, p, () => { calls++; fixture.Records[2].Def = p; });
+        Check(build(fixture.System, null)[p] == 2 && calls == 2, "callback changes later Def before its turn");
+        CallbackOwner(fixture, p, () => fixture.Records.Add(4, Obj(4, q)));
+        try { build(fixture.System, null); Check(false, "interruption expected"); }
+        catch (InvalidOperationException)
+        {
+            Check(fixture.Records.Count == 4 && !(bool)Field(fixture.System, "objectCountBuildActive"),
+                "registry mutation propagates and releases row guard");
+        }
+        fixture.Records[1] = Obj(1, p);
+        Verify("recovery after interrupted scan");
+        fixture.Records.Add(5, null);
+        for (uint i = 6; i <= 131072; i++) fixture.Records.Add(i, Obj(i, q));
+        fixture.Records[131072] = Obj(131072, q);
+        Verify("at capacity");
+        var hits = Counter(cache, "Hits");
+        Verify("reuse at capacity");
+        Check(Counter(cache, "Hits") > hits, "exact capacity permits hits");
+        var fallbacks = Counter(cache, "Fallbacks");
+        fixture.Records.Add(131073, Obj(131073, p));
+        Verify("oversized fallback counts final row");
+        Check(Counter(cache, "Fallbacks") > fallbacks, "oversize uses full scan");
+        fixture.Records.Remove(131073);
+        fixture.Records[131072].Def = p;
+        Verify("recovery after capacity fallback");
+        var other = U<Def>();
+        for (uint i = 6; i < 131072; i++) fixture.Records[i].Def = other;
+        Verify("changed references trigger low-hit backoff");
+        fallbacks = Counter(cache, "Fallbacks");
+        hits = Counter(cache, "Hits");
+        for (int i = 0; i < 18; i++) Verify("stable scans after high churn");
+        Check(Counter(cache, "Fallbacks") > fallbacks && Counter(cache, "Hits") > hits,
+            "temporary fallback followed by reuse");
+    }
+
+    private static void RowBench()
+    {
+        Console.WriteLine("Isolated DLL builder, unsupported ID index, 15 holder definitions. Alternating 7 pairs, "
+            + "median per scan. Mutation, cache reset and parity checks outside timing. No Unity or FPS measurement.");
+        MeasureRows("warm", 48573, 186, 0);
+        MeasureRows("observed-churn", 48573, 186, 44);
+        MeasureRows("cold", 48573, 186, 0, cold: true);
+        MeasureRows("high-churn", 48573, 186, 48573 - 186);
+        MeasureRows("member-heavy", 48573, 36000, 0);
+        MeasureRows("catalog-churn", 48573, 186, 0, swapCatalog: true);
+        MeasureRows("small", 128, 2, 0);
+    }
+
+    private static void MeasureRows(string name, int rows, int eligible, int changes, bool cold = false, bool swapCatalog = false)
+    {
+        var fixture = NewFixture();
+        var holders = Enumerable.Range(0, 15).Select(_ => U<Def>()).ToArray();
+        var alternate = U<Def>();
+        var ordinary = Enumerable.Range(0, 64).Select(_ => U<Def>()).ToArray();
+        fixture.Holders.UnionWith(holders);
+        fixture.Products.UnionWith(holders);
+        fixture.Products.UnionWith(ordinary);
+        fixture.Products.Add(alternate);
+        var input = fixture.Products.ToDictionary(p => p, p => 99);
+        var others = new List<ObjData>();
+        for (int i = 0; i < rows; i++)
+        {
+            var ordinal = i * eligible / rows;
+            bool member = (i + 1) * eligible / rows != ordinal;
+            var id = (uint)i + 1;
+            var record = Obj(id, member ? holders[ordinal % holders.Length] : ordinary[others.Count % ordinary.Length]);
+            fixture.Records.Add(id, record);
+            if (!member) others.Add(record);
+        }
+        ObjData.LastId = (uint)rows;
+        var expected = Original(fixture, input);
+        Check(holders.Sum(p => expected[p]) == eligible, "benchmark candidate count " + name);
+        var cache = EnableRows(fixture);
+        var reset = (Action)cache.GetType().GetMethod("Clear", Flags).CreateDelegate(typeof(Action), cache);
+        fixture.Holders.Remove(holders[0]); fixture.Holders.Add(alternate);
+        var swapped = Original(fixture, input);
+        fixture.Holders.Remove(alternate); fixture.Holders.Add(holders[0]);
+        long fallbacks = 0, hits = 0, misses = 0;
+        const int pairs = 7;
+        int scans = rows < 1000 ? 500 : 50;
+        var elapsed = new[] { new double[pairs], new double[pairs] };
+        var allocated = new[] { new double[pairs], new double[pairs] };
+        var ratios = new double[pairs];
+        void Leg(int pair, int mode)
+        {
+            bool active = mode == 1;
+            Set(fixture.System, "rowMembershipCache", active ? cache : null);
+            reset();
+            for (int i = 0; i < 3; i++) EqualNoCheck(expected, build(fixture.System, input));
+            long priorFallbacks = Counter(cache, "Fallbacks");
+            long priorHits = Counter(cache, "Hits"), priorMisses = Counter(cache, "Misses");
+            long ticks = 0, bytes = 0;
+            // Even scan count restores the exact initial references for each leg.
+            for (int scan = 0; scan < scans; scan++)
+            {
+                for (int j = 0; j < changes; j++)
+                {
+                    int index = (int)((long)j * others.Count / changes);
+                    others[index].Def = ordinary[(index + 1 - scan % 2) % ordinary.Length];
+                }
+                bool swappedCatalog = swapCatalog && scan % 2 == 0;
+                if (swapCatalog)
+                {
+                    fixture.Holders.Remove(swappedCatalog ? holders[0] : alternate);
+                    fixture.Holders.Add(swappedCatalog ? alternate : holders[0]);
+                }
+                if (cold) reset();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                long start = Stopwatch.GetTimestamp();
+                var result = build(fixture.System, input);
+                ticks += Stopwatch.GetTimestamp() - start;
+                bytes += GC.GetAllocatedBytesForCurrentThread() - before;
+                EqualNoCheck(swappedCatalog ? swapped : expected, result);
+            }
+            if (active)
+            {
+                fallbacks += Counter(cache, "Fallbacks") - priorFallbacks;
+                hits += Counter(cache, "Hits") - priorHits;
+                misses += Counter(cache, "Misses") - priorMisses;
+            }
+            elapsed[mode][pair] = ticks * 1000.0 / Stopwatch.Frequency / scans;
+            allocated[mode][pair] = (double)bytes / scans;
+        }
+        for (int pair = 0; pair < pairs; pair++)
+        {
+            Leg(pair, pair % 2);
+            Leg(pair, 1 - pair % 2);
+            ratios[pair] = elapsed[1][pair] / elapsed[0][pair];
+        }
+        double Median(double[] samples) => samples.OrderBy(x => x).ElementAt(pairs / 2);
+        Console.WriteLine($"rowBench={name} rows={rows} eligible={eligible} changed={changes} scansPerLeg={scans} "
+            + $"fullMs={Median(elapsed[0]):F6} activeMs={Median(elapsed[1]):F6} pairedRatio={Median(ratios):F4} "
+            + $"fullBytes={Median(allocated[0]):F0} activeBytes={Median(allocated[1]):F0} hits={hits} misses={misses} fallbacks={fallbacks}");
+    }
+
     private static void Bench()
     {
         Console.WriteLine("Isolated actual-DLL candidate traversal benchmark: 48,575 real ObjData rows, 186 candidates; 411 calls; "

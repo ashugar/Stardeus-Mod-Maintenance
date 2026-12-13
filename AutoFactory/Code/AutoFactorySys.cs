@@ -135,6 +135,7 @@ namespace AutoFactory
         private ObjectIndexScope objectIndexScope;
         private bool objectCountBuildActive;
         private RowMembershipTrial membershipTrial;
+        private RowMembershipCache rowMembershipCache;
         private int lastMembershipSample;
         private readonly HashSet<Def> planningRelevantBeingProducts = new();
         private readonly List<Def> cachedEligibleTargetProducts = new();
@@ -279,6 +280,7 @@ namespace AutoFactory
                 objectIndexScope?.Dispose();
                 objectIndexScope = new ObjectIndexScope();
                 membershipTrial = new RowMembershipTrial();
+                rowMembershipCache = new RowMembershipCache();
                 lastMembershipSample = 0;
                 AutoFactoryRecipeRegistry.ResetRuntimeTraceState();
                 if (harmony == null)
@@ -348,6 +350,8 @@ namespace AutoFactory
             objectIndexScope = null;
             membershipTrial?.Clear();
             membershipTrial = null;
+            rowMembershipCache?.Clear();
+            rowMembershipCache = null;
             objectCandidateIndex.Clear();
             objectCountBuildActive = false;
             managedFactories.Clear();
@@ -380,6 +384,7 @@ namespace AutoFactory
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
             membershipTrial?.Clear();
+            rowMembershipCache?.Clear();
             mindHolderObjectProducts.Clear();
             planningRelevantBeingProducts.Clear();
             cachedEligibleTargetProducts.Clear();
@@ -1721,6 +1726,7 @@ namespace AutoFactory
                     {
                         fallbackPlanningPasses++;
                         objectCandidateIndex.Clear();
+                        rowMembershipCache?.Clear();
                         InvalidateAllPlannerCaches(
                             preserveGoalRouteFailures: true);
                         RecordPlanningDirtyOrigin(
@@ -2156,6 +2162,7 @@ namespace AutoFactory
             planningRelevantMaterials.Clear();
             planningRelevantObjectProducts.Clear();
             membershipTrial?.Clear();
+            rowMembershipCache?.Clear();
             mindHolderObjectProducts.Clear();
             planningRelevantBeingProducts.Clear();
             foreach (var recipe in Craftable.All.Where(
@@ -2360,8 +2367,8 @@ namespace AutoFactory
                     }
                 }
             }
-            // Unsupported builds, mutation scopes and nested evaluations retain
-            // the original registry traversal and ownership evaluation order.
+            // Always traverse the live registry in order. The three diagnostic
+            // passes independently recompute membership without consulting the cache.
             var scope = objectIndexScope;
             var sample = scope?.NativeSample ?? 0;
             RowMembershipTrial trial = null;
@@ -2378,6 +2385,68 @@ namespace AutoFactory
                         scope.ReportMembership(sample, "incomplete=true reason=capacity-or-budget");
                 }
                 catch (Exception) { membershipTrial.Clear(); }
+            }
+            // Nested evaluations and diagnostic samples always use live lookups.
+            if (!objectCountBuildActive && trial == null && rowMembershipCache != null)
+            {
+                var cache = rowMembershipCache;
+                var slots = cache.Begin(allObjects, allObjects.Count, mindHolderObjectProducts);
+                if (slots != null)
+                {
+                    objectCountBuildActive = true;
+                    var row = 0;
+                    var hits = 0;
+                    var checksLeft = Math.Max(32, allObjects.Count / Math.Max(64, mindHolderObjectProducts.Count));
+                    var success = false;
+                    try
+                    {
+                        foreach (var obj in allObjects.Values)
+                        {
+                            var product = obj?.Def;
+                            if (slots != null)
+                            {
+                                ref var excluded = ref slots[row++];
+                                if (product != null && ReferenceEquals(excluded, product))
+                                {
+                                    hits++;
+                                    continue;
+                                }
+                                if (product == null || !mindHolderObjectProducts.Contains(product))
+                                {
+                                    excluded = product;
+                                    continue;
+                                }
+                                excluded = null;
+                            }
+                            else if (product == null || !mindHolderObjectProducts.Contains(product))
+                                continue;
+
+                            if (IsCoreCountedObject(obj, allBeings) && !IsHostileMind(obj.Mind))
+                                counts[product]++;
+                            // Even a rejected owner can dispatch synchronous callbacks.
+                            // Discard the rest of the cache without replaying any getter.
+                            if (slots != null && --checksLeft == 0)
+                            {
+                                cache.BackOff();
+                                slots = null;
+                            }
+                            else if (slots != null && (!ReferenceEquals(cache, rowMembershipCache)
+                                || !cache.SameCatalog(mindHolderObjectProducts)))
+                            {
+                                cache.Clear();
+                                slots = null;
+                            }
+                        }
+                        if (slots != null) cache.Finish(row, hits);
+                        success = true;
+                        return counts;
+                    }
+                    finally
+                    {
+                        objectCountBuildActive = false;
+                        if (!success) cache.Clear();
+                    }
+                }
             }
             var completed = false;
             if (trial != null) objectCountBuildActive = true;
@@ -2401,7 +2470,12 @@ namespace AutoFactory
                     objectCountBuildActive = false;
                     try
                     {
-                        scope.ReportMembership(sample, trial.Finish(completed));
+                        var summary = trial.Finish(completed);
+                        if (rowMembershipCache != null)
+                            summary += " activeCompletedHits=" + rowMembershipCache.Hits
+                                + " activeCompletedMisses=" + rowMembershipCache.Misses
+                                + " activeFallbacks=" + rowMembershipCache.Fallbacks;
+                        scope.ReportMembership(sample, summary);
                         if (scope.NativeFinished || scope.ObservationUnavailable) trial.Clear();
                     }
                     catch (Exception) { trial.Clear(); }
