@@ -97,6 +97,13 @@ Read existing audit scripts before relying on them. Confirm their paths, assumpt
 
 A scan that skips dynamic, manual, or unclassified patches has not validated those patches. Report skipped coverage explicitly.
 
+### Method-specific compatibility guards
+
+- Do not gate a Stardeus feature or Harmony patch on a whole DLL/assembly hash, assembly/build version allowlist, module MVID, metadata token number, fixed IL offset, raw IL hash, or whole-method structural hash. Unrelated rebuilds and harmless compiler/metadata changes make these guards brittle. A normalized whole-method hash is not a substitute for validating the behavior the feature relies on.
+- Validate each affected method by its exact declaring type and signature and an explicit, narrow behavioral contract: relevant calls/fields with resolved symbolic identities and signatures, required literals/conditions, control/data flow, and expected transpiler match/replacement counts as applicable. Include directly relied-on helpers or closures only where their behavior is part of that contract. Ignore incidental token numbering, offsets, local numbering, generated names and unrelated instructions when they do not affect the required behavior; reject ambiguity and unsupported analysis.
+- On a missing, ambiguous, changed or unrecognized required contract, fail closed for only the affected feature or patch group, preserve native behavior/player state, and emit a specific bounded diagnostic. Do not refresh an allowlist/fingerprint or remove validation merely to make the guard pass. Review existing brittle guards when they fall within authorized work; this rule does not authorize unrelated mod edits.
+- DLL hashes, MVIDs and token values may still identify inspected artifacts, bind reports, verify package/deployment integrity, or resolve metadata within the currently inspected module. They must not become runtime compatibility approval criteria. Method-specific validation still needs applicable runtime/gameplay checks.
+
 ### 5. Audit definitions and behavioral compatibility
 
 Successful loading and resolved hooks do not establish correct behavior.
@@ -163,7 +170,7 @@ When changing AUMF public APIs or lifecycle behavior, audit affected installed c
 For optional integrations:
 
 - Test the dependency-present and dependency-absent paths where relevant.
-- Treat changed DLLs, definition aggregates, module identities, patch targets, owners, priorities, or ordering as unvalidated until reviewed.
+- Changed DLLs or module identities invalidate earlier artifact-bound evidence and trigger scoped revalidation; they are not themselves a compatibility failure. Review affected method contracts, definitions, patch targets, owners, priorities and ordering.
 - Do not silently approve a changed dependency by refreshing stored fingerprints.
 - Distinguish a diagnostic warning about an unreviewed dependency from an actual functional failure.
 
