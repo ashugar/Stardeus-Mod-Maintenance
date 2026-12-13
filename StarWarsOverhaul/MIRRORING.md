@@ -30,3 +30,11 @@ The pre-commit privacy guard rejected workstation paths embedded in the PNG `Fil
 On 11 December 2026 the owner authorized a one-time mirror before Workshop publication and within the seven-day interval. Future mirrors retain both standing rules. Workshop publication and runtime checks for this build are pending.
 
 The snapshot covers 13,538 selected files, including the existing 48 metadata-only PNG differences. The DLL SHA-256 is BB3930CDF0A01F4E22DDA26B445E3B25EA3D927D84DA649F07D11B57B5BB1902. The private selected-file manifest SHA-256 is 92FF7511B0C364078DBB67D4A605AF87D5922BA6F0AB185AE4F05A08859C4C44.
+
+## Compatibility snapshot — 0.5.1
+
+On 13 December 2026 the maintainer authorized this mirror before Workshop publication and within the seven-day interval. Both normal rules remain in effect for future releases. Workshop publication is a separate action.
+
+The selected payload contains 13,548 files. The 48 previously sanitized PNGs retain identical decoded pixels. The DLL SHA-256 is 0B0B61398480EFF40601AD1CDB32AB32C4E01F2448A0D93BA277885FD8AB3053. The private selected-file manifest SHA-256 is CF048C394BA75085B0ECF71135C3E517BE498346CB5CA8DA3975F0A4384E4354.
+
+Runtime observations cover the preceding development build. The release rebuild updates the consumer and assembly version. Fresh gameplay validation remains pending.

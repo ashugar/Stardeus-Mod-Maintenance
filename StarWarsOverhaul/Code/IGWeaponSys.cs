@@ -17,7 +17,9 @@ namespace Game.Systems.StarWarsOverhaul
   public sealed class IGWeaponSys : GameSystem
   {
     private const string Owner = "jleas.stardeus.starwarsoverhaul.igweapons";
-    private static object declaration;
+    private static object declaration, preferenceDeclaration;
+    private bool preferenceReady;
+    private static bool warnedPreference;
     private static MethodInfo allowedTarget, betterTarget;
     private static WeakReference<Binding> current;
     private static bool warned;
@@ -36,19 +38,18 @@ namespace Game.Systems.StarWarsOverhaul
     protected override void OnInitialize()
     {
       CloseLifecycle();
+      warnedPreference = false;
       if (currentOwner != null && currentOwner.TryGetTarget(out var prior) && !ReferenceEquals(prior, this)) prior.CloseLifecycle();
       try
       {
         allowedTarget = AccessTools.DeclaredMethod(typeof(InventoryItemDef), "IsAllowedFor", new[] { typeof(Species), typeof(FactionDef) });
-        betterTarget = AccessTools.DeclaredMethod(typeof(InventoryItemSlot), "BetterItem", new[] { typeof(ObjData), typeof(ObjData) });
-        if (allowedTarget == null || allowedTarget.ReturnType != typeof(bool) || betterTarget == null || betterTarget.ReturnType != typeof(ObjData))
-          throw new MissingMethodException("IG weapon target contract changed");
-        if (!PrepareCompatibility()) throw new InvalidOperationException("another mod changes IG weapon integration targets");
+        if (allowedTarget == null || !Prepare(allowedTarget, nameof(Allow), ReviewedPatchCompatibility.Policy.Legality))
+          throw new InvalidOperationException("IsAllowedFor eligibility contract unavailable");
         if (!ProcessHookLifecycle.Ensure(ref declaration, "IGWeapons", Owner,
-          new MethodBase[] { allowedTarget, betterTarget },
-          new[] { AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Allow)), AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Prefer)) }, new[] { false, false })) return;
-        if (!HasPostfix(allowedTarget, nameof(Allow)) || !HasPostfix(betterTarget, nameof(Prefer)))
-          throw new InvalidOperationException("IG hook group membership is incomplete");
+          new MethodBase[] { allowedTarget }, new[] { Callback(nameof(Allow)) }, new[] { false })) return;
+        if (!Legal()) throw new InvalidOperationException("eligibility hook membership is incomplete");
+        preferenceReady = InstallPreference();
+        if (ProcessHookLifecycle.RestartRequired) return;
         closed = false;
         generation++;
         currentOwner = new WeakReference<IGWeaponSys>(this);
@@ -76,10 +77,19 @@ namespace Game.Systems.StarWarsOverhaul
     }
     private void Bind(GameState state, bool active)
     {
-      if (!CurrentSystem(state, active) || ProcessHookLifecycle.RestartRequired || !Compatible() ||
-          !HasPostfix(allowedTarget, nameof(Allow)) || !HasPostfix(betterTarget, nameof(Prefer)))
+      if (!CurrentSystem(state, active) || ProcessHookLifecycle.RestartRequired || !Legal())
       { Disarm(); return; }
-      if (binding != null && binding.World.Matches(state)) return;
+      if (preferenceReady && !CheckSetupPreference(active))
+      {
+        preferenceReady = false;
+        PreferenceWarning("BetterItem membership changed during setup");
+      }
+      if (binding != null && binding.World.Matches(state))
+      {
+        if (!preferenceReady) binding.Preference = false;
+        if (active) ReportFinal(binding);
+        return;
+      }
       var species = Species.Get("IGSeriesDroid");
       if (species == null) throw new InvalidOperationException("IG species is unavailable");
       var dark = Species.Get(IGWeaponPolicy.DarkSpeciesId);
@@ -95,22 +105,60 @@ namespace Game.Systems.StarWarsOverhaul
         ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] BX Commando weapon support unavailable: species missing; IG/Dark support remains active.");
       }
       Disarm();
-      binding = new Binding(state, species, dark, bx);
+      binding = new Binding(state, species, dark, bx) { Preference = preferenceReady };
       current = new WeakReference<Binding>(binding);
-      ProcessHookLifecycle.SafeInfo("[StarWarsOverhaul] IG/Dark/BX weapon world binding armed for current native identity.");
+      if (active) ReportFinal(binding);
     }
-    private static bool PrepareCompatibility() =>
-      ReviewedPatchCompatibility.Prepare(allowedTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Allow)), Owner, ReviewedPatchCompatibility.Policy.Legality) &&
-      ReviewedPatchCompatibility.Prepare(betterTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Prefer)), Owner, ReviewedPatchCompatibility.Policy.Comparison);
-    private static bool Compatible() =>
-      ReviewedPatchCompatibility.Check(allowedTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Allow)), Owner, ReviewedPatchCompatibility.Policy.Legality) &&
-      ReviewedPatchCompatibility.Check(betterTarget, AccessTools.DeclaredMethod(typeof(IGWeaponSys), nameof(Prefer)), Owner, ReviewedPatchCompatibility.Policy.Comparison);
-    private static bool HasPostfix(MethodBase target, string name) => Harmony.GetPatchInfo(target)?.Postfixes.Any(p => p.owner == Owner && p.PatchMethod == AccessTools.DeclaredMethod(typeof(IGWeaponSys), name)) == true;
+    private static MethodInfo Callback(string name) => AccessTools.DeclaredMethod(typeof(IGWeaponSys), name);
+    private static bool Prepare(MethodInfo target, string name, ReviewedPatchCompatibility.Policy policy) =>
+      ReviewedPatchCompatibility.Prepare(target, Callback(name), Owner, policy);
+    private static bool Legal() => ReviewedPatchCompatibility.Check(allowedTarget, Callback(nameof(Allow)), Owner,
+      ReviewedPatchCompatibility.Policy.Legality);
+    private static bool PreferenceCompatible() => ReviewedPatchCompatibility.Check(betterTarget, Callback(nameof(Prefer)), Owner,
+      ReviewedPatchCompatibility.Policy.Comparison);
+    private static void ReportFinal(Binding value)
+    {
+      ProcessHookLifecycle.SafeInfo("[StarWarsOverhaul] AfterLoadState IG/Dark/BX eligibility armed. IG preference " +
+        (value.Preference ? "armed." : "inactive, native and peer selection retained."));
+    }
+    private static bool CheckSetupPreference(bool afterLoad)
+    {
+      try
+      {
+        if (PreferenceCompatible()) return true;
+        // TACC can register after our initial scan. Only review new methods at
+        // the load boundary. Prepare permits absent own hooks, so require a
+        // fresh strict membership check too. Never repatch or retry in Prefer.
+        return afterLoad && Prepare(betterTarget, nameof(Prefer), ReviewedPatchCompatibility.Policy.Comparison)
+          && PreferenceCompatible();
+      }
+      catch (Exception error) { PreferenceWarning(error.Message); return false; }
+    }
+    private static bool InstallPreference()
+    {
+      try
+      {
+        betterTarget = AccessTools.DeclaredMethod(typeof(InventoryItemSlot), "BetterItem", new[] { typeof(ObjData), typeof(ObjData) });
+        if (betterTarget != null && Prepare(betterTarget, nameof(Prefer), ReviewedPatchCompatibility.Policy.Comparison) &&
+          ProcessHookLifecycle.Ensure(ref preferenceDeclaration, "IGPreference", Owner,
+            new MethodBase[] { betterTarget }, new[] { Callback(nameof(Prefer)) }, new[] { false }) &&
+          PreferenceCompatible()) return true;
+        PreferenceWarning("BetterItem signature, patch role, ordering or membership conflict");
+      }
+      catch (Exception error) { PreferenceWarning(error.Message); }
+      return false;
+    }
+    private static void PreferenceWarning(string reason)
+    {
+      if (warnedPreference) return;
+      warnedPreference = true;
+      ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] IG preference inactive. Native and peer selection retained. " + reason);
+    }
     private static Binding Eligible()
     {
       if (current == null || !current.TryGetTarget(out var own) || !own.World.IsEligible) return null;
-      if (Compatible() && HasPostfix(allowedTarget, nameof(Allow)) && HasPostfix(betterTarget, nameof(Prefer))) return own;
-      own.World.Disarm(); Warn("target membership changed; native weapon rules restored"); return null;
+      if (Legal()) return own;
+      own.World.Disarm(); Warn("eligibility membership changed"); return null;
     }
     private static void Allow(InventoryItemDef __instance, Species body, ref bool __result)
     {
@@ -137,11 +185,22 @@ namespace Game.Systems.StarWarsOverhaul
             !own.Species.TryGetTarget(out var species) || !ReferenceEquals(being.Species, species) ||
             __instance.Type?.IdH != InventorySlotIdH.Weapon || a?.Item == null || b?.Item == null ||
             a.Item.SlotType?.IdH != InventorySlotIdH.Weapon || b.Item.SlotType?.IdH != InventorySlotIdH.Weapon) return;
+        if (!own.Preference) return;
+        if (!PreferenceCompatible())
+        {
+          own.Preference = false;
+          PreferenceWarning("BetterItem membership changed");
+          return;
+        }
         var choice = IGWeaponPolicy.Preference(a.Item.DefId, b.Item.DefId);
         if (choice < 0) __result = a;
         else if (choice > 0) __result = b;
       }
-      catch (Exception error) { Fail(error); }
+      catch (Exception error)
+      {
+        if (current != null && current.TryGetTarget(out var own)) own.Preference = false;
+        PreferenceWarning(error.Message);
+      }
     }
     private static void Fail(Exception error)
     {
@@ -168,6 +227,7 @@ namespace Game.Systems.StarWarsOverhaul
     }
     private sealed class Binding
     {
+      internal bool Preference;
       internal readonly WorldHookBinding World;
       internal readonly WeakReference<Species> Species;
       internal readonly WeakReference<Species> DarkSpecies;
@@ -200,6 +260,8 @@ namespace Game.Systems.StarWarsOverhaul
     internal static int Preference(string a, string b) => IsPreferred(a) == IsPreferred(b) ? 0 : IsPreferred(a) ? -1 : 1;
   }
 }
+
+
 
 
 

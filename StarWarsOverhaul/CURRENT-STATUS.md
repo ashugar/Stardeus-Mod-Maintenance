@@ -1,6 +1,14 @@
 # Star Wars Overhaul — current status
 
-Current release **0.5.0** · 11 December 2026
+Current release **0.5.1** · 13 December 2026
+
+## 0.5.1 — Performance and compatibility
+
+Species headwear and Rancor integrations reuse strict compatibility checks while the relevant Harmony entries stay unchanged. When a tracked entry changes, SWO checks it again. If the registry cannot be verified, SWO runs fresh checks.
+
+This update also handles late TACC registration, separates equipment eligibility from preference and checks the relevant Expanded Traits, LocalLog and Hotel and Hospitality callbacks individually. The optional mods retain control of their own behavior.
+
+Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged. Further faction rules remain scheduled for Phase 6A.4 and later.
 
 ## Phase 5 complete
 
@@ -8,7 +16,22 @@ Phase 5 is complete. SWO adds 17 organic families (20 species IDs), 17 droid typ
 
 Phase 6 covers faction mapping. Shared civilian-droid arrivals and reserve candidates remain separate proposals. Revisit pet sizes and roles after the Core pet update. Phase 10 retains individual asset review and Phase 11 cleanup remains deferred.
 
-Startup, gameplay and save/load checks for 0.5.0 remain pending. Earlier tests cover their recorded versions and scenarios.
+## Phase 6 compatibility review · 13 December 2026
+
+The five compatibility steps are complete. Earlier release notes below describe the checks used at the time, including identity checks that have since been replaced.
+
+- **Equipment.** SWO checks equipment eligibility separately from IG preference. Expanded Traits and Trait and Clothing Compatibility (TACC) keep their own selection behavior. A late TACC registration is reviewed during setup or load. An unverified selector leaves preference inactive while independently valid eligibility remains available.
+- **LocalLog.** SWO accepts the optional combat observer only in its reviewed role. An incompatible observer fails the affected Rancor safety check. LocalLog retains control of logging.
+- **Hotel and Hospitality.** Seven optional callbacks cover headwear placement, active drinks, guest targeting, two rescue-truce checks, service stock and bar crafting. SWO checks method behavior, signature, owner, role, priority and ordering. A peer rebuild alone does not require a new approval.
+- **Harmony.** Species headwear and Rancor checks share a one-time review of registry locking, publication of fresh entries and readback. Unchanged target entries reuse prior strict checks of code metadata. A changed entry requires revalidation. World and actor state remain live. If registry guarantees cannot be established, both consumers use fresh strict checks. A cache warning alone does not mean a feature is disabled.
+
+### Combined regression results
+
+The 0.5.0 development build passed offline checks for late registration, absent peers, conflicting hooks, recovery, cache invalidation and strict fallback. Eight mixed scenarios exercised eligibility, preference, headwear and the combat observer together using simulated registry entries. These tests do not run guest services or simulate gameplay.
+
+The game log for the 0.5.0 development build confirmed both fast paths armed at startup. After save loading it confirmed headwear binding, Rancor habitat and safety readiness, equipment eligibility and IG preference. The player reported steady performance at 3×. These observations cover the tested save and mod combination only. They do not measure individual cache hits or certify every encounter.
+
+For troubleshooting, check Player.log for “SpeciesHeadwear compatibility fast path armed” and “Rancor hook revision fast path armed”. On a fallback, check subsequent world readiness messages before diagnosing a feature failure. A callback refusal warrants checking the named integration separately.
 
 ## Phase 5 release history
 
@@ -81,7 +104,7 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 - Population selection and tutorial stasis safety installed in 0.4.73/0.4.74; AUMF 1.5.0 build-menu/headwear lifecycle integration installed in 0.4.75. Requires AUMF 1.5.0. Do not confuse these separate feature scopes.
 - [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) is now a required separate dependency, alongside AUMF 1.5.0. The user previously confirmed its scrolling feature works; dependency declaration does not imply every current asset has been tested.
 
-SWO 0.5.0 requires AUMF and Scrollable Research Cards. Workshop publication and GitHub mirroring remain pending.
+SWO 0.5.1 requires AUMF and Scrollable Research Cards. Workshop publication is pending.
 
 ## Current validation boundaries
 

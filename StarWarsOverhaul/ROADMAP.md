@@ -1,6 +1,14 @@
 # Star Wars Overhaul roadmap
 
-Current release **0.5.0** · 11 December 2026
+Current release **0.5.1** · 13 December 2026
+
+## 0.5.1 — Performance and compatibility
+
+Species headwear and Rancor integrations reuse strict compatibility checks while the relevant Harmony entries stay unchanged. When a tracked entry changes, SWO checks it again. If the registry cannot be verified, SWO runs fresh checks.
+
+This update also handles late TACC registration, separates equipment eligibility from preference and checks the relevant Expanded Traits, LocalLog and Hotel and Hospitality callbacks individually. The optional mods retain control of their own behavior.
+
+Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged. Further faction rules remain scheduled for Phase 6A.4 and later.
 
 ## Phase 5 complete
 
@@ -8,7 +16,11 @@ Phase 5 is complete. SWO adds 17 organic families (20 species IDs), 17 droid typ
 
 Phase 6 covers faction mapping. Shared civilian-droid arrivals and reserve candidates remain separate proposals. Revisit pet sizes and roles after the Core pet update. Phase 10 retains individual asset review and Phase 11 cleanup remains deferred.
 
-Startup, gameplay and save/load checks for 0.5.0 remain pending. Earlier tests cover their recorded versions and scenarios.
+## Phase 6 progress · 13 December 2026
+
+Starting-faction work through 6A.3 and the five-step compatibility review are complete for the tested configuration. The review covered equipment selection, the optional combat observer, seven Hospitality callbacks, Harmony registry caching and combined regression testing. See [current status](CURRENT-STATUS.md) for scope and limitations.
+
+Phase 6A.4 remains next. Preserve independent equipment checks, optional peer ownership, Rancor safety and fresh strict validation when caching is unavailable. Earlier release notes describe historical behavior.
 
 ## Phase 5 release history
 
@@ -77,13 +89,40 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 | ~~3 — Robotic Beings~~ | Complete. Seven native robotic Being designs reskinned, with 95 robotic PNGs and localized labels installed. Native mechanics and layer layouts retained. The B'omarr-inspired Mindjar remains a deliberate cross-faction exception. |
 | ~~4 — Additional content~~ | Complete for the approved scope. Additional equipment, definitions, recipes, market/research integration and 15-locale additions installed. Gungan, Sith Order, Kaminoan, Naboo and Genosian structural additions coexist with the Imperial/default set. Build sections distinguish neutral content and faction content; other mods' content remains neutral. Emblem decks removed from build availability. Individual asset refinement remains Phase 10. [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) is a separate required QoL dependency; the user confirmed its scrolling feature works. |
 | ~~5 — Additional races, droids and pets~~ | Complete. 17 organic families (20 species IDs), 17 added droid types and 19 pets. |
-| 6 — Factions | Map Adventurer, Capitalist, Old Earth, Pirate, Scavenger, Sentinel, and Virus to the Star Wars factions that best match their roles. Start with names for the existing factions, then add additional factions. Neutral/default affiliation metadata and configurable population-family eligibility provide groundwork; full faction mapping is not implemented. |
+| 6 — Factions | In progress. Define player allegiances, integrate game setup and patch the seven Core NPC factions before adding new factions. |
 | 7 — Immersive raiding parties | Associate races with suitable equipment, enforce coherent equipment sets, and prevent incompatible races or factions from sharing a raiding party. Add missing equipment where needed. Current population integration is not completed faction/equipment segregation. |
 | 8 — Droid personalization | Research individual droid colors. Start with a random color per droid. Aim for player-selected colors from an RGB palette, with a preset palette as the fallback. Retain color choices through save/load. |
 | 8B — Sandbox faction tabs | Planned after the Phase 6 faction mapping. The original prepublication target was not completed; this feature remains future work. Organize Star Wars Overhaul assets in the Sandbox build windows under named faction tabs such as Clone Army and Remnant, in place of the mixed Spawn Object listing for those assets. |
 | 9 — Reskin Buildings Per Faction | Alter each of the buildings to reflect the Faction they come from, while retaining Core definitions so players can understand what the buildings are supposed to represent. Buildings retain original behavior, just a new skin for each Faction. |
 | 10 — In-game asset verification and refinement | After asset creation is complete, review each asset individually in-game, record inconsistencies, and fix them one at a time. Includes all retained garment/headwear fit, facing, coverage, positioning and provisional-view issues. See [Phase 10 review list](PHASE10-ASSET-REVIEW.md). |
 | 11 — Code and resource cleanup | Deferred. Review code/resource lifecycles and investigate shutdown texture warnings and residual reload retention. Implement only evidence-backed, owner-scoped fixes after review; preserve native behavior and shared resources. See [Phase 11 cleanup scope](PHASE11-CODE-RESOURCE-CLEANUP.md). |
+
+## Phase 6 implementation order
+
+- **6A.1** Define stable starting IDs, Core counterparts and validated selection rules. This stage supplies data and lookup logic only.
+- **6A.2** Add the SWO panel to Story Custom Start and all Custom Scenarios. Quick Start skips selection. Default to None. Validated in both setup routes with the right-side panel, faction summaries, None default, reset and open/close control. Check narrow screens, crew details, jobs, modifiers and Back during regression testing. No world changes in this step.
+- **6A.3** Persist the choice per game. Preserve Core Player ownership. Reset on new setup and use None for legacy saves. Staged with a dedicated SWO system record (schema 1). New-game and restore logs identify the chosen ID. In-game save/load verification pending.
+- **6A.4** Update Initial Crew, stasis previews, individual and group rerolls and job coverage. Keep ship settings intact.
+- **6A.5** Match generated crew to previews and filter civilian recruits, stasis and non-hostile arrivals. Keep hostile generation separate.
+- **6A.6** Apply structure access rules. Preserve unclassified infrastructure.
+- **6A.7** Apply equipment, crafting, research and acquisition rules. Check SRC compatibility.
+- **6A.8** Validate one dormant droid per biological crew sleeper for the Separatist Droid Army, no pets, and viable worker, quest and victory progression before enabling that start.
+- **6A.9** Test compatibility, performance, save/load and transitions between games.
+- **6B.1 — Patch the seven existing Core NPC factions through SWO.** Apply display names, descriptions, flags and approved generation rules while retaining native IDs, save references and special diplomacy and event behavior. Check police, rogue AI and piloted-Human paths. Leave Player, Trader, Crawler, Blank, AntiPlayer and AntiPlayerTemp unchanged.
+- **6C** Add new factions and diplomatic relationships.
+
+| Stable SWO ID | Display name | Core counterpart |
+| --- | --- | --- |
+| None | None | Unrestricted |
+| RebelAlliance | Rebel Alliance | Adventurer |
+| TradeFederation | Trade Federation | Capitalist |
+| GalacticRepublic | Galactic Republic | OldEarth |
+| HuttCartel | Hutt Cartel | Pirate |
+| SalvagersGuild | Salvager's Guild | Scavenger |
+| ImperialRemnant | Imperial Remnant | Sentinel |
+| SeparatistDroidArmy | Separatist Droid Army | Virus |
+
+The player profile is separate from NPC diplomacy. None retains existing SWO generation, including the eligible 75/25 Human and SWO split. Named organic profiles normalize their listed weights proportionally. Only the Guild reserves 10% for unlisted families. Choose a family before choosing a variant. Human and primary-family equipment eligibility is separate from population eligibility. Imperial identifies the default themed set. Genosian is the existing structure key for Geonosian assets.
 
 ## Phase 5 final roster
 
@@ -435,4 +474,6 @@ Shooting and Melee start at 7–9, Expedition at 4–6, with native Task support
 The default mobilizer is Mini Jet, protected by native generation settings without permanently granting Fly. A narrowly scoped fresh-ID-zero activation rule supplies an initial missing/different mobilizer, preserves existing part state and wounds, and refreshes appearance after successful activation. Installed wounded Mini Jets, later damage, player swaps and registered existing entities remain untouched. Pre-registered dormant data, already loaded custom slots and factories bypassing activation are not a universal every-event guarantee. Ownership/framework failure logs a native-default fallback. No periodic repair, new shield or armor bonus is added.
 
 Seven new translation keys in each of fifteen locales preserve existing rows. Neutral/default planning membership is included; faction restrictions and population shares remain separate work. Build and focused/independent checks passed; artwork and installation approved by user. Actual startup/registration, weapons, Expedition boarding/return, normal/damaged spawns, mobilizer transitions, docking, reload/save-load and translation fluency remain pending. GitHub mirroring remains held until user Workshop publication. Installation and rollback evidence are recorded separately.
+
+
 

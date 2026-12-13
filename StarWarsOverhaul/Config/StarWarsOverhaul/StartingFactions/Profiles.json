@@ -1,0 +1,339 @@
+{
+  "Id": "SWOStartingFactions",
+  "SchemaVersion": 1,
+  "DefaultId": "None",
+  "Profiles": [
+    {
+      "Id": "None",
+      "Name": "None",
+      "CoreId": null,
+      "StructureSets": [
+        "Imperial",
+        "Gungan",
+        "SithOrder",
+        "Kaminoan",
+        "Naboo",
+        "Genosian"
+      ],
+      "Equipment": "All",
+      "PetsAllowed": true,
+      "Population": "Default",
+      "Stasis": "Default",
+      "PrimaryFamilies": [],
+      "Weights": [],
+      "OtherFamilyPercent": 0
+    },
+    {
+      "Id": "RebelAlliance",
+      "Name": "Rebel Alliance",
+      "CoreId": "Adventurer",
+      "StructureSets": [
+        "Imperial",
+        "Gungan",
+        "Naboo"
+      ],
+      "Equipment": "HumanAndPrimary",
+      "PetsAllowed": true,
+      "Population": "Weighted",
+      "Stasis": "Weighted",
+      "PrimaryFamilies": [
+        "Wookiee",
+        "Bothan",
+        "TwiLek",
+        "Lasat",
+        "Zabrak"
+      ],
+      "Weights": [
+        {
+          "Family": "Human",
+          "Weight": 40
+        },
+        {
+          "Family": "TwiLek",
+          "Weight": 12
+        },
+        {
+          "Family": "Wookiee",
+          "Weight": 10
+        },
+        {
+          "Family": "Bothan",
+          "Weight": 10
+        },
+        {
+          "Family": "Lasat",
+          "Weight": 8
+        },
+        {
+          "Family": "Zabrak",
+          "Weight": 5
+        },
+        {
+          "Family": "Pantoran",
+          "Weight": 4
+        },
+        {
+          "Family": "KelDor",
+          "Weight": 3
+        },
+        {
+          "Family": "Ewok",
+          "Weight": 3
+        },
+        {
+          "Family": "Gungan",
+          "Weight": 2
+        }
+      ],
+      "OtherFamilyPercent": 0
+    },
+    {
+      "Id": "TradeFederation",
+      "Name": "Trade Federation",
+      "CoreId": "Capitalist",
+      "StructureSets": [
+        "Imperial"
+      ],
+      "Equipment": "HumanAndPrimary",
+      "PetsAllowed": true,
+      "Population": "Weighted",
+      "Stasis": "Weighted",
+      "PrimaryFamilies": [
+        "Geonosian"
+      ],
+      "Weights": [
+        {
+          "Family": "Geonosian",
+          "Weight": 30
+        },
+        {
+          "Family": "Human",
+          "Weight": 20
+        },
+        {
+          "Family": "Umbaran",
+          "Weight": 15
+        },
+        {
+          "Family": "Pantoran",
+          "Weight": 10
+        },
+        {
+          "Family": "Pauan",
+          "Weight": 7
+        },
+        {
+          "Family": "TwiLek",
+          "Weight": 5
+        },
+        {
+          "Family": "Trandoshan",
+          "Weight": 5
+        },
+        {
+          "Family": "Jawa",
+          "Weight": 3
+        }
+      ],
+      "OtherFamilyPercent": 0
+    },
+    {
+      "Id": "GalacticRepublic",
+      "Name": "Galactic Republic",
+      "CoreId": "OldEarth",
+      "StructureSets": [
+        "Imperial",
+        "SithOrder",
+        "Kaminoan"
+      ],
+      "Equipment": "HumanAndPrimary",
+      "PetsAllowed": true,
+      "Population": "Weighted",
+      "Stasis": "Weighted",
+      "PrimaryFamilies": [
+        "Gungan",
+        "Kaminoan",
+        "Pantoran",
+        "KelDor"
+      ],
+      "Weights": [
+        {
+          "Family": "Human",
+          "Weight": 55
+        },
+        {
+          "Family": "Gungan",
+          "Weight": 10
+        },
+        {
+          "Family": "Pantoran",
+          "Weight": 8
+        },
+        {
+          "Family": "Kaminoan",
+          "Weight": 6
+        },
+        {
+          "Family": "TwiLek",
+          "Weight": 5
+        },
+        {
+          "Family": "KelDor",
+          "Weight": 4
+        },
+        {
+          "Family": "Wookiee",
+          "Weight": 4
+        },
+        {
+          "Family": "Zabrak",
+          "Weight": 3
+        },
+        {
+          "Family": "Bothan",
+          "Weight": 2
+        }
+      ],
+      "OtherFamilyPercent": 0
+    },
+    {
+      "Id": "HuttCartel",
+      "Name": "Hutt Cartel",
+      "CoreId": "Pirate",
+      "StructureSets": [
+        "Genosian"
+      ],
+      "Equipment": "HumanAndPrimary",
+      "PetsAllowed": true,
+      "Population": "Weighted",
+      "Stasis": "Weighted",
+      "PrimaryFamilies": [
+        "Trandoshan",
+        "TwiLek",
+        "Zabrak",
+        "Kyuzo",
+        "Geonosian"
+      ],
+      "Weights": [
+        {
+          "Family": "Trandoshan",
+          "Weight": 25
+        },
+        {
+          "Family": "Human",
+          "Weight": 20
+        },
+        {
+          "Family": "TwiLek",
+          "Weight": 15
+        },
+        {
+          "Family": "Zabrak",
+          "Weight": 12
+        },
+        {
+          "Family": "Kyuzo",
+          "Weight": 10
+        },
+        {
+          "Family": "Jawa",
+          "Weight": 5
+        },
+        {
+          "Family": "Geonosian",
+          "Weight": 5
+        },
+        {
+          "Family": "Umbaran",
+          "Weight": 3
+        }
+      ],
+      "OtherFamilyPercent": 0
+    },
+    {
+      "Id": "SalvagersGuild",
+      "Name": "Salvager's Guild",
+      "CoreId": "Scavenger",
+      "StructureSets": [
+        "Genosian"
+      ],
+      "Equipment": "HumanAndPrimary",
+      "PetsAllowed": true,
+      "Population": "Weighted",
+      "Stasis": "Weighted",
+      "PrimaryFamilies": [
+        "Jawa",
+        "Trandoshan"
+      ],
+      "Weights": [
+        {
+          "Family": "Jawa",
+          "Weight": 37.5
+        },
+        {
+          "Family": "Trandoshan",
+          "Weight": 37.5
+        },
+        {
+          "Family": "Human",
+          "Weight": 15
+        }
+      ],
+      "OtherFamilyPercent": 10
+    },
+    {
+      "Id": "ImperialRemnant",
+      "Name": "Imperial Remnant",
+      "CoreId": "Sentinel",
+      "StructureSets": [
+        "Imperial"
+      ],
+      "Equipment": "HumanAndPrimary",
+      "PetsAllowed": true,
+      "Population": "Weighted",
+      "Stasis": "Weighted",
+      "PrimaryFamilies": [
+        "Chiss"
+      ],
+      "Weights": [
+        {
+          "Family": "Human",
+          "Weight": 90
+        },
+        {
+          "Family": "Chiss",
+          "Weight": 4
+        },
+        {
+          "Family": "Pauan",
+          "Weight": 2
+        },
+        {
+          "Family": "Umbaran",
+          "Weight": 1.5
+        },
+        {
+          "Family": "Zabrak",
+          "Weight": 1
+        }
+      ],
+      "OtherFamilyPercent": 0
+    },
+    {
+      "Id": "SeparatistDroidArmy",
+      "Name": "Separatist Droid Army",
+      "CoreId": "Virus",
+      "StructureSets": [
+        "Imperial",
+        "SithOrder"
+      ],
+      "Equipment": "WeaponsOnly",
+      "PetsAllowed": false,
+      "Population": "DroidsOnly",
+      "Stasis": "DormantDroids",
+      "PrimaryFamilies": [],
+      "Weights": [],
+      "OtherFamilyPercent": 0
+    }
+  ]
+}
