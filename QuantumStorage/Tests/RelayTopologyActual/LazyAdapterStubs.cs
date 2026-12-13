@@ -49,7 +49,7 @@ namespace Game.Systems.Inventory
 }
 namespace Game.Components
 {
-    public sealed class UnstoredMatComp : Game.Systems.Inventory.IMatStorage
+    public class UnstoredMatComp : Game.Systems.Inventory.IMatStorage
     {
         public Game.Systems.Inventory.StorageType StorageType { get; set; }
         public int OutPort { get; set; }

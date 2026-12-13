@@ -30,7 +30,12 @@ namespace Game.Systems.QuantumStorage
         private readonly List<Mat> groupMatsCache = new List<Mat>();
         private readonly List<MatStorageComp> feedbackTargets = new List<MatStorageComp>();
         private ComponentData data;
-        private Harmony harmony;
+        private static Harmony harmony;
+        private static readonly ProcessHookLifecycle hooks = new ProcessHookLifecycle();
+        private static readonly ProcessHarmonyCensus hookCensus = new ProcessHarmonyCensus(HarmonyId,
+            method => method.DeclaringType != typeof(QuantumNanobotObjectHauling) ||
+                (method.Name != "AfterTaccTryOrderWash" && method.Name != "BeforeTaccFinishWash"));
+        private bool operational;
         private bool applyingFeedback;
 
         public override string Id => SysId;
@@ -57,17 +62,22 @@ namespace Game.Systems.QuantumStorage
             {
                 QuantumStorageReflection.Validate();
                 QuantumNanobotObjectHauling.ReportBindings();
-                harmony = new Harmony(HarmonyId);
-                harmony.PatchAll(Assembly.GetExecutingAssembly());
+                bool firstInstall = hooks.EnsureInstalled(() => {
+                    harmony = new Harmony(HarmonyId);
+                    harmony.PatchAll(Assembly.GetExecutingAssembly());
+                    hookCensus.Capture();
+                }, () => { harmony?.UnpatchAll(HarmonyId); harmony = null; });
+                hookCensus.Validate();
                 QuantumNanobotObjectHauling.InitializeOptionalIntegrations();
+                operational = true;
                 The.SysSig.AfterLoadSaveState.AddListener(OnAfterLoadSaveState);
-                D.Log("Quantum Storage {0} initialized with {1} Harmony patches.",
-                    Assembly.GetExecutingAssembly().GetName().Version, harmony.GetPatchedMethods().Count());
+                QuantumLifecycleStatus.Report("Quantum Storage {0} local lifecycle candidate: hooks={1}, patches={2}; world initialized.",
+                    Assembly.GetExecutingAssembly().GetName().Version, firstInstall ? "installed" : "retained", harmony.GetPatchedMethods().Count());
             }
             catch (Exception ex)
             {
-                harmony?.UnpatchAll(HarmonyId);
-                harmony = null;
+                operational = false;
+                The.SysSig.AfterLoadSaveState.RemoveListener(OnAfterLoadSaveState);
                 D.LogEx(ex, "Quantum Storage initialization failed; shared storage remains inactive for this session.");
             }
             QuantumPanelDiagnostics.Install();
@@ -80,19 +90,23 @@ namespace Game.Systems.QuantumStorage
             RelayQueryBaseline.Unload();
 #endif
             The.SysSig.AfterLoadSaveState.RemoveListener(OnAfterLoadSaveState);
-            harmony?.UnpatchAll(HarmonyId);
-            harmony = null;
-            QuantumNanobotObjectHauling.Reset();
-            bindings.Clear();
-            networks.Clear();
-            fireIncidentSources.Clear();
-            feedbackTargets.Clear();
-            applyingFeedback = false;
-            data = null;
+            // Release this world's owned operations before disarming its hooks.
+            try { QuantumNanobotObjectHauling.Reset(S); }
+            finally
+            {
+                operational = false;
+                bindings.Clear();
+                networks.Clear();
+                fireIncidentSources.Clear();
+                feedbackTargets.Clear();
+                applyingFeedback = false;
+                data = null;
+            }
         }
 
-        private static void OnAfterLoadSaveState(GameState state)
+        private void OnAfterLoadSaveState(GameState state)
         {
+            if (!operational || !ReferenceEquals(state, S)) return;
             QuantumNanobotObjectHauling.AfterFullLoad(state);
             QuantumPanelDiagnostics.AfterLoad();
 #if QUANTUM_RELAY_QUERY_BASELINE
@@ -155,7 +169,8 @@ namespace Game.Systems.QuantumStorage
         {
             if (state?.Sys?.Known != null && state.Sys.Known.TryGetValue(SysId, out GameSystem system))
             {
-                return system as QuantumStorageNetworkSys;
+                var result = system as QuantumStorageNetworkSys;
+                return result?.operational == true && ReferenceEquals(result.S, state) ? result : null;
             }
 
             return null;
@@ -164,7 +179,7 @@ namespace Game.Systems.QuantumStorage
         public static bool TryGetNode(MatStorageComp storage, out QuantumStorageNodeComp node)
         {
             node = null;
-            return storage?.Entity != null && storage.Entity.TryGetComponent(out node);
+            return Get(storage?.S) != null && storage.Entity != null && storage.Entity.TryGetComponent(out node);
         }
 
         public void Attach(MatStorageComp storage)

@@ -51,7 +51,7 @@ namespace Game.Systems.QuantumStorage
         private static MethodInfo taccTryOrderWashMethod;
         private static MethodInfo taccFinishWashMethod;
         private static bool taccBindingsResolved;
-        private static bool taccPatchesInstalled;
+        private static readonly ProcessHookLifecycle taccHooks = new ProcessHookLifecycle();
         private static bool taccBindingsReported;
         private static bool taccDisabledForSession;
         private static long nextTaccAssemblyResolveTick;
@@ -71,12 +71,13 @@ namespace Game.Systems.QuantumStorage
 
         public static void AfterFullLoad(GameState gameState)
         {
-            if (gameState == null)
+            if (gameState == null || QuantumStorageNetworkSys.Get(gameState) == null)
             {
                 return;
             }
 
-            BindState(gameState);
+            if (state == null) BindState(gameState);
+            if (!OwnsWorld(gameState)) return;
             if (!TryResolveTaccBindings(gameState.Ticks, true))
             {
                 ReleaseLoadedTaccOps();
@@ -104,6 +105,12 @@ namespace Game.Systems.QuantumStorage
             }
             if (taccBindingsResolved)
             {
+                // Check retained code only at setup/load boundaries, never per query.
+                if (force && !TaccHooksMatch())
+                {
+                    DisableTaccForSession(new InvalidOperationException("Retained TACC hooks changed."), "TACC hook validation");
+                    return false;
+                }
                 return true;
             }
             if (!force && ticks < nextTaccAssemblyResolveTick)
@@ -149,9 +156,8 @@ namespace Game.Systems.QuantumStorage
                     throw new MissingMemberException("The current TACC Washing Machine contract is incomplete.");
                 }
 
-                if (!taccPatchesInstalled)
-                {
-                    Harmony harmony = new Harmony(QuantumStorageNetworkSys.HarmonyId);
+                Harmony harmony = new Harmony(QuantumStorageNetworkSys.HarmonyId);
+                taccHooks.EnsureInstalled(() => {
                     harmony.Patch(
                         taccTryOrderWashMethod,
                         postfix: new HarmonyMethod(AccessTools.Method(
@@ -162,8 +168,12 @@ namespace Game.Systems.QuantumStorage
                         prefix: new HarmonyMethod(AccessTools.Method(
                             typeof(QuantumNanobotObjectHauling),
                             nameof(BeforeTaccFinishWash))));
-                    taccPatchesInstalled = true;
-                }
+                }, () => {
+                    // These optional hooks share the main owner. Roll back only
+                    // their exact methods, leaving established storage hooks intact.
+                    RemoveTaccHook(harmony, taccTryOrderWashMethod, nameof(AfterTaccTryOrderWash), false);
+                    RemoveTaccHook(harmony, taccFinishWashMethod, nameof(BeforeTaccFinishWash), true);
+                });
 
                 taccBindingsResolved = true;
                 if (!taccBindingsReported)
@@ -180,9 +190,34 @@ namespace Game.Systems.QuantumStorage
             }
         }
 
+        private static bool TaccHookMatches(MethodBase target, string name, bool prefix)
+        {
+            var info = target == null ? null : Harmony.GetPatchInfo(target);
+            if (info == null) return false;
+            var method = AccessTools.DeclaredMethod(typeof(QuantumNanobotObjectHauling), name);
+            int matches = 0;
+            foreach (var patch in prefix ? info.Prefixes : info.Postfixes)
+                if (patch.owner == QuantumStorageNetworkSys.HarmonyId && patch.PatchMethod == method) matches++;
+            return matches == 1;
+        }
+
+        private static bool TaccHooksMatch() => taccHooks.Installed &&
+            TaccHookMatches(taccTryOrderWashMethod, nameof(AfterTaccTryOrderWash), false) &&
+            TaccHookMatches(taccFinishWashMethod, nameof(BeforeTaccFinishWash), true);
+
+        private static void RemoveTaccHook(Harmony harmony, MethodBase target, string name, bool prefix)
+        {
+            var info = target == null ? null : Harmony.GetPatchInfo(target);
+            if (info == null) return;
+            var method = AccessTools.DeclaredMethod(typeof(QuantumNanobotObjectHauling), name);
+            foreach (var patch in prefix ? info.Prefixes : info.Postfixes)
+                if (patch.owner == QuantumStorageNetworkSys.HarmonyId && patch.PatchMethod == method)
+                { harmony.Unpatch(target, method); break; }
+        }
+
         private static void AfterTaccTryOrderWash(object __instance, bool __result)
         {
-            if (!__result || taccDisabledForSession || __instance is not IComponent machine)
+            if (!__result || taccDisabledForSession || !taccHooks.Installed || !taccBindingsResolved || __instance is not IComponent machine)
             {
                 return;
             }
@@ -190,11 +225,10 @@ namespace Game.Systems.QuantumStorage
             try
             {
                 GameState gameState = machine.Entity?.S;
-                if (gameState == null)
+                if (gameState == null || !OwnsWorld(gameState))
                 {
                     return;
                 }
-                BindState(gameState);
                 AIGoal goal = machine.Entity.Goal;
                 if (goal != null)
                 {
@@ -209,7 +243,7 @@ namespace Game.Systems.QuantumStorage
 
         private static void BeforeTaccFinishWash(object __instance)
         {
-            if (taccDisabledForSession)
+            if (taccDisabledForSession || !taccHooks.Installed || !taccBindingsResolved || __instance is not IComponent machine || !OwnsWorld(machine.Entity?.S))
             {
                 return;
             }
@@ -1761,24 +1795,20 @@ namespace Game.Systems.QuantumStorage
         {
             QuantumTaccNanobotHaulOp[] ops = new QuantumTaccNanobotHaulOp[TaccActiveOps.Count];
             TaccActiveOps.Values.CopyTo(ops, 0);
+            Exception cleanupError = null;
             for (int i = 0; i < ops.Length; i++)
             {
-                ReleaseTaccObject(ops[i], true);
-                RemoveTaccOp(ops[i]);
+                try { ReleaseTaccObject(ops[i], true); }
+                catch (Exception ex) { cleanupError ??= ex; }
+                finally { RemoveTaccOp(ops[i]); }
             }
             TaccStateReset();
-            taccMachineType = null;
-            taccInputDataProperty = null;
-            taccInputLoadedProperty = null;
-            taccLoadSpotProperty = null;
-            taccLoadObjMethod = null;
-            taccTryOrderWashMethod = null;
-            taccFinishWashMethod = null;
-            taccBindingsResolved = false;
-            taccPatchesInstalled = false;
+            // Reflection bindings and successful optional hooks belong to the
+            // process. Reset only world operations, scheduling and refusal state.
             taccBindingsReported = false;
             taccDisabledForSession = false;
             nextTaccAssemblyResolveTick = 0L;
+            if (cleanupError != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(cleanupError).Throw();
         }
 
         private static void TaccStateReset()

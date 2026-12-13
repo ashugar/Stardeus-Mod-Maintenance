@@ -26,6 +26,7 @@ namespace Game.Systems.QuantumStorage
         private readonly List<ObjStorageComp> feedbackTargets = new List<ObjStorageComp>();
         private ComponentData data;
         private bool applyingFeedback;
+        private bool initialized;
 
         public override string Id => SysId;
 
@@ -41,10 +42,12 @@ namespace Game.Systems.QuantumStorage
 
         protected override void OnInitialize()
         {
+            initialized = true;
         }
 
         public override void Unload()
         {
+            initialized = false;
             bindings.Clear();
             networksByStorageId.Clear();
             networks.Clear();
@@ -94,7 +97,8 @@ namespace Game.Systems.QuantumStorage
         {
             if (state?.Sys?.Known != null && state.Sys.Known.TryGetValue(SysId, out GameSystem system))
             {
-                return system as QuantumObjectStorageNetworkSys;
+                var result = system as QuantumObjectStorageNetworkSys;
+                return result?.initialized == true && ReferenceEquals(result.S, state) && QuantumStorageNetworkSys.Get(state) != null ? result : null;
             }
 
             return null;
@@ -103,7 +107,7 @@ namespace Game.Systems.QuantumStorage
         public static bool TryGetNode(ObjStorageComp storage, out QuantumStorageNodeComp node)
         {
             node = null;
-            return storage?.Entity != null && storage.Entity.TryGetComponent(out node);
+            return Get(storage?.S) != null && storage.Entity != null && storage.Entity.TryGetComponent(out node);
         }
 
         public void Attach(ObjStorageComp storage)
@@ -142,7 +146,7 @@ namespace Game.Systems.QuantumStorage
             }
 
             Refresh(network);
-            QuantumNanobotObjectHauling.InvalidateNetwork(network.Id);
+            if (QuantumNanobotObjectHauling.OwnsWorld(S)) QuantumNanobotObjectHauling.InvalidateNetwork(network.Id);
         }
 
         internal bool TryGetNetwork(ObjStorageComp storage, out QuantumObjectStorageNetwork network)
@@ -331,7 +335,7 @@ namespace Game.Systems.QuantumStorage
             fireIncidentSources.Remove(storage.EntityId);
             network.Detach(storage);
             Refresh(network);
-            QuantumNanobotObjectHauling.InvalidateNetwork(network.Id);
+            if (QuantumNanobotObjectHauling.OwnsWorld(S)) QuantumNanobotObjectHauling.InvalidateNetwork(network.Id);
         }
 
         internal bool Relocate(ObjStorageComp source, Entity targetEntity)
@@ -350,7 +354,7 @@ namespace Game.Systems.QuantumStorage
             // Reconcile both sides from Core after the ownership change.
             Refresh(network);
             RefreshFor(target);
-            QuantumNanobotObjectHauling.InvalidateNetwork(network.Id);
+            if (QuantumNanobotObjectHauling.OwnsWorld(S)) QuantumNanobotObjectHauling.InvalidateNetwork(network.Id);
             return true;
         }
 

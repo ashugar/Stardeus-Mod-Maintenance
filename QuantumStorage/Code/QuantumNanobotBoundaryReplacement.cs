@@ -52,7 +52,8 @@ namespace Game.Systems.QuantumStorage
             out PendingReplacementComp replacement)
         {
             replacement = boundaryTarget as PendingReplacementComp;
-            if (state?.Sys?.Areas == null || replacement?.Entity is not Tile floor ||
+            if (QuantumStorageNetworkSys.Get(state) == null || !GameState.IsCurrent(state) ||
+                state?.Sys?.Areas == null || replacement?.Entity is not Tile floor || !ReferenceEquals(floor.S, state) ||
                 !EntityUtils.IsWithinBounds(targetPos) || floor.PosIdx != targetPos ||
                 floor.Definition.LayerId != 0)
             {

@@ -95,7 +95,17 @@ namespace Game.Systems.QuantumStorage.Relays
             }
         }
 
-        private static StorageRelaySys Sys(ObjStorageComp s) => StorageRelaySys.Get(s?.S ?? A.S);
+        private static StorageRelaySys Sys(ObjStorageComp s) => StorageRelaySys.Get(s?.S);
+        // ObjData has no world field. Only the current world's exact record may
+        // use that fallback; reused IDs from a disposed world must pass through.
+        private static StorageRelaySys RecordSys(ObjData obj)
+        {
+            var state = A.S;
+            if (obj == null || state?.Query == null) return null;
+            var all = state.Query.GetAllObjs.Ask();
+            return all != null && all.TryGetValue(obj.Id, out var current) && ReferenceEquals(current, obj)
+                ? StorageRelaySys.Get(state) : null;
+        }
         private static bool Is(ObjStorageComp s) => StorageRelaySys.IsRelay(s);
 
         // The physical counter is touched only by Core, or reconciled from Core's
@@ -158,11 +168,12 @@ namespace Game.Systems.QuantumStorage.Relays
             return true;
         }
 
-        private static bool Unstore(ObjData objData, ref ObjStorageComp storage, ref bool __result, out Mutation __state)
+        private static bool Unstore(ObjData objData, ref ObjStorageComp storage, GameState ___S, ref bool __result, out Mutation __state)
         {
             __state = null;
-            var sys = Sys(storage);
-            var owner = sys?.ObjectNode(Owner(objData));
+            var sys = StorageRelaySys.Get(___S);
+            if (sys == null || (storage != null && !ReferenceEquals(storage.S, ___S))) return true;
+            var owner = sys.ObjectNode(Owner(objData));
             if (owner == null && !Is(storage)) { return true; }
             storage ??= owner;
             if (objData == null || storage == null || (LocalDepth == 0 && sys?.ConnectedObjects(Owner(objData), storage) != true))
@@ -173,9 +184,9 @@ namespace Game.Systems.QuantumStorage.Relays
             return true;
         }
 
-        private static void Destroy(ObjData data, out Mutation __state)
+        private static void Destroy(ObjData data, GameState ___S, out Mutation __state)
         {
-            var sys = StorageRelaySys.Get(A.S);
+            var sys = StorageRelaySys.Get(___S);
             __state = sys?.ObjectNode(Owner(data)) != null ? new Mutation(sys) : null;
         }
         private static void Removing(ObjStorageComp __instance, out Mutation __state)
@@ -188,7 +199,8 @@ namespace Game.Systems.QuantumStorage.Relays
             // Core's removal signal iterates StorageId directly and ejects only
             // this share, including sealed/offline objects. Do not rehome peers.
         }
-        private static void Validate(out Mutation __state) => __state = new Mutation(StorageRelaySys.Get(A.S));
+        private static void Validate(GameState ___S, out Mutation __state)
+        { var sys = StorageRelaySys.Get(___S); __state = sys == null ? null : new Mutation(sys); }
 
         private static bool Relocate(ObjStorageComp __instance, Entity target)
         {
@@ -227,16 +239,16 @@ namespace Game.Systems.QuantumStorage.Relays
 
         private static void Available(ObjData __instance, ref bool __result)
         {
-            if (__result && LocalDepth == 0 && StorageRelaySys.Get(A.S)?.CanUseObject(__instance) == false) { __result = false; }
+            if (__result && LocalDepth == 0 && RecordSys(__instance)?.CanUseObject(__instance) == false) { __result = false; }
         }
         private static bool Reserve(ObjData __instance, ref bool __result)
         {
-            if (StorageRelaySys.Get(A.S)?.CanUseObject(__instance) != false) { return true; }
+            if (RecordSys(__instance)?.CanUseObject(__instance) != false) { return true; }
             __result = false; return false;
         }
         private static void Released(ObjData __instance)
         {
-            var sys = StorageRelaySys.Get(A.S);
+            var sys = RecordSys(__instance);
             if (sys?.ObjectNode(Owner(__instance)) != null) { sys.ObjectChanged(); }
         }
 
