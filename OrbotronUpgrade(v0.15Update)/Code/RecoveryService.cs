@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Runtime.CompilerServices;
 using Game.Systems.Mental;
 using KL.Utils;
 
@@ -8,9 +9,8 @@ namespace OrbotronUpgrade
 {
     internal static class RecoveryContract
     {
-        // The copied flag and new-slot contracts were reviewed against v0.15.12.3259.
-        internal static readonly Guid SupportedGameModule = new Guid("fc2ba5e9-a198-436a-b9b5-1fd4e6e1b85f");
-        internal static bool IsSupported => typeof(Jobs).Module.ModuleVersionId == SupportedGameModule;
+        internal static bool IsSupported => RecoveryNativeContracts.Current.Supported;
+        internal static string FailureReason => RecoveryNativeContracts.Current.Reason;
     }
 
     internal sealed class RecoveryEntry
@@ -59,10 +59,27 @@ namespace OrbotronUpgrade
         internal static bool TryBuildPlan(Mind mind, Jobs jobs, IList<JobType> configuredJobs,
             Func<int, bool> hasAbility, out RecoveryPlan plan, out string error)
         {
+            plan = null;
+            error = null;
+            if (!RecoveryContract.IsSupported)
+            {
+                error = "Native missing-job recovery contracts are unavailable: " + RecoveryContract.FailureReason;
+                return false;
+            }
+            return TryBuildPlanSupported(mind, jobs, configuredJobs, hasAbility, out plan, out error);
+        }
+
+        // Keep native member binding behind the shared verdict. A removed native
+        // method must not fail JIT compilation before the refusal can run.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static bool TryBuildPlanSupported(Mind mind, Jobs jobs, IList<JobType> configuredJobs,
+            Func<int, bool> hasAbility, out RecoveryPlan plan, out string error)
+        {
             plan = null; error = null;
             try
             {
-                if (!RecoveryContract.IsSupported) throw new InvalidOperationException("This Core build has not been reviewed for recovery.");
+                if (!RecoveryContract.IsSupported) throw new InvalidOperationException(
+                    "Native missing-job recovery contracts are unavailable: " + RecoveryContract.FailureReason);
                 if (mind == null || jobs == null || !ReferenceEquals(mind.Jobs, jobs) || !ReferenceEquals(jobs.Owner, mind))
                     throw new InvalidOperationException("The mind's existing jobs and ownership do not match.");
                 if (configuredJobs == null || configuredJobs.Count == 0 || hasAbility == null)
@@ -163,6 +180,15 @@ namespace OrbotronUpgrade
         }
 
         internal static RecoveryResult Execute(RecoveryPlan plan, RecoveryCallbacks callbacks)
+        {
+            if (!RecoveryContract.IsSupported)
+                return new RecoveryResult(RecoveryStatus.Rejected,
+                    "Native missing-job recovery contracts are unavailable: " + RecoveryContract.FailureReason);
+            return ExecuteSupported(plan, callbacks);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static RecoveryResult ExecuteSupported(RecoveryPlan plan, RecoveryCallbacks callbacks)
         {
             if (plan == null || callbacks?.TargetStillValid == null)
                 return new RecoveryResult(RecoveryStatus.Rejected, "Recovery has no valid selected target.");
