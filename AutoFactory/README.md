@@ -921,18 +921,24 @@ without preventing Auto Factory from automating the native facility role.
 Brain/Core counts use the full registry in its original order. The cache checks the
 live Def field contract, reference equality and the default set lookup methods.
 Unsupported contracts and unavailable or patched methods use ordinary lookups.
-Assembly loads invalidate prior slots. Module identities are diagnostic only. During up to three observer samples,
-a temporary comparison checks the current definition reference and catalog
-membership at each registry position. These samples use live catalog lookups.
-Between samples, a row can skip a negative catalog lookup only when the current
-definition is the same reference and the catalog is unchanged. Every row is
-visited. Ownership and hostility are always evaluated live for eligible products.
-The private log includes cumulative hit and miss totals for completed cached
-passes and a fallback count. It does not measure FPS.
-The comparison never stores minds or ownership and skips registries above
-131,072 rows. It is cleared on catalog reset, completion or world disposal.
+Assembly loads invalidate prior slots. Each row still reads the current definition.
+Only a previously negative lookup for the same definition reference and unchanged
+catalog can be skipped. Ownership and hostility are evaluated live for eligible
+products. Registries above 131,072 rows use ordinary lookups throughout.
+
+Successful checks are silent. If the compatibility guard refuses reuse, it can
+write a reason to Logs/ObjectIndexScope.log. Repeated identical refusals are
+suppressed, with up to eight entries per guard instance and a 1 MiB file limit.
+Existing logs are preserved. Logging failures do not affect the count.
 
 ## Release history
+
+### 1.5.16
+
+- Removed temporary assembly snapshots, generated-code inspection, timed registry
+  comparisons and cache reports after validating the guard in 1.5.15.
+- Retained method checks, live membership caching, full traversal fallback and
+  private refusal warnings. Production goals, player settings and save data are unchanged.
 
 ### 1.5.15
 
