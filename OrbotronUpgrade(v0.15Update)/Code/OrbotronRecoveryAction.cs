@@ -22,11 +22,12 @@ namespace OrbotronUpgrade
         {
             if (!RecoveryContract.IsSupported)
             {
-                D.Warn("Orbotron Upgrades 2.2.2: missing-job recovery is unavailable on this unreviewed Core build. Existing JSON upgrades remain active.");
+                D.Warn("Orbotron Upgrades 2.3.0: missing-job recovery disabled: {0} Existing JSON upgrades remain active.",
+                    RecoveryContract.FailureReason);
                 return;
             }
             RegisterAction(new OrbotronRecoveryAction());
-            D.Warn("Orbotron Upgrades 2.2.2: selected-mind recovery action registered for single and multiple selections. No minds were changed.");
+            D.Warn("Orbotron Upgrades 2.3.0: native missing-job recovery contracts validated; action registered for single and multiple selections. No minds were changed.");
         }
 
         protected override bool ApplyFor(GameState state, Being entity, out EntityActionData data)

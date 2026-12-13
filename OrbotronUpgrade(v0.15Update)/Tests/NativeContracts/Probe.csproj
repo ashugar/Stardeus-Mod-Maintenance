@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><AssemblyName>OrbotronRecovery.Validation</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="Probe.cs" /></ItemGroup>
+  <ItemGroup>
+    <Reference Include="OrbotronUpgrade"><HintPath>$(TargetMod)</HintPath></Reference>
+    <Reference Include="Game"><HintPath>$(ManagedRoot)/Game.dll</HintPath></Reference>
+    <Reference Include="Game.Utils"><HintPath>$(ManagedRoot)/Game.Utils.dll</HintPath></Reference>
+    <Reference Include="Game.CodeGen"><HintPath>$(ManagedRoot)/Game.CodeGen.dll</HintPath></Reference>
+    <Reference Include="Game.Constants"><HintPath>$(ManagedRoot)/Game.Constants.dll</HintPath></Reference>
+    <Reference Include="KLUnityUtils"><HintPath>$(ManagedRoot)/KLUnityUtils.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedRoot)/UnityEngine.CoreModule.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

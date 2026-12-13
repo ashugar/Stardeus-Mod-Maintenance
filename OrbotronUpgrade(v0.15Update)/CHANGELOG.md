@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 — Method-specific recovery contracts
+
+- Replace exact-Core-module approval with narrow native behavioral validation. Harmless rebuild metadata no longer determines compatibility; missing, ambiguous or unsupported required behavior refuses only missing-job recovery.
+- Validate insertion, ownership, defaults, ability/affinity and skill/attack/action/signal refresh contracts used by recovery. Current native insertion uses the exact byte-level overload.
+- Preserve existing records, learned values, priorities, Orbotron-mind eligibility, selection checks, duplicate protection and transactional rollback. Species patches and spawn behavior remain independent.
+- Automated validation is separate from fresh UI, optional Harmony, gameplay and separate-save save/load acceptance.
+
 ## 2.2.2 — 2026-11-08
 
 - Reviewed the native recovery contracts against Stardeus v0.15.12.3259 and updated the exact supported Core identity. Unreviewed modules still refuse recovery before registration or changes.
