@@ -511,45 +511,34 @@ internal static class NativeObservationProgram
         field.SetValue(value, fieldValue);
     }
 
+    private sealed class ObservationRecord { public ObservationTarget Def = null; }
+
     private static void ScopeIntegration()
     {
-        foreach (var missing in new[] { false, true })
+        foreach (var eligible in new[] { false, true })
         {
-            var log = Path.Combine(root, "scope-" + missing, "ObjectIndexScope.log");
-            long now = 0; var output = new List<string>();
-            var scope = new ObjectIndexScope(log);
+            var log = Path.Combine(root, "scope-" + eligible, "ObjectIndexScope.log");
+            long now = 0;
+            var output = new List<string>();
+            using var scope = new ObjectIndexScope(log);
             var diagnostics = new ScopeDiagnostics(log, () => Array.Empty<Assembly>(), () => scope.Generation);
             var observer = new NativeObservation(output.Add, () => Array.Empty<Assembly>(), () => now, 1000);
             Set(diagnostics, "nativeObservation", observer);
             Set(scope, "diagnostics", diagnostics);
-            if (!missing)
-            {
-                Set(scope, "reviewedModules", new HashSet<Guid>());
-                Set(scope, "supported", false);
-                Set(scope, "checkedGeneration", scope.Generation);
-            }
-            else Set(scope, "reviewedModules", null);
-            Check(!scope.IsSupported && observer.SampleCount == 1, "refused scope starts observer " + missing);
-            now = 5000;
-            Check(!scope.IsSupported && observer.SampleCount == 2, "cached/missing-table path samples without approval " + missing);
-            now = 15000;
-            Check(!scope.IsSupported && observer.SampleCount == 3, "cached/missing-table final sample " + missing);
-            scope.Dispose();
-            Check(!scope.IsSupported && observer.SampleCount == 3, "disposed scope stays refused and observer stopped " + missing);
-        }
-        {
-            long now = 0; var output = new List<string>();
-            var log = Path.Combine(root, "scope-supported", "ObjectIndexScope.log");
-            using var scope = new ObjectIndexScope(log);
-            var diagnostics = new ScopeDiagnostics(log, () => Array.Empty<Assembly>(), () => scope.Generation);
-            var observer = new NativeObservation(output.Add, () => Array.Empty<Assembly>(), () => now, 1000);
-            Set(diagnostics, "nativeObservation", observer); Set(scope, "diagnostics", diagnostics);
-            Set(scope, "reviewedModules", new HashSet<Guid>()); Set(scope, "supported", true);
-            Set(scope, "checkedGeneration", scope.Generation);
+            var products = new HashSet<ObservationTarget>();
+            var record = eligible ? typeof(ObservationRecord) : typeof(ObservationTarget);
+            bool Decision() => scope.CanReuse(record, products);
+            Check(Decision() == eligible && observer.SampleCount == 1, "first observation " + eligible);
             var generation = scope.Generation;
-            Check(scope.IsSupported && observer.SampleCount == 1, "observer retains unchanged cached supported decision");
+            now = 4999;
+            Check(Decision() == eligible && observer.SampleCount == 1, "early repeat " + eligible);
             now = 5000;
-            Check(scope.IsSupported && scope.IsCurrentGeneration(generation), "observation never turns cached approval into a different decision");
+            Check(Decision() == eligible && observer.SampleCount == 2, "second observation " + eligible);
+            now = 15000;
+            Check(Decision() == eligible && observer.SampleCount == 3, "final observation " + eligible);
+            Check(scope.IsCurrentGeneration(generation), "observation preserves generation " + eligible);
+            scope.Dispose();
+            Check(!Decision() && observer.SampleCount == 3, "disposed scope stays refused and observer stopped " + eligible);
         }
     }
 

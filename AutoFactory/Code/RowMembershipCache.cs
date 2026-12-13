@@ -12,6 +12,9 @@ namespace AutoFactory
         private Def[] excluded = Array.Empty<Def>();
         private Def[] catalog = Array.Empty<Def>();
         private object registry;
+        private ObjectIndexScope owner;
+        private HashSet<Def> source;
+        private int generation;
         private int length;
         private int cooldown;
         private int catalogChanges;
@@ -20,7 +23,8 @@ namespace AutoFactory
         internal long Misses { get; private set; }
         internal long Fallbacks { get; private set; }
 
-        internal Def[] Begin(object current, int size, HashSet<Def> products)
+        internal Def[] Begin(object current, int size, HashSet<Def> products,
+            ObjectIndexScope scope, int observed)
         {
             if (size > Limit || size <= 0 || products.Count > Limit)
             {
@@ -28,7 +32,14 @@ namespace AutoFactory
                 Fallbacks++;
                 return null;
             }
-            if (!ReferenceEquals(current, registry)) Clear();
+            if (!ReferenceEquals(current, registry) || !ReferenceEquals(owner, scope)
+                || generation != observed || !ReferenceEquals(source, products))
+            {
+                Clear();
+                owner = scope;
+                generation = observed;
+                source = products;
+            }
             if (!SameCatalog(products))
             {
                 if (length > 0) Array.Clear(excluded, 0, length);
@@ -51,7 +62,11 @@ namespace AutoFactory
             return excluded;
         }
 
-        internal bool SameCatalog(HashSet<Def> products)
+        internal bool IsAttached(Def[] slots, HashSet<Def> products)
+            => ReferenceEquals(slots, excluded) && ReferenceEquals(source, products)
+                && SameCatalog(products);
+
+        private bool SameCatalog(HashSet<Def> products)
         {
             if (catalog.Length != products.Count) return false;
             int i = 0;
@@ -87,6 +102,8 @@ namespace AutoFactory
         internal void Clear()
         {
             registry = null;
+            owner = null;
+            source = null;
             excluded = catalog = Array.Empty<Def>();
             length = cooldown = catalogChanges = 0;
         }

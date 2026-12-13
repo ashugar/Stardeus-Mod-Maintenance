@@ -9,8 +9,6 @@ using AutoFactory;
 
 internal static class Program
 {
-    private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic
-        | BindingFlags.Instance | BindingFlags.Static;
     private const int FileLimit = 1024 * 1024;
     private static int checks;
     private static string root;
@@ -261,51 +259,125 @@ internal static class Program
         }
     }
 
-    private static void ScopeIntegration()
+    private sealed class Product { }
+    private sealed class Record<T> { public T Def = default; }
+    private sealed class PropertyRecord { public Product Def => throw new Exception("Unexpected getter"); }
+    private sealed class ReadOnlyRecord { public readonly Product Def = null; }
+    private sealed class StaticRecord { public static Product Def = null; }
+    private class BaseRecord { public Product Def = null; }
+    private sealed class DerivedRecord : BaseRecord { }
+    private class OpenProduct { }
+    private sealed class DerivedProduct : OpenProduct { }
+    private sealed class EquatableProduct : IEquatable<EquatableProduct>
     {
-        var path = Log("scope-unknown");
-        using var scope = new ObjectIndexScope(path);
-        Set(scope, "reviewedModules", new HashSet<Guid>());
-        Check(!scope.IsSupported && scope.Reason == "Unreviewed executable module", "unknown module still refused");
-        Check(File.Exists(path), "actual guard writes diagnostic");
-        var own = typeof(ObjectIndexScope).Assembly;
-        var first = AppDomain.CurrentDomain.GetAssemblies().First(a => !ReferenceEquals(a, own));
-        Check(File.ReadAllText(path).Contains(first.FullName), "actual first guard refusal attributed");
-        // Diagnostic metadata may load dependencies on the first check; settle the
-        // finite generation changes before asserting the stable cached path.
-        for (var i = 0; i < 20; i++) Check(!scope.IsSupported, "unknown remains refused while settling");
-        var before = File.ReadAllText(path);
-        for (var i = 0; i < 1000; i++) if (scope.IsSupported) throw new Exception("unknown unexpectedly approved");
-        Check(File.ReadAllText(path) == before, "cached scope checks emit no extra work/output");
-        var generation = scope.Generation;
-        var late = Generated("ScopeLate", 1, 0, 0);
-        Check(scope.Generation > generation, "assembly-load generation still advances");
-        Check(File.ReadAllText(path) == before, "assembly-load callback does not write");
-        Check(!scope.IsSupported, "late unknown code remains refused");
-
-        path = Log("scope-dynamic");
-        using var dynamicScope = new ObjectIndexScope(path);
-        var reviewed = new HashSet<Guid>();
-        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies().Where(a => !a.IsDynamic))
-            foreach (var module in assembly.GetModules()) reviewed.Add(module.ModuleVersionId);
-        Set(dynamicScope, "reviewedModules", reviewed);
-        Check(!dynamicScope.IsSupported && dynamicScope.Reason == "Dynamic assembly", "dynamic assembly still refused");
-        Check(File.ReadAllText(path).Contains("Dynamic assembly"), "actual dynamic refusal logged");
-        var disposedGeneration = dynamicScope.Generation; dynamicScope.Dispose();
-        before = File.ReadAllText(path); Generated("AfterDispose", 1, 0, 0);
-        Check(dynamicScope.Generation == disposedGeneration, "dispose unsubscribed assembly-load observer");
-        Check(!dynamicScope.IsSupported && File.ReadAllText(path) == before, "disposed scope stays quiet/refused");
-
-        path = Log("scope-io-failure"); Directory.CreateDirectory(path);
-        using var failed = new ObjectIndexScope(path); Set(failed, "reviewedModules", new HashSet<Guid>());
-        Check(!failed.IsSupported && failed.Reason == "Unreviewed executable module", "IO failure does not change guard refusal");
+        public bool Equals(EquatableProduct other) => throw new Exception("Unexpected typed equality");
     }
 
-    private static void Set(object target, string name, object value)
+    // Each fixture deliberately changes just one part of the equality contract.
+#pragma warning disable CS0659, CS0660, CS0661
+    private sealed class EqualityProduct
     {
-        var field = target.GetType().GetField(name, All);
-        if (field == null) throw new Exception("Missing fixture field " + name);
-        field.SetValue(target, value);
+        public override bool Equals(object other) => throw new Exception("Unexpected equality");
+    }
+    private sealed class OperatorProduct
+    {
+        public static bool operator ==(OperatorProduct a, OperatorProduct b) => throw new Exception("Unexpected ==");
+        public static bool operator !=(OperatorProduct a, OperatorProduct b) => throw new Exception("Unexpected !=");
+    }
+#pragma warning restore CS0659, CS0660, CS0661
+    private sealed class HashProduct
+    {
+        public override int GetHashCode() => throw new Exception("Unexpected hash");
+    }
+    private sealed class CustomComparer : IEqualityComparer<Product>
+    {
+        public bool Equals(Product x, Product y) => throw new Exception("Unexpected comparer equality");
+        public int GetHashCode(Product x) => throw new Exception("Unexpected comparer hash");
+    }
+
+    private static Module RebuiltFixture(ObjectIndexScope scope, bool extraType)
+    {
+        var assembly = AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("MembershipFixture"), AssemblyBuilderAccess.Run);
+        var module = assembly.DefineDynamicModule("MembershipFixture");
+        const TypeAttributes flags = TypeAttributes.Public | TypeAttributes.Sealed;
+        if (extraType) module.DefineType("Unrelated", flags).CreateType();
+        var product = module.DefineType("Product", flags).CreateType();
+        var record = module.DefineType("Record", flags);
+        record.DefineField("Def", product, FieldAttributes.Public);
+        var test = typeof(Program).GetMethod(nameof(CheckRebuild), BindingFlags.NonPublic | BindingFlags.Static);
+        test.MakeGenericMethod(product).Invoke(null, new object[] { scope, record.CreateType() });
+        return module;
+    }
+
+    private static void CheckRebuild<T>(ObjectIndexScope scope, Type record) where T : class
+        => Check(scope.CanReuse(record, new HashSet<T>()), "benign rebuilt membership types remain eligible");
+
+    private static void ScopeIntegration()
+    {
+        var path = Log("scope-contract");
+        using var scope = new ObjectIndexScope(path);
+        var products = new HashSet<Product> { new Product() };
+        var record = typeof(Record<Product>);
+        Check(scope.CanReuse(record, products) && scope.Reason.Contains("Eligible"), "default reference membership");
+        var first = RebuiltFixture(scope, false);
+        var second = RebuiltFixture(scope, true);
+        Check(first.ModuleVersionId != second.ModuleVersionId, "rebuilt fixtures have distinct MVIDs");
+        Check(scope.CanReuse(record, products), "original types still eligible after rebuilds");
+        var generation = scope.Generation;
+        var before = File.ReadAllText(path);
+        Generated("ScopeLate", 1, 0, 0);
+        Check(scope.Generation > generation && !scope.IsCurrentGeneration(generation), "late load invalidates in-flight work");
+        Check(File.ReadAllText(path) == before, "assembly-load callback does not write");
+        Check(scope.CanReuse(record, products), "unrelated dynamic assembly does not block next count");
+
+        void Reject<T>() where T : class
+            => Check(!scope.CanReuse(typeof(Record<T>), new HashSet<T>()), "reject " + typeof(T).Name);
+        Reject<EqualityProduct>();
+        Reject<HashProduct>();
+        Reject<OperatorProduct>();
+        Reject<EquatableProduct>();
+        Reject<OpenProduct>();
+        Reject<DerivedProduct>();
+        foreach (var invalid in new[] { typeof(PropertyRecord), typeof(ReadOnlyRecord), typeof(StaticRecord),
+            typeof(BaseRecord), typeof(DerivedRecord), typeof(Record<object>) })
+            Check(!scope.CanReuse(invalid, products), "reject record " + invalid);
+        Check(scope.CanReuse(record, products), "valid contract recovers after unrelated refusals");
+        Check(!scope.CanReuse(record, new HashSet<Product>(new CustomComparer())), "cached type cannot authorize custom comparer");
+        Check(scope.CanReuse(record, products), "custom comparer refusal is local to its set");
+
+        bool patched = false;
+        using (var hooks = new ObjectIndexScope(Log("scope-hooks"),
+            method => method.Name == "Unrelated" || (patched && method.Name == "Contains")))
+        {
+            Check(hooks.CanReuse(record, products), "unrelated patches allowed");
+            patched = true;
+            Check(!hooks.CanReuse(record, products), "late Contains patch invalidates eligibility");
+            patched = false;
+            Check(hooks.CanReuse(record, products), "removed patch restores eligibility");
+        }
+        foreach (var name in new[] { "GetHashCode", "Equals", "FindItemIndex" })
+        {
+            using var altered = new ObjectIndexScope(Log("scope-change-" + name), method => method.Name == name);
+            Check(!altered.CanReuse(record, products), "reject changed dependency " + name);
+        }
+        using (var missing = new ObjectIndexScope(Log("scope-missing"), null))
+            Check(!missing.CanReuse(record, products), "missing patch provider fails closed");
+        using (var unavailable = new ObjectIndexScope(Log("scope-hooks-error"),
+            method => throw new InvalidOperationException("fixture")))
+            Check(!unavailable.CanReuse(record, products), "unavailable patch metadata fails closed");
+
+        scope.Dispose();
+        var disposedGeneration = scope.Generation;
+        before = File.ReadAllText(path);
+        Generated("AfterDispose", 1, 0, 0);
+        Check(scope.Generation == disposedGeneration && !scope.IsCurrentGeneration(disposedGeneration), "disposed observer detached");
+        Check(!scope.CanReuse(record, products) && File.ReadAllText(path) == before, "disposed scope stays quiet/refused");
+
+        path = Log("scope-io-failure");
+        Directory.CreateDirectory(path);
+        using var failed = new ObjectIndexScope(path);
+        Check(!failed.CanReuse(typeof(PropertyRecord), products), "IO failure preserves refusal");
+        Check(failed.CanReuse(record, products), "IO failure preserves eligibility");
     }
 
     private static int CountLines(string text, string prefix)

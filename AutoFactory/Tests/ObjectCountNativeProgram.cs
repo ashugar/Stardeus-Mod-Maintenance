@@ -22,10 +22,7 @@ internal static class Program
     private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic
         | BindingFlags.Instance | BindingFlags.Static;
     private static int checks;
-    private static Type systemType, indexType, scopeType;
-    private static Func<object, Dictionary<uint, ObjData>, ISet<Def>, uint, bool, (bool, uint[])> get;
-    private static Action<object, uint> validate;
-    private static Action<object> clear;
+    private static Type systemType, scopeType;
     private static Func<ObjData, Dictionary<uint, BeingData>, bool> core;
     private static Func<object, Mind, bool> hostile;
     private static Func<object, Dictionary<Def, int>, Dictionary<Def, int>> build;
@@ -49,7 +46,6 @@ internal static class Program
     {
         var assembly = Assembly.LoadFrom(dll);
         systemType = assembly.GetType("AutoFactory.AutoFactorySys", true);
-        indexType = assembly.GetType("AutoFactory.ObjectCandidateIndex", true);
         scopeType = assembly.GetType("AutoFactory.ObjectIndexScope", true);
         Bind();
         Membership();
@@ -60,9 +56,6 @@ internal static class Program
         TrialIntegration();
         ActiveRows();
         Callbacks();
-        Adaptive();
-        Scope();
-        Bench();
         RowBench();
         Console.WriteLine($"PASS {checks} actual candidate DLL assertions. Runtime={Environment.Version}; "
             + "dictionary mutation behavior here is .NET, not Unity Mono. See separate installed-Mono audit. Native faction-getter/component-message callbacks are exercised in this isolated process; Unity lifecycle is not.");
@@ -72,22 +65,6 @@ internal static class Program
     {
         // Prebound calls exclude MethodInfo.Invoke boxing from performance measurements.
         var target = Expression.Parameter(typeof(object));
-        var registry = Expression.Parameter(typeof(Dictionary<uint, ObjData>));
-        var products = Expression.Parameter(typeof(ISet<Def>));
-        var lastId = Expression.Parameter(typeof(uint));
-        var supported = Expression.Parameter(typeof(bool));
-        var ids = Expression.Variable(typeof(uint[]));
-        var result = Expression.Variable(typeof(bool));
-        var call = Expression.Call(Expression.Convert(target, indexType),
-            indexType.GetMethod("TryGetCandidates", Flags), registry, products, lastId, supported, ids);
-        get = Expression.Lambda<Func<object, Dictionary<uint, ObjData>, ISet<Def>, uint, bool, (bool, uint[])>>(
-            Expression.Block(new[] { ids, result }, Expression.Assign(result, call),
-                Expression.New(typeof(ValueTuple<bool, uint[]>).GetConstructor(new[] { typeof(bool), typeof(uint[]) }), result, ids)),
-            target, registry, products, lastId, supported).Compile();
-        validate = Expression.Lambda<Action<object, uint>>(Expression.Call(Expression.Convert(target, indexType),
-            indexType.GetMethod("ValidateUnchanged", Flags), lastId), target, lastId).Compile();
-        clear = Expression.Lambda<Action<object>>(Expression.Call(Expression.Convert(target, indexType),
-            indexType.GetMethod("Clear", Flags)), target).Compile();
         core = (Func<ObjData, Dictionary<uint, BeingData>, bool>)systemType
             .GetMethod("IsCoreCountedObject", Flags).CreateDelegate(typeof(Func<ObjData, Dictionary<uint, BeingData>, bool>));
         var mind = Expression.Parameter(typeof(Mind));
@@ -105,7 +82,6 @@ internal static class Program
         if (!value) throw new InvalidOperationException(label);
         checks++;
     }
-    private static object NewIndex() => Activator.CreateInstance(indexType, true);
     private static void Set(object instance, string name, object value)
     {
         for (var type = instance.GetType(); type != null; type = type.BaseType)
@@ -197,58 +173,68 @@ internal static class Program
         Finish(false);
     }
 
-    private static void Membership()
+    private sealed class CustomComparer : IEqualityComparer<Def>
     {
-        var p = U<Def>(); var q = U<Def>(); var products = new HashSet<Def> { p };
-        var records = new Dictionary<uint, ObjData> {
-            [1] = Obj(1, p), [2] = Obj(2, q), [3] = Obj(3, p, ObjState.Destroyed),
-            [4] = Obj(4, p, ObjState.InDevice), [5] = Obj(5, p, ObjState.Equipped), [6] = null };
-        var index = NewIndex();
-        var first = get(index, records, products, 6, true);
-        Check(first.Item1 && first.Item2.SequenceEqual(new uint[] { 1, 3, 4, 5 }), "all definition candidates, regardless of state");
-        var reuse = get(index, records, products, 6, true);
-        Check(reuse.Item1 && ReferenceEquals(first.Item2, reuse.Item2), "membership reuse");
-        Check(Counter(index, "Seeds") == 1 && Counter(index, "Reuses") == 1, "seed/reuse counters");
-        Check(Counter(index, "SeedRows") == 6, "seed work includes irrelevant and null rows");
-        records.Remove(2); records.Add(7, Obj(7, p));
-        var inserted = get(index, records, products, 7, true);
-        Check(inserted.Item1 && inserted.Item2.SequenceEqual(records.Values.Where(x => x?.Def == p).Select(x => x.Id)), "remove/insert slot reuse order");
-        records[3] = Obj(3, q);
-        // LastId deliberately changes to cover replacement on .NET, whose version does not increment on overwrite.
-        var replaced = get(index, records, products, 8, true);
-        Check(replaced.Item1 && !replaced.Item2.Contains(3u), "same-count replacement detected with changed last-id guard");
-        var unknown = get(index, records, products, 8, false);
-        Check(!unknown.Item1, "unsupported mutation scope refuses cache");
-        records[1].Def = q; records[3].Def = p;
-        var changedDef = get(index, records, products, 8, false);
-        Check(!changedDef.Item1, "definition changes require original scan on unsupported scope");
-        var renewed = get(index, records, products, 8, true);
-        Check(renewed.Item1 && renewed.Item2.SequenceEqual(records.Values.Where(x => x?.Def == p).Select(x => x.Id)), "fresh seed after unsupported scope");
-        var replacementWorld = records.ToDictionary(x => x.Key, x => x.Value);
-        var replacement = get(index, replacementWorld, products, 8, true);
-        Check(replacement.Item1 && !ReferenceEquals(renewed.Item2, replacement.Item2), "registry replacement reseeds");
-        clear(index); products.Add(q);
-        var recatalog = get(index, replacementWorld, products, 8, true);
-        Check(recatalog.Item1 && recatalog.Item2.Length == 5, "catalog clear/reseed includes both definitions");
-        clear(index);
-        Check(!get(index, null, products, 8, true).Item1, "null registry refuses indexing");
-        Check(!get(index, records, null, 8, true).Item1, "null product set refuses indexing");
-        var empty = get(index, new(), new HashSet<Def>(), 0, true);
-        Check(empty.Item1 && empty.Item2.Length == 0, "empty registry and catalog");
-        clear(index); var bad = new Dictionary<uint, ObjData> { [1] = Obj(99, p) };
-        Check(!get(index, bad, products, 1, true).Item1, "key/record identity mismatch refuses indexing");
-        clear(index); get(index, records, products, 8, true); records.Add(10, Obj(10, p));
-        var mutationThrew = false;
-        try { validate(index, 8); } catch (InvalidOperationException) { mutationThrew = true; }
-        Check(mutationThrew, "membership mutation during evaluation throws");
-        clear(index); get(index, records, products, 10, true);
-        mutationThrew = false;
-        try { validate(index, 11); } catch (InvalidOperationException) { mutationThrew = true; }
-        Check(mutationThrew, "last-id mutation during evaluation throws");
+        public bool Equals(Def x, Def y) => ReferenceEquals(x, y);
+        public int GetHashCode(Def value) => RuntimeHelpers.GetHashCode(value);
     }
 
-    private sealed class Fixture
+    private static void Membership()
     {
+        using var fixture = NewFixture(true);
+        var p = U<Def>(); var q = U<Def>();
+        fixture.Products.UnionWith(new[] { p, q });
+        fixture.Holders.Add(p);
+        var cache = Field(fixture.System, "rowMembershipCache");
+        var scope = (IDisposable)Field(fixture.System, "objectIndexScope");
+        long Completed() => Counter(cache, "Hits") + Counter(cache, "Misses");
+        void Verify(string label) => Equal(Original(fixture, null), build(fixture.System, null), label);
+        void Fallback(string label)
+        {
+            var before = Completed();
+            Verify(label);
+            Check(Completed() == before && Field(cache, "registry") == null, label + " discards cache");
+        }
+        Verify("empty registry");
+        fixture.Records[1] = Obj(99, p);
+        fixture.Records[2] = Obj(2, q);
+        fixture.Records[3] = null;
+        Verify("count by value despite key mismatch");
+        Verify("warm negative row");
+        Check(Counter(cache, "Hits") > 0, "real scope admits row reuse");
+        fixture.Records.Remove(2);
+        fixture.Records.Add(4, Obj(4, p));
+        Verify("remove and reuse registry slot");
+        fixture.Records[4] = Obj(4, q);
+        Verify("overwrite without changing LastId");
+        Verify("warm overwritten row");
+        var hits = Counter(cache, "Hits");
+        fixture.Records = new Dictionary<uint, ObjData>(fixture.Records);
+        Verify("replacement registry");
+        Check(Counter(cache, "Hits") == hits && ReferenceEquals(Field(cache, "registry"), fixture.Records),
+            "same rows in a new registry start cold");
+        Verify("warm replacement registry");
+        Set(fixture.System, "objectIndexScope", null);
+        Fallback("missing scope");
+        Set(fixture.System, "objectIndexScope", scope);
+        Verify("scope restored");
+        var original = fixture.Holders;
+        fixture.Holders = new HashSet<Def>(original, new CustomComparer());
+        Set(fixture.System, "mindHolderObjectProducts", fixture.Holders);
+        Fallback("unsupported comparer");
+        fixture.Holders = original;
+        Set(fixture.System, "mindHolderObjectProducts", original);
+        Verify("supported comparer restored");
+        Verify("re-warm before disposal");
+        Check(Counter(cache, "Hits") > hits, "reuse resumes");
+        scope.Dispose();
+        fixture.Records[4].Def = p;
+        Fallback("disposed scope");
+    }
+
+    private sealed class Fixture : IDisposable
+    {
+        public void Dispose() => (Field(System, "objectIndexScope") as IDisposable)?.Dispose();
         internal object System;
         internal GameState State;
         internal Dictionary<uint, ObjData> Records = new();
@@ -264,12 +250,14 @@ internal static class Program
         var root = Environment.GetEnvironmentVariable("SCOPE_DIAGNOSTIC_TEST_ROOT")
             ?? System.IO.Path.Combine(System.IO.Path.GetTempPath(), "AF-ScopeNative-" + Guid.NewGuid().ToString("N"));
         var file = System.IO.Path.Combine(root, Guid.NewGuid().ToString("N"), "ObjectIndexScope.log");
-        var constructor = scopeType.GetConstructor(Flags, null, new[] { typeof(string) }, null);
+        var constructor = scopeType.GetConstructor(Flags, null, new[] { typeof(string), typeof(Func<MethodBase, bool>) }, null);
         if (constructor == null) throw new Exception("Candidate is missing the isolated diagnostic-path constructor");
-        return constructor.Invoke(new object[] { file });
+        // The desktop test host cannot initialize Unity Mono detours.
+        Func<MethodBase, bool> inspect = method => false;
+        return constructor.Invoke(new object[] { file, inspect });
     }
 
-    private static Fixture NewFixture(bool indexed = false)
+    private static Fixture NewFixture(bool cached = false)
     {
         var fixture = new Fixture { System = RuntimeHelpers.GetUninitializedObject(systemType), State = U<GameState>() };
         foreach (var field in systemType.GetFields(Flags).Where(x => !x.IsStatic))
@@ -278,14 +266,13 @@ internal static class Program
             if (type.IsGenericType && new[] { typeof(Dictionary<,>), typeof(HashSet<>), typeof(List<>) }.Contains(type.GetGenericTypeDefinition()))
                 field.SetValue(fixture.System, Activator.CreateInstance(type));
         }
-        Set(fixture.System, "objectCandidateIndex", NewIndex());
         foreach (var field in systemType.GetFields(Flags).Where(x => !x.IsStatic && x.FieldType.Name == "DiagnosticTiming"))
             field.SetValue(fixture.System, Activator.CreateInstance(field.FieldType, Flags, null, new object[] { "fixture" }, null));
-        if (indexed)
+        if (cached)
         {
-            var scope = RuntimeHelpers.GetUninitializedObject(scopeType);
-            Set(scope, "generation", 0); Set(scope, "checkedGeneration", 0); Set(scope, "supported", true);
-            Set(scope, "reviewedModules", new HashSet<Guid>());
+            var scope = CreateScopeForTest();
+            Set(scope, "diagnosticsDisabled", true);
+            EnableRows(fixture);
             Set(fixture.System, "objectIndexScope", scope);
         }
         Set(fixture.System, "S", fixture.State);
@@ -313,7 +300,7 @@ internal static class Program
         set.Invoke(request, new object[] { Delegate.CreateDelegate(set.GetParameters()[0].ParameterType, responder.Target, responder.Method) });
     }
 
-    private static Dictionary<Def, int> Original(Fixture fixture, Dictionary<Def, int> input, List<uint> trace = null)
+    private static Dictionary<Def, int> Original(Fixture fixture, Dictionary<Def, int> input)
     {
         var result = new Dictionary<Def, int>();
         foreach (var product in fixture.Products) result[product] = input != null && input.TryGetValue(product, out var count) ? count : 0;
@@ -323,26 +310,8 @@ internal static class Program
         {
             var product = record?.Def;
             if (product == null || !fixture.Holders.Contains(product)) continue;
-            trace?.Add(record.Id);
             if (core(record, fixture.Beings) && !hostile(fixture.System, record.Mind)) result[product]++;
         }
-        return result;
-    }
-
-    private static Dictionary<Def, int> Indexed(Fixture fixture, object index, Dictionary<Def, int> input, List<uint> trace = null)
-    {
-        var result = fixture.Products.ToDictionary(p => p, p => input != null && input.TryGetValue(p, out var value) ? value : 0);
-        foreach (var product in fixture.Holders) result[product] = 0;
-        var candidates = get(index, fixture.Records, fixture.Holders, ObjData.LastId, true);
-        Check(candidates.Item1, "fixture index supported");
-        foreach (var id in candidates.Item2)
-        {
-            if (!fixture.Records.TryGetValue(id, out var record) || record?.Def == null || !fixture.Holders.Contains(record.Def)) continue;
-            trace?.Add(record.Id);
-            if (core(record, fixture.Beings) && !hostile(fixture.System, record.Mind)) result[record.Def]++;
-            validate(index, ObjData.LastId);
-        }
-        validate(index, ObjData.LastId);
         return result;
     }
 
@@ -353,7 +322,7 @@ internal static class Program
 
     private static void Ownership()
     {
-        var fixture = NewFixture(true); var product = U<Def>(); var ordinary = U<Def>(); var second = U<Def>();
+        using var fixture = NewFixture(true); var product = U<Def>(); var ordinary = U<Def>(); var second = U<Def>();
         fixture.Products.UnionWith(new[] { product, ordinary, second }); fixture.Holders.UnionWith(new[] { product, second });
         var friendly = U<FactionDef>(); friendly.IsPlayer = true;
         var neutral = U<FactionDef>(); var blank = U<FactionDef>(); blank.IsBlank = true;
@@ -367,14 +336,11 @@ internal static class Program
         MindOf(fixture.Records[1], friendly); MindOf(fixture.Records[2], neutral); MindOf(fixture.Records[11], blank); MindOf(fixture.Records[12], enemy);
         ObjData.LastId = 12;
         Check(Original(fixture, null)[product] == 5 && Original(fixture, null)[second] == 0, "expected ownership matrix and hostile exclusion");
-        var index = NewIndex(); var input = new Dictionary<Def, int> { [ordinary] = 37, [product] = 999, [second] = 999 };
+        var input = new Dictionary<Def, int> { [ordinary] = 37, [product] = 999, [second] = 999 };
         for (int step = 0; step < 8; step++)
         {
-            var oldTrace = new List<uint>(); var newTrace = new List<uint>();
-            Equal(Original(fixture, input, oldTrace), Indexed(fixture, index, input, newTrace), "fresh ownership map step " + step);
-            Check(oldTrace.SequenceEqual(newTrace), "candidate evaluation order step " + step);
-            Equal(Original(fixture, input), build(fixture.System, input), "actual indexed builder ownership map step " + step);
-            Equal(Original(fixture, null), Indexed(fixture, index, null), "null-input diplomacy map step " + step);
+            Equal(Original(fixture, input), build(fixture.System, input), "actual cached builder ownership map step " + step);
+            Equal(Original(fixture, null), build(fixture.System, null), "null-input diplomacy map step " + step);
             switch (step)
             {
                 case 0: fixture.Records[1].State = ObjState.InDevice; break;
@@ -386,18 +352,17 @@ internal static class Program
                 case 6: fixture.Beings = null; break;
             }
         }
-        Check(Counter(index, "Seeds") == 1, "state/equipment/mind/faction changes reuse membership, not eligibility");
         Check(core(fixture.Records[5], null), "unresolved allBeingData remains countable");
         Check(!core(null, fixture.Beings), "null record state gate");
     }
 
-    private static void BuilderAndDelivery(bool indexed)
+    private static void BuilderAndDelivery(bool cached)
     {
-        var fixture = NewFixture(indexed); var product = U<Def>(); var ordinary = U<Def>();
+        using var fixture = NewFixture(cached); var product = U<Def>(); var ordinary = U<Def>();
         fixture.Products.UnionWith(new[] { product, ordinary }); fixture.Holders.Add(product);
         fixture.Records[1] = Obj(1, product); ObjData.LastId = 1;
         var input = new Dictionary<Def, int> { [product] = 99, [ordinary] = 9 };
-        Equal(Original(fixture, input), build(fixture.System, input), "actual builder map indexed=" + indexed + "");
+        Equal(Original(fixture, input), build(fixture.System, input), "actual builder map cached=" + cached);
         Equal(Original(fixture, null), build(fixture.System, null), "actual null-input builder fallback");
         var priorScope = Field(fixture.System, "objectIndexScope"); Set(fixture.System, "objectIndexScope", null);
         fixture.Records[1].Def = ordinary;
@@ -422,13 +387,6 @@ internal static class Program
         fixture.Records.Add(3, Obj(3, product)); fixture.Records.Add(4, Obj(4, product)); ObjData.LastId = 4; emit();
         Check(!fixture.Pending.ContainsKey(product), "overdelivery clears pending entry");
         fixture.Records.Clear(); emit(); Check(fixture.Last[product] == 0, "last removal preserves explicit zero count");
-        var index = Field(fixture.System, "objectCandidateIndex");
-        var reuseBefore = Counter(index, "Reuses");
-        Check(!indexed || Counter(index, "Seeds") > 0, "actual builder exercised supported index");
-        Set(fixture.System, "objectCountBuildActive", true);
-        Equal(Original(fixture, input), build(fixture.System, input), "nested builder uses full scan");
-        Check(Counter(index, "Reuses") == reuseBefore, "nested builder does not alter outer index");
-        Set(fixture.System, "objectCountBuildActive", false);
         fixture.Records[1] = Obj(1, product, ObjState.Equipped);
         fixture.Records[1].BeingDataId = 1; fixture.Beings[1] = Wearer(false);
         fixture.Beings[1].Mind.Faction.IsBlank = false; // Missing StatsBeing makes the ownership getter fail in this deliberately incomplete fixture.
@@ -498,8 +456,7 @@ internal static class Program
             && lines[2].Contains("activeCompletedMisses=3"), "private summary includes only completed active traversals");
         Check(lines.Length == 3 && lines[1].Contains("misses=1") && lines[2].Contains("mismatches=1"),
             "one private summary per sample, nested access never contributes");
-        Check(Field(trial, "domain") == null && Counter(Field(fixture.System, "objectCandidateIndex"), "Seeds") == 0,
-            "terminal observation releases references and never seeds ID index");
+        Check(Field(trial, "domain") == null, "terminal observation releases references");
 
         using var second = (IDisposable)CreateScopeForTest();
         var pending = Activator.CreateInstance(trial.GetType(), true);
@@ -515,126 +472,54 @@ internal static class Program
 
     private static void Callbacks()
     {
-        var fixture = NewFixture(true); var product = U<Def>(); fixture.Products.Add(product); fixture.Holders.Add(product);
+        using var fixture = NewFixture(true); var product = U<Def>(); fixture.Products.Add(product); fixture.Holders.Add(product);
         var calls = 0; Dictionary<Def, int> nested = null;
         CallbackOwner(fixture, product, () => { calls++; nested = build(fixture.System, null); });
         var result = build(fixture.System, null);
         Check(calls == 1 && result[product] == 1 && nested[product] == 1, "actual ownership callback safely invokes nested full-scan builder");
-        Check(Counter(Field(fixture.System, "objectCandidateIndex"), "Seeds") == 1
-            && Counter(Field(fixture.System, "objectCandidateIndex"), "Reuses") == 0, "nested ownership callback does not reseed or reuse outer index");
+        Check(Counter(Field(fixture.System, "rowMembershipCache"), "Misses") == 1,
+            "only outer scan updates row cache");
         Check(!(bool)Field(fixture.System, "objectCountBuildActive"), "callback completion clears busy guard");
-        foreach (var indexed in new[] { false, true })
+        foreach (var cached in new[] { false, true })
         {
-            fixture = NewFixture(indexed); product = U<Def>(); fixture.Products.Add(product); fixture.Holders.Add(product);
+            using var interrupted = NewFixture(cached); interrupted.Products.Add(product); interrupted.Holders.Add(product);
             calls = 0;
-            CallbackOwner(fixture, product, () => { calls++; fixture.Records.Add(2, Obj(2, product)); ObjData.LastId = 2; });
-            fixture.Last[product] = 0; fixture.Pending[product] = 2;
+            CallbackOwner(interrupted, product, () => { calls++; interrupted.Records.Add(2, Obj(2, product)); ObjData.LastId = 2; });
+            interrupted.Last[product] = 0; interrupted.Pending[product] = 2;
             var signal = systemType.GetMethod("OnObjCountChanged", Flags); var threw = false;
-            try { signal.Invoke(fixture.System, new object[] { null, null }); }
+            try { signal.Invoke(interrupted.System, new object[] { null, null }); }
             catch (TargetInvocationException e) { threw = e.InnerException is InvalidOperationException; }
-            Check(threw && calls == 1, "final-candidate callback registry mutation fails once indexed=" + indexed);
-            Check(fixture.Last[product] == 0 && fixture.Pending[product] == 2, "callback mutation never commits partial inventory/delivery indexed=" + indexed);
-            Check(!(bool)Field(fixture.System, "objectCountBuildActive"), "callback failure releases busy guard indexed=" + indexed);
+            Check(threw && calls == 1, "final-candidate callback registry mutation fails once cached=" + cached);
+            Check(interrupted.Last[product] == 0 && interrupted.Pending[product] == 2, "callback mutation never commits partial inventory/delivery cached=" + cached);
+            Check(!(bool)Field(interrupted.System, "objectCountBuildActive"), "callback failure releases busy guard cached=" + cached);
         }
-        fixture = NewFixture(true); product = U<Def>(); fixture.Products.Add(product); fixture.Holders.Add(product);
-        var liveScope = CreateScopeForTest();
-        Set(liveScope, "generation", 0); Set(liveScope, "checkedGeneration", 0);
-        Set(liveScope, "supported", true); Set(liveScope, "reviewedModules", new HashSet<Guid>());
-        Set(fixture.System, "objectIndexScope", liveScope); calls = 0;
-        CallbackOwner(fixture, product, () =>
+        var q = U<Def>();
+        fixture.Records[2] = Obj(2, q);
+        var cache = Field(fixture.System, "rowMembershipCache");
+        foreach (var load in new[] { true, false })
         {
-            calls++;
-            System.Reflection.Emit.AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("ObjectIndexCallbackScopeFixture"),
-                System.Reflection.Emit.AssemblyBuilderAccess.Run);
-        });
-        var scopeThrew = false;
-        try { build(fixture.System, null); } catch (InvalidOperationException) { scopeThrew = true; }
-        Check(scopeThrew && calls == 1, "actual final-candidate assembly-load callback invalidates scope without retry");
-        Check(!(bool)Field(fixture.System, "objectCountBuildActive"), "scope callback failure releases busy guard");
-        ((IDisposable)liveScope).Dispose();
+            fixture.Records[2].Def = q;
+            build(fixture.System, null);
+            var hits = Counter(cache, "Hits");
+            build(fixture.System, null);
+            Check(Counter(cache, "Hits") > hits, "warmed before callback");
+            calls = 0;
+            CallbackOwner(fixture, product, () =>
+            {
+                calls++;
+                if (load)
+                    System.Reflection.Emit.AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("ObjectIndexCallbackScopeFixture"),
+                        System.Reflection.Emit.AssemblyBuilderAccess.Run);
+                else
+                    cache.GetType().GetMethod("Clear", Flags).Invoke(cache, null);
+                fixture.Records[2].Def = product;
+            });
+            Check(build(fixture.System, null)[product] == 2 && calls == 1, "callback continues once after invalidation load=" + load);
+            Check(!(bool)Field(fixture.System, "objectCountBuildActive") && Field(cache, "registry") == null,
+                "callback releases guard and discards interrupted cache load=" + load);
+        }
     }
 
-    private static void Adaptive()
-    {
-        var fixture = NewFixture(true); var product = U<Def>(); var ordinary = U<Def>();
-        fixture.Products.UnionWith(new[] { product, ordinary }); fixture.Holders.Add(product);
-        fixture.Records[1] = Obj(1, product); fixture.Records[2] = Obj(2, ordinary); ObjData.LastId = 2;
-        var input = new Dictionary<Def, int> { [ordinary] = 1 }; var index = Field(fixture.System, "objectCandidateIndex");
-        for (var i = 0; i < 20; i++)
-        {
-            Equal(Original(fixture, input), build(fixture.System, input), "creation-heavy controller map parity " + i);
-            var remove = fixture.Records.Keys.Last(); fixture.Records.Remove(remove);
-            var next = ++ObjData.LastId; fixture.Records.Add(next, Obj(next, ordinary));
-        }
-        Check(Counter(index, "Seeds") <= 3 && Counter(index, "Fallbacks") > 0, "continuous churn bounds seeding and returns to full scan");
-        Equal(Original(fixture, input), build(fixture.System, input), "final churn observation");
-        var seeds = Counter(index, "Seeds");
-        Equal(Original(fixture, input), build(fixture.System, input), "quiet query recovers index");
-        Equal(Original(fixture, input), build(fixture.System, input), "quiet subsequent query reuses index");
-        Check(Counter(index, "Seeds") > seeds && Counter(index, "Reuses") > 0, "quiet recovery seeds then reuses");
-        clear(index); var resetSeeds = Counter(index, "Seeds");
-        for (var i = 0; i < 20; i++)
-        {
-            if (i % 2 == 0)
-            {
-                var remove = fixture.Records.Keys.Last(); fixture.Records.Remove(remove);
-                var next = ++ObjData.LastId; fixture.Records.Add(next, Obj(next, ordinary));
-            }
-            Equal(Original(fixture, input), build(fixture.System, input), "mixed reuse controller parity " + i);
-        }
-        Check(Counter(index, "Seeds") - resetSeeds == 10, "true reuse resets consecutive reseed streak");
-        for (var i = 0; i < 8; i++)
-        {
-            var remove = fixture.Records.Keys.Last(); fixture.Records.Remove(remove);
-            var next = ++ObjData.LastId; fixture.Records.Add(next, Obj(next, ordinary));
-            build(fixture.System, input);
-        }
-        var beforeDomain = Counter(index, "Seeds");
-        fixture.Records = new Dictionary<uint, ObjData>(fixture.Records);
-        Equal(Original(fixture, input), build(fixture.System, input), "replacement world resets adaptive cooldown");
-        Check(Counter(index, "Seeds") == beforeDomain + 1, "replacement world seeds immediately");
-        var catalog = new HashSet<Def>(fixture.Holders);
-        Check(get(index, fixture.Records, catalog, ObjData.LastId, true).Item1, "catalog identity change seeds immediately");
-        Check(!get(index, fixture.Records, catalog, ObjData.LastId, false).Item1, "unsupported scope clears adaptive controller");
-        Check(get(index, fixture.Records, catalog, ObjData.LastId, true).Item1, "supported scope can seed after refusal");
-    }
-    private static void Scope()
-    {
-        var parser = scopeType.GetMethod("TryParseModules", Flags);
-        bool Parse(IEnumerable<string> lines, out HashSet<Guid> modules)
-        {
-            var arguments = new object[] { lines, null };
-            var result = (bool)parser.Invoke(null, arguments); modules = (HashSet<Guid>)arguments[1]; return result;
-        }
-        var known = typeof(Def).Assembly.ManifestModule.ModuleVersionId;
-        Check(Parse(new[] { known.ToString("D") }, out var parsed) && parsed.SetEquals(new[] { known }), "strict scope parser valid module");
-        Check(!Parse(null, out parsed), "null scope table rejected");
-        Check(!Parse(Array.Empty<string>(), out parsed), "empty scope table rejected");
-        Check(!Parse(new[] { "" }, out parsed), "blank scope row rejected");
-        Check(!Parse(new[] { "invalid" }, out parsed), "malformed scope row rejected");
-        Check(!Parse(new[] { Guid.Empty.ToString("D") }, out parsed), "empty module identity rejected");
-        Check(!Parse(new[] { known.ToString("D"), known.ToString("D") }, out parsed), "duplicate module identity rejected");
-        Check(!Parse(new[] { known.ToString("N") }, out parsed), "noncanonical identity rejected");
-        var scope = CreateScopeForTest();
-        var supportedProperty = scopeType.GetProperty("IsSupported", Flags);
-        var generationProperty = scopeType.GetProperty("Generation", Flags);
-        var reviewed = scopeType.GetMethod("IsReviewedModule", Flags);
-        var validateScope = scopeType.GetMethod("ValidateUnchanged", Flags);
-        Check(!(bool)reviewed.Invoke(scope, new object[] { Guid.NewGuid() }), "unknown module rejected");
-        Check(!(bool)supportedProperty.GetValue(scope), "unreviewed .NET host and dynamic expression assembly refuse optimization");
-        var generation = (int)generationProperty.GetValue(scope);
-        validateScope.Invoke(scope, new object[] { generation });
-        System.Reflection.Emit.AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("ObjectIndexScopeFixture"), System.Reflection.Emit.AssemblyBuilderAccess.Run);
-        Check((int)generationProperty.GetValue(scope) != generation, "late assembly load changes scope generation");
-        try { validateScope.Invoke(scope, new object[] { generation }); Check(false, "scope mutation must throw"); }
-        catch (TargetInvocationException e) { Check(e.InnerException is InvalidOperationException, "scope mutation during evaluation throws without retry"); }
-        ((IDisposable)scope).Dispose();
-        Check(!(bool)supportedProperty.GetValue(scope), "disposed scope refuses optimization");
-        try { validateScope.Invoke(scope, new object[] { (int)generationProperty.GetValue(scope) }); Check(false, "disposed scope must throw"); }
-        catch (TargetInvocationException e) { Check(e.InnerException is InvalidOperationException, "disposed scope token invalid"); }
-        var absent = RuntimeHelpers.GetUninitializedObject(scopeType);
-        Check(!(bool)supportedProperty.GetValue(absent), "missing scope table refuses optimization");
-    }
     private static object EnableRows(Fixture fixture)
     {
         var cache = Activator.CreateInstance(systemType.Assembly.GetType("AutoFactory.RowMembershipCache", true), true);
@@ -644,8 +529,8 @@ internal static class Program
 
     private static void ActiveRows()
     {
-        var fixture = NewFixture();
-        var cache = EnableRows(fixture);
+        using var fixture = NewFixture(true);
+        var cache = Field(fixture.System, "rowMembershipCache");
         var p = U<Def>(); var q = U<Def>(); var r = U<Def>();
         fixture.Products.UnionWith(new[] { p, q, r });
         fixture.Holders.UnionWith(new[] { p, r });
@@ -715,7 +600,7 @@ internal static class Program
 
     private static void RowBench()
     {
-        Console.WriteLine("Isolated DLL builder, unsupported ID index, 15 holder definitions. Alternating 7 pairs, "
+        Console.WriteLine("Isolated DLL builder, live membership contract, 15 holder definitions. Alternating 7 pairs, "
             + "median per scan. Mutation, cache reset and parity checks outside timing. No Unity or FPS measurement.");
         MeasureRows("warm", 48573, 186, 0);
         MeasureRows("observed-churn", 48573, 186, 44);
@@ -728,7 +613,7 @@ internal static class Program
 
     private static void MeasureRows(string name, int rows, int eligible, int changes, bool cold = false, bool swapCatalog = false)
     {
-        var fixture = NewFixture();
+        using var fixture = NewFixture(true);
         var holders = Enumerable.Range(0, 15).Select(_ => U<Def>()).ToArray();
         var alternate = U<Def>();
         var ordinary = Enumerable.Range(0, 64).Select(_ => U<Def>()).ToArray();
@@ -750,7 +635,7 @@ internal static class Program
         ObjData.LastId = (uint)rows;
         var expected = Original(fixture, input);
         Check(holders.Sum(p => expected[p]) == eligible, "benchmark candidate count " + name);
-        var cache = EnableRows(fixture);
+        var cache = Field(fixture.System, "rowMembershipCache");
         var reset = (Action)cache.GetType().GetMethod("Clear", Flags).CreateDelegate(typeof(Action), cache);
         fixture.Holders.Remove(holders[0]); fixture.Holders.Add(alternate);
         var swapped = Original(fixture, input);
@@ -813,54 +698,9 @@ internal static class Program
             + $"fullBytes={Median(allocated[0]):F0} activeBytes={Median(allocated[1]):F0} hits={hits} misses={misses} fallbacks={fallbacks}");
     }
 
-    private static void Bench()
-    {
-        Console.WriteLine("Isolated actual-DLL candidate traversal benchmark: 48,575 real ObjData rows, 186 candidates; 411 calls; "
-            + "alternating 5 runs. Includes actual production builder, seeding/reseeding/adaptive fallback, warmed cached scope check, fresh predicates and per-candidate guards; irrelevant remove/add mutation cost included in both loops. "
-            + "Excludes first assembly-scope inventory/validation and pending accounting; supported host scope is a reflection fixture, not native guard evidence. Not Unity/FPS.");
-        var fixture = NewFixture(true); var product = U<Def>(); var ordinary = U<Def>();
-        fixture.Products.UnionWith(new[] { product, ordinary }); fixture.Holders.Add(product);
-        for (uint i = 1; i <= 48575; i++) fixture.Records[i] = Obj(i, i <= 186 ? product : ordinary);
-        ObjData.LastId = 48575;
-        var input = new Dictionary<Def, int> { [product] = 186, [ordinary] = 48389 };
-        foreach (var mutationEvery in new[] { 0, 2, 1 })
-        {
-            double oldMs = 0, newMs = 0; long oldBytes = 0, newBytes = 0, seeds = 0, reuses = 0, seedRows = 0, visits = 0, fallbacks = 0, adaptiveFallbacks = 0;
-            var reference = Original(fixture, input);
-            for (int repeat = 0; repeat < 5; repeat++)
-            {
-                var index = NewIndex(); Set(fixture.System, "objectCandidateIndex", index);
-                uint rotatingId = fixture.Records.Keys.Last();
-                Action mutate = () => { fixture.Records.Remove(rotatingId); rotatingId = ++ObjData.LastId; fixture.Records.Add(rotatingId, Obj(rotatingId, ordinary)); };
-                Action old = () => { for (int i = 0; i < 411; i++) { if (mutationEvery > 0 && i % mutationEvery == 0) mutate(); EqualNoCheck(reference, Original(fixture, input)); } };
-                Action current = () => { for (int i = 0; i < 411; i++) { if (mutationEvery > 0 && i % mutationEvery == 0) mutate(); EqualNoCheck(reference, build(fixture.System, input)); } };
-                if (repeat % 2 == 0) { var x = Time(old); oldMs += x.Item1; oldBytes += x.Item2; x = Time(current); newMs += x.Item1; newBytes += x.Item2; }
-                else { var x = Time(current); newMs += x.Item1; newBytes += x.Item2; x = Time(old); oldMs += x.Item1; oldBytes += x.Item2; }
-                seeds += Counter(index, "Seeds"); reuses += Counter(index, "Reuses");
-                seedRows += Counter(index, "SeedRows"); visits += Counter(index, "CandidateVisits"); fallbacks += Counter(index, "Fallbacks"); adaptiveFallbacks += Counter(index, "AdaptiveFallbacks");
-            }
-            Console.WriteLine($"mutationEvery={mutationEvery} oldMs={oldMs:F3} indexMs={newMs:F3} oldBytes={oldBytes} indexBytes={newBytes} seeds={seeds} reuse={reuses} seedRows={seedRows} candidateVisits={visits} fallbacks={fallbacks} adaptiveFallbacks={adaptiveFallbacks}");
-        }
-    }
     private static void EqualNoCheck(Dictionary<Def, int> first, Dictionary<Def, int> second)
     {
         if (first.Count != second.Count || first.Any(x => !second.TryGetValue(x.Key, out var value) || value != x.Value))
             throw new Exception("benchmark output mismatch");
     }
-    private static (double, long) Time(Action action)
-    {
-        var bytes = GC.GetAllocatedBytesForCurrentThread(); var start = Stopwatch.GetTimestamp(); action();
-        return (Stopwatch.GetElapsedTime(start).TotalMilliseconds, GC.GetAllocatedBytesForCurrentThread() - bytes);
-    }
 }
-
-
-
-
-
-
-
-
-
-
-
