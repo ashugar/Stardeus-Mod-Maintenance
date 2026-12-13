@@ -31,6 +31,24 @@ internal static class UpgradeAutoRebuildCommandPatch
     }
 }
 
+[HarmonyPatch(typeof(WithFuseComp), nameof(WithFuseComp.TryBlowFuse),
+    new System.Type[] { })]
+internal static class BlownFuseRecoveryPatch
+{
+    private static void Prefix(WithFuseComp __instance, out int __state)
+    {
+        var slots = __instance.Tile?.Upgrades?.Upgrades;
+        // Core consumes the first installed Fuse, even with earlier empty slots.
+        __state = slots == null ? -1 : System.Array.IndexOf(slots, "Fuse");
+    }
+
+    private static void Postfix(WithFuseComp __instance, bool __result, int __state)
+    {
+        if (__result && __state >= 0)
+            RememberFacilityUpgradesSys.Instance?.ReplaceBlownFuse(__instance.Tile, __state);
+    }
+}
+
 [HarmonyPatch(typeof(AIBreakdownActionRemoveUpgrade), "RemoveUpgrade")]
 internal static class UpgradeTheftRecoveryPatch
 {

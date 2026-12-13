@@ -229,6 +229,22 @@ public sealed class RememberFacilityUpgradesSys : GameSystem, ISaveable
         CaptureForAutoRebuild(tile.Upgrades, "auto-rebuild removal");
     }
 
+    internal void ReplaceBlownFuse(Tile tile, int slot)
+    {
+        if (loadedState == null || !GameState.IsCurrent(loadedState)
+            || tile?.IsActive != true || !tile.IsConstructed
+            || tile.Health?.IsDestroyed == true) return;
+
+        var upgrades = tile.Upgrades;
+        if (upgrades?.Upgrades == null || slot < 0 || slot >= upgrades.Upgrades.Length
+            || upgrades.Upgrades[slot] != null || upgrades.PendingUpgrades.SafeGet(slot) != null)
+            return;
+
+        var fuse = UpgradeRegistry.Get("Fuse");
+        if (fuse != null && fuse.IsCompatibleWith(upgrades.Entity))
+            upgrades.OrderUpgrade(slot, fuse);
+    }
+
     internal UpgradeTheftCapture CaptureBeforeUpgradeTheft(Tile tile)
     {
         if (loadedState == null || !GameState.IsCurrent(loadedState)

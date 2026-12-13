@@ -4,6 +4,10 @@ Remember Facility Upgrades preserves the installed upgrade configuration of a
 facility when Stardeus destroys and automatically rebuilds that facility, or
 when Core's **Stealing Upgrades** mental breakdown removes a module.
 
+When a Fuse blows, the mod queues an **Install Upgrade** job in the same
+slot. The job requires a spare Fuse and can be canceled. Removing a Fuse
+manually leaves the slot empty. Core still handles power disconnection.
+
 The mod performs one reconciliation scan after a game loads. After that it
 tracks normal upgrade, removal, relocation, and construction events. Just
 before Core ejects upgrades from a damage-destroyed facility, the mod records
