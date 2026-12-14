@@ -41,6 +41,11 @@ initialization. Recovery activates after world load and disarms on unload.
 
 ## Release history
 
+### Electrical restoration maintenance
+
+- Removes a matching saved electrical restoration record after Core consumes it, including partial restoration. This cleanup works without the Auto Connect Upgrade.
+- Leaves legacy records to Core until they are consumed and preserves explicit connection orders. The cleanup defers to Core if its restoration behavior changes or another patch conflicts.
+
 ### 1.2.2
 
 - Added a narrow Complete Grid Reconnect path for constructed, zero-link electrical connectors that Core cannot attach because every compatible Ship-Computer-reachable connector in range is full.
