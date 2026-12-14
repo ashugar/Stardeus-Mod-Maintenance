@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.6
+
+Added the missing Android `[L]` body sprite family, including all standing and lying directions, using the existing Android silhouette. Android body-type generation settings and saved appearance identities are unchanged.
+
+The tested asset candidate loaded on Stardeus v0.15.27.3277 without missing-sprite warnings, and the user observed Android bodies and portraits displaying correctly. No appearance-refresh workaround or saved-data migration was added; this does not establish a neutral-sprite fallback or automatic repair of previously saved null body sprites.
+
 ## 2.3.5
 
 Fixed surgical reinstallation of the Android Quantum Nexus. Its Brain-slot body-part definition now uses Android-specific compatibility instead of robotic-only compatibility, which rejected Androids because their species intentionally remains biological.
