@@ -194,6 +194,16 @@ internal sealed class TeleporterConnectionPanel : IDisposable
                 CreateEventCard(scroll.Content, row++, entry, themeAwareUi);
 
             int recordId = record.Id;
+            var candidate = system.FindRecoveryCandidate(record);
+            if (candidate != null)
+            {
+                int candidateId = candidate.Entity.Id;
+                WButtonIconText2 confirm = UISpawn.Widget<WButtonIconText2>(
+                    ui.Lifetime, UIPrefabId.WContent4Button, scroll.Content, row++);
+                confirm.Load(IconId.CTargetSpot, "Confirm replacement",
+                    ReconnectTeleporterConnectionsSys.GetLabel(candidate),
+                    () => system.ConfirmReplacement(recordId, candidateId));
+            }
             WButtonIconText2 forget = UISpawn.Widget<WButtonIconText2>(
                 ui.Lifetime, UIPrefabId.WContent4Button,
                 scroll.Content, row++);

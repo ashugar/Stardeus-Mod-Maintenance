@@ -8,8 +8,8 @@ Reconnect Teleporter Connections gives every constructed Teleporter a readable i
 - Any non-empty label entered by the player is retained exactly and becomes the tracked label.
 - Relocation uses Core's exact old-ID/new-ID event, updates the tracked position, and transfers every incoming and outgoing directed connection.
 - Accidental destruction leaves a pending record containing the old label, position, and connection graph.
-- A replacement completed at the tracked position inherits the old label when it is blank and restores applicable connections.
-- A newly built Teleporter elsewhere can become a replacement when the player gives it the unique label of a missing Teleporter.
+- RTC restores applicable connections automatically when Core identifies its own damage-rebuild blueprint.
+- For a manually built Teleporter at the tracked position, use **Confirm replacement** in Recovery. Reusing a label does not transfer a recovery record.
 - Player-ordered deconstruction removes the Teleporter record and clears graph edges that refer to it.
 - Restoration never overwrites a valid current outbound destination.
 
@@ -31,6 +31,11 @@ Recovery and History event cards follow the active Stardeus theme through AUMF's
 The AUMF DLL remains external and is not bundled in this mod.
 
 ## Release history
+
+### 1.3.1
+
+- Match Core damage rebuilds using their exact replacement identity.
+- Require confirmation in Recovery before a manually built replacement can inherit remembered links.
 
 ### 1.3.0
 

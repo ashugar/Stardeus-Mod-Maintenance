@@ -73,6 +73,7 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
         {
             harmony = new Harmony(HarmonyId);
             harmony.PatchAll(typeof(ReconnectTeleporterConnectionsSys).Assembly);
+            AutoRebuildRecoveryPatch.Install(harmony);
         }
 
         if (AutoUtilitiesApi.TryRegisterConsumer(
@@ -149,34 +150,12 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
 
             foreach (TeleporterComp teleporter in liveByEntityId.Values)
             {
-                TrackedTeleporter record = FindByEntityId(
-                    teleporter.Entity.Id);
+                TrackedTeleporter record = CompleteAutoRebuild(teleporter)
+                    ?? FindByEntityId(teleporter.Entity.Id);
                 if (record == null)
                 {
-                    record = FindUniqueMissingByPosition(
-                        teleporter.Tile.PosIdx);
-                    if (record != null)
-                    {
-                        AttachReplacement(record, teleporter,
-                            "matched the tracked position");
-                        changed = true;
-                    }
-                    else
-                    {
-                        string liveLabel = GetLabel(teleporter);
-                        record = FindUniqueMissingByLabel(liveLabel);
-                        if (record != null)
-                        {
-                            AttachReplacement(record, teleporter,
-                                "matched the tracked label");
-                            changed = true;
-                        }
-                        else
-                        {
-                            record = CreateRecord(teleporter);
-                            changed = true;
-                        }
-                    }
+                    record = CreateRecord(teleporter);
+                    changed = true;
                 }
 
                 changed |= RefreshRecordIdentity(record, teleporter);
@@ -231,29 +210,11 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
     {
         if (!IsConstructedTeleporter(teleporter)) return;
 
-        TrackedTeleporter record = FindByEntityId(teleporter.Entity.Id);
+        TrackedTeleporter record = CompleteAutoRebuild(teleporter)
+            ?? FindByEntityId(teleporter.Entity.Id);
         if (record == null)
         {
-            record = FindUniqueMissingByPosition(teleporter.Tile.PosIdx);
-            if (record != null)
-            {
-                AttachReplacement(record, teleporter,
-                    "was rebuilt at its tracked position");
-            }
-            else
-            {
-                string currentLabel = GetLabel(teleporter);
-                record = FindUniqueMissingByLabel(currentLabel);
-                if (record != null)
-                {
-                    AttachReplacement(record, teleporter,
-                        "was rebuilt with its tracked label");
-                }
-                else
-                {
-                    record = CreateRecord(teleporter);
-                }
-            }
+            record = CreateRecord(teleporter);
         }
 
         RefreshRecordIdentity(record, teleporter);
@@ -339,6 +300,11 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
 
     private void OnEntityRemoved(Entity entity)
     {
+        if (entity != null)
+        {
+            autoRebuilds.Remove(entity.Id);
+            adoptedReplacementEntities.Remove(entity.Id);
+        }
         if (entity != null) ForgetDragBuildLinks(entity.Id);
         if (entity == null
             || !entity.TryGetComponent<TeleporterComp>(out var teleporter))
@@ -370,6 +336,8 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
         {
             recordIdByEntityId.Remove(oldEntityId);
             record.EntityId = 0;
+            if (entity is Tile removedTile)
+                removedTiles.Add(removedTile, record);
             AddHistory(Describe(record)
                 + " was destroyed. Waiting to restore "
                 + DescribeConnectionDependencies(record) + ". "
@@ -403,21 +371,6 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
             return;
         }
 
-        if (record.HasGeneratedLabel
-            && !string.Equals(record.Label, newLabel,
-                StringComparison.Ordinal))
-        {
-            TrackedTeleporter missing = FindUniqueMissingByLabel(newLabel,
-                record.Id);
-            if (missing != null && CanMergeFreshRecord(record))
-            {
-                MergeReplacement(record, missing, teleporter);
-                RestoreApplicableConnections();
-                RefreshUi();
-                return;
-            }
-        }
-
         if (!string.Equals(record.Label, newLabel, StringComparison.Ordinal))
         {
             string oldLabel = record.Label;
@@ -444,6 +397,7 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
 
         TrackedTeleporter sourceRecord = FindByEntityId(sourceEntityId)
             ?? CreateRecord(source);
+        if (!isRestoring) explicitOutboundChoices.Add(sourceRecord.Id);
         int oldDesiredId = sourceRecord.DesiredOutboundId;
         TrackedTeleporter previousTarget = oldDesiredId == 0
             ? null
@@ -638,37 +592,13 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
             teleporter.Tile, true, "Recovery", record.Id);
     }
 
-    private void MergeReplacement(TrackedTeleporter fresh,
-        TrackedTeleporter missing, TeleporterComp teleporter)
-    {
-        records.Remove(fresh.Id);
-        recordIdByEntityId[teleporter.Entity.Id] = missing.Id;
-        missing.EntityId = teleporter.Entity.Id;
-        missing.Position = teleporter.Tile.PosIdx;
-        missing.Label = GetLabel(teleporter);
-        missing.HasGeneratedLabel = false;
-        AddHistory("Recovered " + Describe(missing)
-            + " after its label was applied to a new Teleporter.",
-            teleporter.Tile, true, "Recovery", missing.Id);
-    }
-
-    private bool CanMergeFreshRecord(TrackedTeleporter record)
-    {
-        if (record == null || record.IsMissing
-            || record.DesiredOutboundId != 0)
-        {
-            return false;
-        }
-        return records.Values.All(other =>
-            other.Id == record.Id || other.DesiredOutboundId != record.Id);
-    }
-
     private void ForgetRecord(int recordId)
     {
         if (!records.TryGetValue(recordId, out TrackedTeleporter record))
             return;
         if (record.EntityId != 0) recordIdByEntityId.Remove(record.EntityId);
         records.Remove(recordId);
+        explicitOutboundChoices.Remove(recordId);
         foreach (TrackedTeleporter other in records.Values)
         {
             if (other.DesiredOutboundId == recordId)
@@ -764,38 +694,6 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
         return records.TryGetValue(recordId, out TrackedTeleporter record)
             ? record
             : null;
-    }
-
-    private TrackedTeleporter FindUniqueMissingByPosition(int position)
-    {
-        TrackedTeleporter match = null;
-        foreach (TrackedTeleporter record in records.Values)
-        {
-            if (!record.IsMissing || record.Position != position) continue;
-            if (match != null) return null;
-            match = record;
-        }
-        return match;
-    }
-
-    private TrackedTeleporter FindUniqueMissingByLabel(string label,
-        int excludedRecordId = 0)
-    {
-        label = NormalizeLabel(label);
-        if (string.IsNullOrEmpty(label)) return null;
-        TrackedTeleporter match = null;
-        foreach (TrackedTeleporter record in records.Values)
-        {
-            if (record.Id == excludedRecordId || !record.IsMissing
-                || !string.Equals(NormalizeLabel(record.Label), label,
-                    StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-            if (match != null) return null;
-            match = record;
-        }
-        return match;
     }
 
     private TeleporterComp Resolve(TrackedTeleporter record)
@@ -1004,10 +902,8 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
     {
         if (record == null) return "No replacement match is available";
         string position = Pos.String(record.Position);
-        return string.IsNullOrWhiteSpace(record.Label)
-            ? "Build a replacement at " + position + " to recover it"
-            : "Build a replacement at " + position
-                + " or apply the unique label \"" + record.Label + "\"";
+        return "Confirm a constructed replacement at " + position
+            + " here unless Core has identified its own rebuild.";
     }
 
     internal void OpenConnectionMap(TeleporterComp selected = null)
@@ -1049,6 +945,7 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
         data.SetStringSet("History",
             history.Select(entry => entry.Serialize()).ToArray());
         SaveDragBuildLinks(data);
+        SaveAutoRebuilds(data);
         return data;
     }
 
@@ -1062,6 +959,7 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
         nextHistorySequence = 1;
         selectedGraphEntityId = 0;
         LoadDragBuildLinks(data);
+        LoadAutoRebuilds(data);
         if (data == null) return;
 
         nextRecordId = Math.Max(1, data.GetInt("NextRecordId", 1));
@@ -1117,6 +1015,7 @@ public sealed partial class ReconnectTeleporterConnectionsSys : GameSystem, ISav
         playerRemovalEntityIds.Clear();
         dragBuildLinks.Clear();
         queuedDragBuilds.Clear();
+        autoRebuilds.Clear();
         history.Clear();
         if (ReferenceEquals(Instance, this)) Instance = null;
     }
