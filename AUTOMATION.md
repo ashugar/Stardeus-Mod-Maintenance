@@ -19,6 +19,10 @@ When privacy or automation source changes, commit and independently review it, t
 
 Local hooks can be deliberately bypassed and cannot protect other unconfigured clones or browser uploads. Keep GitHub secret push protection enabled. CI repeats the policy after upload; it cannot undo an exposure that already happened.
 
+## PNG optimization setup
+
+Oxipng is a separately installed pinned tool; see [PNG maintenance](build/ModMaintenance/PngOptimization.README.md). No optimization hook is installed by setup. Preserve the managed privacy hooks. Any future authorized integration must preserve partial staging and scan final staged bytes; a shell loop that edits working files and git-adds them wholesale is unsuitable.
+
 ## Required PR validation
 
 Every PR targeting `main`, including documentation-only PRs, runs:
