@@ -40,8 +40,39 @@ internal sealed class PlanEntry
     internal bool HasPlanterConfiguration;
     internal string PlanterPlantDefId;
     internal bool PlanterAutoHarvest;
+    internal StorageFilterPlan MaterialStorageFilter;
+    internal StorageFilterPlan ObjectStorageFilter;
 
     internal string Key => RoomId + ":" + Layer + ":" + Position;
+}
+
+internal sealed class AutoFactoryGoalPlan
+{
+    internal AutoFactoryGoalPlan(string key, int target, int priority)
+    {
+        Key = key;
+        Target = target;
+        Priority = priority;
+    }
+
+    internal string Key { get; }
+    internal int Target { get; }
+    internal int Priority { get; }
+}
+
+internal sealed class StorageFilterPlan
+{
+    internal StorageFilterPlan(int mode, IEnumerable<string> ids, int flags = 0)
+    {
+        Mode = mode;
+        Flags = flags;
+        Ids = Array.AsReadOnly(ids.Distinct(StringComparer.Ordinal)
+            .OrderBy(id => id, StringComparer.Ordinal).ToArray());
+    }
+
+    internal int Mode { get; }
+    internal int Flags { get; }
+    internal IReadOnlyList<string> Ids { get; }
 }
 
 internal sealed class ProductionPlan
@@ -66,6 +97,7 @@ internal sealed class ProductionOrderPlan
 
 internal sealed class PlanningBlueprintSnapshot
 {
+    internal readonly List<AutoFactoryGoalPlan> AutoFactoryGoals = new();
     internal string Name = "Construction Plan";
     internal int CurrentRoomId;
     internal int MapWidth;
@@ -161,6 +193,7 @@ internal static class BlueprintGeometry
             Name = source.Name, CurrentRoomId = source.CurrentRoomId,
             MapWidth = width, MapHeight = height
         };
+        result.AutoFactoryGoals.AddRange(source.AutoFactoryGoals);
         result.Rooms.AddRange(source.Rooms.Select(room => new PlanRoom
         {
             Id = room.Id, Order = room.Order, Name = room.Name,
@@ -197,6 +230,8 @@ internal static class BlueprintGeometry
                 TransporterLabel = entry.TransporterLabel,
                 Production = CloneProduction(entry.Production),
                 HasPlanterConfiguration = entry.HasPlanterConfiguration,
+                MaterialStorageFilter = entry.MaterialStorageFilter,
+                ObjectStorageFilter = entry.ObjectStorageFilter,
                 PlanterPlantDefId = entry.PlanterPlantDefId,
                 PlanterAutoHarvest = entry.PlanterAutoHarvest
             });

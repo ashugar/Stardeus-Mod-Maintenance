@@ -7,6 +7,7 @@ using Game.Components;
 using Game.Components.Upgrades;
 using Game.Constants;
 using Game.Data;
+using Game.Systems;
 using Game.Systems.Crafting;
 using Game.Utils;
 using KL.Utils;
@@ -21,7 +22,8 @@ public sealed partial class PlanningOverhaulSys
         Production,
         Transporters,
         Upgrades,
-        Planters
+        Planters,
+        QuantumStorage
     }
 
     private sealed class ConfigurationPassResult
@@ -30,7 +32,9 @@ public sealed partial class PlanningOverhaulSys
         internal int Changed;
         internal int Pending;
         internal int MissingMetadata;
+        internal int Skipped;
         internal string FirstWait;
+        internal string FirstSkip;
     }
 
     private PostRotationConfigurationPhase postRotationConfigurationPhase;
@@ -39,6 +43,9 @@ public sealed partial class PlanningOverhaulSys
     private ConfigurationPassResult lastTransporterConfigurationResult;
     private ConfigurationPassResult lastUpgradeConfigurationResult;
     private ConfigurationPassResult lastPlanterConfigurationResult;
+    private ConfigurationPassResult lastQuantumStorageConfigurationResult;
+    private readonly HashSet<string> optionalBlueprintDiagnostics =
+        new(StringComparer.Ordinal);
     private int planterMetadataMissingCount;
     private static readonly FieldInfo PlanterPlantDefIdField = typeof(PlanterComp).GetField(
         "plantDefId", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -59,6 +66,16 @@ public sealed partial class PlanningOverhaulSys
 
     private void CaptureBuildingConfiguration(Tile tile, PlanEntry entry)
     {
+        if (IsQuantumFilterEndpoint(tile.DefinitionId))
+        {
+            if (tile.TryGetComponent(out MatHaulTargetComp material))
+                entry.MaterialStorageFilter = new StorageFilterPlan((int)material.Mode,
+                    material.SelectedFilterTypes().Select(type => type.Id));
+            if (tile.TryGetComponent(out ObjHaulTargetComp obj))
+                entry.ObjectStorageFilter = new StorageFilterPlan((int)obj.Mode,
+                    obj.SelectedFilterDefs().Select(def => def.Id), ObjectFilterFlags(obj));
+        }
+
         if (tile.TryGetComponent(out UpgradesComp upgrades)
                 && upgrades.Upgrades != null)
             entry.InstalledUpgradeSlots.AddRange(upgrades.Upgrades);
@@ -153,7 +170,9 @@ public sealed partial class PlanningOverhaulSys
             Production = CloneProductionPlan(source.Production),
             HasPlanterConfiguration = source.HasPlanterConfiguration,
             PlanterPlantDefId = source.PlanterPlantDefId,
-            PlanterAutoHarvest = source.PlanterAutoHarvest
+            PlanterAutoHarvest = source.PlanterAutoHarvest,
+            MaterialStorageFilter = source.MaterialStorageFilter,
+            ObjectStorageFilter = source.ObjectStorageFilter
         };
         result.InstalledUpgradeSlots.AddRange(source.InstalledUpgradeSlots);
         return result;
@@ -182,10 +201,326 @@ public sealed partial class PlanningOverhaulSys
         return result;
     }
 
+    private GameSystem FindOptionalBlueprintSystem(string assembly, string type, string id)
+    {
+        return S?.Sys?.Active.FirstOrDefault(system => ReferenceEquals(system.S, S)
+            && system.Id == id && system.GetType().FullName == type
+            && system.GetType().Assembly.GetName().Name == assembly);
+    }
+
+    private sealed class AutoFactoryBlueprintApi
+    {
+        internal readonly GameSystem System;
+        internal readonly MethodInfo Products;
+        internal readonly MethodInfo Key;
+        internal readonly MethodInfo GetTarget;
+        internal readonly MethodInfo GetPriority;
+        internal readonly MethodInfo SetTarget;
+        internal readonly MethodInfo SetPriority;
+
+        internal AutoFactoryBlueprintApi(GameSystem system)
+        {
+            System = system;
+            Type type = system.GetType();
+            Products = Find(type, "EligibleTargetProducts", typeof(IReadOnlyList<Def>));
+            Key = Find(type, "TargetKey", typeof(string), true, typeof(Def));
+            GetTarget = Find(type, "GetProductionTarget", typeof(int), false, typeof(Def));
+            GetPriority = Find(type, "GetProductionPriority", typeof(int), false, typeof(Def));
+            SetTarget = Find(type, "SetProductionTarget", typeof(void), false,
+                typeof(Def), typeof(int));
+            SetPriority = Find(type, "SetProductionPriority", typeof(void), false,
+                typeof(Def), typeof(int));
+        }
+
+        internal bool IsAvailable => Products != null && Key != null && GetTarget != null
+            && GetPriority != null && SetTarget != null && SetPriority != null;
+
+        private static MethodInfo Find(Type type, string name, Type returns,
+            bool isStatic = false, params Type[] parameters)
+        {
+            var flags = BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic
+                | (isStatic ? BindingFlags.Static : BindingFlags.Instance);
+            MethodInfo method = type.GetMethod(name, flags, null, parameters, null);
+            return method?.ReturnType == returns && !method.ContainsGenericParameters
+                ? method : null;
+        }
+
+        internal Dictionary<string, Def> ProductsByKey()
+        {
+            var result = new Dictionary<string, Def>(StringComparer.Ordinal);
+            var ambiguous = new HashSet<string>(StringComparer.Ordinal);
+            if (Products.Invoke(System, null) is not IReadOnlyList<Def> products)
+                return result;
+            foreach (Def product in products)
+            {
+                if (product == null
+                        || Key.Invoke(null, new object[] { product }) is not string key
+                        || string.IsNullOrWhiteSpace(key) || ambiguous.Contains(key)) continue;
+                if (!result.TryGetValue(key, out Def prior))
+                    result.Add(key, product);
+                else if (!ReferenceEquals(product, prior))
+                {
+                    result.Remove(key);
+                    ambiguous.Add(key);
+                }
+            }
+            return result;
+        }
+
+        internal int Read(MethodInfo method, Def product) =>
+            (int)method.Invoke(System, new object[] { product });
+
+        internal void Write(MethodInfo method, Def product, int value) =>
+            method.Invoke(System, new object[] { product, value });
+    }
+
+    private AutoFactoryBlueprintApi GetAutoFactoryBlueprintApi(out string problem)
+    {
+        problem = null;
+        GameSystem system = FindOptionalBlueprintSystem("AutoFactory",
+            "AutoFactory.AutoFactorySys", "AutoFactorySys");
+        if (system == null) return null;
+        var api = new AutoFactoryBlueprintApi(system);
+        if (api.IsAvailable) return api;
+        problem = "The active Auto Factory does not expose the expected Production Goal methods.";
+        return null;
+    }
+
+    private List<AutoFactoryGoalPlan> CaptureAutoFactoryGoals()
+    {
+        try
+        {
+            AutoFactoryBlueprintApi api = GetAutoFactoryBlueprintApi(out string problem);
+            ReportOptionalBlueprintProblem(problem);
+            var result = new List<AutoFactoryGoalPlan>();
+            if (api == null) return result;
+            foreach (var product in api.ProductsByKey().OrderBy(pair => pair.Key,
+                         StringComparer.Ordinal))
+            {
+                int target = api.Read(api.GetTarget, product.Value);
+                int priority = api.Read(api.GetPriority, product.Value);
+                if (target > 0 || priority > 0)
+                    result.Add(new AutoFactoryGoalPlan(product.Key, target, priority));
+            }
+            return result;
+        }
+        catch (Exception ex) when (IsOptionalGoalApiFailure(ex))
+        {
+            ReportOptionalBlueprintProblem("Auto Factory Production Goal capture failed; no goals were captured.");
+            return new List<AutoFactoryGoalPlan>();
+        }
+    }
+
+    private static bool IsOptionalGoalApiFailure(Exception exception) =>
+        exception is TargetInvocationException or AmbiguousMatchException
+            or MemberAccessException or ArgumentException;
+
+    private string RestoreAutoFactoryBlueprintGoalsAtCompletion()
+    {
+        if (autoFactoryGoals.Count == 0) return null;
+        var result = new ConfigurationPassResult();
+        try
+        {
+            AutoFactoryBlueprintApi api = GetAutoFactoryBlueprintApi(out string problem);
+            if (api == null)
+            {
+                ReportOptionalBlueprintProblem(problem);
+                return problem;
+            }
+            Dictionary<string, Def> products = api.ProductsByKey();
+            foreach (AutoFactoryGoalPlan goal in autoFactoryGoals)
+            {
+                result.Planned++;
+                if (!products.TryGetValue(goal.Key, out Def product))
+                {
+                    RecordOptionalSkip(result, 1,
+                        "Some saved Auto Factory products are unavailable or ambiguous in this world.");
+                    continue;
+                }
+                int existingTarget = api.Read(api.GetTarget, product);
+                int existingPriority = api.Read(api.GetPriority, product);
+                if (existingTarget == goal.Target && existingPriority == goal.Priority) continue;
+                if (existingTarget != goal.Target)
+                    api.Write(api.SetTarget, product, goal.Target);
+                if (existingPriority != goal.Priority)
+                    api.Write(api.SetPriority, product, goal.Priority);
+                result.Changed++;
+            }
+        }
+        catch (Exception ex) when (IsOptionalGoalApiFailure(ex))
+        {
+            RecordOptionalSkip(result, 1,
+                "Auto Factory Production Goal restore stopped because the active API failed.");
+        }
+        return "Auto Factory Production Goals changed: " + result.Changed + "."
+            + (result.FirstSkip == null ? string.Empty : " " + result.FirstSkip);
+    }
+
+    private bool IsQuantumFilterEndpoint(string defId)
+    {
+        if (string.IsNullOrWhiteSpace(defId)) return false;
+        Def def = The.Defs.TryGet(defId);
+        if (def == null) return false;
+        const string assembly = "QuantumStorage";
+        if (EntityUtils.HasComponent(def, "StorageRelayNode"))
+            return FindOptionalBlueprintSystem(assembly,
+                "Game.Systems.QuantumStorage.Relays.StorageRelaySys", "StorageRelaySys") != null;
+        if (!EntityUtils.HasComponent(def, "QuantumStorageNode")) return false;
+        return FindOptionalBlueprintSystem(assembly,
+            "Game.Systems.QuantumStorage.QuantumStorageNetworkSys", "QuantumStorageNetworkSys") != null
+            || FindOptionalBlueprintSystem(assembly,
+                "Game.Systems.QuantumStorage.QuantumObjectStorageNetworkSys",
+                "QuantumObjectStorageNetworkSys") != null;
+    }
+
+    private static bool HasStorageFilterPlan(PlanEntry entry) =>
+        entry.MaterialStorageFilter != null || entry.ObjectStorageFilter != null;
+
+    private static int ObjectFilterFlags(ObjHaulTargetComp target) =>
+        (target.ForbidSecondHand ? 1 : 0) | (target.ForbidDeadMans ? 2 : 0)
+        | (target.ForbidCrippled ? 4 : 0) | (target.ForbidScarred ? 8 : 0);
+
+    private static bool TryResolveStorageFilters(Tile tile, PlanEntry entry,
+        out HashSet<MatType> materials, out HashSet<Def> objects, out string problem)
+    {
+        materials = null;
+        objects = null;
+        problem = "A saved Quantum Storage endpoint no longer exposes its filter controls.";
+        if (entry.MaterialStorageFilter != null && !tile.TryGetComponent(out MatHaulTargetComp _))
+            return false;
+        if (entry.ObjectStorageFilter != null && !tile.TryGetComponent(out ObjHaulTargetComp _))
+            return false;
+
+        problem = "A saved Quantum Storage filter contains a definition unavailable in this world.";
+        if (entry.MaterialStorageFilter is StorageFilterPlan material)
+        {
+            materials = new HashSet<MatType>();
+            foreach (string id in material.Ids)
+            {
+                if (!MatType.Known.TryGetValue(id, out MatType type)) return false;
+                materials.Add(type);
+            }
+        }
+        if (entry.ObjectStorageFilter is StorageFilterPlan obj)
+        {
+            objects = new HashSet<Def>();
+            foreach (string id in obj.Ids)
+            {
+                Def def = The.Defs.TryGet(id);
+                if (def == null || !string.Equals(def.Id, id, StringComparison.Ordinal))
+                    return false;
+                objects.Add(def);
+            }
+        }
+        problem = null;
+        return true;
+    }
+
+    private static bool StorageFiltersMatch(Tile tile, PlanEntry entry,
+        HashSet<MatType> materials, HashSet<Def> objects)
+    {
+        if (materials != null && tile.TryGetComponent(out MatHaulTargetComp material)
+                && ((int)material.Mode != entry.MaterialStorageFilter.Mode
+                    || !materials.SetEquals(material.SelectedFilterTypes()))) return false;
+        if (objects != null && tile.TryGetComponent(out ObjHaulTargetComp obj)
+                && ((int)obj.Mode != entry.ObjectStorageFilter.Mode
+                    || ObjectFilterFlags(obj) != entry.ObjectStorageFilter.Flags
+                    || !objects.SetEquals(obj.SelectedFilterDefs()))) return false;
+        return true;
+    }
+
+    private static void ApplyStorageFilters(Tile tile, PlanEntry entry,
+        HashSet<MatType> materials, HashSet<Def> objects)
+    {
+        if (materials != null && tile.TryGetComponent(out MatHaulTargetComp material))
+        {
+            ApplyFilterSelection(material.SelectedFilterTypes(), materials, material.SetFilterState);
+            var mode = (StorageFilterMode)entry.MaterialStorageFilter.Mode;
+            if (material.Mode != mode) material.SetFilterMode(mode);
+        }
+        if (objects != null && tile.TryGetComponent(out ObjHaulTargetComp obj))
+        {
+            ApplyFilterSelection(obj.SelectedFilterDefs(), objects, obj.SetFilterState);
+            int flags = entry.ObjectStorageFilter.Flags;
+            bool flagsChanged = ObjectFilterFlags(obj) != flags;
+            if (flagsChanged)
+            {
+                obj.ForbidSecondHand = (flags & 1) != 0;
+                obj.ForbidDeadMans = (flags & 2) != 0;
+                obj.ForbidCrippled = (flags & 4) != 0;
+                obj.ForbidScarred = (flags & 8) != 0;
+            }
+            var mode = (StorageFilterMode)entry.ObjectStorageFilter.Mode;
+            // Quantum Storage observes this native setter and invalidates hauling settings.
+            if (obj.Mode != mode || flagsChanged) obj.SetFilterMode(mode);
+        }
+    }
+
+    private static void ApplyFilterSelection<T>(IEnumerable<T> current,
+        HashSet<T> desired, Action<T, bool> setState)
+    {
+        var selected = new HashSet<T>(current);
+        foreach (T item in selected)
+            if (!desired.Contains(item)) setState(item, false);
+        foreach (T item in desired)
+            if (!selected.Contains(item)) setState(item, true);
+    }
+
+    private ConfigurationPassResult RunQuantumStorageConfigurationPass()
+    {
+        var result = new ConfigurationPassResult();
+        var seen = new HashSet<int>();
+        foreach (PlanEntry entry in planIndex.StorageFilterEntries)
+        {
+            if (!IsQuantumFilterEndpoint(entry.DefId)) continue;
+            result.Planned++;
+            if (!IsEquipmentEntrySatisfied(entry))
+            {
+                RecordConfigurationWait(result, entry, "is waiting for its storage endpoint");
+                continue;
+            }
+            Tile tile = ExistingAt(entry);
+            if (tile == null || !seen.Add(tile.Id)) continue;
+            if (!TryResolveStorageFilters(tile, entry, out var material, out var objects,
+                    out string problem))
+            {
+                RecordOptionalSkip(result, 1, problem);
+                continue;
+            }
+            if (StorageFiltersMatch(tile, entry, material, objects)) continue;
+            ApplyStorageFilters(tile, entry, material, objects);
+            result.Changed++;
+        }
+        return result;
+    }
+
+    private void ReportOptionalBlueprintProblem(string problem)
+    {
+        if (problem != null && optionalBlueprintDiagnostics.Add(problem))
+            PlanningOverhaulLog.Info(problem);
+    }
+
+    private void RecordOptionalSkip(ConfigurationPassResult result, int count, string problem)
+    {
+        result.Skipped += count;
+        result.FirstSkip ??= problem;
+        ReportOptionalBlueprintProblem(problem);
+    }
+
+    private string DescribeQuantumStorageCompletionSkips()
+    {
+        ConfigurationPassResult result = lastQuantumStorageConfigurationResult;
+        return result?.Skipped > 0
+            ? "Quantum Storage filter settings skipped: " + result.Skipped + ". "
+                + result.FirstSkip
+            : null;
+    }
+
     private bool HasPlannedConfiguration(PlanEntry entry)
     {
         return entry != null && (entry.HasTransporterConfiguration
             || entry.HasPlanterConfiguration
+            || (HasStorageFilterPlan(entry) && IsQuantumFilterEndpoint(entry.DefId))
             || (entry.Production != null
                 && !IsExternallyManagedProductionQueue(entry.DefId))
             || entry.InstalledUpgradeSlots.Any(id => !string.IsNullOrWhiteSpace(id)));
@@ -224,6 +559,14 @@ public sealed partial class PlanningOverhaulSys
             return false;
         if (!IsPlanterConfigurationComplete(tile, entry, out reason))
             return false;
+        if (HasStorageFilterPlan(entry) && IsQuantumFilterEndpoint(entry.DefId)
+                && TryResolveStorageFilters(tile, entry, out var material, out var objects,
+                    out _)
+                && !StorageFiltersMatch(tile, entry, material, objects))
+        {
+            reason = "Quantum Storage filters have not been restored";
+            return false;
+        }
         return true;
     }
 
@@ -392,6 +735,7 @@ public sealed partial class PlanningOverhaulSys
     {
         postRotationConfigurationPhase = PostRotationConfigurationPhase.None;
         postRotationConfigurationCompletedPendingStatus = false;
+        lastQuantumStorageConfigurationResult = null;
     }
 
     private bool AdvancePostRotationConfigurationPass(out string outcome)
@@ -430,9 +774,25 @@ public sealed partial class PlanningOverhaulSys
                 lastPlanterConfigurationResult = result;
                 planterMetadataMissingCount = result.MissingMetadata;
                 passName = "planter crop and Auto Harvest settings";
+                if (planIndex.StorageFilterEntries.Any(entry => IsQuantumFilterEndpoint(entry.DefId)))
+                {
+                    nextName = "Quantum Storage filters";
+                    postRotationConfigurationPhase = PostRotationConfigurationPhase.QuantumStorage;
+                }
+                else
+                {
+                    nextName = null;
+                    postRotationConfigurationPhase = PostRotationConfigurationPhase.None;
+                }
+                outcome = "post-rotation-planters";
+                break;
+            case PostRotationConfigurationPhase.QuantumStorage:
+                result = RunQuantumStorageConfigurationPass();
+                lastQuantumStorageConfigurationResult = result;
+                passName = "Quantum Storage filters";
                 nextName = null;
                 postRotationConfigurationPhase = PostRotationConfigurationPhase.None;
-                outcome = "post-rotation-planters";
+                outcome = "post-rotation-quantum-storage";
                 break;
             default:
                 outcome = "post-rotation-none";
@@ -446,6 +806,8 @@ public sealed partial class PlanningOverhaulSys
         if (result.Changed > 0) RecordActiveWorkRotationChange();
         if (!string.IsNullOrWhiteSpace(result.FirstWait))
             lastStatus += " First wait: " + result.FirstWait;
+        if (result.Skipped > 0)
+            lastStatus += " Skipped " + result.Skipped + ". " + result.FirstSkip;
         if (result.MissingMetadata > 0)
             lastStatus = AppendPlanterMetadataWarning(lastStatus);
         lastStatus += nextName == null
@@ -466,6 +828,8 @@ public sealed partial class PlanningOverhaulSys
             lastUpgradeConfigurationResult);
         AddConfigurationWaitSummary(categories, details, "planter settings",
             lastPlanterConfigurationResult);
+        AddConfigurationWaitSummary(categories, details, "Quantum Storage filters",
+            lastQuantumStorageConfigurationResult);
         if (categories.Count == 0)
             return "Saved building settings remain incomplete, but the previous passes did not report an individual wait.";
 

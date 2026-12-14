@@ -39,6 +39,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
 
     private readonly List<PlanRoom> rooms = new();
     private readonly List<PlanEntry> entries = new();
+    private readonly List<AutoFactoryGoalPlan> autoFactoryGoals = new();
     private readonly PlanningOverhaulPlanIndex planIndex = new();
     private readonly Dictionary<int, int> ownedOverlay = new();
     private readonly Dictionary<int, int> roomColorOrdinals = new();
@@ -466,13 +467,15 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
                     else if (HasPendingPlannedConfiguration())
                     {
                         lastStatus = AppendPlanterMetadataWarning(
-                            "The room rotation and its four configuration passes are complete. "
+                            "The room rotation and its configuration passes are complete. "
                             + DescribePendingConfigurationCycle()
                             + " Continuous construction will retry them after the next room rotation.");
                         outcome = "configuration-cycle-pending";
                     }
                     else
                     {
+                        string factoryGoalStatus = RestoreAutoFactoryBlueprintGoalsAtCompletion();
+                        string storageFilterStatus = DescribeQuantumStorageCompletionSkips();
                         SetContinuous(false);
                         lastStatus = planterMetadataMissingCount > 0
                             ? AppendPlanterMetadataWarning(
@@ -481,6 +484,10 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
                         if (equipmentStageState.RetainedProtectedBuildings.Count > 0)
                             lastStatus += " Protected originals retained outside the blueprint: "
                                 + SummarizeTiles(equipmentStageState.RetainedProtectedBuildings) + ".";
+                        if (!string.IsNullOrWhiteSpace(factoryGoalStatus))
+                            lastStatus += " " + factoryGoalStatus;
+                        if (!string.IsNullOrWhiteSpace(storageFilterStatus))
+                            lastStatus += " " + storageFilterStatus;
                         The.Dialog.ShowSimple(IconId.CWarning, lastStatus);
                         outcome = "plan-complete";
                     }
@@ -1372,6 +1379,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         rooms.Clear();
         exteriorRoomIds.Clear();
         entries.Clear();
+        autoFactoryGoals.Clear();
         currentRoomId = 0;
         nextRoomId = 1;
         EnsureDefaultRoom();
@@ -1973,12 +1981,19 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         }
         int skippedExternalTransporterLinks = CaptureTransporterLinks(
             capturedTiles, capturedEntryByTileId);
+        snapshot.AutoFactoryGoals.AddRange(CaptureAutoFactoryGoals());
+        int storageFilterCount = snapshot.Entries.Count(entry =>
+            entry.MaterialStorageFilter != null || entry.ObjectStorageFilter != null);
         snapshot.CurrentRoomId = snapshot.Rooms[0].Id;
         ApplySnapshot(snapshot, false);
         lastStatus = "Captured " + capturedTiles.Count + " constructed buildings in "
             + snapshot.Rooms.Count + " rooms, ordered from the ship center outward. "
             + "Production settings, Transporter names and internal links, installed upgrades, "
             + "and planter crop and Auto Harvest settings were retained. Name and save this reusable blueprint."
+            + (snapshot.AutoFactoryGoals.Count > 0
+                ? " Auto Factory goals captured: " + snapshot.AutoFactoryGoals.Count + "." : "")
+            + (storageFilterCount > 0
+                ? " Quantum Storage endpoints with captured filters: " + storageFilterCount + "." : "")
             + (skippedExternalTransporterLinks > 0
                 ? " " + skippedExternalTransporterLinks + " Transporter link"
                     + (skippedExternalTransporterLinks == 1 ? string.Empty : "s")
@@ -2292,6 +2307,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         }));
         snapshot.Entries.AddRange(entries.Select(entry => ClonePlanEntry(entry,
             preserveRuntime && entry.IssuedByPlan)));
+        snapshot.AutoFactoryGoals.AddRange(autoFactoryGoals);
         foreach (StagingAreaType type in Enum.GetValues(typeof(StagingAreaType)))
             snapshot.Staging[type] = new HashSet<int>(StagingPositions(type));
         return snapshot;
@@ -2321,6 +2337,8 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         rooms.AddRange(snapshot.Rooms);
         RefreshExteriorRoomIndex();
         entries.AddRange(snapshot.Entries);
+        autoFactoryGoals.Clear();
+        autoFactoryGoals.AddRange(snapshot.AutoFactoryGoals);
         ClearStagingAreas();
         foreach (KeyValuePair<StagingAreaType, HashSet<int>> area in snapshot.Staging)
             StagingPositions(area.Key).UnionWith(area.Value);
@@ -2682,6 +2700,7 @@ public sealed partial class PlanningOverhaulSys : GameSystem, ISaveable
         rooms.Clear();
         entries.Clear();
         planIndex.Clear();
+        autoFactoryGoals.Clear();
         ReleaseConstructionSupportOwnership();
         if (ReferenceEquals(instance, this))
         {

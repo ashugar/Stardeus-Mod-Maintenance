@@ -30,6 +30,9 @@ internal static class BlueprintCodec
             .Select(room => "R|" + room.Id + "|" + room.Order + "|"
                 + (room.IsExterior ? "1" : "0") + "|"
                 + B64(room.Name ?? "Room")));
+        foreach (AutoFactoryGoalPlan goal in snapshot.AutoFactoryGoals
+                     .OrderBy(goal => goal.Key, StringComparer.Ordinal))
+            lines.Add("A|" + B64(goal.Key) + "|" + goal.Target + "|" + goal.Priority);
         // The wire format puts every building before its metadata. Sort once
         // and reuse that stable order for both sections (including duplicate keys).
         PlanEntry[] orderedEntries = snapshot.Entries.OrderBy(entry => entry.RoomId)
@@ -39,6 +42,8 @@ internal static class BlueprintCodec
                 + (entry.IssuedByPlan ? "1" : "0") + "|" + B64(entry.DefId)));
         foreach (PlanEntry entry in orderedEntries)
         {
+            AddStorageFilter(lines, entry, "M", entry.MaterialStorageFilter);
+            AddStorageFilter(lines, entry, "O", entry.ObjectStorageFilter);
             if (entry.HasTransporterConfiguration)
                 lines.Add("T|" + entry.RoomId + "|" + entry.Position + "|"
                     + entry.Layer + "|" + entry.TransporterOutboundPosition + "|"
@@ -107,6 +112,7 @@ internal static class BlueprintCodec
                 payload = reader.ReadToEnd();
 
             var parsed = new PlanningBlueprintSnapshot();
+            var goalKeys = new HashSet<string>(StringComparer.Ordinal);
             // Metadata refers to the latest preceding entry with this key.
             // Retain that legacy behavior without a reverse scan per setting.
             var entriesByKey = new Dictionary<(int Room, int Position, int Layer), PlanEntry>();
@@ -168,6 +174,35 @@ internal static class BlueprintCodec
                     entry.HasTransporterConfiguration = true;
                     entry.TransporterOutboundPosition = int.Parse(fields[4]);
                     entry.TransporterLabel = FromB64(fields[5]);
+                }
+                else if (fields[0] == "A")
+                {
+                    if (fields.Length != 4)
+                        throw new InvalidDataException("Invalid Auto Factory goal record.");
+                    string key = FromB64(fields[1]);
+                    int target = int.Parse(fields[2]);
+                    int priority = int.Parse(fields[3]);
+                    if (string.IsNullOrWhiteSpace(key) || !goalKeys.Add(key) || target < 0
+                            || priority < 0 || priority > 100)
+                        throw new InvalidDataException("Invalid or duplicate Auto Factory goal.");
+                    parsed.AutoFactoryGoals.Add(new AutoFactoryGoalPlan(key, target, priority));
+                }
+                else if (fields[0] == "Q")
+                {
+                    if (fields.Length < 7 || (fields[4] != "M" && fields[4] != "O"))
+                        throw new InvalidDataException("Invalid Quantum Storage filter record.");
+                    PlanEntry entry = FindEntry(entriesByKey, fields);
+                    int mode = int.Parse(fields[5]);
+                    int flags = int.Parse(fields[6]);
+                    var ids = fields.Skip(7).Select(FromB64).ToArray();
+                    bool material = fields[4] == "M";
+                    if (mode < 0 || mode > 3 || flags < 0 || flags > 15
+                            || (material && flags != 0) || ids.Any(string.IsNullOrWhiteSpace)
+                            || (material ? entry.MaterialStorageFilter : entry.ObjectStorageFilter) != null)
+                        throw new InvalidDataException("Invalid or duplicate Quantum Storage filter.");
+                    var filter = new StorageFilterPlan(mode, ids, flags);
+                    if (material) entry.MaterialStorageFilter = filter;
+                    else entry.ObjectStorageFilter = filter;
                 }
                 else if (fields[0] == "G" && fields.Length == 6)
                 {
@@ -249,6 +284,17 @@ internal static class BlueprintCodec
         if (!entriesByKey.TryGetValue((roomId, position, layer), out PlanEntry entry))
             throw new InvalidDataException("Blueprint metadata has no matching building entry.");
         return entry;
+    }
+
+    private static void AddStorageFilter(List<string> lines, PlanEntry entry,
+        string kind, StorageFilterPlan filter)
+    {
+        if (filter == null) return;
+        string record = "Q|" + entry.RoomId + "|" + entry.Position + "|" + entry.Layer
+            + "|" + kind + "|" + filter.Mode + "|" + filter.Flags;
+        if (filter.Ids.Count > 0)
+            record += "|" + string.Join("|", filter.Ids.Select(B64));
+        lines.Add(record);
     }
 
     private static string B64(string value) => Convert.ToBase64String(

@@ -232,6 +232,35 @@ internal static class Program
         Check(BlueprintGeometry.TryAdapt(snapshot, 600, 600, _ => (1,1), out var adapted, out error), error);
         Check(adapted.Entries.All(e => !e.IssuedByPlan), "Import cannot inherit job ownership");
 
+        var optional = Fixture(2);
+        optional.AutoFactoryGoals.Add(new AutoFactoryGoalPlan("Product|Ω", 42, 3));
+        optional.Entries[0].MaterialStorageFilter = new StorageFilterPlan(2, Array.Empty<string>());
+        optional.Entries[0].ObjectStorageFilter = new StorageFilterPlan(3,
+            new[] { "Object|Ω", "ObjectA" }, flags: 5);
+        string optionalCode = BlueprintCodec.Encode(optional);
+        Check(BlueprintCodec.TryDecode(optionalCode, out var optionalDecoded, out error), error);
+        var goal = optionalDecoded.AutoFactoryGoals.Single();
+        Check(goal.Key == "Product|Ω" && goal.Target == 42 && goal.Priority == 3,
+            "Auto Factory stable product, target and priority round-trip");
+        var filtered = optionalDecoded.Entries.Single(e => e.MaterialStorageFilter != null);
+        Check(filtered.MaterialStorageFilter.Mode == 2 && filtered.MaterialStorageFilter.Ids.Count == 0,
+            "Explicit empty material filter is distinct from absent metadata");
+        Check(filtered.ObjectStorageFilter.Mode == 3 && filtered.ObjectStorageFilter.Flags == 5
+            && filtered.ObjectStorageFilter.Ids.SequenceEqual(new[] { "ObjectA", "Object|Ω" }),
+            "Object selection and exclusions round-trip");
+        Check(BlueprintCodec.Encode(optionalDecoded) == optionalCode, "Optional metadata encodes deterministically");
+        Check(BlueprintGeometry.TryAdapt(optionalDecoded, 600, 600, _ => (1, 1),
+            out var optionalAdapted, out error), error);
+        Check(optionalAdapted.AutoFactoryGoals.Single().Key == goal.Key
+            && optionalAdapted.Entries.Single(e => e.ObjectStorageFilter != null).Position != filtered.Position,
+            "Map resizing preserves goals and remaps the filtered endpoint");
+        string optionalPayload = "M|10|10\nE|1|2|0|3|0|QQ==\n";
+        foreach (string records in new[] { "A|QQ==|-1|2", "A|QQ==|1|101",
+            "A|QQ==|1|2\nA|QQ==|2|3",
+            "Q|1|2|3|O|4|0", "Q|1|2|3|M|0|1", "Q|1|2|3|O|0|0\nQ|1|2|3|O|0|0" })
+            Check(!BlueprintCodec.TryDecode(Pack("PO5", optionalPayload + records), out _, out _),
+                "Reject malformed optional blueprint metadata");
+
         var centeredLargeMap = new PlanningBlueprintSnapshot
         { Name = "Centered ship", CurrentRoomId = 1, MapWidth = 448, MapHeight = 448 };
         centeredLargeMap.Rooms.Add(new PlanRoom { Id = 1, Order = 0, Name = "Room 1" });

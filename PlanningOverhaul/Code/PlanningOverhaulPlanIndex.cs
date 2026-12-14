@@ -42,6 +42,7 @@ internal sealed class PlanningOverhaulPlanIndex
     private readonly List<PlanEntry> transporterEntries = new();
     private readonly List<PlanEntry> upgradeEntries = new();
     private readonly List<PlanEntry> planterEntries = new();
+    private readonly List<PlanEntry> storageFilterEntries = new();
     private readonly Dictionary<int, PlanEntry> transporterByPosition = new();
 
     internal int Revision { get; private set; }
@@ -56,6 +57,7 @@ internal sealed class PlanningOverhaulPlanIndex
     internal IReadOnlyList<PlanEntry> TransporterEntries => transporterEntries;
     internal IReadOnlyList<PlanEntry> UpgradeEntries => upgradeEntries;
     internal IReadOnlyList<PlanEntry> PlanterEntries => planterEntries;
+    internal IReadOnlyList<PlanEntry> StorageFilterEntries => storageFilterEntries;
 
     internal void Clear()
     {
@@ -71,6 +73,7 @@ internal sealed class PlanningOverhaulPlanIndex
         transporterEntries.Clear();
         upgradeEntries.Clear();
         planterEntries.Clear();
+        storageFilterEntries.Clear();
         transporterByPosition.Clear();
         Revision++;
     }
@@ -183,6 +186,7 @@ internal sealed class PlanningOverhaulPlanIndex
         transporterEntries.Remove(entry);
         upgradeEntries.Remove(entry);
         planterEntries.Remove(entry);
+        storageFilterEntries.Remove(entry);
         if (entry.HasTransporterConfiguration
                 && transporterByPosition.TryGetValue(entry.Position,
                     out PlanEntry indexed)
@@ -317,9 +321,11 @@ internal sealed class PlanningOverhaulPlanIndex
     {
         bool hasUpgrades = entry.InstalledUpgradeSlots.Any(id =>
             !string.IsNullOrWhiteSpace(id));
+        bool hasStorageFilters = entry.MaterialStorageFilter != null
+            || entry.ObjectStorageFilter != null;
         bool configured = entry.HasTransporterConfiguration
             || entry.HasPlanterConfiguration || entry.Production != null
-            || hasUpgrades;
+            || hasUpgrades || hasStorageFilters;
         if (configured) configuredEntries.Add(entry);
         if (entry.Production != null) productionEntries.Add(entry);
         if (entry.HasTransporterConfiguration)
@@ -329,6 +335,7 @@ internal sealed class PlanningOverhaulPlanIndex
         }
         if (hasUpgrades) upgradeEntries.Add(entry);
         if (entry.HasPlanterConfiguration) planterEntries.Add(entry);
+        if (hasStorageFilters) storageFilterEntries.Add(entry);
     }
 
     private static bool IsStructural(PlanEntry entry) =>
