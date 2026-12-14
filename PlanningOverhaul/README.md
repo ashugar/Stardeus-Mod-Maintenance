@@ -1,4 +1,4 @@
-# Planning Overhaul 1.1.2
+# Planning Overhaul 1.2.0
 
 Planning Overhaul makes layered construction plans visible and adds native building relocation through designated staging areas.
 
@@ -81,6 +81,12 @@ The Blueprints tab uses collapsible **Create from constructed ship** and **Save/
 Saved blueprints appear in a bounded scrollable list. Each saved blueprint has a delete button using Core's demolition icon on the right of its load row. This deletes only that blueprint's `.pob` file and refreshes the list. The active Construction Plan and its jobs remain unchanged. A status message reports the result or a file error.
 
 ## Release status
+
+### 1.2.0
+
+- Ship capture can include the active world’s Auto Factory Production Goals and priorities. Continuous construction restores the captured products without clearing unrelated goals or changing saved Auto Factory goal-table presets.
+- Captures Quantum Storage and Storage Relay material and object filter modes, selections, and object exclusions. Continuous construction restores them when the corresponding endpoints are available. Missing optional mods leave their metadata dormant; the blueprint retains it for later use. Modded building entries still require their building definitions.
+- Transporter names and directed links within the captured layout continue to use Core. They work with or without Reconnect Teleporter Connections. Links leaving the captured layout are outside blueprint scope.
 
 ### 1.1.2
 
