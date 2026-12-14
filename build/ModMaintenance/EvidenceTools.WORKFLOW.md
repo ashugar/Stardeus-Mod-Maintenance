@@ -37,6 +37,10 @@ Use [release preparation and guarded installation](README.md), [repository autom
 
 The .rules reference checker and three-way upstream comparator have not been ported. The metadata scanner is a scoped Stardeus implementation, not a definition/JSON-patch application checker. Unsupported report kinds are refused as interpreted evidence; retain them as explicitly unparsed attachments if useful. No Cosmoteer ownership/no-GitHub rules are imported.
 
+## PNG footprint work
+
+Use [PNG maintenance](PngOptimization.README.md) and [the pinned oxipng manifest](Oxipng.tool.json) only for authorized asset-size work. Start with private copies and independent sample/metadata validation; artifact hashes alone cannot establish image equivalence. This setup does not add automatic PNG rewriting or replace the privacy hook.
+
 ## Tool maintenance and provenance
 
 The three helpers reuse the scoped evidence mechanics of the existing Cosmoteer maintenance toolkit reviewed for this project. Maintained Stardeus copies live here and never import the originals. Baseline and validation have Stardeus adapters; the version engine retains its generic surface types. The historic predecessor assertion count is not evidence for these copies.

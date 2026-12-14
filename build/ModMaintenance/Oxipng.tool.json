@@ -1,0 +1,20 @@
+{
+  "SchemaVersion": 1,
+  "Tool": "oxipng",
+  "Version": "10.2.1",
+  "Platform": "x86_64-pc-windows-msvc",
+  "ReleaseUrl": "https://github.com/oxipng/oxipng/releases/tag/v10.2.1",
+  "DownloadUrl": "https://github.com/oxipng/oxipng/releases/download/v10.2.1/oxipng-10.2.1-x86_64-pc-windows-msvc.zip",
+  "ArchiveSha256": "7E940F83EE46874B73F53031F96A15834CB70B220AF27391FB06FE7B4DD798E1",
+  "ExecutableSha256": "35AE3980AB831AF64F4AECC98F69B81BFA146FA750A61D17EBBB12520128CBC8",
+  "InstallRelativeToLocalAppData": "Codex/Tools/oxipng/10.2.1",
+  "ExecutableRelativePath": "oxipng-10.2.1-x86_64-pc-windows-msvc/oxipng.exe",
+  "DefaultArguments": [
+    "-o",
+    "2",
+    "--nx",
+    "--interlace",
+    "keep"
+  ],
+  "License": "MIT"
+}
