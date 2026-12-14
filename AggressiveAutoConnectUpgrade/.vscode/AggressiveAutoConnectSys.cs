@@ -33,6 +33,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
     private IShortcutHandle shortcut;
     private GameState loadedState;
     private bool lightsOutHookReady;
+    private bool restoreCleanupReady;
     private readonly List<(ElectricNodeComp, ElectricNodeComp)>
         coreAutoConnectPlan =
             new List<(ElectricNodeComp, ElectricNodeComp)>();
@@ -68,6 +69,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
 
         AggressiveAutoConnectSettings.Initialize();
         lightsOutHookReady = EnsureLightsOutHook();
+        restoreCleanupReady = NativeRestoreCleanup.EnsureHooks(ConsumerId);
 
         shortcut = AutoUtilitiesApi.RegisterShortcut(
             new ShortcutRegistration
@@ -117,6 +119,27 @@ public sealed class AggressiveAutoConnectSys : GameSystem
             + AggressiveAutoConnectSettings.PulseIntervalSeconds;
         state.Clock.OnTick.AddListener(OnTick);
         RefreshUi();
+    }
+
+    internal static bool CanCleanNativeRestore(GameState state)
+    {
+        return state != null
+            && ReferenceEquals(A.S, state)
+            && state.Sys?.Get<AggressiveAutoConnectSys>(SysId) is { } owner
+            && owner.restoreCleanupReady
+            && !owner.IsDeactivated
+            && ReferenceEquals(owner.S, state)
+            && ReferenceEquals(owner.loadedState, state);
+    }
+
+    internal static void DisarmNativeRestoreCleanup(GameState state)
+    {
+        if (state?.Sys?.Get<AggressiveAutoConnectSys>(SysId) is { } owner
+            && owner.restoreCleanupReady && ReferenceEquals(owner.S, state))
+        {
+            owner.restoreCleanupReady = false;
+            D.Warn("AACU disabled native electrical restore cleanup for this world after detecting a Harmony patch change.");
+        }
     }
 
     private void OnTick(long ticks)
@@ -891,6 +914,7 @@ public sealed class AggressiveAutoConnectSys : GameSystem
 
     public override void Unload()
     {
+        restoreCleanupReady = false;
         lightsOutHookReady = false;
         S.Sig.AfterLoadState.RemoveListener(OnLoadState);
         if (loadedState != null)
