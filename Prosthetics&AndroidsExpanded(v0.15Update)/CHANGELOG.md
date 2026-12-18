@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.7
+
+Androids with Maintenance but no Health need now use Core's age-based immunity gain and loss rates for Space Diarrhea and Food Poisoning. Rates refresh when needs change and weekly. Treatment routing, blood processing and surgical fatigue are unchanged.
+
+Organ protection follows the installed part in any recipient. The stomach governs new Food Poisoning exposure; the intestines govern new Space Diarrhea exposure.
+
+- Makeshift organs remain mechanical and retain normal susceptibility.
+- Bionic stomachs and intestines halve exposure progress and have a 50% chance of entering each applicable story selection pool. This is not a guarantee of half as many infections. Bionic organs reduce digestive disease and Toxemia wounds by one severity level.
+- A Degeneracy Reactor blocks new Food Poisoning. An After Burner blocks new Space Diarrhea. Advanced organs are protected individually from those diseases' wounds and Toxemia wounds.
+
+Changing parts does not erase an active illness or grant permanent immunity. The update does not enable kidney toxicity simulation on Androids or change starvation, oxygen requirements or combat damage.
+
 ## 2.3.6
 
 Added the missing Android `[L]` body sprite family, including all standing and lying directions, using the existing Android silhouette. Android body-type generation settings and saved appearance identities are unchanged.
