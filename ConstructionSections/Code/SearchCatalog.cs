@@ -78,7 +78,7 @@ namespace Game.Systems.ConstructionSections
           var token = HeadingState.Encode(group.Identity);
           var items = layout.Items(token);
           bool hidden = prefs.Hidden(key) || layout.Sections.Hidden(token);
-          var headings = new[] { group.Title, layout.Sections.Alias(token), null, null };
+          var headings = new[] { group.Title, layout.Sections.Alias(token), null, null, group.Display.Parent?.Title };
           foreach (var entry in group.Items)
           {
             string id = Item(entry);

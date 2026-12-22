@@ -30,6 +30,13 @@ namespace Game.Systems.ConstructionSections
   {
     internal Dictionary<string, string> Colors;
     internal IconSpec Icon;
+    internal ParentHeading Parent;
+    internal HeadingOptions WithoutParent()
+    {
+      var copy = (HeadingOptions)MemberwiseClone();
+      copy.Parent = null;
+      return copy;
+    }
     internal bool SingleVisibleExpansion;
     internal readonly bool Collapsible, DefaultCollapsed, ShowCount;
     internal HeadingOptions(bool collapsible = true, bool defaultCollapsed = false, bool showCount = false)
@@ -216,6 +223,7 @@ namespace Game.Systems.ConstructionSections
       section.Display = new HeadingOptions(collapsible, defaultCollapsed, showCount)
       {
         Colors = section.Display.Colors,
+        Parent = section.Display.Parent,
         Icon = section.Display.Icon,
         SingleVisibleExpansion = section.Display.SingleVisibleExpansion
       };
@@ -271,6 +279,7 @@ namespace Game.Systems.ConstructionSections
       contribution.Section.Display = new HeadingOptions(true, defaultCollapsed, display.ShowCount)
       {
         Colors = display.Colors,
+        Parent = display.Parent,
         Icon = display.Icon,
         SingleVisibleExpansion = enabled
       };
@@ -278,11 +287,16 @@ namespace Game.Systems.ConstructionSections
       return true;
     }
 
-    private static Section DisplaySection(GameState state, string owner, string id, string tabId)
+    private static Section DisplaySection(GameState state, string owner, string id, string tabId) =>
+      DisplaySection(state, owner, id, tabId, out _);
+
+    private static Section DisplaySection(GameState state, string owner, string id, string tabId,
+      out Dictionary<string, Section> entries)
     {
+      entries = null;
       if (state == null || string.IsNullOrWhiteSpace(owner) || string.IsNullOrWhiteSpace(id))
         return null;
-      Dictionary<string, Section> entries;
+
       if (tabId == null)
       {
         if (!worlds.TryGetValue(state, out entries))

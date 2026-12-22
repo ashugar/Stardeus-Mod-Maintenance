@@ -28,7 +28,79 @@ namespace Game.Systems.ConstructionSections
       private readonly Dictionary<string, SectionView> sources = new();
       private readonly Dictionary<BuildMenuGroups.Entry, SectionView> origins = new();
       private string[] originNames = Array.Empty<string>();
-      private bool HiddenRow(SectionView row) => organization != null && row.Items.Count == 0;
+      private BranchLayout branches;
+
+      // Keep the contents editor and building keys leaf-only. Insert a single
+      // parent at the first eligible child, before loading the saved row order.
+      private void AddParents()
+      {
+        if (!unique || !rows.Any(r => r.Options.Parent != null))
+          return;
+        var groups = new Dictionary<string, SectionView>(StringComparer.Ordinal);
+        var leaves = rows.ToArray();
+        rows.Clear();
+        foreach (var row in leaves)
+        {
+          var spec = row.Options.Parent;
+          if (spec != null)
+          {
+            if (!groups.TryGetValue(spec.Identity, out var group))
+            {
+              group = new SectionView
+              {
+                Children = new List<SectionView>(),
+                Options = spec.Display,
+                Items = new List<BuildMenuGroups.Entry>(),
+                State = new HeadingState(tab, spec.Identity, spec.Title, 0, spec.Display, Read)
+              };
+              groups.Add(spec.Identity, group);
+              rows.Add(group);
+            }
+            group.Children.Add(row);
+            row.Parent = group;
+          }
+          rows.Add(row);
+        }
+      }
+
+      private void ProjectBranches()
+      {
+        if (!rows.Any(r => r.Children != null))
+          return;
+        branches = new BranchLayout(rows.Where(r => r.Children == null)
+          .Select(r => (r.State.Token, r.Parent?.State.Token, r.Items.Count)), PinToken);
+        foreach (var row in rows)
+          if (row.Children != null)
+          {
+            row.State.Icons = branches.Total(row.State.Token);
+            if (row.Header != null)
+              row.Header.gameObject.SetActive(!HiddenRow(row));
+          }
+      }
+
+      private static bool Suppressed(SectionView row) => row.Parent?.State.Closed == true;
+
+      private void ShowChildren(SectionView group, bool show)
+      {
+        foreach (var child in group.Children)
+        {
+          bool visible = show && !HiddenRow(child);
+          child.Header.gameObject.SetActive(visible);
+          if (!visible || child.State.Closed)
+          {
+            child.Contents?.Dispose();
+            child.Contents = null;
+            child.Tiles.Clear();
+          }
+          else if (child.Contents == null)
+            Spawn(child, 0, child.Header);
+          if (!Active || menu.CurrentTab != tab)
+            return;
+        }
+      }
+
+      private bool HiddenRow(SectionView row) => row.Children != null
+        ? row.State.Icons == 0 : organization != null && row.Items.Count == 0;
 
       private void PrepareContents()
       {
@@ -37,6 +109,8 @@ namespace Game.Systems.ConstructionSections
         catalog = new Dictionary<string, string[]>();
         foreach (var row in rows)
         {
+          if (row.Children != null)
+            continue;
           row.Original = row.State.Title;
           row.Catalog = new Dictionary<string, BuildMenuGroups.Entry>();
           var ids = new List<string>();
@@ -82,6 +156,8 @@ namespace Game.Systems.ConstructionSections
       {
         foreach (var row in rows)
         {
+          if (row.Children != null)
+            continue;
           var id = row.State.Token;
           bool synthetic = row == pinRow;
           row.State.Title = synthetic ? row.Original : model.Sections.Alias(id) ?? row.Original;
@@ -98,12 +174,12 @@ namespace Game.Systems.ConstructionSections
           }
           row.State.Icons = next.Count;
           if (row.Header != null)
-            row.Header.gameObject.SetActive(next.Count != 0);
+            row.Header.gameObject.SetActive(next.Count != 0 && !Suppressed(row));
           if (!renamed && row.Items.SequenceEqual(next) && (row.Header == null || row.State.Closed ||
               next.Count == 0 || row.Contents != null))
             continue;
           row.Items = next;
-          if (row.Header == null || row.State.Closed)
+          if (row.Header == null || row.State.Closed || Suppressed(row))
             continue;
           row.Contents?.Dispose();
           row.Contents = null;
@@ -119,6 +195,7 @@ namespace Game.Systems.ConstructionSections
       // The projected catalog already excludes hidden items and respects native eligibility.
       private void ResolveExpansion()
       {
+        ProjectBranches();
         if (!unique || !rows.Any(r => r.Options.SingleVisibleExpansion))
           return;
         bool single = rows.Count(r => r != pinRow && r.Items.Count != 0) == 1;
@@ -127,7 +204,7 @@ namespace Game.Systems.ConstructionSections
           if (!row.Options.SingleVisibleExpansion || !row.State.CanToggle)
             continue;
           var state = row.State;
-          state.ResolveDefault(row.Options, single && row.Items.Count != 0);
+          state.ResolveDefault(row.Options, branches?.Only(state.Token) ?? (single && row.Items.Count != 0));
           bool close = Read(state.Key, state.DefaultClosed);
           if (state.Closed == close)
             continue;

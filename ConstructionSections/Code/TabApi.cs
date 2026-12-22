@@ -97,6 +97,8 @@ namespace Game.Systems.ConstructionSections
       // Consumer iterators can re-enter the registry. Resolve the destination last.
       if (!codeTabs.TryGetValue(state, out var tabs) || !tabs.TryGetValue((owner, tabId), out var tab))
         return new RegistrationResult(RegistrationCode.MissingTab);
+      if (ReservedParent(tab.Entries.Values, id))
+        return new RegistrationResult(RegistrationCode.InvalidSection);
       foreach (var def in ids)
         if (tab.Entries.TryGetValue(def, out var other) && other.Id != id)
           return RejectedClaim(owner, id, new RegistrationResult(RegistrationCode.DefinitionConflict, def, other.Owner, other.Id));

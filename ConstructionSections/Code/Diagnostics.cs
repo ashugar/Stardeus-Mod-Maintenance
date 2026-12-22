@@ -89,6 +89,8 @@ namespace Game.Systems.ConstructionSections
         return RejectedClaim(null, null, new RegistrationResult(RegistrationCode.EmptyDefinitions));
 
       var map = worlds.GetOrCreateValue(state);
+      if (ReservedParent(NativePeers(state, map, owner), id))
+        return RejectedClaim(owner, id, new RegistrationResult(RegistrationCode.InvalidSection));
       foreach (var key in ids)
         if (map.TryGetValue(key, out var other) && (other.Owner != owner || other.Id != id))
           return RejectedClaim(owner, id, new RegistrationResult(RegistrationCode.DefinitionConflict, key, other.Owner, other.Id));

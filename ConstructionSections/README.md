@@ -26,6 +26,13 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.3.0
+
+- Mod authors can organize sections under a collapsible parent heading. Click the parent to fold the whole group. Reopening it restores the individual child folds. **Expand all** and **Collapse all** change both levels.
+- Parent counts include visible building buttons across all children, even folded ones. Hidden and pinned buildings are excluded, and grouped variants count once.
+- Move or pin a parent to move the whole group. Children move and pin within their own group. Use **Edit layout → Contents** to hide individual children. Empty groups disappear.
+- Search for a parent with `section:"Crew quarters"` to find its buildings without changing the saved folds.
+
 ### 1.2.1
 
 - Tab icons now sit inside the button background even when the selected label shifts. Section heading layout is unchanged.

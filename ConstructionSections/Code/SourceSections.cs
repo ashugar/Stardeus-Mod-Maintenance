@@ -73,9 +73,39 @@ namespace Game.Systems.ConstructionSections
         .ThenBy(g => g.Key.ManifestOwner ?? g.Key.Owner, StringComparer.Ordinal)
         .ThenBy(g => g.Key.Id, StringComparer.Ordinal);
 
+      // Mixed author sources may arrive in either order. Never let an ambiguous
+      // parent suppress a valid leaf or borrow another declaration's defaults.
+      HashSet<string> conflicts = null;
+      if (buckets.Any(g => g.Key?.Display.Parent != null))
+        conflicts = ParentConflicts(buckets.Where(g => g.Key != null).Select(g => g.Key));
+
       foreach (var group in registered)
+      {
+        var display = group.Key.Display;
+        if (display.Parent != null && conflicts.Contains(display.Parent.Identity))
+          display = display.WithoutParent();
         yield return (group.Key.Title, SectionApi.Ordered(group.Key, group.ToList(), shortcut != null),
-          HeadingState.Identity(null, group.Key), group.Key.Display);
+          HeadingState.Identity(null, group.Key), display);
+      }
+    }
+
+    internal static HashSet<string> ParentConflicts(IEnumerable<SectionApi.Section> sections)
+    {
+      var leaves = new HashSet<string>(StringComparer.Ordinal);
+      var parents = new Dictionary<string, ParentHeading>(StringComparer.Ordinal);
+      var conflicts = new HashSet<string>(StringComparer.Ordinal);
+      foreach (var section in sections)
+      {
+        leaves.Add("parent" + HeadingState.Identity(null, section));
+        var group = section.Display.Parent;
+        if (group == null)
+          continue;
+        if (parents.TryGetValue(group.Identity, out var prior) && !prior.Matches(group))
+          conflicts.Add(group.Identity);
+        parents[group.Identity] = group;
+      }
+      conflicts.UnionWith(parents.Keys.Where(leaves.Contains));
+      return conflicts;
     }
   }
 }
