@@ -1,0 +1,35 @@
+# Construction Sections
+
+Construction Sections organizes the Stardeus Construction menu. Buildings appear under collapsible headings by source, so you can tell which mod added them. Make a personal tab to keep frequently used buildings together across categories. The original buildings remain available in their usual locations, subject to research and build requirements.
+
+## Getting started
+
+Enable **Auto Utilities Mod Framework** 1.5.0 or later and **Construction Sections**. This release targets Stardeus 0.15.27. No content pack or demonstration mod is required.
+
+1. Open Construction. Click a heading to collapse it, or use **Collapse all**, **Expand all** and **Show counts**.
+2. Open **Edit layout**. Use **Tabs** to rename, hide, reorder or pin tabs in a separate row. Use **Contents** to organize individual buildings. Pinning a building puts it in the movable **Pinned** section.
+3. In **My tabs**, create a Crew Deck tab. Add a Sleeping section with a bed and a Dining section with a table and chairs. Check the preview and press **Apply**.
+4. Under **Colors**, choose a scope. Select multiple headings to edit a single RGBA channel together. For example, adjust alpha to change opacity while retaining each heading’s RGB color. Use **Inherit** to return to inherited colors.
+5. Search by building name as usual. Try `is:pinned`, `material:Steel` or `tab:Floors`. Hover over **?** beside the search box for more filters.
+
+When tabs overflow, drag the scrollbar or use the wheel over the tab row. Scroll up to move left and down to move right. The scrollbar disappears when the tabs fit.
+
+## Preferences and troubleshooting
+
+Applied preferences carry across colonies on this installation. Use **Cancel** to discard a draft. Check hidden items with `is:hidden` before resetting a layout. Resetting all tabs can affect other colonies.
+
+For problems, check the current session’s `Diagnostics.log`. Search Stardeus’ `Player.log` for `[ConstructionSections] Diagnostics` to find its location. Include the game and mod versions, steps to reproduce and relevant log entries when reporting a problem.
+
+## For mod authors
+
+Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C# source for the bundled release library. Players can use the compiled mod directly.
+
+## Changelog
+
+### 1.0.0 — Initial release
+
+- Added automatic grouping, collapsible sections, counts, scrolling and independent pinned tabs.
+- Added personal tabs and sections, building shortcuts, layout previews and persistent preferences with recovery.
+- Added theme-aware colors, mixed RGBA editing, contrast guidance and English, Spanish and Simplified Chinese text.
+- Extended native search with filters and in-game help.
+- Added JSON schemas 1–3 and C# API 4 for custom sections, tabs and contributions from multiple mods.

@@ -46,6 +46,10 @@
       "Label": "mod:ColonistAndBotsAutoUpgrade"
     },
     {
+      "Folder": "ConstructionSections",
+      "Label": "mod:ConstructionSections"
+    },
+    {
       "Folder": "IntelligentRecycling",
       "Label": "mod:IntelligentRecycling"
     },
