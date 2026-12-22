@@ -101,6 +101,46 @@ namespace Game.Systems.ConstructionSections
       private PlayerLayout choices;
       private readonly HashSet<string> present = new(StringComparer.Ordinal);
       private bool editing, unique;
+      private RectTransform compact, banner;
+      private TMP_Text compactLabel, bannerLabel;
+      private string editCaption, doneCaption;
+
+      private void PlaceTools(float space)
+      {
+        bool show = banner != null && space >= banner.sizeDelta.x;
+        if (banner != null)
+          banner.gameObject.SetActive(show && normal.gameObject.activeSelf);
+        if (compact != null)
+          compact.gameObject.SetActive(!show && normal.gameObject.activeSelf);
+      }
+
+      private void ToggleTools() => ActionSafe(() =>
+      {
+        if (!normal.gameObject.activeSelf)
+          return;
+        bool open = !toolbar.gameObject.activeSelf;
+        toolbar.gameObject.SetActive(open);
+        compactLabel.text = open ? doneCaption : editCaption;
+        if (bannerLabel != null)
+          bannerLabel.text = compactLabel.text;
+      });
+
+      private void BindTools()
+      {
+        if (colorPager == null || colorPager.HelpAnchor == null)
+          return;
+        banner = SectionControls.Create(colorPager.HelpAnchor, "CS edit");
+        banner.anchorMin = banner.anchorMax = new Vector2(1, .5f);
+        banner.pivot = new Vector2(0, .5f);
+        banner.anchoredPosition = new Vector2(3, 0);
+        bannerLabel = SectionControls.Label(banner, style, editCaption, ToggleTools, true);
+        bannerLabel.fontSize = Mathf.Min(16, bannerLabel.fontSize);
+        float width = Mathf.Max(bannerLabel.GetPreferredValues(editCaption).x,
+          bannerLabel.GetPreferredValues(doneCaption).x);
+        banner.sizeDelta = new Vector2(Mathf.Max(48, Mathf.Ceil(width) + 14), 24);
+        colorPager.BannerSpace += PlaceTools;
+        PlaceTools(colorPager.BannerWidth);
+      }
       private enum Reset
       {
         Tab, All, Counts
@@ -129,6 +169,9 @@ namespace Game.Systems.ConstructionSections
         if (themeSource != null)
           themeSource.UIThemeReloaded.RemoveListener(ThemeChanged);
         themeSource = null;
+        if (colorPager != null)
+          colorPager.BannerSpace -= PlaceTools;
+        SectionControls.Destroy(banner);
         try
         {
           CloseTabInput();
@@ -160,6 +203,12 @@ namespace Game.Systems.ConstructionSections
       {
         try
         {
+          // Core caches even a missing key's fallback. Fold defaults can change with visibility.
+          if (key.StartsWith(HeadingState.FoldPrefix, StringComparison.Ordinal))
+          {
+            var flags = The.Prefs.Data.Bools;
+            return flags != null && flags.TryGetValue(key, out var closed) ? closed : fallback;
+          }
           return The.Prefs.GetBoolAutoHash(key, fallback);
         }
         catch (Exception e) { ReportFailure("Preference read", e); return fallback; }
@@ -192,6 +241,13 @@ namespace Game.Systems.ConstructionSections
         catch (Exception ex) { ReportFailure("Layout read", ex); }
         choices = new PlayerLayout(saved, rows.Select(r => r.State.Token));
         PrepareContents();
+        if (organization == null)
+          ResolveExpansion();
+        editCaption = T("tools", "Edit");
+        doneCaption = T("done", "Done");
+        compact = Row(index++);
+        compactLabel = SectionControls.Label(compact, style, editCaption, ToggleTools, true);
+        compact.GetComponent<ConstructionSectionHeading>().Bind();
         toolbar = Row(index++);
         themeSource = The.SysSig;
         themeSource?.UIThemeReloaded.AddListener(ThemeChanged);
@@ -199,6 +255,8 @@ namespace Game.Systems.ConstructionSections
         expandButton = SectionControls.Label(normal, style, T("expand", "Expand all"), () => Change(null, false), true);
         collapseButton = SectionControls.Label(normal, style, T("collapse", "Collapse all"), () => Change(null, true), true);
         counts = SectionControls.Label(normal, style, "", ToggleCounts, true);
+        toolbar.gameObject.SetActive(false);
+        BindTools();
         ImmediateTip(expandButton);
         ImmediateTip(collapseButton);
         ImmediateTip(counts);
@@ -230,6 +288,8 @@ namespace Game.Systems.ConstructionSections
           return;
         try
         {
+          if (bannerLabel != null)
+            NativeTheme.Control(bannerLabel);
           foreach (var root in controls)
             if (root != null)
             foreach (var label in root.GetComponentsInChildren<TMP_Text>(true))
@@ -323,6 +383,7 @@ namespace Game.Systems.ConstructionSections
         if (edit)
           tabEntry.interactable = colorPager != null && colorPager.Preferences != null;
         normal.gameObject.SetActive(!edit);
+        PlaceTools(colorPager != null ? colorPager.BannerWidth : 0);
         editor.gameObject.SetActive(edit);
         prompt.gameObject.SetActive(false);
         UpdateRows();
@@ -415,7 +476,7 @@ namespace Game.Systems.ConstructionSections
         else
         {
           var prior = choices;
-          var changed = new List<SectionView>();
+          var changed = new List<(SectionView Row, bool Closed)>();
           try
           {
             foreach (var row in rows)
@@ -424,10 +485,10 @@ namespace Game.Systems.ConstructionSections
                 return;
               if (row.State.Closed == row.State.DefaultClosed)
                 continue;
+              changed.Add((row, row.State.Closed));
               SetFold(row, row.State.DefaultClosed);
               if (!Active || menu.CurrentTab != tab)
                 return;
-              changed.Add(row);
             }
             choices = new PlayerLayout(null, rows.Where(r => r != pinRow).Select(r => r.State.Token));
             Mode(true);
@@ -441,7 +502,7 @@ namespace Game.Systems.ConstructionSections
             for (int i = changed.Count - 1; i >= 0 && Active && menu.CurrentTab == tab; i--)
               try
               {
-                SetFold(changed[i], !changed[i].State.DefaultClosed);
+                SetFold(changed[i].Row, changed[i].Closed);
               }
               catch (Exception ex) { ReportFailure("Fold restore", ex); }
             if (Active && menu.CurrentTab == tab)
@@ -583,8 +644,15 @@ namespace Game.Systems.ConstructionSections
           var writes = new List<string>();
           foreach (var row in rows)
           {
-            if (HiddenRow(row) || (only != null && only != row) || !row.State.CanToggle || row.State.Closed == close)
+            if (HiddenRow(row) || (only != null && only != row) || !row.State.CanToggle)
               continue;
+            if (row.State.Closed == close)
+            {
+              // Bulk actions are explicit even on an already auto-expanded row.
+              if (only == null && row.Options.SingleVisibleExpansion)
+                writes.Add(row.State.Key);
+              continue;
+            }
             SetFold(row, close);
             if (!Active)
               return;

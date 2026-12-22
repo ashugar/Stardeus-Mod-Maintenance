@@ -113,6 +113,33 @@ namespace Game.Systems.ConstructionSections
           if (next.Count != 0)
             Spawn(row, 0, row.Header);
         }
+        ResolveExpansion();
+      }
+
+      // The projected catalog already excludes hidden items and respects native eligibility.
+      private void ResolveExpansion()
+      {
+        if (!unique || !rows.Any(r => r.Options.SingleVisibleExpansion))
+          return;
+        bool single = rows.Count(r => r != pinRow && r.Items.Count != 0) == 1;
+        foreach (var row in rows)
+        {
+          if (!row.Options.SingleVisibleExpansion || !row.State.CanToggle)
+            continue;
+          var state = row.State;
+          state.ResolveDefault(row.Options, single && row.Items.Count != 0);
+          bool close = Read(state.Key, state.DefaultClosed);
+          if (state.Closed == close)
+            continue;
+          if (row.Header == null)
+            state.SetClosed(close);
+          else
+          {
+            SetFold(row, close);
+            if (!Active || menu.CurrentTab != tab)
+              return;
+          }
+        }
       }
 
       private void OpenContents()

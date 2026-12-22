@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.0.0
+# Integrating with Construction Sections 1.1.0
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -34,6 +34,29 @@ Replace the sample path with the full definition ID of a buildable object in you
 ```
 
 The Planter appears under Garden in its original category. Keep variant families together. Use distinct numeric `Order` values to sort headings within your mod, lowest first.
+
+### Expand a lone heading
+
+Construction Sections 1.1.0 adds schema 4. The following example starts Garden closed alongside other headings and opens it when it is the only nonempty heading after eligibility and player layout changes. The synthetic Pinned heading does not count. Saved fold choices take priority. Temporary searches leave them untouched. The Edit toolbar can stay closed throughout.
+
+```json
+{
+  "SchemaVersion": 4,
+  "Sections": [
+    {
+      "Id": "Garden",
+      "Fallback": "Garden",
+      "Definitions": ["Furniture/GardenPack/Planter"],
+      "DefaultCollapsed": true,
+      "SingleVisibleExpansion": true
+    }
+  ]
+}
+```
+
+The flag defaults to false and works on native, tab and contribution sections. For older providers distribute a separate schema 1–3 declaration without the new field. A conditional block cannot make schema 4 readable by 1.0.0.
+
+For C# check `SectionApi.Supports("SingleVisibleExpansion")` before invoking the new calls in a separate helper. Keep the existing API 4 registration alone on older providers. After registration use `SectionApi.SetSingleVisibleExpansion(state, owner, id, true, tabId)` with a null tab ID for native sections. Set the ordinary fallback via `SetSectionDisplay`. For your own contribution use `SectionApi.SetContributionExpansion(state, contributor, host, tabId, id, true, defaultCollapsed: true)`. Each setter returns false if the matching code registration cannot be found. Use stable IDs and repeat configuration with each world's registrations. The JSON capability is `JsonSchema4`.
 
 ### Create a shared shortcut tab
 
