@@ -26,8 +26,8 @@ namespace Game.Systems.ConstructionSections
     private TMPro.TMP_Text iconLabel;
     private Vector4 baseMargin, shiftedMargin;
 
-    internal const float IconSpace = 22; // 18-unit square plus a four-unit gap.
-    internal void Decorate(TMPro.TMP_Text label, Texture2D texture, float textWidth)
+    private TMPro.HorizontalAlignmentOptions originalAlignment;
+    internal void Decorate(TMPro.TMP_Text label, Texture2D texture)
     {
       if (texture == null || label == null)
       {
@@ -39,27 +39,32 @@ namespace Game.Systems.ConstructionSections
         ClearIcon();
         iconLabel = label;
         baseMargin = label.margin;
+        originalAlignment = label.horizontalAlignment;
+        label.horizontalAlignment = TMPro.HorizontalAlignmentOptions.Center;
         // Translate the centered caption without changing TMP's preferred width.
-        shiftedMargin = baseMargin + new Vector4(IconSpace / 2, 0, -IconSpace / 2, 0);
+        shiftedMargin = baseMargin + new Vector4(TabPaint.IconSpace / 2, 0, -TabPaint.IconSpace / 2, 0);
         label.margin = shiftedMargin;
         var layer = new GameObject("CS tab icon", typeof(RectTransform), typeof(LayoutElement), typeof(RawImage));
         layer.layer = label.gameObject.layer;
         layer.GetComponent<LayoutElement>().ignoreLayout = true;
         emblem = layer.GetComponent<RawImage>();
         emblem.raycastTarget = false;
-        emblem.rectTransform.SetParent(label.rectTransform, false);
-        emblem.rectTransform.anchorMin = emblem.rectTransform.anchorMax = new Vector2(.5f, .5f);
+        // The selected tab can move its nested label. Anchor to the background instead.
+        emblem.rectTransform.SetParent(rect, false);
+        emblem.rectTransform.anchorMin = emblem.rectTransform.anchorMax = new Vector2(0, .5f);
       }
       emblem.texture = texture;
       var dims = new Vector2(texture.width, texture.height);
-      emblem.rectTransform.sizeDelta = dims * (18f / Mathf.Max(dims.x, dims.y));
-      emblem.rectTransform.anchoredPosition = new Vector2((baseMargin.x - baseMargin.z - textWidth) / 2 - 2, 0);
+      emblem.rectTransform.sizeDelta = dims * (TabPaint.IconSize / Mathf.Max(dims.x, dims.y));
+      emblem.rectTransform.anchoredPosition = new Vector2(TabPaint.IconCenter, 0);
     }
 
     private void ClearIcon()
     {
       if (iconLabel != null && iconLabel.margin == shiftedMargin)
         iconLabel.margin = baseMargin;
+      if (iconLabel != null && iconLabel.horizontalAlignment == TMPro.HorizontalAlignmentOptions.Center)
+        iconLabel.horizontalAlignment = originalAlignment;
       iconLabel = null;
       if (emblem != null)
       {
@@ -138,7 +143,7 @@ namespace Game.Systems.ConstructionSections
       internal WTabButton Button;
       internal TabGeometry Geometry;
       internal Texture2D Icon;
-      internal float CaptionWidth;
+
       internal bool ShowIcon;
     }
 
@@ -383,12 +388,12 @@ namespace Game.Systems.ConstructionSections
           var text = s.Button.Text;
           var alias = settings?.Alias(s.Id);
           var label = alias ?? text.text;
-          s.CaptionWidth = text.GetPreferredValues(label).x;
+          var captionWidth = text.GetPreferredValues(label).x;
           var plain = Mathf.Ceil(Mathf.Max(alias == null ? LayoutUtility.GetPreferredWidth(s.Button.Rect) : 0,
-            s.CaptionWidth + 12));
-          s.ShowIcon = s.Icon != null && plain + TabGeometry.IconSpace <= view;
+            captionWidth + 2 * TabPaint.IconInset));
+          s.ShowIcon = s.Icon != null && TabPaint.FitsIcon(view, captionWidth, plain);
           decorated |= s.ShowIcon;
-          widths[i] = Mathf.Min(view, plain + (s.ShowIcon ? TabGeometry.IconSpace : 0));
+          widths[i] = Mathf.Min(view, plain + (s.ShowIcon ? TabPaint.IconSpace : 0));
           tallest = Mathf.Max(tallest, Mathf.Ceil(LayoutUtility.GetPreferredHeight(s.Button.Rect)));
         }
         return new TabStrip(widths, view, gap);
@@ -457,7 +462,7 @@ namespace Game.Systems.ConstructionSections
         var rect = s.Button.Rect;
         rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
         rect.sizeDelta = new Vector2(strip.Widths[i], size);
-        s.Geometry.Decorate(s.Button.Text, s.ShowIcon ? s.Icon : null, s.CaptionWidth);
+        s.Geometry.Decorate(s.Button.Text, s.ShowIcon ? s.Icon : null);
         if (editOwner != null)
         {
           var owner = editOwner;

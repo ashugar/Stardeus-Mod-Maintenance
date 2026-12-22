@@ -7,6 +7,13 @@ namespace Game.Systems.ConstructionSections
   // estimated composited surface and any automatic contrast adjustment.
   internal sealed class TabPaint
   {
+    // Distances in the tab root's local space, independent of TMP padding.
+    internal const float IconSize = 18, IconInset = 6, IconGap = 4;
+    internal const float IconCenter = IconInset + IconSize / 2;
+    internal const float IconSpace = IconSize + IconGap;
+    internal static bool FitsIcon(float width, float caption, float nativeWidth = 0) =>
+      width >= Math.Max(nativeWidth, caption + 2 * IconInset) + IconSpace;
+
     // Moving an earlier sibling removes it from the list before insertion.
     internal static int BeforeLabel(int surfaceIndex, int labelIndex) =>
       surfaceIndex < labelIndex ? labelIndex - 1 : labelIndex;

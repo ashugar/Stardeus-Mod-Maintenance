@@ -26,6 +26,10 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.2.1
+
+- Tab icons now sit inside the button background even when the selected label shifts. Section heading layout is unchanged.
+
 ### 1.2.0
 
 - Mod authors can add small insignia to section headings and icons to department tabs. The text stays visible and the controls work with the Edit toolbar closed.
