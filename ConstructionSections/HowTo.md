@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.3.0
+# Integrating with Construction Sections 1.4.0
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -57,6 +57,44 @@ Construction Sections 1.1.0 adds schema 4. The following example starts Garden c
 The flag defaults to false and works on native, tab and contribution sections. For older providers distribute a separate schema 1–3 declaration without the new field. A conditional block cannot make schema 4 readable by 1.0.0.
 
 For C# check `SectionApi.Supports("SingleVisibleExpansion")` before invoking the new calls in a separate helper. Keep the existing API 4 registration alone on older providers. After registration use `SectionApi.SetSingleVisibleExpansion(state, owner, id, true, tabId)` with a null tab ID for native sections. Set the ordinary fallback via `SetSectionDisplay`. For your own contribution use `SectionApi.SetContributionExpansion(state, contributor, host, tabId, id, true, defaultCollapsed: true)`. Each setter returns false if the matching code registration cannot be found. Use stable IDs and repeat configuration with each world's registrations. The JSON capability is `JsonSchema4`.
+
+### Decorate a heading
+
+Construction Sections 1.4.0 accepts `HeaderArtwork` on schema 7 section records, including group headings and contributed sections. Each image comes from the declaring mod. The following example uses two files under its own Art folder.
+
+```json
+{
+  "SchemaVersion": 7,
+  "Tabs": [{
+    "Id": "Habitat",
+    "Title": "Habitat",
+    "Sections": [
+      {
+        "Id": "Quarters", "GroupOnly": true, "Fallback": "Crew quarters",
+        "HeaderArtwork": "Art/Orbit.png"
+      },
+      {
+        "Id": "Beds", "ParentId": "Quarters", "Fallback": "Sleeping quarters",
+        "HeaderArtwork": "Art/Night.png",
+        "Definitions": ["Objects/Furniture/BedSteel", "Objects/Furniture/BedWood"]
+      }
+    ]
+  }]
+}
+```
+
+Use the same relative path and PNG rules as icons. A transparent 256 × 24 strip is a good starting point. Keep the subject on the right and keep text out of the image. The renderer preserves aspect ratio, crops from the left, fades the leading edge, and reserves space for the label, count and insignia. The visible area is limited to 512 × 48 UI units. Heading color and opacity affect the artwork. The player can hide it globally under Edit.
+
+An unsafe path can reject the declaration. A missing image or insufficient space leaves a plain heading. The world cache shares identical owner/path requests with icons and permits 32 additional artwork requests, including failed lookups. Assets are released on world cleanup.
+
+For API 4 clients, check `SectionApi.Supports("HeaderArtwork")` before entering a helper that references the new methods. After registering your section use either of these calls.
+
+- `SectionApi.SetSectionArtwork(state, owner, id, path, tabId, parent: false)`. Use a null tab ID for native sections.
+- `SectionApi.SetContributionArtwork(state, contributor, host, tabId, id, path, parent: false)` affects the contributor's own heading.
+
+To decorate a group, assign its parent relationship first, pass the child section ID and set `parent: true`. All siblings share that parent. Pass a null path to clear a code-owned decoration. A missing registration or parent, ownership mismatch or invalid path returns false. A code child cannot override an existing JSON parent's artwork. Otherwise true accepts the declaration ahead of image loading. Reapply after replacing a registration. An artwork conflict by itself leaves the group intact with a plain background.
+
+The schema capability is `JsonSchema7`. For older providers use a supported schema and omit HeaderArtwork. Schemas 1–6 retain their previous behavior.
 
 ### Nest sections under one heading
 

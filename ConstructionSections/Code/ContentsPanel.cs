@@ -56,6 +56,7 @@ namespace Game.Systems.ConstructionSections
               groups.Add(spec.Identity, group);
               rows.Add(group);
             }
+            group.Options = group.Options.CommonArtwork(spec.Display);
             group.Children.Add(row);
             row.Parent = group;
           }

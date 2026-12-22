@@ -303,6 +303,8 @@
         "Code/DraftReturn.cs",
         "Code/DraftScrollPolicy.cs",
         "Code/DraftTile.cs",
+        "Code/HeaderArtLayout.cs",
+        "Code/HeaderArtwork.cs",
         "Code/IconAssets.cs",
         "Code/IconSpec.cs",
         "Code/Inspection.cs",

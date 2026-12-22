@@ -167,7 +167,8 @@ namespace Game.Systems.ConstructionSections
       if (root["SchemaVersion"]?.Type != JTokenType.Integer)
         throw new InvalidDataException("expected integer SchemaVersion");
       var native = new Dictionary<string, Section>(StringComparer.Ordinal);
-      bool v6 = root["SchemaVersion"].ToString() == "6";
+      bool v7 = root["SchemaVersion"].ToString() == "7";
+      bool v6 = v7 || root["SchemaVersion"].ToString() == "6";
       bool v5 = v6 || root["SchemaVersion"].ToString() == "5";
       bool v4 = v5 || root["SchemaVersion"].ToString() == "4";
       bool v3 = v4 || root["SchemaVersion"].ToString() == "3";
@@ -183,6 +184,7 @@ namespace Game.Systems.ConstructionSections
             throw new InvalidDataException("invalid or reserved Tab");
           pending.Add(new ShortcutTab(legacy, ReadSections(root["Sections"], owner, stable, false)));
           break;
+        case "7":
         case "6":
         case "5":
         case "4":
@@ -208,7 +210,7 @@ namespace Game.Systems.ConstructionSections
               var dest = Required(target["Id"], "Id");
               if (host == stable || !SectionApi.ValidTabId(dest))
                 throw new InvalidDataException("invalid contribution target");
-              var members = ReadSections(offer["Sections"], owner, stable, false, state, enabled, v4, v5, v6);
+              var members = ReadSections(offer["Sections"], owner, stable, false, state, enabled, v4, v5, v6, v7);
               foreach (var g in members.GroupBy(p => p.Value))
                 offers.Add(new Contribution { Host = host, Tab = dest, Owner = stable, Section = g.Key, Ids = g.Select(p => p.Key).ToArray() });
             }
@@ -220,7 +222,7 @@ namespace Game.Systems.ConstructionSections
           if (!v3)
             Fields(root, "SchemaVersion", "Sections", "Tabs");
           if (root["Sections"] != null)
-            native = ReadSections(root["Sections"], owner, stable, true, state, v3 ? enabled : null, v4, v5, v6);
+            native = ReadSections(root["Sections"], owner, stable, true, state, v3 ? enabled : null, v4, v5, v6, v7);
           if (root["Tabs"] == null && root["Sections"] != null)
             return native;
           if (!(root["Tabs"] is JArray declarations) || declarations.Count == 0)
@@ -248,7 +250,7 @@ namespace Game.Systems.ConstructionSections
               throw new InvalidDataException("invalid, reserved or duplicate tab Title " + title);
             bool open = v3 && Flag(obj, "AllowContributions", false);
             var members = open && obj["Sections"] == null ? new Dictionary<string, Section>(StringComparer.Ordinal)
-              : ReadSections(obj["Sections"], owner, stable, false, state, v3 ? enabled : null, v4, v5, v6);
+              : ReadSections(obj["Sections"], owner, stable, false, state, v3 ? enabled : null, v4, v5, v6, v7);
             if (v3 && !open && members.Count == 0)
               continue;
             var tab = new ShortcutTab(id, members,
@@ -278,7 +280,7 @@ namespace Game.Systems.ConstructionSections
           }
           break;
         default:
-          throw new InvalidDataException("SchemaVersion must be 1, 2, 3, 4, 5 or 6");
+          throw new InvalidDataException("SchemaVersion must be 1, 2, 3, 4, 5, 6 or 7");
       }
       return native;
     }
@@ -292,17 +294,17 @@ namespace Game.Systems.ConstructionSections
       return order;
     }
 
-    private static IconSpec ReadIcon(JObject obj, string owner)
+    private static IconSpec ReadIcon(JObject obj, string owner, string field = "Icon")
     {
-      if (obj["Icon"] == null)
+      if (obj[field] == null)
         return null;
-      if (!IconSpec.TryCreate(owner, Required(obj["Icon"], "Icon"), out var icon))
-        throw new InvalidDataException("invalid relative PNG icon path");
-      obj.Remove("Icon");
+      if (!IconSpec.TryCreate(owner, Required(obj[field], field), out var icon))
+        throw new InvalidDataException("invalid relative PNG path for " + field);
+      obj.Remove(field);
       return icon;
     }
 
-    private static Dictionary<string, Section> ReadSections(JToken tokenList, string owner, string stable, bool native, GameState state = null, HashSet<string> enabled = null, bool v4 = false, bool v5 = false, bool v6 = false)
+    private static Dictionary<string, Section> ReadSections(JToken tokenList, string owner, string stable, bool native, GameState state = null, HashSet<string> enabled = null, bool v4 = false, bool v5 = false, bool v6 = false, bool v7 = false)
     {
       if (!(tokenList is JArray sections) || sections.Count == 0)
         throw new InvalidDataException("expected nonempty Sections array");
@@ -316,13 +318,15 @@ namespace Game.Systems.ConstructionSections
         {
           if (obj["GroupOnly"] == null || !Applies(obj, enabled))
             continue;
+          var artwork = v7 ? ReadIcon(obj, stable, "HeaderArtwork") : null;
           Fields(obj, "Id", "GroupOnly", "TranslationKey", "Fallback", "DefaultCollapsed", "ShowCount", "When");
           var group = Required(obj["Id"], "Id");
           if (!Flag(obj, "GroupOnly", false) || !ids.Add(group))
             throw new InvalidDataException("invalid or duplicate group " + group);
           parents.Add(group, new ParentHeading(stable, group,
             obj["TranslationKey"] == null ? null : Required(obj["TranslationKey"], "TranslationKey"),
-            Required(obj["Fallback"], "Fallback"), Flag(obj, "DefaultCollapsed", false), Flag(obj, "ShowCount", false)));
+            Required(obj["Fallback"], "Fallback"), Flag(obj, "DefaultCollapsed", false), Flag(obj, "ShowCount", false)) { Declared = true });
+          parents[group].Display.Artwork = artwork;
         }
       }
       foreach (var node in sections)
@@ -347,6 +351,7 @@ namespace Game.Systems.ConstructionSections
             throw new InvalidDataException("missing parent heading in this section list");
           obj.Remove("ParentId");
         }
+        var art = v7 ? ReadIcon(obj, stable, "HeaderArtwork") : null;
         var icon = v5 ? ReadIcon(obj, stable) : null;
         bool expand = v4 && Flag(obj, "SingleVisibleExpansion", false);
         if (v4)
@@ -374,7 +379,7 @@ namespace Game.Systems.ConstructionSections
         bool collapsed = Flag(obj, "DefaultCollapsed", false);
         if (!collapsible && collapsed)
           throw new InvalidDataException("fixed section cannot start collapsed: " + id);
-        section.Display = new HeadingOptions(collapsible, collapsed, Flag(obj, "ShowCount", false)) { Parent = parent, Icon = icon, Colors = colors, SingleVisibleExpansion = expand };
+        section.Display = new HeadingOptions(collapsible, collapsed, Flag(obj, "ShowCount", false)) { Parent = parent, Artwork = art, Icon = icon, Colors = colors, SingleVisibleExpansion = expand };
         var exact = Strings(obj["Definitions"], "Definitions");
         var include = Selector(obj["Include"]);
         if (exact == null && include == null)

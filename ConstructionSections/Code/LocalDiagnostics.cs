@@ -151,7 +151,7 @@ namespace Game.Systems.ConstructionSections
           if (File.Exists(path) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
             throw new IOException();
           Detailed = File.Exists(System.IO.Path.Combine(folder, "Diagnostics.enabled"));
-          var header = "Construction Sections 1.3.0 | " + DateTime.UtcNow.ToString("O") + Environment.NewLine;
+          var header = "Construction Sections 1.4.0 | " + DateTime.UtcNow.ToString("O") + Environment.NewLine;
           File.WriteAllText(path, header, Utf8);
           file = path;
           Status = "Available";
