@@ -1,0 +1,251 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Game.Data;
+using Game.Utils;
+using KL.Utils;
+
+namespace Game.Systems.ConstructionSections
+{
+  internal struct HeadingToolbar
+  {
+    private int visible, toggles, withCounts;
+    internal bool Any => visible > 0;
+    internal bool Bulk => toggles > 1;
+    internal bool Counts => visible > 0 && visible == withCounts;
+    internal void Include(bool shown, bool toggle, bool count)
+    {
+      if (!shown)
+        return;
+      visible++;
+      if (toggle)
+        toggles++;
+      if (count)
+        withCounts++;
+    }
+  }
+
+  internal sealed class HeadingOptions
+  {
+    internal Dictionary<string, string> Colors;
+    internal readonly bool Collapsible, DefaultCollapsed, ShowCount;
+    internal HeadingOptions(bool collapsible = true, bool defaultCollapsed = false, bool showCount = false)
+    {
+      Collapsible = collapsible;
+      DefaultCollapsed = collapsible && defaultCollapsed;
+      ShowCount = showCount;
+    }
+  }
+
+  // Pure view model. Never key preferences by display names, translations or sibling indices.
+  internal sealed class HeadingState
+  {
+    internal const string CountsOverride = "ConstructionSections.UI.IconsOverride";
+    internal const string CountsKey = "ConstructionSections.UI.Icons";
+    internal const string FoldPrefix = "ConstructionSections.UI.Closed.v2.";
+    internal readonly string Key, Token;
+    internal string Title;
+    internal readonly bool DefaultClosed, DefaultCount;
+    internal int Icons;
+    internal readonly bool CanToggle;
+    internal bool Closed
+    {
+      get; private set;
+    }
+    internal bool Count;
+    private static string Segment(string value) =>
+      value.Length.ToString(CultureInfo.InvariantCulture) + ":" + value;
+
+    internal static string Encode(string framed)
+    {
+      var bytes = new byte[framed.Length * 2];
+      for (int i = 0; i < framed.Length; i++)
+      {
+        bytes[2 * i] = (byte)(framed[i] & 255);
+        bytes[2 * i + 1] = (byte)(framed[i] >> 8);
+      }
+      return Convert.ToBase64String(bytes);
+    }
+
+    internal static bool BelongsTo(string key, string tab)
+    {
+      if (!key.StartsWith(FoldPrefix, StringComparison.Ordinal))
+        return false;
+      try
+      {
+        var bytes = Convert.FromBase64String(key.Substring(FoldPrefix.Length));
+        var prefix = Segment(tab);
+        if (bytes.Length % 2 != 0 || bytes.Length <= prefix.Length * 2)
+          return false;
+        for (int i = 0; i < prefix.Length; i++)
+          if ((bytes[i * 2] | (bytes[i * 2 + 1] << 8)) != prefix[i])
+            return false;
+        int at = prefix.Length * 2;
+        long length = 0;
+        int start = at;
+        for (; at < bytes.Length; at += 2)
+        {
+          int ch = bytes[at] | (bytes[at + 1] << 8);
+          if (ch == 58)
+            return at > start && (bytes.Length - at - 2) / 2 == length;
+          if (ch < 48 || ch > 57 || length > bytes.Length)
+            return false;
+          length = length * 10 + ch - 48;
+        }
+        return false;
+      }
+      catch (FormatException) { return false; }
+    }
+
+    internal HeadingState(string tab, string identity, string title, int icons, HeadingOptions options,
+      Func<string, bool, bool> read)
+    {
+      // Core splits settings at the first two colons. Encode the complete
+      // framed pair, including separators inside consumer-supplied IDs.
+      Key = FoldPrefix + Encode(Segment(tab) + Segment(identity));
+      Token = Encode(identity);
+      DefaultClosed = options.DefaultCollapsed;
+      DefaultCount = options.ShowCount;
+      Title = title;
+      Icons = icons;
+      CanToggle = options.Collapsible;
+      Closed = CanToggle && read(Key, options.DefaultCollapsed);
+      Count = read(CountsOverride, false) ? read(CountsKey, false) : options.ShowCount;
+    }
+
+    internal bool SetClosed(bool value)
+    {
+      if (!CanToggle || Closed == value)
+        return false;
+      Closed = value;
+      return true;
+    }
+
+    internal string Label => (CanToggle ? Closed ? "[+] " : "[-] " : "") + Title +
+      (Count ? " (" + Icons.ToString(CultureInfo.InvariantCulture) + ")" : "");
+
+    internal static string Identity(string source, SectionApi.Section section)
+    {
+      if (section == null)
+        return source == null ? "unknown" : "source" + Segment(source);
+      return "section" + Segment(section.ManifestOwner ?? section.Owner) + Segment(section.Id);
+    }
+  }
+
+  internal static class SectionInsertion
+  {
+    internal static int After(int anchor, int tile) => tile < anchor ? anchor : anchor + 1;
+  }
+
+  // Positions are in canvas units. Only wheel input snaps to a tab boundary.
+  internal sealed class TabStrip
+  {
+    internal readonly float[] Starts, Widths;
+    internal readonly float View, Content, Limit;
+    internal float Thumb => Content <= View ? 1 : View / Content;
+
+    internal TabStrip(float[] widths, float view, float gap)
+    {
+      View = Math.Max(1, view);
+      Starts = new float[widths.Length];
+      Widths = new float[widths.Length];
+      for (int i = 0; i < widths.Length; i++)
+      {
+        if (i != 0)
+          Content += Math.Max(0, gap);
+        Starts[i] = Content;
+        Widths[i] = Math.Max(1, widths[i]);
+        Content += Widths[i];
+      }
+      Limit = Math.Max(0, Content - View);
+    }
+
+    internal float Clamp(float x) => Math.Max(0, Math.Min(Limit, x));
+    internal float Drag(float value) => Clamp(value * Limit);
+    internal float Fraction(float x) => Limit == 0 ? 0 : Clamp(x) / Limit;
+
+    internal float Wheel(float x, float y)
+    {
+      x = Clamp(x);
+      if (y < 0)
+      {
+        foreach (var start in Starts)
+        if (start > x + .001f)
+          return Clamp(start);
+        return Limit;
+      }
+      if (y > 0)
+      {
+        for (int i = Starts.Length - 1; i >= 0; i--)
+        if (Starts[i] < x - .001f)
+          return Starts[i];
+        return 0;
+      }
+      return x;
+    }
+
+    internal float Reveal(float x, int index)
+    {
+      x = Clamp(x);
+      if (index < 0 || index >= Starts.Length)
+        return x;
+      float left = Starts[index], right = left + Widths[index];
+      if (left < x || Widths[index] >= View)
+        return Clamp(left);
+      return right > x + View ? Clamp(right - View) : x;
+    }
+  }
+
+  public static partial class SectionApi
+  {
+    public static bool SetSectionDisplay(GameState state, string owner, string id,
+      bool collapsible = true, bool defaultCollapsed = false, bool showCount = false, string tabId = null)
+    {
+      if (state == null || string.IsNullOrWhiteSpace(owner) || string.IsNullOrWhiteSpace(id)
+          || (!collapsible && defaultCollapsed))
+        return false;
+      Dictionary<string, Section> entries;
+      if (tabId == null)
+      {
+        if (!worlds.TryGetValue(state, out entries))
+          return false;
+      }
+      else
+      {
+        if (!codeTabs.TryGetValue(state, out var tabs) || !tabs.TryGetValue((owner, tabId), out var tab))
+          return false;
+        entries = tab.Entries;
+      }
+      var section = entries.Values.FirstOrDefault(x => x.Owner == owner && x.Id == id);
+      if (section == null)
+        return false;
+      section.Display = new HeadingOptions(collapsible, defaultCollapsed, showCount) { Colors = section.Display.Colors };
+      return true;
+    }
+
+    public static bool SetTabTranslation(GameState state, string owner, string tabId, string translationKey)
+    {
+      if (state == null || (translationKey != null && string.IsNullOrWhiteSpace(translationKey)) ||
+          !codeTabs.TryGetValue(state, out var tabs) || !tabs.TryGetValue((owner, tabId), out var tab))
+        return false;
+      InvalidateTabs(state);
+      tab.TranslationKey = translationKey;
+      return true;
+    }
+
+    internal static string TabLabel(ShortcutTab tab)
+    {
+      var translated = string.IsNullOrEmpty(tab.TranslationKey) ? null : tab.TranslationKey.TOrNull();
+      return string.IsNullOrWhiteSpace(translated) ? tab.Title : Clean(translated);
+    }
+  }
+}
+
+
+
+
+
+
+
+

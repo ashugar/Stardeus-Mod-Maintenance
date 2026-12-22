@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+
+namespace Game.Systems.ConstructionSections
+{
+  // Immutable appearance for one state. Keep requested bytes separate from the
+  // estimated composited surface and any automatic contrast adjustment.
+  internal sealed class TabPaint
+  {
+    // Moving an earlier sibling removes it from the list before insertion.
+    internal static int BeforeLabel(int surfaceIndex, int labelIndex) =>
+      surfaceIndex < labelIndex ? labelIndex - 1 : labelIndex;
+
+    internal readonly string Fill, Requested, Surface, Ink;
+    internal readonly double Ratio;
+    internal readonly bool Adjusted;
+    internal TabPaint(ColorDraft draft, string id, Dictionary<string, string> author, bool active, Func<string, string> theme)
+    {
+      string background = active ? "Selected" : "Tab";
+      string text = active ? "SelectedText" : "TabText";
+      string prefix = Palette.Tab(id);
+      string Player(string key) => draft.Get(prefix + key + ".");
+      string Author(string key) => Palette.At(author, key);
+      Fill = Palette.Effective(background, Player) ?? Palette.Effective(background, Author);
+      Requested = Palette.Effective(text, Player) ?? Palette.Effective(text, Author);
+      Surface = Palette.Blend(Fill, theme(background));
+      var original = theme(text);
+      Ratio = Palette.Ratio(Requested ?? original, Surface);
+      Ink = Requested == null && Fill == null ? original :
+        Palette.Foreground(Requested, original, Surface, draft.Mode);
+      Adjusted = Ink != (Requested ?? original);
+    }
+  }
+}
