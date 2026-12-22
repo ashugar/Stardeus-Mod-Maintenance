@@ -29,6 +29,7 @@ namespace Game.Systems.ConstructionSections
   internal sealed class HeadingOptions
   {
     internal Dictionary<string, string> Colors;
+    internal bool SingleVisibleExpansion;
     internal readonly bool Collapsible, DefaultCollapsed, ShowCount;
     internal HeadingOptions(bool collapsible = true, bool defaultCollapsed = false, bool showCount = false)
     {
@@ -46,7 +47,13 @@ namespace Game.Systems.ConstructionSections
     internal const string FoldPrefix = "ConstructionSections.UI.Closed.v2.";
     internal readonly string Key, Token;
     internal string Title;
-    internal readonly bool DefaultClosed, DefaultCount;
+    internal readonly bool DefaultCount;
+    internal bool DefaultClosed { get; private set; }
+
+    internal void ResolveDefault(HeadingOptions options, bool onlyVisible)
+    {
+      DefaultClosed = options.DefaultCollapsed && !(onlyVisible && options.SingleVisibleExpansion);
+    }
     internal int Icons;
     internal readonly bool CanToggle;
     internal bool Closed
@@ -202,26 +209,59 @@ namespace Game.Systems.ConstructionSections
     public static bool SetSectionDisplay(GameState state, string owner, string id,
       bool collapsible = true, bool defaultCollapsed = false, bool showCount = false, string tabId = null)
     {
-      if (state == null || string.IsNullOrWhiteSpace(owner) || string.IsNullOrWhiteSpace(id)
-          || (!collapsible && defaultCollapsed))
+      var section = DisplaySection(state, owner, id, tabId);
+      if (section == null || (!collapsible && defaultCollapsed))
         return false;
+      section.Display = new HeadingOptions(collapsible, defaultCollapsed, showCount)
+      {
+        Colors = section.Display.Colors,
+        SingleVisibleExpansion = section.Display.SingleVisibleExpansion
+      };
+      return true;
+    }
+
+    public static bool SetSingleVisibleExpansion(GameState state, string owner, string id, bool enabled, string tabId = null)
+    {
+      var section = DisplaySection(state, owner, id, tabId);
+      if (section == null)
+        return false;
+      section.Display.SingleVisibleExpansion = enabled;
+      return true;
+    }
+
+    public static bool SetContributionExpansion(GameState state, string contributor, string host, string tabId,
+      string id, bool enabled, bool defaultCollapsed)
+    {
+      if (state == null || !shared.TryGetValue(state, out var registry) ||
+          !registry.Code.TryGetValue((host, tabId, contributor, id), out var contribution))
+        return false;
+      var display = contribution.Section.Display;
+      contribution.Section.Display = new HeadingOptions(true, defaultCollapsed, display.ShowCount)
+      {
+        Colors = display.Colors,
+        SingleVisibleExpansion = enabled
+      };
+      InvalidateTabs(state);
+      return true;
+    }
+
+    private static Section DisplaySection(GameState state, string owner, string id, string tabId)
+    {
+      if (state == null || string.IsNullOrWhiteSpace(owner) || string.IsNullOrWhiteSpace(id))
+        return null;
       Dictionary<string, Section> entries;
       if (tabId == null)
       {
         if (!worlds.TryGetValue(state, out entries))
-          return false;
+          return null;
       }
       else
       {
         if (!codeTabs.TryGetValue(state, out var tabs) || !tabs.TryGetValue((owner, tabId), out var tab))
-          return false;
+          return null;
         entries = tab.Entries;
       }
-      var section = entries.Values.FirstOrDefault(x => x.Owner == owner && x.Id == id);
-      if (section == null)
-        return false;
-      section.Display = new HeadingOptions(collapsible, defaultCollapsed, showCount) { Colors = section.Display.Colors };
-      return true;
+      return entries.Values.FirstOrDefault(x => x.Owner == owner && x.Id == id);
     }
 
     public static bool SetTabTranslation(GameState state, string owner, string tabId, string translationKey)

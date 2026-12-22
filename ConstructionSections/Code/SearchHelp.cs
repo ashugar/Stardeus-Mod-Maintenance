@@ -9,6 +9,22 @@ namespace Game.Systems.ConstructionSections
   {
     private RectTransform helpHost, searchAnchor;
     private TMP_Text helpLabel;
+    internal RectTransform HelpAnchor => helpHost;
+    internal event System.Action<float> BannerSpace;
+    private float available = -1;
+
+    private void ReportSpace(float space)
+    {
+      if (available == space)
+        return;
+      available = space;
+      BannerSpace?.Invoke(space);
+    }
+
+    internal float BannerWidth => available;
+
+    internal static float SpaceForTools(float right, float left, float scale, bool show) =>
+      show && scale > 0 ? (right - left) / scale - 27 : 0;
 
     internal void BindSearchHelp(WInput input)
     {
@@ -51,6 +67,7 @@ namespace Game.Systems.ConstructionSections
       {
         if (helpHost.gameObject.activeSelf)
           helpHost.gameObject.SetActive(false);
+        ReportSpace(0);
         return;
       }
       var rect = searchAnchor.rect;
@@ -60,10 +77,14 @@ namespace Game.Systems.ConstructionSections
         helpHost.gameObject.SetActive(show);
       if (show && helpHost.position != point)
         helpHost.position = point;
+      float scale = Mathf.Abs(helpHost.lossyScale.x);
+      ReportSpace(SpaceForTools(menu.Rect.TransformPoint(menu.Rect.rect.xMax - 36, 0, 0).x, point.x, scale, show));
     }
 
     internal void DropSearchHelp()
     {
+      ReportSpace(0);
+      BannerSpace = null;
       SectionControls.Destroy(helpHost);
       helpHost = searchAnchor = null;
       helpLabel = null;

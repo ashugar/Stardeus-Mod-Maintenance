@@ -203,7 +203,7 @@ namespace Game.Systems.ConstructionSections
     {
       "CustomTabs" or "SectionSelectors" or "TabPlacement" or "CollapsibleSections" or
       "StructuredTabRegistration" or "RegistryInspection" or "DefinitionEligibility" or
-      "ShortcutRendererStatus" or "DiagnosticLogging" or "JsonSchema2" or "VisualCustomization" or "AuthorColors" or "SelectedTabText" or "PlayerLayouts" or "LocalizedControls" or "JsonSchema3" or "SharedTabs" or "ConditionalRegistration" or "ExternalTabPlacement" => true,
+      "ShortcutRendererStatus" or "DiagnosticLogging" or "JsonSchema2" or "VisualCustomization" or "AuthorColors" or "SelectedTabText" or "PlayerLayouts" or "LocalizedControls" or "JsonSchema3" or "JsonSchema4" or "SingleVisibleExpansion" or "SharedTabs" or "ConditionalRegistration" or "ExternalTabPlacement" => true,
       _ => false
     };
 

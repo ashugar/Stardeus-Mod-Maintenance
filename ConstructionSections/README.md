@@ -6,8 +6,8 @@ Construction Sections organizes the Stardeus Construction menu. Buildings appear
 
 Enable **Auto Utilities Mod Framework** 1.5.0 or later and **Construction Sections**. This release targets Stardeus 0.15.27. No content pack or demonstration mod is required.
 
-1. Open Construction. Click a heading to collapse it, or use **Collapse all**, **Expand all** and **Show counts**.
-2. Open **Edit layout**. Use **Tabs** to rename, hide, reorder or pin tabs in a separate row. Use **Contents** to organize individual buildings. Pinning a building puts it in the movable **Pinned** section.
+1. Open Construction. Click a heading to collapse it. Choose **Edit** beside **?** in the title bar to reveal **Collapse all**, **Expand all** and **Show counts**.
+2. Choose **Edit layout** from that toolbar. Use **Tabs** to rename, hide, reorder or pin tabs in a separate row. Use **Contents** to organize individual buildings. Pinning a building puts it in the movable **Pinned** section.
 3. In **My tabs**, create a Crew Deck tab. Add a Sleeping section with a bed and a Dining section with a table and chairs. Check the preview and press **Apply**.
 4. Under **Colors**, choose a scope. Select multiple headings to edit a single RGBA channel together. For example, adjust alpha to change opacity while retaining each heading’s RGB color. Use **Inherit** to return to inherited colors.
 5. Search by building name as usual. Try `is:pinned`, `material:Steel` or `tab:Floors`. Hover over **?** beside the search box for more filters.
@@ -25,6 +25,11 @@ For problems, check the current session’s `Diagnostics.log`. Search Stardeus�
 Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C# source for the bundled release library. Players can use the compiled mod directly.
 
 ## Changelog
+
+### 1.1.0
+
+- The toolbar starts hidden. Choose **Edit** to show it and **Done** to put it away. In a narrow window the button moves above the buildings. Finish or cancel nested edits before closing the toolbar.
+- Authors can offer an initially open section when it is the only one visible. Your own expand and collapse choices take priority.
 
 ### 1.0.0 — Initial release
 
