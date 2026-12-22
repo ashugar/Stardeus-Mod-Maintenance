@@ -125,6 +125,7 @@ namespace Game.Systems.ConstructionSections
           SectionApi.InvalidateTabs(state);
           expected.World.Disarm();
           RestoreLayouts(expected);
+          expected.ReleasePager();
           expected.World = new WorldHookBinding(state);
           ProcessHookLifecycle.SafeInfo("[ConstructionSections] BuildMenuSections refreshed after load.");
         }
@@ -184,11 +185,28 @@ namespace Game.Systems.ConstructionSections
       }
       finally { old.Layouts.Clear(); }
     }
+    internal static IconAssets AssetsFor(GameState state) =>
+      state != null && bindings.TryGetValue(state, out var active) && active.World.IsEligible
+        ? active.Icons : null;
+
+    // Authorize artwork only for the actual shortcut spawned in this menu generation.
+    internal static Texture2D TabIcon(GameState state, string id, WTabButton button)
+    {
+      if (state == null || !bindings.TryGetValue(state, out var binding) ||
+          !binding.Decorated.TryGetValue(id, out var entry) ||
+          !entry.Button.TryGetTarget(out var actual) || !ReferenceEquals(actual, button))
+        return null;
+      return IconAssets.Resolve(state, entry.Icon);
+    }
+
     private sealed class BuildBinding
     {
+      internal readonly IconAssets Icons = new();
+      internal readonly Dictionary<string, (WeakReference<WTabButton> Button, IconSpec Icon)> Decorated = new();
       internal WeakReference<TabPager> Pager;
       internal void ForgetMenu()
       {
+        Decorated.Clear();
         if (source.TryGetTarget(out var state))
           SectionApi.ForgetObservation(state);
       }
@@ -205,10 +223,8 @@ namespace Game.Systems.ConstructionSections
         World = new WorldHookBinding(state);
         source = new WeakReference<GameState>(state);
       }
-      internal void Disarm()
+      internal void ReleasePager()
       {
-        World.Disarm();
-        PersonalTabs.Clear();
         try
         {
           if (Pager != null && Pager.TryGetTarget(out var pager) && pager != null)
@@ -216,6 +232,14 @@ namespace Game.Systems.ConstructionSections
         }
         catch (Exception ex) { ReportFailure("Tab pager cleanup", ex); }
         Pager = null;
+        Decorated.Clear();
+        Icons.Clear();
+      }
+      internal void Disarm()
+      {
+        World.Disarm();
+        PersonalTabs.Clear();
+        ReleasePager();
         if (source.TryGetTarget(out var state))
         {
           // A late unload from a replaced system must leave the new binding intact.
@@ -435,7 +459,7 @@ namespace Game.Systems.ConstructionSections
         childLife.OnDispose(() => RestoreOwned(leasedLayout, leasedOwner, leasedToken));
         var panel = new SectionPanel(__instance, itemPrefab, host.Container, layout, childLife, lease);
         panel.SetAppearance(owner.Pager, shortcut);
-        panel.Populate(headerPrefab.Text, groups, ref idx);
+        panel.Populate(headerPrefab.Text, groups, ref idx, state);
         LayoutRebuilder.MarkLayoutForRebuild(host.Container);
         return false;
       }

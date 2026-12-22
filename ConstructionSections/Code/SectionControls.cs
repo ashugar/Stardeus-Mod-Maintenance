@@ -31,6 +31,20 @@ namespace Game.Systems.ConstructionSections
       UnityEngine.Object.Destroy(rect.gameObject);
     }
 
+    internal static void Insignia(TMP_Text label, Texture2D texture)
+    {
+      // Keep the original button and disclosure clickable across the whole row.
+      var rect = Create(label.transform.parent, "CS section icon");
+      rect.anchorMin = rect.anchorMax = new Vector2(0, .5f);
+      rect.anchoredPosition = new Vector2(13, 0);
+      var size = new Vector2(texture.width, texture.height);
+      rect.sizeDelta = size * (18f / Mathf.Max(size.x, size.y));
+      var image = rect.gameObject.AddComponent<RawImage>();
+      image.raycastTarget = false;
+      image.texture = texture;
+      label.rectTransform.offsetMin += new Vector2(22, 0);
+    }
+
     internal static TMP_Text Label(RectTransform parent, TMP_Text style, string text, Action click,
       bool center = false, float start = 0, float end = 1)
     {
@@ -215,7 +229,7 @@ namespace Game.Systems.ConstructionSections
       }
 
       internal void Populate(TMP_Text style, List<(string Title, List<BuildMenuGroups.Entry> Items,
-        string Identity, HeadingOptions Display)> groups, ref int index)
+        string Identity, HeadingOptions Display)> groups, ref int index, Game.Data.GameState state)
       {
         if (groups.Count == 0)
           return;
@@ -273,6 +287,9 @@ namespace Game.Systems.ConstructionSections
             row.State.CanToggle ? () => Change(row, !row.State.Closed) : (Action)null);
           if (row.State.CanToggle)
             ImmediateTip(row.Label);
+          var icon = IconAssets.Resolve(state, row.Options.Icon);
+          if (icon != null)
+            SectionControls.Insignia(row.Label, icon);
           row.Marker.Bind();
           row.Header.gameObject.SetActive(!HiddenRow(row));
           if (!row.State.Closed && row.Items.Count > 0)

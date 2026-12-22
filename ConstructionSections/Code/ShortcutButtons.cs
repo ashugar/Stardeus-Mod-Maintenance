@@ -246,6 +246,8 @@ namespace Game.Systems.ConstructionSections
             button.Rect.SetAsLastSibling();
             buttons.Add(tab.Key, button);
             added.Add(tab);
+            if (!personal && tab.Icon != null)
+              binding.Decorated[tab.Key] = (new WeakReference<WTabButton>(button), tab.Icon);
             labels.Add(display);
             labels.Add(tab.Key);
             used.Add(tab.Key);

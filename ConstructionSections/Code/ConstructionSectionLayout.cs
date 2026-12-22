@@ -68,7 +68,9 @@ namespace Game.Systems.ConstructionSections
         if (label != null && label.gameObject.activeInHierarchy)
         {
           var cell = (RectTransform)label.transform.parent;
-          var column = Mathf.Max(1, width * (cell.anchorMax.x - cell.anchorMin.x) + cell.sizeDelta.x - 8);
+          // The text rect includes horizontal insets and any reserved insignia space.
+          var column = Mathf.Max(1, width * (cell.anchorMax.x - cell.anchorMin.x) + cell.sizeDelta.x
+            + label.rectTransform.sizeDelta.x);
           height = Mathf.Max(height, Mathf.Ceil(label.GetPreferredValues(label.text, column, 10000).y) + 6);
         }
       return height * Bands;
