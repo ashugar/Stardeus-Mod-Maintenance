@@ -71,6 +71,8 @@ Recovery verifies the copied plan, journal, backups and current file hashes. It 
 
 ## Maintain recipes and catalog
 
+Construction Sections keeps its public DLL assembly identity at `0.1.0.0` for existing consumers. The builder enforces that binding only for folder and manifest ID `ConstructionSections`, Workshop item `3860792697` and `ConstructionSections.dll`. Its file version and any product version still follow `ModVersion`. Every other DLL keeps the standard assembly-version check.
+
 `ModRecipes.json` explicitly records each mod's public folder/identity, runtime directories, own DLL, selected root documentation/artwork, create-only defaults, production project and narrowly named release-version sources. New files do not become release payload merely by appearing in a directory. Update and review the recipe when adding runtime roots, DLLs, product images or version declarations. Keep game/framework DLLs external to consumer packages. Data-only mods and the existing mod without a project have explicit coverage rather than fabricated build claims.
 
 Source transparency is an explicit per-file opt-in. `IncludeFiles` may select

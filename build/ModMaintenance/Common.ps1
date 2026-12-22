@@ -202,6 +202,24 @@ function Assert-ModVersionValue {
     $Evidence.Add([pscustomobject]@{ Surface = $Surface; Status = 'observed'; Value = $Value })
 }
 
+function Assert-ModDllVersions {
+    param([string]$Folder, [string]$Id, [string]$Workshop, [string]$Dll, [string]$Expected,
+          [string]$AssemblyVersion, [string]$FileVersion, [string]$ProductVersion,
+          [Collections.Generic.List[object]]$Evidence)
+
+    # Existing API consumers bind to this exact assembly identity across CS releases.
+    $binding = $Expected
+    if ($Folder -ceq 'ConstructionSections' -and $Id -ceq 'ConstructionSections' -and
+        $Workshop -ceq '3860792697' -and $Dll -ceq 'ConstructionSections.dll') {
+        $binding = '0.1.0.0'
+    }
+    $prefix = 'Libraries/' + $Dll + ':'
+    Assert-ModVersionValue $binding $AssemblyVersion ($prefix + 'AssemblyVersion') $Evidence
+    Assert-ModVersionValue $Expected $FileVersion ($prefix + 'FileVersion') $Evidence
+    if ($ProductVersion) { Assert-ModVersionValue $Expected $ProductVersion ($prefix + 'ProductVersion') $Evidence -Informational }
+    else { $Evidence.Add([pscustomobject]@{ Surface = $prefix + 'ProductVersion'; Status = 'not-present'; Value = $null }) }
+}
+
 function Assert-ModReleasePayloadPath {
     param([Parameter(Mandatory)][string]$Path, [AllowNull()][string]$Project)
     $isRootFile = -not $Path.Contains('/')
@@ -360,6 +378,13 @@ function Get-ModReleaseSnapshot {
         $bytes = Get-ModBlob $root $tree ($prefix + $path)
         $files.Add([pscustomobject]@{ RelativePath = $path; Bytes = $bytes; Length = $bytes.LongLength; Sha256 = Get-ModSha256 $bytes; InstallPolicy = $(if ($createOnly.Contains($path)) { 'create-only' } else { 'replace' }) })
     }
+    if (-not $tree.ContainsKey($prefix + 'SteamWorkshopItemId')) { throw 'workshop-marker-required' }
+    if (-not $paths.Contains('SteamWorkshopItemId')) { throw 'workshop-marker-must-be-in-payload' }
+    $workshop = $null
+    if ($paths.Contains('SteamWorkshopItemId')) {
+        $workshop = $script:ModUtf8.GetString((Get-ModBlob $root $tree ($prefix + 'SteamWorkshopItemId'))).Trim()
+        if ($workshop -cnotmatch '\A[1-9][0-9]{0,19}\z') { throw 'invalid-workshop-identity' }
+    }
     foreach ($dll in $selected.Dlls) {
         $file = @($files | Where-Object { $_.RelativePath -ceq ('Libraries/' + $dll) })[0]
         $temp = Join-Path (New-ModPrivateDirectory $root) 'metadata.dll'
@@ -368,10 +393,8 @@ function Get-ModReleaseSnapshot {
             $assembly = [Reflection.AssemblyName]::GetAssemblyName($temp)
             $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($temp)
             if ($assembly.Name -cne [IO.Path]::GetFileNameWithoutExtension($dll)) { throw 'own-assembly-name-mismatch' }
-            Assert-ModVersionValue $expected $assembly.Version.ToString() ('Libraries/' + $dll + ':AssemblyVersion') $evidence
-            Assert-ModVersionValue $expected $version.FileVersion ('Libraries/' + $dll + ':FileVersion') $evidence
-            if ($version.ProductVersion) { Assert-ModVersionValue $expected $version.ProductVersion ('Libraries/' + $dll + ':ProductVersion') $evidence -Informational }
-            else { $evidence.Add([pscustomobject]@{ Surface = 'Libraries/' + $dll + ':ProductVersion'; Status = 'not-present'; Value = $null }) }
+            Assert-ModDllVersions $Mod $manifest.Id $workshop $dll $expected $assembly.Version.ToString() `
+                $version.FileVersion $version.ProductVersion $evidence
         } finally { if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) } }
     }
     $dependencies = @()
@@ -379,13 +402,6 @@ function Get-ModReleaseSnapshot {
         if ($manifest.Dependencies -isnot [array]) { throw 'invalid-manifest-dependencies' }
         foreach ($dependency in $manifest.Dependencies) { if ($dependency -isnot [string] -or [string]::IsNullOrWhiteSpace($dependency)) { throw 'invalid-manifest-dependencies' } }
         $dependencies = @($manifest.Dependencies)
-    }
-    if (-not $tree.ContainsKey($prefix + 'SteamWorkshopItemId')) { throw 'workshop-marker-required' }
-    if (-not $paths.Contains('SteamWorkshopItemId')) { throw 'workshop-marker-must-be-in-payload' }
-    $workshop = $null
-    if ($paths.Contains('SteamWorkshopItemId')) {
-        $workshop = $script:ModUtf8.GetString((Get-ModBlob $root $tree ($prefix + 'SteamWorkshopItemId'))).Trim()
-        if ($workshop -cnotmatch '\A[1-9][0-9]{0,19}\z') { throw 'invalid-workshop-identity' }
     }
     # Repeat clean/head check after all reads; a changing checkout never yields a ready snapshot.
     $null = Assert-ModReviewedRepository $root $ReviewedCommit

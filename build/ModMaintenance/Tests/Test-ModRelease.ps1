@@ -38,6 +38,38 @@ function Invoke-Package([string]$Sha, [string]$Out) {
 }
 
 try {
+    # Change one identity field at a time. No other package can inherit the CS binding.
+    $cs = @{
+        Folder='ConstructionSections'; Id='ConstructionSections'; Workshop='3860792697'
+        Dll='ConstructionSections.dll'; Expected='1.0.0.0'; AssemblyVersion='0.1.0.0'
+        FileVersion='1.0.0.0'; ProductVersion='1.0.0'
+        Evidence=[Collections.Generic.List[object]]::new()
+    }
+    Assert-ModDllVersions @cs
+    Assert-Test (($cs.Evidence.Value -join ',') -ceq '0.1.0.0,1.0.0.0,1.0.0') 'cs-release-and-binding-evidence'
+    foreach ($field in 'Folder','Id','Workshop','Dll','AssemblyVersion','FileVersion','ProductVersion') {
+        $changed = $cs.Clone()
+        $changed[$field] = switch ($field) {
+            'Workshop' { '3860792698' }
+            'Dll' { 'Other.dll' }
+            'AssemblyVersion' { '1.0.0.0' }
+            'FileVersion' { '0.1.0.0' }
+            'ProductVersion' { '0.1.0' }
+            default { 'Other' }
+        }
+        Assert-RefusedMessage { Assert-ModDllVersions @changed } 'mod-release-version-mismatch' "cs-mismatch-$field"
+    }
+    $other = $cs.Clone()
+    $other.Folder = $other.Id = 'Other'
+    $other.Workshop = '123'
+    $other.Dll = 'Other.dll'
+    Assert-RefusedMessage { Assert-ModDllVersions @other } 'mod-release-version-mismatch' 'other-mod-cannot-use-cs-binding'
+    $other.AssemblyVersion = '1.0.0.0'
+    $other.ProductVersion = '1.0.0+build'
+    $other.Evidence = [Collections.Generic.List[object]]::new()
+    Assert-ModDllVersions @other
+    Assert-Test ($other.Evidence.Count -eq 3) 'ordinary-dll-still-valid'
+
     $sourceCommit = (Get-ModGitText $sourceRoot @('rev-parse', 'HEAD')).Trim()
     $sourceTree = Get-ModCommitTree $sourceRoot $sourceCommit
     $sourceCatalog = ConvertFrom-ModStrictJson (Get-ModBlob $sourceRoot $sourceTree 'build/ModMaintenance/ModRecipes.json')
