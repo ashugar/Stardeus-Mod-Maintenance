@@ -29,6 +29,7 @@ namespace Game.Systems.ConstructionSections
   internal sealed class HeadingOptions
   {
     internal Dictionary<string, string> Colors;
+    internal IconSpec Icon;
     internal bool SingleVisibleExpansion;
     internal readonly bool Collapsible, DefaultCollapsed, ShowCount;
     internal HeadingOptions(bool collapsible = true, bool defaultCollapsed = false, bool showCount = false)
@@ -215,8 +216,39 @@ namespace Game.Systems.ConstructionSections
       section.Display = new HeadingOptions(collapsible, defaultCollapsed, showCount)
       {
         Colors = section.Display.Colors,
+        Icon = section.Display.Icon,
         SingleVisibleExpansion = section.Display.SingleVisibleExpansion
       };
+      return true;
+    }
+
+    public static bool SetSectionIcon(GameState state, string owner, string id, string path, string tabId = null)
+    {
+      var section = DisplaySection(state, owner, id, tabId);
+      if (section == null || !IconSpec.TryCreate(owner, path, out var icon))
+        return false;
+      section.Display.Icon = icon;
+      return true;
+    }
+
+    public static bool SetTabIcon(GameState state, string owner, string tabId, string path)
+    {
+      if (state == null || !codeTabs.TryGetValue(state, out var tabs) ||
+          !tabs.TryGetValue((owner, tabId), out var tab) || !IconSpec.TryCreate(owner, path, out var icon))
+        return false;
+      tab.Icon = icon;
+      InvalidateTabs(state);
+      return true;
+    }
+
+    public static bool SetContributionIcon(GameState state, string contributor, string host, string tabId, string id, string path)
+    {
+      if (state == null || !shared.TryGetValue(state, out var registry) ||
+          !registry.Code.TryGetValue((host, tabId, contributor, id), out var contribution) ||
+          !IconSpec.TryCreate(contributor, path, out var icon))
+        return false;
+      contribution.Section.Display.Icon = icon;
+      InvalidateTabs(state);
       return true;
     }
 
@@ -239,6 +271,7 @@ namespace Game.Systems.ConstructionSections
       contribution.Section.Display = new HeadingOptions(true, defaultCollapsed, display.ShowCount)
       {
         Colors = display.Colors,
+        Icon = display.Icon,
         SingleVisibleExpansion = enabled
       };
       InvalidateTabs(state);

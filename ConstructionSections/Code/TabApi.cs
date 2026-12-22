@@ -53,6 +53,7 @@ namespace Game.Systems.ConstructionSections
       {
         TranslationKey = previous?.TranslationKey
       };
+      next.Icon = previous?.Icon;
       next.Colors = previous?.Colors;
       next.Shared = previous?.Shared ?? false;
       if (previous?.AnchorOwner != null)

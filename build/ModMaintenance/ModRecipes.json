@@ -302,6 +302,8 @@
         "Code/DraftReturn.cs",
         "Code/DraftScrollPolicy.cs",
         "Code/DraftTile.cs",
+        "Code/IconAssets.cs",
+        "Code/IconSpec.cs",
         "Code/Inspection.cs",
         "Code/JsonSections.cs",
         "Code/LocalDiagnostics.cs",

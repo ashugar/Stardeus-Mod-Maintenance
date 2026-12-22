@@ -22,6 +22,52 @@ namespace Game.Systems.ConstructionSections
     private bool interactable;
     private TMPro.TMP_Text caption;
     private string original, applied;
+    private RawImage emblem;
+    private TMPro.TMP_Text iconLabel;
+    private Vector4 baseMargin, shiftedMargin;
+
+    internal const float IconSpace = 22; // 18-unit square plus a four-unit gap.
+    internal void Decorate(TMPro.TMP_Text label, Texture2D texture, float textWidth)
+    {
+      if (texture == null || label == null)
+      {
+        ClearIcon();
+        return;
+      }
+      if (iconLabel != label || emblem == null)
+      {
+        ClearIcon();
+        iconLabel = label;
+        baseMargin = label.margin;
+        // Translate the centered caption without changing TMP's preferred width.
+        shiftedMargin = baseMargin + new Vector4(IconSpace / 2, 0, -IconSpace / 2, 0);
+        label.margin = shiftedMargin;
+        var layer = new GameObject("CS tab icon", typeof(RectTransform), typeof(LayoutElement), typeof(RawImage));
+        layer.layer = label.gameObject.layer;
+        layer.GetComponent<LayoutElement>().ignoreLayout = true;
+        emblem = layer.GetComponent<RawImage>();
+        emblem.raycastTarget = false;
+        emblem.rectTransform.SetParent(label.rectTransform, false);
+        emblem.rectTransform.anchorMin = emblem.rectTransform.anchorMax = new Vector2(.5f, .5f);
+      }
+      emblem.texture = texture;
+      var dims = new Vector2(texture.width, texture.height);
+      emblem.rectTransform.sizeDelta = dims * (18f / Mathf.Max(dims.x, dims.y));
+      emblem.rectTransform.anchoredPosition = new Vector2((baseMargin.x - baseMargin.z - textWidth) / 2 - 2, 0);
+    }
+
+    private void ClearIcon()
+    {
+      if (iconLabel != null && iconLabel.margin == shiftedMargin)
+        iconLabel.margin = baseMargin;
+      iconLabel = null;
+      if (emblem != null)
+      {
+        emblem.texture = null;
+        SectionControls.Destroy(emblem.rectTransform);
+        emblem = null;
+      }
+    }
     internal void Display(TMPro.TMP_Text label, string title, bool hidden)
     {
       rect.localScale = hidden ? Vector3.zero : scale;
@@ -61,6 +107,7 @@ namespace Game.Systems.ConstructionSections
       if (token == null || token != owner)
         return;
       token = null;
+      ClearIcon();
       if (rect == null)
         return;
       if (caption != null && caption.text == applied)
@@ -90,6 +137,9 @@ namespace Game.Systems.ConstructionSections
       internal string Id;
       internal WTabButton Button;
       internal TabGeometry Geometry;
+      internal Texture2D Icon;
+      internal float CaptionWidth;
+      internal bool ShowIcon;
     }
 
     private const float BarHeight = 14;
@@ -150,6 +200,8 @@ namespace Game.Systems.ConstructionSections
       slots = buttons.Where(p => p.Value != null && p.Value.Rect.parent == row && p.Value.gameObject.activeSelf)
         .OrderBy(p => p.Value.Rect.GetSiblingIndex())
         .Select(p => new Slot { Id = p.Key, Button = p.Value }).ToArray();
+      foreach (var slot in slots)
+        slot.Icon = BuildMenuSectionsSys.TabIcon(state, slot.Id, slot.Button);
       tintOwner = new object();
       themes = SectionApi.Tabs(state).ToDictionary(t => t.Key, t => t.Colors);
       InitializeManagement(filtering, opening, requested);
@@ -316,6 +368,7 @@ namespace Game.Systems.ConstructionSections
       upper.Items = slots.Take(pins).ToArray();
       lower.Items = slots.Skip(pins).ToArray();
       float tallest = 24;
+      bool decorated = false;
       TabStrip Plan(Lane lane, bool recover)
       {
         var widths = new float[lane.Items.Length + (recover ? 1 : 0)];
@@ -330,8 +383,12 @@ namespace Game.Systems.ConstructionSections
           var text = s.Button.Text;
           var alias = settings?.Alias(s.Id);
           var label = alias ?? text.text;
-          widths[i] = Mathf.Min(view, Mathf.Ceil(Mathf.Max(alias == null ? LayoutUtility.GetPreferredWidth(s.Button.Rect) : 0,
-            text.GetPreferredValues(label).x + 12)));
+          s.CaptionWidth = text.GetPreferredValues(label).x;
+          var plain = Mathf.Ceil(Mathf.Max(alias == null ? LayoutUtility.GetPreferredWidth(s.Button.Rect) : 0,
+            s.CaptionWidth + 12));
+          s.ShowIcon = s.Icon != null && plain + TabGeometry.IconSpace <= view;
+          decorated |= s.ShowIcon;
+          widths[i] = Mathf.Min(view, plain + (s.ShowIcon ? TabGeometry.IconSpace : 0));
           tallest = Mathf.Max(tallest, Mathf.Ceil(LayoutUtility.GetPreferredHeight(s.Button.Rect)));
         }
         return new TabStrip(widths, view, gap);
@@ -340,7 +397,7 @@ namespace Game.Systems.ConstructionSections
       var second = Plan(lower, recovery != null && lower.Items.Length > 0);
       // Return geometry to Core when ordinary tabs fit. Pinned rows and
       // editor previews still need our layout even when neither row scrolls.
-      if (pins == 0 && second.Limit == 0 && !managed && editOwner == null)
+      if (pins == 0 && second.Limit == 0 && !decorated && !managed && editOwner == null)
       {
         Restore();
         measured = width;
@@ -400,6 +457,7 @@ namespace Game.Systems.ConstructionSections
         var rect = s.Button.Rect;
         rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
         rect.sizeDelta = new Vector2(strip.Widths[i], size);
+        s.Geometry.Decorate(s.Button.Text, s.ShowIcon ? s.Icon : null, s.CaptionWidth);
         if (editOwner != null)
         {
           var owner = editOwner;

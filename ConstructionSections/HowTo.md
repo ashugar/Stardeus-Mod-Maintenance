@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.1.0
+# Integrating with Construction Sections 1.2.0
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -57,6 +57,44 @@ Construction Sections 1.1.0 adds schema 4. The following example starts Garden c
 The flag defaults to false and works on native, tab and contribution sections. For older providers distribute a separate schema 1–3 declaration without the new field. A conditional block cannot make schema 4 readable by 1.0.0.
 
 For C# check `SectionApi.Supports("SingleVisibleExpansion")` before invoking the new calls in a separate helper. Keep the existing API 4 registration alone on older providers. After registration use `SectionApi.SetSingleVisibleExpansion(state, owner, id, true, tabId)` with a null tab ID for native sections. Set the ordinary fallback via `SetSectionDisplay`. For your own contribution use `SectionApi.SetContributionExpansion(state, contributor, host, tabId, id, true, defaultCollapsed: true)`. Each setter returns false if the matching code registration cannot be found. Use stable IDs and repeat configuration with each world's registrations. The JSON capability is `JsonSchema4`.
+
+### Add a department icon or section insignia
+
+Construction Sections 1.2.0 accepts an optional `Icon` on schema 5 tab and section objects. A tab icon goes beside the department name. A section icon goes beside the heading, leaving the disclosure, count and click target intact. The two choices are independent. For example, a fictional habitat mod can place two PNGs under its own `Icons` folder.
+
+```json
+{
+  "SchemaVersion": 5,
+  "Tabs": [{
+    "Id": "Habitat",
+    "Title": "Habitat",
+    "Icon": "Icons/Habitat.png",
+    "Sections": [{
+      "Id": "Beds",
+      "Fallback": "Sleeping quarters",
+      "Icon": "Icons/Moon.png",
+      "Definitions": ["Objects/Furniture/BedSteel", "Objects/Furniture/BedWood"]
+    }]
+  }]
+}
+```
+
+A native section can use the same field. A contributor sets it on its own section inside `Contributions` and supplies the PNG in its own mod. Only the host supplies the tab artwork. Use the declaring mod's stable manifest ID for C# registration.
+
+- Supply a static PNG up to 256 × 256 pixels and 256 KiB. Art fits an 18-unit box without stretching. Use a simple silhouette with a contrasting outline for light and dark themes. Keep translated text in the label.
+- Use up to 160 characters relative to the folder containing ModInfo.json. Separate folders with forward slashes. Use letters, digits, dots, hyphens and underscores. Match case exactly. Avoid spaces, leading or trailing dots and reserved device names. Absolute paths, links, URLs and traversal are unsupported.
+- An invalid declaration can reject the file. A missing or unreadable image leaves text in place. Each world caches up to 128 distinct owner/path requests including failures. Reopen the world after replacing artwork. A narrow tab can omit its icon to preserve the label.
+- For older providers keep a separate schema 1–4 variant without icon fields. A capability condition inside a schema 5 file cannot make it readable by older versions.
+
+For C# use the existing API 4 registrations first. Check `SectionApi.Supports("SectionIcons")` or `SectionApi.Supports("TabIcons")` before entering a helper that references the matching new methods. The JSON capability is `JsonSchema5`.
+
+| Capability | Call after successful registration |
+|---|---|
+| SectionIcons | `SectionApi.SetSectionIcon(state, owner, id, "Icons/Moon.png", tabId)` (omit tabId for native headings) |
+| SectionIcons | `SectionApi.SetContributionIcon(state, contributor, host, tabId, id, "Icons/Moon.png")` |
+| TabIcons | `SectionApi.SetTabIcon(state, owner, tabId, "Icons/Habitat.png")` |
+
+Pass null for the path to clear artwork. A false result means the code registration was missing, ownership did not match or the path was invalid. A true result accepts the declaration. The image loads separately when the menu is built. Repeat registrations and configuration per world.
 
 ### Create a shared shortcut tab
 

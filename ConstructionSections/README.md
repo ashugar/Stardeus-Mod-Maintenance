@@ -26,6 +26,11 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.2.0
+
+- Mod authors can add small insignia to section headings and icons to department tabs. The text stays visible and the controls work with the Edit toolbar closed.
+- Artwork is optional. Existing content stays text-only until its author opts in. No settings changes are needed.
+
 ### 1.1.0
 
 - The toolbar starts hidden. Choose **Edit** to show it and **Done** to put it away. In a narrow window the button moves above the buildings. Finish or cancel nested edits before closing the toolbar.

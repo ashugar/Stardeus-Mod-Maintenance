@@ -14,6 +14,7 @@ namespace Game.Systems.ConstructionSections
     internal readonly int Order;
     internal readonly bool Legacy;
     internal Dictionary<string, string> Colors;
+    internal IconSpec Icon;
     internal bool Shared;
     internal string AnchorOwner, FallbackNative;
     internal Dictionary<string, SectionApi.Section> Merged;
