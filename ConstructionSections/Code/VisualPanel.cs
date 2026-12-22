@@ -136,6 +136,14 @@ namespace Game.Systems.ConstructionSections
             label.text = "<color=#" + title + ">" + text.Substring(0, start) + "</color> <color=#" + value + ">" + text.Substring(start + 1) + "</color>";
           }
         }
+        if (!hideArtwork && row.Artwork == null && row.Options.Artwork != null && row.Header.gameObject.activeSelf)
+        {
+          var texture = artworkAssets?.Get(row.Options.Artwork, true);
+          if (texture != null)
+            row.Artwork = HeaderArtwork.Create(label, texture);
+        }
+        if (row.Artwork != null)
+          row.Artwork.PaintLabel(label, head == null ? NativeTheme.Heading : Paint.ColorOf(head), hideArtwork);
         var content = Resolve("Content", row);
         if (content != null && row.Marker.ColorArea == null)
         {

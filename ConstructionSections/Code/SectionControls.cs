@@ -87,6 +87,7 @@ namespace Game.Systems.ConstructionSections
   {
     private sealed class SectionView
     {
+      internal HeaderArtwork Artwork;
       internal SectionView Parent;
       internal List<SectionView> Children;
       internal HeadingState State;
@@ -117,6 +118,9 @@ namespace Game.Systems.ConstructionSections
       private PlayerLayout choices;
       private readonly HashSet<string> present = new(StringComparer.Ordinal);
       private bool editing, unique;
+      private IconAssets artworkAssets;
+      private TMP_Text artworkButton;
+      private bool hideArtwork;
       private RectTransform compact, banner;
       private TMP_Text compactLabel, bannerLabel;
       private string editCaption, doneCaption;
@@ -272,6 +276,13 @@ namespace Game.Systems.ConstructionSections
         expandButton = SectionControls.Label(normal, style, T("expand", "Expand all"), () => Change(null, false), true);
         collapseButton = SectionControls.Label(normal, style, T("collapse", "Collapse all"), () => Change(null, true), true);
         counts = SectionControls.Label(normal, style, "", ToggleCounts, true);
+        if (rows.Any(r => r.Options.Artwork != null))
+        {
+          artworkAssets = AssetsFor(state);
+          hideArtwork = Read(HeaderArtLayout.HiddenKey, false);
+          artworkButton = SectionControls.Label(normal, style, "", ToggleArtwork, true);
+          ImmediateTip(artworkButton);
+        }
         toolbar.gameObject.SetActive(false);
         BindTools();
         ImmediateTip(expandButton);
@@ -616,11 +627,21 @@ namespace Game.Systems.ConstructionSections
         return state;
       }
 
+      private void ToggleArtwork() => ActionSafe(() =>
+      {
+        var batch = new PreferenceBatch<bool?>();
+        batch.Put(HeaderArtLayout.HiddenKey, !hideArtwork);
+        PreferenceWrites.Commit(batch);
+        hideArtwork = !hideArtwork;
+        UpdateRows();
+      });
+
       private void RefreshToolbar()
       {
         var state = ToolbarState();
         counts.text = state.Counts ? T("hide", "Hide counts") : T("show", "Show counts");
-        float part = 1f / ((state.Bulk ? 3 : 1) + (unique ? 1 : 0));
+        bool art = artworkButton != null;
+        float part = 1f / ((state.Bulk ? 3 : 1) + (unique ? 1 : 0) + (art ? 1 : 0));
         void Place(TMP_Text item, bool show, float start, float end)
         {
           var cell = (RectTransform)item.transform.parent;
@@ -630,9 +651,15 @@ namespace Game.Systems.ConstructionSections
         }
         Place(expandButton, state.Bulk, 0, part);
         Place(collapseButton, state.Bulk, part, 2 * part);
-        Place(counts, state.Any, state.Bulk ? 2 * part : 0, unique ? 1 - part : 1);
+        float end = unique ? 1 - part : 1;
+        Place(counts, state.Any, state.Bulk ? 2 * part : 0, art ? end - part : end);
+        if (art)
+        {
+          artworkButton.text = hideArtwork ? T("showArt", "Show artwork") : T("hideArt", "Hide artwork");
+          Place(artworkButton, true, state.Any ? end - part : 0, end);
+        }
         if (unique)
-          Place(editButton, true, state.Any ? 1 - part : 0, 1);
+          Place(editButton, true, state.Any || art ? 1 - part : 0, 1);
       }
 
       private void RestoreCounts(bool[] before)

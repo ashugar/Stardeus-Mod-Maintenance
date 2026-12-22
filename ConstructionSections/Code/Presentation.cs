@@ -30,7 +30,17 @@ namespace Game.Systems.ConstructionSections
   {
     internal Dictionary<string, string> Colors;
     internal IconSpec Icon;
+    internal IconSpec Artwork;
     internal ParentHeading Parent;
+    // A disputed decoration must never change grouping, fold keys or counts.
+    internal HeadingOptions CommonArtwork(HeadingOptions other)
+    {
+      if (Artwork == null || (Artwork.Owner == other.Artwork?.Owner && Artwork.Path == other.Artwork?.Path))
+        return this;
+      var plain = (HeadingOptions)MemberwiseClone();
+      plain.Artwork = null;
+      return plain;
+    }
     internal HeadingOptions WithoutParent()
     {
       var copy = (HeadingOptions)MemberwiseClone();
@@ -224,9 +234,47 @@ namespace Game.Systems.ConstructionSections
       {
         Colors = section.Display.Colors,
         Parent = section.Display.Parent,
+        Artwork = section.Display.Artwork,
         Icon = section.Display.Icon,
         SingleVisibleExpansion = section.Display.SingleVisibleExpansion
       };
+      return true;
+    }
+
+    public static bool SetSectionArtwork(GameState state, string owner, string id, string path,
+      string tabId = null, bool parent = false)
+    {
+      var section = DisplaySection(state, owner, id, tabId);
+      return section != null && SetArtwork(section, path, parent);
+    }
+
+    public static bool SetContributionArtwork(GameState state, string contributor, string host, string tabId,
+      string id, string path, bool parent = false)
+    {
+      if (state == null || !shared.TryGetValue(state, out var registry) ||
+          !registry.Code.TryGetValue((host, tabId, contributor, id), out var contribution) ||
+          !SetArtwork(contribution.Section, path, parent))
+        return false;
+      InvalidateTabs(state);
+      return true;
+    }
+
+    private static bool SetArtwork(Section section, string path, bool parent)
+    {
+      if (!IconSpec.TryCreate(section.Owner, path, out var art))
+        return false;
+      if (parent)
+      {
+        var group = section.Display.Parent;
+        if (group == null || !group.OwnedBy(section.Owner))
+          return false;
+        // A code child can join a JSON heading without mutating its fallback declaration.
+        if (group.Declared)
+          return group.Display.Artwork?.Path == path;
+        group.Display.Artwork = art;
+      }
+      else
+        section.Display.Artwork = art;
       return true;
     }
 
@@ -280,6 +328,7 @@ namespace Game.Systems.ConstructionSections
       {
         Colors = display.Colors,
         Parent = display.Parent,
+        Artwork = display.Artwork,
         Icon = display.Icon,
         SingleVisibleExpansion = enabled
       };

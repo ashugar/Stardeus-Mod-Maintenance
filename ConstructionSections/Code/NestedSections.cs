@@ -8,6 +8,8 @@ namespace Game.Systems.ConstructionSections
   internal sealed class ParentHeading
   {
     private readonly SectionApi.Section label;
+    internal bool Declared;
+    internal bool OwnedBy(string owner) => label.Owner == owner;
     internal readonly string Identity;
     internal string Id => label.Id;
     internal string Title => label.Title;
@@ -87,12 +89,21 @@ namespace Game.Systems.ConstructionSections
           return false;
         if (peer != child && peer.Display.Parent?.Id == id)
         {
+          if (parent != null && !parent.Matches(peer.Display.Parent))
+            return false;
           parent = peer.Display.Parent;
           if (!parent.Matches(key, fallback, collapsed, count))
             return false;
         }
       }
-      child.Display.Parent = parent ?? new ParentHeading(child.Owner, id, key, fallback, collapsed, count);
+      if (parent == null)
+      {
+        parent = new ParentHeading(child.Owner, id, key, fallback, collapsed, count);
+        var prior = child.Display.Parent;
+        if (prior?.Id == id && prior.OwnedBy(child.Owner))
+          parent.Display.Artwork = prior.Display.Artwork;
+      }
+      child.Display.Parent = parent;
       return true;
     }
   }

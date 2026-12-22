@@ -26,6 +26,11 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.4.0
+
+- Mod authors can add decorative backgrounds to section headings and group headings. Artwork fades in beside the label and disappears if the heading needs the room. The entire heading stays clickable.
+- Choose **Edit → Hide artwork** on a tab with decorated headings for a plain layout. **Show artwork** restores it. This preference applies across colonies and leaves icons, colors and folds alone.
+
 ### 1.3.0
 
 - Mod authors can organize sections under a collapsible parent heading. Click the parent to fold the whole group. Reopening it restores the individual child folds. **Expand all** and **Collapse all** change both levels.
