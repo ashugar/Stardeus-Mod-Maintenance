@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.2.0
+# Integrating with Construction Sections 1.3.0
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -57,6 +57,44 @@ Construction Sections 1.1.0 adds schema 4. The following example starts Garden c
 The flag defaults to false and works on native, tab and contribution sections. For older providers distribute a separate schema 1–3 declaration without the new field. A conditional block cannot make schema 4 readable by 1.0.0.
 
 For C# check `SectionApi.Supports("SingleVisibleExpansion")` before invoking the new calls in a separate helper. Keep the existing API 4 registration alone on older providers. After registration use `SectionApi.SetSingleVisibleExpansion(state, owner, id, true, tabId)` with a null tab ID for native sections. Set the ordinary fallback via `SetSectionDisplay`. For your own contribution use `SectionApi.SetContributionExpansion(state, contributor, host, tabId, id, true, defaultCollapsed: true)`. Each setter returns false if the matching code registration cannot be found. Use stable IDs and repeat configuration with each world's registrations. The JSON capability is `JsonSchema4`.
+
+### Nest sections under one heading
+
+Construction Sections 1.3.0 adds JSON schema 6. The following tab starts with Sleeping quarters open and Storage folded unless the player has chosen otherwise.
+
+```json
+{
+  "SchemaVersion": 6,
+  "Tabs": [{
+    "Id": "Habitat",
+    "Title": "Habitat",
+    "Sections": [
+      { "Id": "Quarters", "GroupOnly": true, "Fallback": "Crew quarters", "ShowCount": true },
+      {
+        "Id": "Beds", "ParentId": "Quarters", "Fallback": "Sleeping quarters",
+        "Definitions": ["Objects/Furniture/BedSteel", "Objects/Furniture/BedWood"]
+      },
+      {
+        "Id": "Cabinets", "ParentId": "Quarters", "Fallback": "Storage",
+        "Order": 10, "DefaultCollapsed": true, "Definitions": ["Objects/Furniture/Cabinet"]
+      }
+    ]
+  }]
+}
+```
+
+Declare the parent and children in the same `Sections` array. Native sections, shortcut tabs and shared contributions each support this format. A contributor can only group its own entries. A parent is a heading with no direct buildings and cannot have a parent. Give it a unique stable ID and a fallback title. Its optional fields are `TranslationKey`, `DefaultCollapsed`, `ShowCount` and `When`. Keep conditions consistent so every active child has a parent. Missing references, duplicate IDs and unsupported fields can reject the entire file.
+
+The first eligible child determines the group's default position. Child order follows the ordinary section order. The player can pin or reorder a branch among top-level headings and a child among its siblings. A child keeps its existing preference keys when grouped. Single-visible expansion applies among siblings. Counts follow grouped buttons after player visibility and pinning. Search includes the parent title and uses the ordinary flat results list. Empty parents produce no UI or building registration.
+
+For C# keep the existing API 4 section registrations. After successful registration call the following methods from a helper gated by `SectionApi.Supports("NestedSections")`.
+
+- `SectionApi.SetSectionParent(state, owner, id, parentId, translationKey, fallback, tabId, defaultCollapsed: false, showCount: true)`. Omit tabId or pass null for native sections.
+- `SectionApi.SetContributionParent(state, contributor, host, tabId, id, parentId, translationKey, fallback, defaultCollapsed: false, showCount: true)`.
+
+Use the same parent ID, localization and defaults for siblings. A null parent ID clears the relationship. A missing registration, invalid name or conflicting parent returns false. Registering a building section with an existing parent ID can return `InvalidSection`. Reapply the relationship after replacing a section. An ambiguous parent from overlapping sources falls back to separate sections. A parent has no separate unregister call.
+
+For older versions keep a flat declaration that omits the parent records and ParentId fields. Schema 6 support is discoverable via `SectionApi.Supports("JsonSchema6")`. Schemas 1–5 retain their previous meaning.
 
 ### Add a department icon or section insignia
 

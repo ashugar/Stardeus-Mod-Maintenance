@@ -103,6 +103,10 @@ namespace Game.Systems.ConstructionSections
       catch (Exception) { return new RegistrationResult(RegistrationCode.EnumerationFailed); }
       if (ids.Count == 0)
         return new RegistrationResult(RegistrationCode.EmptyDefinitions);
+      var registry = shared.GetOrCreateValue(state);
+      if (registry.Active.Any(peer => peer.Owner == contributor && peer.Host == host &&
+          peer.Tab == tabId && peer.Section.Display.Parent?.Id == id))
+        return new RegistrationResult(RegistrationCode.InvalidSection);
       var c = new Contribution
       {
         Host = host,
@@ -111,7 +115,7 @@ namespace Game.Systems.ConstructionSections
         Ids = ids.ToArray(),
         Section = new Section { Owner = contributor, Id = id, Order = order, Key = translationKey, Fallback = fallback }
       };
-      shared.GetOrCreateValue(state).Code[c.Key] = c;
+      registry.Code[c.Key] = c;
       InvalidateTabs(state);
       BuildMenuSectionsSys.TabDeclared(state);
       return new RegistrationResult(RegistrationCode.Success);

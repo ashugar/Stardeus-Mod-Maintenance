@@ -87,6 +87,8 @@ namespace Game.Systems.ConstructionSections
   {
     private sealed class SectionView
     {
+      internal SectionView Parent;
+      internal List<SectionView> Children;
       internal HeadingState State;
       internal RectTransform Header;
       internal TMP_Text Label, Pin, Up, Down;
@@ -247,6 +249,7 @@ namespace Game.Systems.ConstructionSections
         foreach (var row in rows)
           present.Add(row.State.Token);
         unique = present.Count == rows.Count;
+        AddParents();
         string saved = null;
         try
         {
@@ -285,14 +288,19 @@ namespace Game.Systems.ConstructionSections
           row.Marker = row.Header.GetComponent<ConstructionSectionHeading>();
           row.Label = SectionControls.Label(row.Header, style, row.State.Label,
             row.State.CanToggle ? () => Change(row, !row.State.Closed) : (Action)null);
+          if (row.Parent != null)
+          {
+            var cell = (RectTransform)row.Label.transform.parent;
+            cell.offsetMin += new Vector2(16, 0);
+          }
           if (row.State.CanToggle)
             ImmediateTip(row.Label);
           var icon = IconAssets.Resolve(state, row.Options.Icon);
           if (icon != null)
             SectionControls.Insignia(row.Label, icon);
           row.Marker.Bind();
-          row.Header.gameObject.SetActive(!HiddenRow(row));
-          if (!row.State.Closed && row.Items.Count > 0)
+          row.Header.gameObject.SetActive(!HiddenRow(row) && !Suppressed(row));
+          if (!row.State.Closed && !Suppressed(row) && row.Items.Count > 0)
             index = Spawn(row, index);
         }
         UpdateRows();
@@ -425,13 +433,13 @@ namespace Game.Systems.ConstructionSections
       {
         RefreshToolbar();
         var visible = VisibleSections();
-        var order = choices.Display(visible, PinToken);
+        var order = branches?.Display(choices) ?? choices.Display(visible, PinToken);
         foreach (var row in rows)
         {
           var key = row.State.Token;
           int rank = order.IndexOf(key);
           row.Marker.Rank = unique ? rank : -1;
-          row.Marker.Items = row.State.Closed ? 0 : row.Items.Count;
+          row.Marker.Items = row.State.Closed || Suppressed(row) ? 0 : row.Items.Count;
           bool pinned = unique && choices.Pinned(key);
           row.Label.text = (pinned ? T("pinned", "[Pinned]") + " " : "") + row.State.Label;
           PaintRow(row, pinned);
@@ -445,8 +453,9 @@ namespace Game.Systems.ConstructionSections
             parent.gameObject.SetActive(editing);
             parent.GetComponent<Button>().interactable = can;
           }
-          Enable(row.Up, rank > 0 && (row == pinRow || order[rank - 1] == PinToken || choices.Pinned(order[rank - 1]) == pinned));
-          Enable(row.Down, rank + 1 < order.Count && (row == pinRow || order[rank + 1] == PinToken || choices.Pinned(order[rank + 1]) == pinned));
+          var siblings = branches?.Siblings(key) ?? visible;
+          Enable(row.Up, editing && choices.CanMove(key, -1, siblings, PinToken));
+          Enable(row.Down, editing && choices.CanMove(key, 1, siblings, PinToken));
           if (row == pinRow)
             row.Pin.transform.parent.gameObject.SetActive(false);
           else
@@ -460,7 +469,7 @@ namespace Game.Systems.ConstructionSections
           return;
         var prior = choices;
         var next = new PlayerLayout(prior.Save(), Array.Empty<string>());
-        if (!next.MoveRow(row.State.Token, delta, VisibleSections(), PinToken))
+        if (!next.MoveRow(row.State.Token, delta, branches?.Siblings(row.State.Token) ?? VisibleSections(), PinToken))
           return;
         choices = next;
         try
@@ -535,16 +544,28 @@ namespace Game.Systems.ConstructionSections
 
       private void SetFold(SectionView row, bool close)
       {
+        if (row.Children != null)
+        {
+          try { ShowChildren(row, !close); }
+          catch
+          {
+            if (Active && menu.CurrentTab == tab)
+              ShowChildren(row, !row.State.Closed);
+            throw;
+          }
+          row.State.SetClosed(close);
+          return;
+        }
         if (close)
         {
           row.Contents?.Dispose();
           row.Contents = null;
           row.Tiles.Clear();
         }
-        else if (row.Items.Count > 0)
+        else if (row.Items.Count > 0 && !Suppressed(row))
           Spawn(row, 0, row.Header);
         row.State.SetClosed(close);
-        row.Marker.Items = close ? 0 : row.Items.Count;
+        row.Marker.Items = close || Suppressed(row) ? 0 : row.Items.Count;
       }
 
       private int Spawn(SectionView row, int index, Transform anchor = null)

@@ -287,6 +287,7 @@
       "IncludeFiles": [
         "Code/AdvancedSearch.cs",
         "Code/Appearance.cs",
+        "Code/BranchLayout.cs",
         "Code/BuildMenuSectionsSys.cs",
         "Code/ColorAudit.cs",
         "Code/ColorEditor.cs",
@@ -309,6 +310,7 @@
         "Code/LocalDiagnostics.cs",
         "Code/ManagedTabs.cs",
         "Code/NativeTheme.cs",
+        "Code/NestedSections.cs",
         "Code/Organization.cs",
         "Code/PersonalCatalog.cs",
         "Code/PersonalLayouts.cs",
