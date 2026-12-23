@@ -189,20 +189,28 @@ namespace Game.Systems.ConstructionSections
       state != null && bindings.TryGetValue(state, out var active) && active.World.IsEligible
         ? active.Icons : null;
 
-    // Authorize artwork only for the actual shortcut spawned in this menu generation.
-    internal static Texture2D TabIcon(GameState state, string id, WTabButton button)
+    internal static ScrollRect TabScroll(BuildMenuWidget menu)
     {
+      var host = (WGroup)contentField?.GetValue(menu);
+      return host != null && host.Container != null ? host.Container.GetComponentInParent<ScrollRect>() : null;
+    }
+
+    // Authorize artwork only for the actual shortcut spawned in this menu generation.
+    internal static Texture2D TabIcon(GameState state, string id, WTabButton button, out bool stacked)
+    {
+      stacked = false;
       if (state == null || !bindings.TryGetValue(state, out var binding) ||
           !binding.Decorated.TryGetValue(id, out var entry) ||
           !entry.Button.TryGetTarget(out var actual) || !ReferenceEquals(actual, button))
         return null;
+      stacked = entry.Stacked;
       return IconAssets.Resolve(state, entry.Icon);
     }
 
     private sealed class BuildBinding
     {
       internal readonly IconAssets Icons = new();
-      internal readonly Dictionary<string, (WeakReference<WTabButton> Button, IconSpec Icon)> Decorated = new();
+      internal readonly Dictionary<string, (WeakReference<WTabButton> Button, IconSpec Icon, bool Stacked)> Decorated = new();
       internal WeakReference<TabPager> Pager;
       internal void ForgetMenu()
       {

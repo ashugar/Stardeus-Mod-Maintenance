@@ -14,6 +14,21 @@ namespace Game.Systems.ConstructionSections
     internal static bool FitsIcon(float width, float caption, float nativeWidth = 0) =>
       width >= Math.Max(nativeWidth, caption + 2 * IconInset) + IconSpace;
 
+    internal const float StackSize = 36, StackBand = StackSize + 2 * IconGap;
+    internal static (float width, bool icon, bool stacked) PlanIcon(float view, float plain,
+      float caption, bool hasIcon, bool authorStack, TabIconMode mode, bool allowStack)
+    {
+      float stackedWidth = Math.Max(plain, StackSize + 2 * IconInset);
+      if (hasIcon && allowStack && view >= stackedWidth &&
+          (mode == TabIconMode.Stacked || (mode == TabIconMode.Automatic && authorStack)))
+        return (stackedWidth, true, true);
+      bool inline = hasIcon && FitsIcon(view, caption, plain);
+      return (Math.Min(view, plain + (inline ? IconSpace : 0)), inline, false);
+    }
+
+    // Keep space for at least one building tile below the complete strip.
+    internal static bool FitsRows(float available, float rows) => available >= rows + 80;
+
     // Moving an earlier sibling removes it from the list before insertion.
     internal static int BeforeLabel(int surfaceIndex, int labelIndex) =>
       surfaceIndex < labelIndex ? labelIndex - 1 : labelIndex;
