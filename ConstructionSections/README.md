@@ -6,13 +6,22 @@ Construction Sections organizes the Stardeus Construction menu. Buildings appear
 
 Enable **Auto Utilities Mod Framework** 1.5.0 or later and **Construction Sections**. This release targets Stardeus 0.15.27. No content pack or demonstration mod is required.
 
-1. Open Construction. Click a heading to collapse it. Choose **Edit** beside **?** in the title bar to reveal **Collapse all**, **Expand all** and **Show counts**.
+1. Open Construction. Click a heading to collapse it. Choose **Edit** beside **?** in the title bar to expand or collapse all sections and toggle counts. In a narrow window, look above the buildings. Choose **Done** to hide the tools.
 2. Choose **Edit layout** from that toolbar. Use **Tabs** to rename, hide, reorder or pin tabs in a separate row. Use **Contents** to organize individual buildings. Pinning a building puts it in the movable **Pinned** section.
 3. In **My tabs**, create a Crew Deck tab. Add a Sleeping section with a bed and a Dining section with a table and chairs. Check the preview and press **Apply**.
 4. Under **Colors**, choose a scope. Select multiple headings to edit a single RGBA channel together. For example, adjust alpha to change opacity while retaining each heading’s RGB color. Use **Inherit** to return to inherited colors.
 5. Search by building name as usual. Try `is:pinned`, `material:Steel` or `tab:Floors`. Hover over **?** beside the search box for more filters.
 
 When tabs overflow, drag the scrollbar or use the wheel over the tab row. Scroll up to move left and down to move right. The scrollbar disappears when the tabs fit.
+
+## Using mod-provided layouts
+
+Mods can supply a layout that works with the editing tools closed. The following options depend on what the author has configured.
+
+- **One visible section.** A heading can open automatically when it is the only one with buildings available. The Pinned row does not count. You can still close the heading. Your saved choice takes priority.
+- **Grouped sections.** Click a parent such as Crew quarters to fold Sleeping quarters and Storage together. Reopen it to restore each child's previous state. The parent count includes folded children and counts each grouped building button once. Try `section:"Crew quarters"` to search the group.
+- **Icons and artwork.** Tabs and headings can show icons beside their names. Decorative strips fill the space after the heading and optional count. Narrow windows crop the strip or hide it to keep the label readable.
+- **Plain headings.** On a tab with artwork, choose **Edit → Hide artwork**. This applies across colonies and keeps your icons, colors and folds. Choose **Show artwork** to bring the decoration back.
 
 ## Preferences and troubleshooting
 
