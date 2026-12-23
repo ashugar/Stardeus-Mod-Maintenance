@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.4.1
+# Integrating with Construction Sections 1.4.2
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
