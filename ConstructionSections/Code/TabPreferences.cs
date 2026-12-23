@@ -5,6 +5,8 @@ using System.Text;
 
 namespace Game.Systems.ConstructionSections
 {
+  internal enum TabIconMode { Automatic, Compact, Stacked }
+
   internal sealed class TabPreferences
   {
     internal const string LegacyKey = "ConstructionSections.UI.Tabs.v1";
@@ -18,6 +20,13 @@ namespace Game.Systems.ConstructionSections
     private readonly HashSet<string> hidden = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> names = new(StringComparer.Ordinal);
     private bool manual;
+    internal TabIconMode IconMode { get; private set; }
+    internal void CycleIcons() => IconMode = IconMode switch
+    {
+      TabIconMode.Automatic => TabIconMode.Compact,
+      TabIconMode.Compact => TabIconMode.Stacked,
+      _ => TabIconMode.Automatic
+    };
     // A missing provider may leave only hidden tabs. Reveal one for this view only.
     private string fallback;
 
@@ -43,6 +52,15 @@ namespace Game.Systems.ConstructionSections
       if (!string.IsNullOrEmpty(saved) && (saved[0] == 'M' || saved[0] == 'D'))
       {
         manual = saved[0] == 'M';
+        // Older readers use the first character and skip the rest of the
+        // order header. Leave their pin sequence and encoded entries intact.
+        if (saved.Length == 2 || (saved.Length > 2 && saved[2] == ','))
+          IconMode = saved[1] switch
+          {
+            'C' => TabIconMode.Compact,
+            'S' => TabIconMode.Stacked,
+            _ => TabIconMode.Automatic
+          };
         foreach (var entry in saved.Split(',').Skip(1))
         {
           var parts = entry.Split('.');
@@ -95,6 +113,8 @@ namespace Game.Systems.ConstructionSections
     internal string Save()
     {
       var text = new StringBuilder(manual ? "M" : "D");
+      if (IconMode != TabIconMode.Automatic)
+        text.Append(IconMode == TabIconMode.Stacked ? 'S' : 'C');
       foreach (var id in order)
       {
         int flags = (Pinned(id) ? 1 : 0) + (hidden.Contains(id) ? 2 : 0);
@@ -225,6 +245,7 @@ namespace Game.Systems.ConstructionSections
     }
     internal void ResetAll()
     {
+      IconMode = TabIconMode.Automatic;
       names.Clear();
       pins.Clear();
       pinOrder.Clear();

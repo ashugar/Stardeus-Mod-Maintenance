@@ -167,7 +167,8 @@ namespace Game.Systems.ConstructionSections
       if (root["SchemaVersion"]?.Type != JTokenType.Integer)
         throw new InvalidDataException("expected integer SchemaVersion");
       var native = new Dictionary<string, Section>(StringComparer.Ordinal);
-      bool v7 = root["SchemaVersion"].ToString() == "7";
+      bool v8 = root["SchemaVersion"].ToString() == "8";
+      bool v7 = v8 || root["SchemaVersion"].ToString() == "7";
       bool v6 = v7 || root["SchemaVersion"].ToString() == "6";
       bool v5 = v6 || root["SchemaVersion"].ToString() == "5";
       bool v4 = v5 || root["SchemaVersion"].ToString() == "4";
@@ -184,6 +185,7 @@ namespace Game.Systems.ConstructionSections
             throw new InvalidDataException("invalid or reserved Tab");
           pending.Add(new ShortcutTab(legacy, ReadSections(root["Sections"], owner, stable, false)));
           break;
+        case "8":
         case "7":
         case "6":
         case "5":
@@ -233,6 +235,15 @@ namespace Game.Systems.ConstructionSections
           {
             if (!(node is JObject obj))
               throw new InvalidDataException("expected tab object");
+            bool stacked = false;
+            if (v8 && obj["IconLayout"] != null)
+            {
+              var layout = Required(obj["IconLayout"], "IconLayout");
+              if (!SectionApi.ValidTabIconLayout(layout))
+                throw new InvalidDataException("IconLayout must be Compact or Stacked");
+              stacked = layout == "Stacked";
+              obj.Remove("IconLayout");
+            }
             var tabIcon = v5 ? ReadIcon(obj, stable) : null;
             if (v3)
             {
@@ -258,6 +269,7 @@ namespace Game.Systems.ConstructionSections
             {
               Shared = open,
               Icon = tabIcon,
+              StackedIcon = stacked,
               Colors = v3 ? Palette.Parse(obj["Colors"], true) : null
             };
             if (obj["TranslationKey"] != null && obj["TranslationKey"].Type != JTokenType.Null)
@@ -280,7 +292,7 @@ namespace Game.Systems.ConstructionSections
           }
           break;
         default:
-          throw new InvalidDataException("SchemaVersion must be 1, 2, 3, 4, 5, 6 or 7");
+          throw new InvalidDataException("SchemaVersion must be 1, 2, 3, 4, 5, 6, 7 or 8");
       }
       return native;
     }

@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.4.2
+# Integrating with Construction Sections 1.5.0
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -23,6 +23,7 @@ The C# API remains at version 4. Check each feature with `SectionApi.Supports` b
 | Add a department tab icon | 1.2.0 | 5 | `TabIcons` |
 | Group child sections under a parent | 1.3.0 | 6 | `NestedSections` |
 | Decorate a heading or parent | 1.4.0 | 7 | `HeaderArtwork` |
+| Stack a tab icon above its caption | 1.5.0 | 8 | `StackedTabIcons` |
 
 For example, a tab with an icon, nested sections and heading artwork needs schema 7. Supply a separate compatible declaration for older providers. A `When` condition cannot make an unsupported schema readable. Version 1.4.2 includes the full-width artwork layout and tab icon cleanup fixes without changing the schema.
 
@@ -173,7 +174,7 @@ Construction Sections 1.2.0 accepts an optional `Icon` on schema 5 tab and secti
 
 A native section can use the same field. A contributor sets it on its own section inside `Contributions` and supplies the PNG in its own mod. Only the host supplies the tab artwork. Use the declaring mod's stable manifest ID for C# registration.
 
-- Supply a static PNG up to 256 × 256 pixels and 256 KiB. Art fits an 18-unit box without stretching. Use a simple silhouette with a contrasting outline for light and dark themes. Keep translated text in the label.
+- Supply a static PNG up to 256 × 256 pixels and 256 KiB. Compact icons fit an 18-unit box without stretching. Use a simple silhouette with a contrasting outline for light and dark themes. Keep translated text in the label.
 - Use up to 160 characters relative to the folder containing ModInfo.json. Separate folders with forward slashes. Use letters, digits, dots, hyphens and underscores. Match case exactly. Avoid spaces, leading or trailing dots and reserved device names. Absolute paths, links, URLs and traversal are unsupported.
 - An invalid declaration can reject the file. A missing or unreadable image leaves text in place. Each world caches up to 128 distinct owner/path requests including failures. Reopen the world after replacing artwork. A narrow tab can omit its icon to preserve the label.
 - For older providers keep a separate schema 1–4 variant without icon fields. A capability condition inside a schema 5 file cannot make it readable by older versions.
@@ -187,6 +188,32 @@ For C# use the existing API 4 registrations first. Check `SectionApi.Supports("S
 | TabIcons | `SectionApi.SetTabIcon(state, owner, tabId, "Icons/Habitat.png")` |
 
 Pass null for the path to clear artwork. A false result means the code registration was missing, ownership did not match or the path was invalid. A true result accepts the declaration. The image loads separately when the menu is built. Repeat registrations and configuration per world.
+
+### Stack a department icon above its caption
+
+Construction Sections 1.5.0 adds schema 8. A tab owner can request `"IconLayout": "Stacked"` on a `Tabs` entry. The only accepted strings are `Compact` and `Stacked`, with exact casing. Omission means Compact. The field is invalid on headings and contributions. Only the host controls a shared tab.
+
+```json
+{
+  "SchemaVersion": 8,
+  "Tabs": [{
+    "Id": "Habitat",
+    "Title": "Habitat",
+    "Icon": "Icons/Habitat.png",
+    "IconLayout": "Stacked",
+    "Sections": [{
+      "Id": "Beds", "Fallback": "Sleeping quarters",
+      "Definitions": ["Objects/Furniture/BedSteel", "Objects/Furniture/BedWood"]
+    }]
+  }]
+}
+```
+
+Use the same PNG rules as compact icons. Stacked icons fit a 36-unit square, preserving aspect ratio. A transparent 96 × 96 PNG works well. Leave the localized title in the caption. The player can override the author layout under **Edit → Edit layout → Tabs**. Automatic follows the author's choice. If there is insufficient room the renderer falls back to inline or text-only display without changing the saved choice.
+
+For C# API 4, check `SectionApi.Supports("StackedTabIcons")` before entering a helper that calls `SectionApi.SetTabIconLayout(state, owner, tabId, "Stacked")`. Call it after registering the tab. Set the image separately with `SetTabIcon`. Pass `"Compact"` to undo the request. False means the layout is invalid or there is no matching code-owned tab in that world. True stores a preference and does not guarantee an image will be shown. Repeat setup per world.
+
+The JSON capability is `JsonSchema8`. For older providers use a separate compatible schema without `IconLayout`. Schemas 1–7 keep their original behavior. Test the selected and idle states, mixed iconless tabs, pinned rows and both scrollbar positions after resizing.
 
 ### Create a shared shortcut tab
 

@@ -297,6 +297,18 @@ namespace Game.Systems.ConstructionSections
       return true;
     }
 
+    internal static bool ValidTabIconLayout(string layout) => layout is "Compact" or "Stacked";
+
+    public static bool SetTabIconLayout(GameState state, string owner, string tabId, string layout)
+    {
+      if (state == null || !ValidTabIconLayout(layout) || !codeTabs.TryGetValue(state, out var tabs) ||
+          !tabs.TryGetValue((owner, tabId), out var tab))
+        return false;
+      tab.StackedIcon = layout == "Stacked";
+      InvalidateTabs(state);
+      return true;
+    }
+
     public static bool SetContributionIcon(GameState state, string contributor, string host, string tabId, string id, string path)
     {
       if (state == null || !shared.TryGetValue(state, out var registry) ||

@@ -247,7 +247,7 @@ namespace Game.Systems.ConstructionSections
             buttons.Add(tab.Key, button);
             added.Add(tab);
             if (!personal && tab.Icon != null)
-              binding.Decorated[tab.Key] = (new WeakReference<WTabButton>(button), tab.Icon);
+              binding.Decorated[tab.Key] = (new WeakReference<WTabButton>(button), tab.Icon, tab.StackedIcon);
             labels.Add(display);
             labels.Add(tab.Key);
             used.Add(tab.Key);

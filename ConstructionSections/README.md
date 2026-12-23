@@ -14,6 +14,16 @@ Enable **Auto Utilities Mod Framework** 1.5.0 or later and **Construction Sectio
 
 When tabs overflow, drag the scrollbar or use the wheel over the tab row. Scroll up to move left and down to move right. The scrollbar disappears when the tabs fit.
 
+## Choose a tab icon layout
+
+Open **Edit → Edit layout → Tabs**. The **Icons** button cycles through three settings for all tabs. Check the preview, then choose **Apply** to save or **Cancel** to discard the change.
+
+- **Automatic** follows each tab author's choice. Existing tabs keep compact icons by default.
+- **Compact** displays a small icon beside the caption.
+- **Stacked** centers a larger icon above the caption.
+
+Only tabs with an icon can stack. Tabs without artwork keep their text. Pinned and ordinary rows adjust their heights independently. A short window can temporarily switch to compact icons, and a narrow tab can show just its name. Enlarging the window restores your choice. **Reset all tabs** returns the setting to Automatic. Resetting one tab leaves the global choice intact.
+
 ## Using mod-provided layouts
 
 Mods can supply a layout that works with the editing tools closed. The following options depend on what the author has configured.
@@ -34,6 +44,11 @@ For problems, check the current session’s `Diagnostics.log`. Search Stardeus�
 Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C# source for the bundled release library. Players can use the compiled mod directly.
 
 ## Changelog
+
+### 1.5.0
+
+- Added the tab icon layout selector and independent sizing for pinned and ordinary rows.
+- Tab owners can opt into stacked icons with JSON schema 8 or the C# API 4 capability `StackedTabIcons`. Section insignia and heading artwork keep their existing layout.
 
 ### 1.4.2
 

@@ -27,7 +27,9 @@ namespace Game.Systems.ConstructionSections
     private Vector4 baseMargin, shiftedMargin;
 
     private TMPro.HorizontalAlignmentOptions originalAlignment;
-    internal void Decorate(TMPro.TMP_Text label, Texture2D texture)
+    private TMPro.VerticalAlignmentOptions originalVertical;
+    private bool stackedIcon;
+    internal void Decorate(TMPro.TMP_Text label, Texture2D texture, bool stacked)
     {
       if (texture == null || label == null)
       {
@@ -40,10 +42,9 @@ namespace Game.Systems.ConstructionSections
         iconLabel = label;
         baseMargin = label.margin;
         originalAlignment = label.horizontalAlignment;
+        originalVertical = label.verticalAlignment;
         label.horizontalAlignment = TMPro.HorizontalAlignmentOptions.Center;
-        // Translate the centered caption without changing TMP's preferred width.
-        shiftedMargin = baseMargin + new Vector4(TabPaint.IconSpace / 2, 0, -TabPaint.IconSpace / 2, 0);
-        label.margin = shiftedMargin;
+
         var layer = new GameObject("CS tab icon", typeof(RectTransform), typeof(LayoutElement), typeof(RawImage));
         layer.layer = label.gameObject.layer;
         layer.GetComponent<LayoutElement>().ignoreLayout = true;
@@ -51,12 +52,23 @@ namespace Game.Systems.ConstructionSections
         emblem.raycastTarget = false;
         // The selected tab can move its nested label. Anchor to the background instead.
         emblem.rectTransform.SetParent(rect, false);
-        emblem.rectTransform.anchorMin = emblem.rectTransform.anchorMax = new Vector2(0, .5f);
       }
+      // Balanced margins translate the caption without changing its measured size.
+      float shift = stacked ? TabPaint.StackBand / 2 : TabPaint.IconSpace / 2;
+      shiftedMargin = baseMargin + (stacked ? new Vector4(0, shift, 0, -shift) : new Vector4(shift, 0, -shift, 0));
+      label.margin = shiftedMargin;
+      if (stacked)
+        label.verticalAlignment = TMPro.VerticalAlignmentOptions.Middle;
+      else if (stackedIcon && label.verticalAlignment == TMPro.VerticalAlignmentOptions.Middle)
+        label.verticalAlignment = originalVertical;
+      stackedIcon = stacked;
+      emblem.rectTransform.anchorMin = emblem.rectTransform.anchorMax =
+        stacked ? new Vector2(.5f, 1) : new Vector2(0, .5f);
       emblem.texture = texture;
       var dims = new Vector2(texture.width, texture.height);
-      emblem.rectTransform.sizeDelta = dims * (TabPaint.IconSize / Mathf.Max(dims.x, dims.y));
-      emblem.rectTransform.anchoredPosition = new Vector2(TabPaint.IconCenter, 0);
+      emblem.rectTransform.sizeDelta = dims * ((stacked ? TabPaint.StackSize : TabPaint.IconSize) / Mathf.Max(dims.x, dims.y));
+      emblem.rectTransform.anchoredPosition = stacked
+        ? new Vector2(0, -TabPaint.StackBand / 2) : new Vector2(TabPaint.IconCenter, 0);
     }
 
     private void ClearIcon()
@@ -65,6 +77,9 @@ namespace Game.Systems.ConstructionSections
         iconLabel.margin = baseMargin;
       if (iconLabel != null && iconLabel.horizontalAlignment == TMPro.HorizontalAlignmentOptions.Center)
         iconLabel.horizontalAlignment = originalAlignment;
+      if (stackedIcon && iconLabel != null && iconLabel.verticalAlignment == TMPro.VerticalAlignmentOptions.Middle)
+        iconLabel.verticalAlignment = originalVertical;
+      stackedIcon = false;
       iconLabel = null;
       if (emblem != null)
       {
@@ -147,7 +162,7 @@ namespace Game.Systems.ConstructionSections
       internal TabGeometry Geometry;
       internal Texture2D Icon;
 
-      internal bool ShowIcon;
+      internal bool ShowIcon, AuthorStacked, Stacked;
     }
 
     private const float BarHeight = 14;
@@ -160,7 +175,18 @@ namespace Game.Systems.ConstructionSections
     private Slot[] slots;
     private bool restorePosition;
     private int settle;
-    private float measured, measuredRow, height;
+    private float measured, measuredRow, height, measuredSpace;
+    private ScrollRect scroll;
+
+    // The sum stays stable when the taller strip shrinks the viewport.
+    private float TabSpace()
+    {
+      if (scroll == null)
+        return 0;
+      var view = scroll.viewport != null ? scroll.viewport : (RectTransform)scroll.transform;
+      float scale = Mathf.Abs(row.lossyScale.y);
+      return scale > 0 ? row.rect.height + view.rect.height * Mathf.Abs(view.lossyScale.y) / scale : 0;
+    }
     private string selected;
     private Lifetime lifetime;
     private bool warned;
@@ -209,7 +235,9 @@ namespace Game.Systems.ConstructionSections
         .OrderBy(p => p.Value.Rect.GetSiblingIndex())
         .Select(p => new Slot { Id = p.Key, Button = p.Value }).ToArray();
       foreach (var slot in slots)
-        slot.Icon = BuildMenuSectionsSys.TabIcon(state, slot.Id, slot.Button);
+        slot.Icon = BuildMenuSectionsSys.TabIcon(state, slot.Id, slot.Button, out slot.AuthorStacked);
+      if (slots.Any(s => s.Icon != null))
+        scroll = BuildMenuSectionsSys.TabScroll(widget);
       tintOwner = new object();
       themes = SectionApi.Tabs(state).ToDictionary(t => t.Key, t => t.Colors);
       InitializeManagement(filtering, opening, requested);
@@ -231,7 +259,10 @@ namespace Game.Systems.ConstructionSections
       internal Scrollbar Bar;
       internal readonly RowMotion Motion = new();
       internal Slot[] Items = Array.Empty<Slot>();
-      internal float Top, Bottom;
+      internal float Top, Bottom, Height;
+      internal bool Stacked;
+      internal float Occupied(TabStrip strip) =>
+        Items.Length == 0 ? 0 : Height + (strip.Limit > 0 ? BarHeight : 0);
       internal bool Owns(Transform child) => child == Track || child == Backdrop;
       internal void Hide()
       {
@@ -299,6 +330,7 @@ namespace Game.Systems.ConstructionSections
       previewOwner = null;
       tintOwner = null;
       ClearManagement();
+      scroll = null;
       slots = null;
       menu = null;
       buttons = null;
@@ -334,7 +366,8 @@ namespace Game.Systems.ConstructionSections
         float width = Mathf.Min(menu.Rect.rect.width, row.rect.width);
         if (width < 1)
           return;
-        if (settle > 0 || Mathf.Abs(width - measured) > .5f || Mathf.Abs(row.rect.width - measuredRow) > .5f || selected != menu.CurrentTab)
+        if (settle > 0 || Mathf.Abs(TabSpace() - measuredSpace) > .5f ||
+            Mathf.Abs(width - measured) > .5f || Mathf.Abs(row.rect.width - measuredRow) > .5f || selected != menu.CurrentTab)
         {
           if (settle > 0)
             settle--;
@@ -375,10 +408,13 @@ namespace Game.Systems.ConstructionSections
       int pins = settings == null ? 0 : slots.Count(s => settings.Pinned(s.Id));
       upper.Items = slots.Take(pins).ToArray();
       lower.Items = slots.Skip(pins).ToArray();
-      float tallest = 24;
+      measuredSpace = TabSpace();
+      bool allowStack = measuredSpace > 0;
       bool decorated = false;
       TabStrip Plan(Lane lane, bool recover)
       {
+        lane.Height = 24;
+        lane.Stacked = false;
         var widths = new float[lane.Items.Length + (recover ? 1 : 0)];
         if (recover)
         {
@@ -394,15 +430,27 @@ namespace Game.Systems.ConstructionSections
           var captionWidth = text.GetPreferredValues(label).x;
           var plain = Mathf.Ceil(Mathf.Max(alias == null ? LayoutUtility.GetPreferredWidth(s.Button.Rect) : 0,
             captionWidth + 2 * TabPaint.IconInset));
-          s.ShowIcon = s.Icon != null && TabPaint.FitsIcon(view, captionWidth, plain);
+          (widths[i], s.ShowIcon, s.Stacked) = TabPaint.PlanIcon(view, plain, captionWidth,
+            s.Icon != null, s.AuthorStacked, settings?.IconMode ?? TabIconMode.Automatic, allowStack);
           decorated |= s.ShowIcon;
-          widths[i] = Mathf.Min(view, plain + (s.ShowIcon ? TabPaint.IconSpace : 0));
-          tallest = Mathf.Max(tallest, Mathf.Ceil(LayoutUtility.GetPreferredHeight(s.Button.Rect)));
+          lane.Stacked |= s.Stacked;
+          lane.Height = Mathf.Max(lane.Height, Mathf.Ceil(LayoutUtility.GetPreferredHeight(s.Button.Rect)));
         }
+        if (lane.Stacked)
+          lane.Height += TabPaint.StackBand;
         return new TabStrip(widths, view, gap);
       }
       var first = Plan(upper, recovery != null && lower.Items.Length == 0);
       var second = Plan(lower, recovery != null && lower.Items.Length > 0);
+      float rows = layout.padding.vertical + upper.Occupied(first) + lower.Occupied(second) +
+        (pins > 0 && lower.Items.Length > 0 ? 3 : 0);
+      if ((upper.Stacked || lower.Stacked) && !TabPaint.FitsRows(measuredSpace, rows))
+      {
+        // Compact widths can change overflow and therefore scrollbar height.
+        allowStack = decorated = false;
+        first = Plan(upper, recovery != null && lower.Items.Length == 0);
+        second = Plan(lower, recovery != null && lower.Items.Length > 0);
+      }
       // Return geometry to Core when ordinary tabs fit. Pinned rows and
       // editor previews still need our layout even when neither row scrolls.
       if (pins == 0 && second.Limit == 0 && !decorated && !managed && editOwner == null)
@@ -440,9 +488,9 @@ namespace Game.Systems.ConstructionSections
       var reveal = editOwner != null ? editFocus : restorePosition || (resumeFraction.HasValue && selected == history?.Id) ? null : selected;
       float y = layout.padding.top;
       if (upper.Items.Length != 0)
-        y = Arrange(upper, first, y, tallest, reveal);
+        y = Arrange(upper, first, y, upper.Height, reveal);
       if (lower.Items.Length != 0)
-        y = Arrange(lower, second, y + (pins > 0 ? 3 : 0), tallest, reveal);
+        y = Arrange(lower, second, y + (pins > 0 ? 3 : 0), lower.Height, reveal);
       height = y + layout.padding.bottom;
       if (settle == 0)
       {
@@ -465,7 +513,7 @@ namespace Game.Systems.ConstructionSections
         var rect = s.Button.Rect;
         rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
         rect.sizeDelta = new Vector2(strip.Widths[i], size);
-        s.Geometry.Decorate(s.Button.Text, s.ShowIcon ? s.Icon : null);
+        s.Geometry.Decorate(s.Button.Text, s.ShowIcon ? s.Icon : null, s.Stacked);
         if (editOwner != null)
         {
           var owner = editOwner;

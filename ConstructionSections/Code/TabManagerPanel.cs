@@ -18,7 +18,7 @@ namespace Game.Systems.ConstructionSections
       private string focusTab;
       private int tabReset;
       private WPopupData tabInput;
-      private TMP_Text tabTitle, moveLeft, moveRight, pinTab, hideTab, restoreTab, restoreTabs;
+      private TMP_Text tabTitle, iconMode, moveLeft, moveRight, pinTab, hideTab, restoreTab, restoreTabs;
 
       private void OpenTabManager()
       {
@@ -82,6 +82,12 @@ namespace Game.Systems.ConstructionSections
         var alias = tabDraft.Alias(focusTab);
         tabTitle.text = (i + 1) + " / " + ids.Count + "  " + (pinned ? T("pinned", "[Pinned]") + " " : "") +
           (hidden ? T("hiddenTab", "[Hidden]") + " " : "") + (alias == null ? original : alias + " (" + original + ")");
+        iconMode.text = tabDraft.IconMode switch
+        {
+          TabIconMode.Compact => T("iconsCompact", "Icons · Compact"),
+          TabIconMode.Stacked => T("iconsStacked", "Icons · Stacked"),
+          _ => T("iconsAuto", "Icons · Automatic")
+        };
         pinTab.text = pinned ? T("unpin", "Unpin") : T("pin", "Pin");
         hideTab.text = hidden ? T("showTab", "Show") : T("hideTab", "Hide");
         hideTab.transform.parent.GetComponent<Button>().interactable = hidden || ids.Any(k => k != focusTab && !tabDraft.Hidden(k));
@@ -173,7 +179,10 @@ namespace Game.Systems.ConstructionSections
           return text;
         }
         Add(0, 0, .2f, T("prev", "Previous"), () => BrowseTab(-1));
-        tabTitle = Add(0, .2f, .8f, "", null);
+        tabTitle = Add(0, .2f, .57f, "", null);
+        iconMode = Add(0, .57f, .8f, "", () => tabDraft.CycleIcons());
+        Tooltip.CreateFor(life, menu, (RectTransform)iconMode.transform.parent,
+          T("iconsTip", "All tabs. Automatic follows each mod. Compact puts icons beside labels. Stacked puts them above when space allows."));
         var titleCell = (RectTransform)tabTitle.transform.parent;
         titleCell.GetComponent<Image>().raycastTarget = true;
         Tooltip.CreateFor(life, menu, titleCell, T("tabPreviewTip", "Click a tab to edit it. The outline marks your target. Use Previous or Next to reach hidden tabs. Apply saves the preview. Cancel discards it."));
