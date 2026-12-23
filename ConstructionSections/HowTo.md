@@ -12,6 +12,22 @@ For a required integration, append `ConstructionSections` to the existing `Depen
 
 Enable the framework, Construction Sections and your mod. Use your manifest’s stable mod ID as the owner. Labels may be translated or renamed. Keep IDs stable so player preferences still match.
 
+## Choose a compatible version
+
+The C# API remains at version 4. Check each feature with `SectionApi.Supports` before calling its methods. For JSON, use the lowest schema that supports every field in the file.
+
+| Author option | Minimum provider | Minimum JSON schema | C# capability |
+| --- | --- | --- | --- |
+| Open a lone section by default | 1.1.0 | 4 | `SingleVisibleExpansion` |
+| Add a section insignia | 1.2.0 | 5 | `SectionIcons` |
+| Add a department tab icon | 1.2.0 | 5 | `TabIcons` |
+| Group child sections under a parent | 1.3.0 | 6 | `NestedSections` |
+| Decorate a heading or parent | 1.4.0 | 7 | `HeaderArtwork` |
+
+For example, a tab with an icon, nested sections and heading artwork needs schema 7. Supply a separate compatible declaration for older providers. A `When` condition cannot make an unsupported schema readable. Version 1.4.2 includes the full-width artwork layout and tab icon cleanup fixes without changing the schema.
+
+Players can use your defaults with the Edit toolbar closed. Leave room for player overrides and keep the same IDs when adjusting labels or decoration.
+
 ## JSON quick start
 
 Place one UTF-8 file named `ConstructionSections.json` alongside your mod’s `ModInfo.json`. These examples are separate files for different scenarios. JSON is declarative. You do not need to compile a DLL.
@@ -121,7 +137,7 @@ Construction Sections 1.3.0 adds JSON schema 6. The following tab starts with Sl
 }
 ```
 
-Declare the parent and children in the same `Sections` array. Native sections, shortcut tabs and shared contributions each support this format. A contributor can only group its own entries. A parent is a heading with no direct buildings and cannot have a parent. Give it a unique stable ID and a fallback title. Its optional fields are `TranslationKey`, `DefaultCollapsed`, `ShowCount` and `When`. Keep conditions consistent so every active child has a parent. Missing references, duplicate IDs and unsupported fields can reject the entire file.
+Declare the parent and children in the same `Sections` array. Native sections, shortcut tabs and shared contributions each support this format. A contributor can only group its own entries. A parent is a heading with no direct buildings and cannot have a parent. Give it a unique stable ID and a fallback title. In schema 6 its optional fields are `TranslationKey`, `DefaultCollapsed`, `ShowCount` and `When`. Schema 7 also allows `HeaderArtwork` on the parent. Keep conditions consistent so every active child has a parent. Missing references, duplicate IDs and unsupported fields can reject the entire file.
 
 The first eligible child determines the group's default position. Child order follows the ordinary section order. The player can pin or reorder a branch among top-level headings and a child among its siblings. A child keeps its existing preference keys when grouped. Single-visible expansion applies among siblings. Counts follow grouped buttons after player visibility and pinning. Search includes the parent title and uses the ordinary flat results list. Empty parents produce no UI or building registration.
 
@@ -358,4 +374,6 @@ Check `GetContributionStatus` when troubleshooting. Remove contributions separat
 1. Restart Stardeus after changing declarations. Confirm the owner mod loaded and inspect the diagnostics path announced in Player.log.
 2. Test an unlocked building, a locked one, a collapsed heading and a user-hidden tab. Check the original category and ordinary search.
 3. If an entry is missing, check filename case, schema, complete IDs, duplicate claims, host permission and research. C# registrations can override JSON defaults.
-4. Load another colony without exiting. Confirm each registration appears once and the player’s saved layout survives. Test an optional integration with the provider absent too.
+4. Compare a lone section with several visible sections. Close the lone section manually, search, then clear the search. Check that your choice survives. Fold and reopen a group with one child closed.
+5. Check icons on selected and idle tabs. Reopen Construction several times and resize through tab overflow. Toggle counts and artwork, then check the heading text, click area and label spacing.
+6. Load another colony without exiting. Confirm each registration appears once and the player’s saved layout survives. Test an optional integration with the provider absent too.
