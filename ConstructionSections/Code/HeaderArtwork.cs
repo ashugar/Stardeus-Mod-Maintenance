@@ -49,23 +49,33 @@ namespace Game.Systems.ConstructionSections
         return;
       float bottom = box.center.y - fit.height / 2;
       float left = box.xMax - fit.width;
-      // Fade just the leading edge. All vertices stay inside the button.
-      void Edge(float fraction, float alpha)
+      float fade = Mathf.Min(.35f * fit.width, 72);
+      void Edge(float offset, float u)
       {
-        float x = left + fraction * fit.width;
-        float u = Mathf.Lerp(fit.startU, 1, fraction);
+        float x = left + offset;
         Color ink = color;
-        ink.a *= alpha;
+        ink.a *= Mathf.Min(1, offset / fade);
+        int i = mesh.currentVertCount;
         mesh.AddVert(new Vector3(x, bottom, 0), ink, new Vector2(u, 0));
         mesh.AddVert(new Vector3(x, bottom + fit.height, 0), ink, new Vector2(u, 1));
+        if (i == 0)
+          return;
+        mesh.AddTriangle(i - 2, i - 1, i);
+        mesh.AddTriangle(i, i - 1, i + 1);
       }
-      Edge(0, 0);
-      Edge(Mathf.Min(.35f, 72 / fit.width), 1);
-      Edge(1, 1);
-      mesh.AddTriangle(0, 1, 2);
-      mesh.AddTriangle(2, 1, 3);
-      mesh.AddTriangle(2, 3, 4);
-      mesh.AddTriangle(4, 3, 5);
+
+      float tiles = fit.width / fit.tileWidth;
+      Edge(0, HeaderArtLayout.U(tiles));
+      // Split at each reflection and once where the leading fade ends.
+      float previous = 0;
+      for (int i = Mathf.CeilToInt(tiles) - 1; i >= 0; i--)
+      {
+        float offset = fit.width - i * fit.tileWidth;
+        if (previous < fade && fade < offset)
+          Edge(fade, HeaderArtLayout.U((fit.width - fade) / fit.tileWidth));
+        Edge(offset, HeaderArtLayout.U(i));
+        previous = offset;
+      }
     }
   }
 }

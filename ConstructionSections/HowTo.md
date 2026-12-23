@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.4.0
+# Integrating with Construction Sections 1.4.1
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -83,7 +83,7 @@ Construction Sections 1.4.0 accepts `HeaderArtwork` on schema 7 section records,
 }
 ```
 
-Use the same relative path and PNG rules as icons. A transparent 256 × 24 strip is a good starting point. Keep the subject on the right and keep text out of the image. The renderer preserves aspect ratio, crops from the left, fades the leading edge, and reserves space for the label, count and insignia. The visible area is limited to 512 × 48 UI units. Heading color and opacity affect the artwork. The player can hide it globally under Edit.
+Use the same relative path and PNG rules as icons. A transparent 256 × 24 strip is a good starting point. Keep the subject on the right and keep text out of the image. The renderer preserves aspect ratio, crops from the left, fades the leading edge, and reserves space for the label, count and insignia. From 1.4.1, artwork fills the remaining width after a 14-unit gap. Wide headings alternate original and mirrored strips, keeping the rightmost copy upright and fading only once. Height is capped at 48 UI units. Use patterns that work in both directions. Heading color and opacity affect the artwork. The player can hide it globally under Edit.
 
 An unsafe path can reject the declaration. A missing image or insufficient space leaves a plain heading. The world cache shares identical owner/path requests with icons and permits 32 additional artwork requests, including failed lookups. Assets are released on world cleanup.
 
