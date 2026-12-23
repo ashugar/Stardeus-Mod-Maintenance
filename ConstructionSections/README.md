@@ -26,6 +26,10 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.4.2
+
+Tab icons now clear in place when Construction buttons return to the pool. This avoids a Unity parenting error during deactivation.
+
 ### 1.4.1
 
 Heading artwork fills the space after the caption and optional count. Wide headings mirror the strip horizontally, with a single fade from the heading color. Narrow headings retain the right edge of the image.

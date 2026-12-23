@@ -69,7 +69,10 @@ namespace Game.Systems.ConstructionSections
       if (emblem != null)
       {
         emblem.texture = null;
-        SectionControls.Destroy(emblem.rectTransform);
+        // Unity forbids reparenting while the pooled button is deactivating.
+        // Hide the graphic even if the button is reused before deferred destruction.
+        emblem.enabled = false;
+        UnityEngine.Object.Destroy(emblem.gameObject);
         emblem = null;
       }
     }
