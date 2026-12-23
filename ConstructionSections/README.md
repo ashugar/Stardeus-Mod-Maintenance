@@ -26,6 +26,10 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.4.1
+
+Heading artwork fills the space after the caption and optional count. Wide headings mirror the strip horizontally, with a single fade from the heading color. Narrow headings retain the right edge of the image.
+
 ### 1.4.0
 
 - Mod authors can add decorative backgrounds to section headings and group headings. Artwork fades in beside the label and disappears if the heading needs the room. The entire heading stays clickable.
