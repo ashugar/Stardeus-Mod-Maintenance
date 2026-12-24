@@ -25,6 +25,33 @@ namespace Game.Systems.StarWarsOverhaul
     readonly Dictionary<int,int> participants=new Dictionary<int,int>();
     readonly object map,components,beings;
     bool restorePending=true;
+    // One cue across all Rancors in this world. New world bindings start fresh.
+    internal readonly RancorAlertClock AlertClock = new RancorAlertClock();
+    internal bool OnlyRancorContact(CombatSys sys,int pos)
+    {
+      if(!SameMap || !ReferenceEquals(state.Sys.Combat,sys) || pos<=0 || !HasPairs) return false;
+      bool contact=false;
+      foreach(var army in sys.Armies)
+      {
+        if(army.IsDefeated || army.IsDisbanded || army.Faction.IsPlayer) continue;
+        foreach(var unit in army.Units)
+        {
+          var being=unit?.Agent?.Being;
+          if(being==null || !HasParticipant(being.Id)) return false;
+          bool member=false;
+          foreach(var pair in pairs.Values)
+          {
+            if(!ReferenceEquals(being,pair.RancorBeing) && !ReferenceEquals(being,pair.OtherBeing)) continue;
+            if(!Identity(pair.RancorBeing,pair.OtherBeing)) continue;
+            member=true;
+            if(unit.PosIdx==pos) contact=true;
+            break;
+          }
+          if(!member) return false;
+        }
+      }
+      return contact;
+    }
     readonly Dictionary<int,uint> observedOrders=new Dictionary<int,uint>();
     readonly Dictionary<long,long> retry=new Dictionary<long,long>();
     readonly long generation;

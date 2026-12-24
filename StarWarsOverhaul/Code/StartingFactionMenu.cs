@@ -27,7 +27,7 @@ namespace Game.Systems.StarWarsOverhaul
     }
     static void Shown(GameSetupCrewWidget __instance,Lifetime __0,GameSetupData __1)
     {
-      if (__1 == null || panels.TryGetValue(__1,out _)) return;
+      if (__1 == null || __1.IsQuickStart || panels.TryGetValue(__1,out _)) return;
       GameObject root=null;
       try {
         T Field<T>(string key) => (T)AccessTools.Field(typeof(GameSetupCrewWidget),key).GetValue(__instance);
@@ -38,11 +38,24 @@ namespace Game.Systems.StarWarsOverhaul
         root.transform.SetParent(list,false);
         var panel=root.AddComponent<FactionPanel>();
         panel.Draft=StartingFactionSys.Begin(__1);
+        var rebuild=AccessTools.Method(typeof(GameSetupCrewWidget),"RebuildUI",Type.EmptyTypes);
+        var select=AccessTools.Method(typeof(GameSetupCrewWidget),"SetSelectedBeing",new[]{typeof(StartingBeingData)});
+        if(rebuild==null || select==null)throw new MissingMethodException("Core crew selection or refresh unavailable");
+        void SelectRow(StartingBeingData row)=>select.Invoke(__instance,new object[]{row});
+        panel.Preview=CrewPreview.Attach(__1,()=>rebuild.Invoke(__instance,null),catalog,()=>{
+          if(__instance.SelectedBeing!=null)SelectRow(null);
+        });
+        panel.Preview?.BindPets(SelectRow);
+        // Anchor to the visible close button rather than a stretched layout container.
+        var details=AccessTools.Field(typeof(GameSetupCrewWidget),"startingBeingWidget")?.GetValue(__instance);
+        if(details!=null && AccessTools.Field(typeof(StartingBeingWidget),"wCloseBtn")?.GetValue(details) is Component close)
+          panel.MemberClose=close.transform as RectTransform;
         panel.Init(list,(RectTransform)Field<WButtonIcon>("btnRandomizeCrew").transform,Field<GameObject>("blockCrewMember"),Field<GameObject>("blockJobs"),Field<GameObject>("blockModifiers"),
           Field<WDropdownWithLabel>("wDropDifficulty").Dropdown,Field<WText>("wTextCrewList").Text.font,catalog);
-        __0.OnDispose(()=>{ panels.Remove(__1); if(root){root.SetActive(false);UnityEngine.Object.Destroy(root);} });
+        __0.OnDispose(()=>{ CrewPreview.Detach(__1); panels.Remove(__1); if(root){root.SetActive(false);UnityEngine.Object.Destroy(root);} });
         panels.Add(__1,panel);
       } catch(Exception ex) {
+        CrewPreview.Detach(__1);
         if(root){root.SetActive(false);UnityEngine.Object.Destroy(root);}
         ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Starting faction panel unavailable: "+ex.GetBaseException().Message);
       }
@@ -52,7 +65,8 @@ namespace Game.Systems.StarWarsOverhaul
   public sealed class FactionPanel : MonoBehaviour
   {
     Canvas canvas;
-    RectTransform list, panel, toggle, crewDice;
+    RectTransform list, panel, toggle, crewDice, memberClose;
+    internal RectTransform MemberClose { set => memberClose=value; }
     GameObject member,jobs,mods;
     TMP_FontAsset font;
     TMP_Text toggleLabel;
@@ -61,6 +75,10 @@ namespace Game.Systems.StarWarsOverhaul
     bool expanded=true;
     StartingFactionCatalog catalog;
     internal StartingFactionSys.Choice Draft;
+    internal CrewPreview Preview;
+    WDropdown drop;
+    TMP_Text notice;
+    int selection;
     static Color32 Tint(int hex)=>new Color32((byte)(hex>>16),(byte)(hex>>8),(byte)hex,255);
     static void Place(RectTransform t,float x,float y,float w,float h)
     {
@@ -103,10 +121,10 @@ namespace Game.Systems.StarWarsOverhaul
       var header=Box(panel,"Header",0x190528,0,0,380,56);
       Label(header,"Star Wars Overhaul",16,0,350,56,22);
       Label(panel,"Starting Faction",16,68,348,26,17);
-      var drop=Instantiate(template,panel,false);
+      drop=Instantiate(template,panel,false);
       Place((RectTransform)drop.transform,16,102,348,42);
       drop.gameObject.SetActive(true);
-      Label(panel,"Faction saved with this game. Crew and rules unchanged.",16,150,348,44,15,0xf4d55e);
+      notice=Label(panel,"",16,150,348,44,15,0xf4d55e);
       int[] top={202,310,388,478,542};
       for(int i=0;i<4;i++){
         fields[i*2]=Label(panel,"",16,top[i],348,23,16,0xc0b4ff);
@@ -123,14 +141,28 @@ namespace Game.Systems.StarWarsOverhaul
     {
       if(index<0 || index>=catalog.Options.Count)return;
       var p=catalog.Options[index];
+      if((Preview==null && p.DroidsOnly) || (Preview!=null && !Preview.Change(p)))
+      {
+        drop.SetValue(selection,false);
+        notice.text="Crew update failed. Previous selection retained.";
+        return;
+      }
+      selection=index;
       Draft.Id=p.Id;
+      var petSummary=Preview?.PetSummary;
+      notice.text=Preview==null ? "Selection saved. Crew preview unavailable." :
+        petSummary==null ? "Faction pet setup unavailable." :
+        p.DroidsOnly ? "One Robot, one Drone and two FX-7s. Droids replace organic crew. No pets." :
+        p.IsDefault ? "Core crew and equal pet chances. Faction changes reroll people and pets." :
+        "Pets roll 70% preferred, 15% other SWO and 15% Core.";
       var lines=FactionSummary.Lines(p);
+      if(petSummary!=null)lines[7]=petSummary;
       for(int i=0;i<lines.Length;i++)fields[i].text=lines[i];
     }
     void LateUpdate()
     {
       if(!panel || !crewDice)return;
-      bool show=!member.activeSelf && !jobs.activeSelf && !mods.activeSelf;
+      bool show=!jobs.activeSelf && !mods.activeSelf;
       bool open=show && expanded;
       if(panel.gameObject.activeSelf!=open)panel.gameObject.SetActive(open);
       if(toggle.gameObject.activeSelf!=show)toggle.gameObject.SetActive(show);
@@ -145,6 +177,19 @@ namespace Game.Systems.StarWarsOverhaul
       crewDice.GetWorldCorners(corners);
       float edge=transform.InverseTransformPoint(corners[2]).x;
       float x=edge+36f;
+      if(member.activeSelf)
+      {
+        // The close button sits flush with the right edge. Keep the same
+        // 24-unit gutter as the native columns, including during layout changes.
+        float next=x*2f;
+        if(memberClose && memberClose.gameObject.activeInHierarchy)
+        {
+          memberClose.GetWorldCorners(corners);
+          float right=transform.InverseTransformPoint(corners[2]).x;
+          if(right>x)next=right+24f;
+        }
+        x=next;
+      }
       panel.anchoredPosition=new Vector2(x,0);
       // Measure screen space in the same units as the crew header.
 

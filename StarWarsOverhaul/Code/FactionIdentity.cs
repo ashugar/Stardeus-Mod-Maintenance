@@ -482,6 +482,59 @@ namespace Game.Systems.StarWarsOverhaul
       "Structure/Walls/StarWarsOverhaul/Genosian/WindowReinforced01",
     };
 
+    internal static void RegisterSections(Game.Data.GameState state)
+    {
+      // Resolve once per world so older providers still get the original headings.
+      var method=typeof(Game.Systems.ConstructionSections.SectionApi).GetMethod("SetSectionColor",
+        new[]{typeof(Game.Data.GameState),typeof(string),typeof(string),typeof(string),typeof(string),typeof(string)});
+      var tint=method==null ? null : Delegate.CreateDelegate(typeof(Func<Game.Data.GameState,string,string,string,string,string,bool>),method,false)
+        as Func<Game.Data.GameState,string,string,string,string,string,bool>;
+      // Keep native categories registered even if a provider lacks optional presentation calls.
+      var api=typeof(Game.Systems.ConstructionSections.SectionApi);
+      T Bind<T>(string name) where T:Delegate
+      {
+        var args=Array.ConvertAll(typeof(T).GetMethod("Invoke").GetParameters(),p=>p.ParameterType);
+        var target=api.GetMethod(name,System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public,null,args,null);
+        return target?.ReturnType==typeof(bool) ? Delegate.CreateDelegate(typeof(T),target,false) as T : null;
+      }
+      var supports=Bind<Func<string,bool>>("Supports");
+      var icon=supports?.Invoke("SectionIcons")==true
+        ? Bind<Func<Game.Data.GameState,string,string,string,string,bool>>("SetSectionIcon") : null;
+      var art=supports?.Invoke("HeaderArtwork")==true
+        ? Bind<Func<Game.Data.GameState,string,string,string,string,bool,bool>>("SetSectionArtwork") : null;
+      void Add(string id,int order,string title,HashSet<string> defs,
+        string heading,string content,string button,string border,string text)
+      {
+        const string owner="StarWarsOverhaul";
+        if (!Game.Systems.ConstructionSections.SectionApi.Register(state,owner,id,order,
+            "StarWarsOverhaul.BuildMenu."+id,title,defs))
+        {
+          ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Construction heading conflict for "+id);
+          return;
+        }
+        try
+        {
+          if (icon!=null && !icon(state,owner,id,"Interface/Badges/"+id+".png",null))
+            ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Badge rejected for "+id);
+          if (art!=null && !art(state,owner,id,"Interface/Styles/"+id+".png",null,false))
+            ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Artwork rejected for "+id);
+        }
+        catch (Exception ex) { ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Presentation unavailable for "+id+" "+ex.Message); }
+        if (tint==null) return;
+        // A null tab targets this section across all native construction categories.
+        bool Set(string field,string value) => tint(state,owner,id,field,value,null);
+        if (!(Set("Heading",heading) & Set("Content",content) & Set("Button",button) &
+              Set("Border",border) & Set("Text",text) & Set("Count",text) & Set("Name","F1F3FB")))
+          ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Incomplete construction colors for "+id);
+      }
+      Add("Imperial",1,"Galactic Empire",ImperialDefinitions,"36232D","11151D","232934","EE5146","FFB9AA");
+      Add("Gungan",2,"Gungan",GunganDefinitions,"094651","051F2C","0F3543","38CFC9","89FFF0");
+      Add("SithOrder",3,"Sith Order",SithOrderDefinitions,"410D24","100914","241020","C01A50","FF85AB");
+      Add("Kaminoan",4,"Kaminoan",KaminoanDefinitions,"29475F","101F30","20354B","8FC9F3","D4F1FF");
+      Add("Naboo",5,"Naboo",NabooDefinitions,"202E56","0B132C","152344","DCB453","FFE298");
+      Add("Genosian",6,"Geonosian",GenosianDefinitions,"572E21","25160F","3A251C","E58037","FFC289");
+    }
+
     internal static bool IsEmblem(string id) =>
       id == "Structure/Floors/FloorEmblem" || id == "Structure/Floors/FloorEmblemReinforced";
 
@@ -505,3 +558,4 @@ namespace Game.Systems.StarWarsOverhaul
     }
   }
 }
+

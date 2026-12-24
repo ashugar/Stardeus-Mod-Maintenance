@@ -1172,82 +1172,82 @@ StarWarsOverhaul.Structure.Naboo.Window02,Набу внутренний иллю
 StarWarsOverhaul.Structure.Naboo.WindowArmored01,Набу Бронированный иллюминатор,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.Structure.Naboo.WindowReinforced01,Набу Усиленный иллюминатор,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.BuildMenu.Naboo,Набу,,Naboo build menu heading. AI-translated.
-StarWarsOverhaul.Structure.Genosian.Door01,Genosian бронедверь,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Door02,Genosian внутренняя дверь,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Genosian шлюз,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Genosian охлаждающий настил,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01,Genosian палубные плиты,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Angle,Genosian палубные плиты (угловые),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Lit,Genosian палубные плиты (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02,Genosian палубные плиты в шахматную клетку,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Angle,Genosian палубные плиты в шахматную клетку (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Lit,Genosian палубные плиты в шахматную клетку (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03,Genosian геометрические палубные плиты,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Angle,Genosian геометрические палубные плиты (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Lit,Genosian геометрические палубные плиты (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04,Genosian полосатые палубные плиты,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Angle,Genosian полосатые палубные плиты (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Lit,Genosian полосатые палубные плиты (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01,Genosian Бронированные палубные плиты,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Genosian Бронированные палубные плиты (угловые),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Genosian Бронированные палубные плиты (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02,Genosian сегментированная бронепалуба,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Genosian сегментированная бронепалуба (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Genosian сегментированная бронепалуба (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03,Genosian бронепалуба из четырёх панелей,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Genosian бронепалуба из четырёх панелей (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Genosian бронепалуба из четырёх панелей (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04,Genosian вентилируемая бронепалуба,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Genosian вентилируемая бронепалуба (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Genosian вентилируемая бронепалуба (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05,Genosian бронепалуба с перекрёстными усилителями,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Genosian бронепалуба с перекрёстными усилителями (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Genosian бронепалуба с перекрёстными усилителями (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01,Genosian смотровая палуба,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Genosian смотровая палуба (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble01,Genosian палуба из белого камня,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble02,Genosian палуба из тёмного камня,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Genosian Усиленные палубные плиты,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Genosian Усиленные палубные плиты (угловые),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Genosian Усиленные палубные плиты (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Genosian палуба с диагональными усилителями,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Genosian палуба с диагональными усилителями (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Genosian палуба с диагональными усилителями (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Genosian Усиленная палуба с предупреждающими полосами,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Genosian Усиленная палуба с предупреждающими полосами (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Genosian Усиленная палуба с предупреждающими полосами (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Genosian Усиленная палуба со сцепленными панелями,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Genosian Усиленная палуба со сцепленными панелями (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Genosian Усиленная палуба со сцепленными панелями (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Genosian Усиленная палуба с шестиугольной решёткой,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Genosian Усиленная палуба с шестиугольной решёткой (угловой вариант),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Genosian Усиленная палуба с шестиугольной решёткой (с подсветкой),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorVent01,Genosian вентиляционный настил,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood01,Genosian Настил кают офицеров,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood02,Genosian Диагональный настил кают,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame01,Genosian палубный каркас,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame02,Genosian диагональный палубный каркас,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Genosian обогревающий настил,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Genosian настил жизнеобеспечения,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Genosian мишень притягивающего луча,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TrapFloor,Genosian защитный настил-ловушка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent01,Genosian вентиляционная решётка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent02,Genosian внутренняя вентиляционная решётка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentArmored01,Genosian Бронированная вентиляционная решётка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentReinforced01,Genosian Усиленная вентиляционная решётка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall01,Genosian переборка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall02,Genosian внутренняя переборка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallArmored01,Genosian Бронированная переборка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallReinforced01,Genosian Усиленная переборка,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket01,Genosian силовой разъём,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket02,Genosian внутренний силовой разъём,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Genosian Бронированный силовой разъём,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Genosian Усиленный силовой разъём,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window01,Genosian иллюминатор,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window02,Genosian внутренний иллюминатор,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowArmored01,Genosian Бронированный иллюминатор,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Genosian Усиленный иллюминатор,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; proper name.
+StarWarsOverhaul.Structure.Genosian.Door01,Джеонозийский · бронедверь,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Door02,Джеонозийский · внутренняя дверь,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Джеонозийский · шлюз,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Джеонозийский · охлаждающий настил,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01,Джеонозийский · палубные плиты,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Angle,Джеонозийский · палубные плиты (угловые),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Lit,Джеонозийский · палубные плиты (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02,Джеонозийский · палубные плиты в шахматную клетку,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Angle,Джеонозийский · палубные плиты в шахматную клетку (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Lit,Джеонозийский · палубные плиты в шахматную клетку (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03,Джеонозийский · геометрические палубные плиты,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Angle,Джеонозийский · геометрические палубные плиты (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Lit,Джеонозийский · геометрические палубные плиты (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04,Джеонозийский · полосатые палубные плиты,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Angle,Джеонозийский · полосатые палубные плиты (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Lit,Джеонозийский · полосатые палубные плиты (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01,Джеонозийский · Бронированные палубные плиты,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Джеонозийский · Бронированные палубные плиты (угловые),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Джеонозийский · Бронированные палубные плиты (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02,Джеонозийский · сегментированная бронепалуба,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Джеонозийский · сегментированная бронепалуба (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Джеонозийский · сегментированная бронепалуба (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03,Джеонозийский · бронепалуба из четырёх панелей,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Джеонозийский · бронепалуба из четырёх панелей (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Джеонозийский · бронепалуба из четырёх панелей (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04,Джеонозийский · вентилируемая бронепалуба,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Джеонозийский · вентилируемая бронепалуба (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Джеонозийский · вентилируемая бронепалуба (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05,Джеонозийский · бронепалуба с перекрёстными усилителями,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Джеонозийский · бронепалуба с перекрёстными усилителями (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Джеонозийский · бронепалуба с перекрёстными усилителями (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01,Джеонозийский · смотровая палуба,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Джеонозийский · смотровая палуба (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble01,Джеонозийский · палуба из белого камня,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble02,Джеонозийский · палуба из тёмного камня,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Джеонозийский · Усиленные палубные плиты,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Джеонозийский · Усиленные палубные плиты (угловые),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Джеонозийский · Усиленные палубные плиты (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Джеонозийский · палуба с диагональными усилителями,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Джеонозийский · палуба с диагональными усилителями (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Джеонозийский · палуба с диагональными усилителями (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Джеонозийский · Усиленная палуба с предупреждающими полосами,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Джеонозийский · Усиленная палуба с предупреждающими полосами (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Джеонозийский · Усиленная палуба с предупреждающими полосами (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Джеонозийский · Усиленная палуба со сцепленными панелями,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Джеонозийский · Усиленная палуба со сцепленными панелями (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Джеонозийский · Усиленная палуба со сцепленными панелями (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Джеонозийский · Усиленная палуба с шестиугольной решёткой,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Джеонозийский · Усиленная палуба с шестиугольной решёткой (угловой вариант),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Джеонозийский · Усиленная палуба с шестиугольной решёткой (с подсветкой),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorVent01,Джеонозийский · вентиляционный настил,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood01,Джеонозийский · Настил кают офицеров,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood02,Джеонозийский · Диагональный настил кают,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame01,Джеонозийский · палубный каркас,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame02,Джеонозийский · диагональный палубный каркас,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Джеонозийский · обогревающий настил,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Джеонозийский · настил жизнеобеспечения,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Джеонозийский · мишень притягивающего луча,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TrapFloor,Джеонозийский · защитный настил-ловушка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent01,Джеонозийский · вентиляционная решётка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent02,Джеонозийский · внутренняя вентиляционная решётка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentArmored01,Джеонозийский · Бронированная вентиляционная решётка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentReinforced01,Джеонозийский · Усиленная вентиляционная решётка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall01,Джеонозийский · переборка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall02,Джеонозийский · внутренняя переборка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallArmored01,Джеонозийский · Бронированная переборка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallReinforced01,Джеонозийский · Усиленная переборка,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket01,Джеонозийский · силовой разъём,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket02,Джеонозийский · внутренний силовой разъём,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Джеонозийский · Бронированный силовой разъём,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Джеонозийский · Усиленный силовой разъём,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window01,Джеонозийский · иллюминатор,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window02,Джеонозийский · внутренний иллюминатор,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowArmored01,Джеонозийский · Бронированный иллюминатор,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Джеонозийский · Усиленный иллюминатор,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.BuildMenu.Genosian,Джеонозийский,,Geonosian build menu heading; proper name.
 "species.Wookiee","Wookiee","","Species proper name; one species with three shared fur tints."
 "bodypart.Body.BodyWookiee","Wookiee: Туловище","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyWookiee.desc","Wookiee: Туловище","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -1426,31 +1426,31 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Leg.LegLasat.desc","Lasat: Нога","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Foot.FootLasat","Lasat: Стопа","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Foot.FootLasat.desc","Lasat: Стопа","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"species.Geonosian","Geonosian","","Species proper name; one species with two shared skin palettes."
-"bodypart.Body.BodyGeonosian","Geonosian: Туловище","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Body.BodyGeonosian.desc","Geonosian: Туловище","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Head.HeadGeonosian","Geonosian: Голова","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Head.HeadGeonosian.desc","Geonosian: Голова","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Brain.BrainGeonosian","Geonosian: Мозг","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Brain.BrainGeonosian.desc","Geonosian: Мозг","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Jaw.JawGeonosian","Geonosian: Челюсть","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Jaw.JawGeonosian.desc","Geonosian: Челюсть","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Eye.EyeGeonosian","Geonosian: Глаз","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Eye.EyeGeonosian.desc","Geonosian: Глаз","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Ear.EarGeonosian","Geonosian: Ухо","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Ear.EarGeonosian.desc","Geonosian: Ухо","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Shoulder.ShoulderGeonosian","Geonosian: Плечо","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosian: Плечо","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Arm.ArmGeonosian","Geonosian: Рука","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Arm.ArmGeonosian.desc","Geonosian: Рука","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandGeonosian","Geonosian: Кисть руки","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandGeonosian.desc","Geonosian: Кисть руки","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hip.HipGeonosian","Geonosian: Бедро","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hip.HipGeonosian.desc","Geonosian: Бедро","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Leg.LegGeonosian","Geonosian: Нога","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Leg.LegGeonosian.desc","Geonosian: Нога","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Foot.FootGeonosian","Geonosian: Стопа","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Foot.FootGeonosian.desc","Geonosian: Стопа","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"species.Geonosian","Джеонозиец","","Species proper name; one species with two shared skin palettes."
+"bodypart.Body.BodyGeonosian","Джеонозиец: Туловище","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Body.BodyGeonosian.desc","Джеонозиец: Туловище","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Head.HeadGeonosian","Джеонозиец: Голова","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Head.HeadGeonosian.desc","Джеонозиец: Голова","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Brain.BrainGeonosian","Джеонозиец: Мозг","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Brain.BrainGeonosian.desc","Джеонозиец: Мозг","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Jaw.JawGeonosian","Джеонозиец: Челюсть","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Jaw.JawGeonosian.desc","Джеонозиец: Челюсть","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Eye.EyeGeonosian","Джеонозиец: Глаз","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Eye.EyeGeonosian.desc","Джеонозиец: Глаз","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Ear.EarGeonosian","Джеонозиец: Ухо","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Ear.EarGeonosian.desc","Джеонозиец: Ухо","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Shoulder.ShoulderGeonosian","Джеонозиец: Плечо","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Shoulder.ShoulderGeonosian.desc","Джеонозиец: Плечо","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Arm.ArmGeonosian","Джеонозиец: Рука","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Arm.ArmGeonosian.desc","Джеонозиец: Рука","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandGeonosian","Джеонозиец: Кисть руки","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandGeonosian.desc","Джеонозиец: Кисть руки","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hip.HipGeonosian","Джеонозиец: Бедро","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hip.HipGeonosian.desc","Джеонозиец: Бедро","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Leg.LegGeonosian","Джеонозиец: Нога","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Leg.LegGeonosian.desc","Джеонозиец: Нога","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Foot.FootGeonosian","Джеонозиец: Стопа","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Foot.FootGeonosian.desc","Джеонозиец: Стопа","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "species.Umbaran","Umbaran","","Species proper name; one species with two shared skin palettes."
 "bodypart.Body.BodyUmbaran","Umbaran: Туловище","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyUmbaran.desc","Umbaran: Туловище","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -2343,3 +2343,111 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Foot.TrotterRearFalumpaset.desc","Falumpaset — Задняя стопа","","Native Pig counterpart description; functional part."
 "bodypart.Tail.TailFalumpaset","Falumpaset — Хвост","","Native Pig functional anatomy counterpart."
 "bodypart.Tail.TailFalumpaset.desc","Falumpaset — Хвост","","Native Pig counterpart description; functional part."
+"role.SWOHistoryFactory","Заводская проверка","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryTrials","Диагностические испытания","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryReserve","Резервный дроид","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryStation","Дежурство на станции","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFleet","Служба во флоте","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryClinic","Помощник в клинике","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySurgery","Помощь при операциях","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLab","Лаборант","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryArchive","Архивариус","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryAnalysis","Аналитик данных","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryWorkshop","Помощник в мастерской","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryMaintenance","Бригада техобслуживания","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryConstruction","Строительная бригада","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryCargo","Грузчик","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryDepot","Работник склада снабжения","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryInventory","Учётчик запасов","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPower","Мобильный источник питания","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryProtocol","Сотрудник протокольной службы","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLiaison","Связной дипломатической службы","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySecurity","Отряд охраны","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryEscort","Сопровождение конвоя","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPatrol","Гарнизонный патруль","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFront","Служба на передовой","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryRecon","Разведывательный отряд","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySpecial","Специальные операции","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Companion","Друг экипажа","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Watch","Сторожевой пёс","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Tracking","Пёс-ищейка","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Service","Служебный пёс","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Pet","Талисман корабля","","SWO droid or K9 backstory. AI-generated label."
+StarWarsOverhaul.Hull.GeonosianArmored,Джеонозийский бронированный корпус,,Geonosian armored outer hull
+StarWarsOverhaul.Hull.GeonosianBulkhead,Джеонозийская переборка,,Geonosian bulkhead outer hull
+StarWarsOverhaul.Tabs.Shipyard,Верфь,,SWO build menu tab (Shipyard). AI-generated label.
+StarWarsOverhaul.Tabs.Engineering,Инженерия,,SWO build menu tab (Engineering). AI-generated label.
+StarWarsOverhaul.Tabs.Operations,Управление,,SWO build menu tab (Operations). AI-generated label.
+StarWarsOverhaul.Tabs.Habitation,Жилой сектор,,SWO build menu tab (Habitation). AI-generated label.
+StarWarsOverhaul.Tabs.Defense,Оборона,,SWO build menu tab (Defense). AI-generated label.
+StarWarsOverhaul.Tabs.Power,Энергия,,SWO build menu tab (Power). AI-generated label.
+StarWarsOverhaul.Tabs.ShipSystems,Системы корабля,,SWO build menu tab (Ship Systems). AI-generated label.
+StarWarsOverhaul.Tabs.Command,Командование,,SWO build menu tab (Command). AI-generated label.
+StarWarsOverhaul.Tabs.Computing,Вычисления,,SWO build menu tab (Computing). AI-generated label.
+StarWarsOverhaul.Tabs.CrewQuarters,Каюты экипажа,,SWO build menu tab (Crew Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Amenities,Удобства,,SWO build menu tab (Amenities). AI-generated label.
+StarWarsOverhaul.Tabs.Weapons,Оружие,,SWO build menu tab (Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Protection,Защита,,SWO build menu tab (Protection). AI-generated label.
+StarWarsOverhaul.Tabs.PowerGeneration,Выработка энергии,,SWO build menu tab (Power Generation). AI-generated label.
+StarWarsOverhaul.Tabs.PowerStorage,Хранение энергии,,SWO build menu tab (Power Storage). AI-generated label.
+StarWarsOverhaul.Tabs.Distribution,Распределение энергии,,SWO build menu tab (Distribution). AI-generated label.
+StarWarsOverhaul.Tabs.Propulsion,Двигатели,,SWO build menu tab (Propulsion). AI-generated label.
+StarWarsOverhaul.Tabs.Maintenance,Техобслуживание,,SWO build menu tab (Maintenance). AI-generated label.
+StarWarsOverhaul.Tabs.Navigation,Командование и навигация,,SWO build menu tab (Command & Navigation). AI-generated label.
+StarWarsOverhaul.Tabs.Communications,Связь,,SWO build menu tab (Communications). AI-generated label.
+StarWarsOverhaul.Tabs.Research,Исследования,,SWO build menu tab (Research). AI-generated label.
+StarWarsOverhaul.Tabs.Sleeping,Спальные помещения,,SWO build menu tab (Sleeping Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Furnishings,Мебель и обстановка,,SWO build menu tab (Furnishings). AI-generated label.
+StarWarsOverhaul.Tabs.Sanitation,Санитарные удобства,,SWO build menu tab (Sanitation). AI-generated label.
+StarWarsOverhaul.Tabs.FoodRecreation,Питание и отдых,,SWO build menu tab (Food & Recreation). AI-generated label.
+StarWarsOverhaul.Tabs.Automated,Внутреннее вооружение,,SWO build menu tab (Internal Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Heavy,Внешнее вооружение,,SWO build menu tab (External Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.EnvironmentalControl,Контроль среды,,SWO build menu tab (Environmental Control). AI-generated label.
+StarWarsOverhaul.Tabs.Shields,Щиты и защита,,SWO build menu tab (Shields & Protection). AI-generated label.
+StarWarsOverhaul.Tabs.Tactical,Тактическая поддержка,,SWO build menu tab (Tactical Support). AI-generated label.
+StarWarsOverhaul.Tabs.Industry,Промышленность,,SWO build menu tab (Industry). AI-generated label.
+StarWarsOverhaul.Tabs.Medical,Медицина,,SWO build menu tab (Medical). AI-generated label.
+StarWarsOverhaul.Tabs.Storage,Хранение,,SWO build menu tab (Storage). AI-generated label.
+StarWarsOverhaul.Tabs.ShipManipulation,Манипуляции с кораблём,,SWO build menu tab (Ship Manipulation). AI-generated label.
+StarWarsOverhaul.Tabs.Transport,Транспорт,,SWO build menu tab (Transport). AI-generated label.
+StarWarsOverhaul.Tabs.Terraforming,Терраформирование,,SWO build menu tab (Terraforming). AI-generated label.
+StarWarsOverhaul.Tabs.Manufacturing,Производство,,SWO build menu tab (Manufacturing). AI-generated label.
+StarWarsOverhaul.Tabs.Processing,Обработка,,SWO build menu tab (Processing). AI-generated label.
+StarWarsOverhaul.Tabs.Extraction,Добыча,,SWO build menu tab (Extraction). AI-generated label.
+StarWarsOverhaul.Tabs.Recycling,Переработка отходов,,SWO build menu tab (Recycling). AI-generated label.
+StarWarsOverhaul.Tabs.Treatment,Лечение,,SWO build menu tab (Medical Treatment). AI-generated label.
+StarWarsOverhaul.Tabs.Biological,Биологические услуги,,SWO build menu tab (Biological Services). AI-generated label.
+StarWarsOverhaul.Tabs.Consciousness,Управление сознанием,,SWO build menu tab (Consciousness Management). AI-generated label.
+"StarWarsOverhaul.Research.ConstructionDroids","Строительные дроиды","","Robotics research card title"
+"StarWarsOverhaul.Research.ConstructionDroids.desc","Строительный дроид серии R • Многоцелевой дроид ASP • Пит-дроид • K-9","","Models unlocked by this research"
+"StarWarsOverhaul.Research.MedicalDroids","Медицинские дроиды","","Robotics research card title"
+"StarWarsOverhaul.Research.MedicalDroids.desc","Медицинский дроид 2-1B • Аналитический дроид GH-7 • Медицинский ассистент FX-7","","Models unlocked by this research"
+"StarWarsOverhaul.Research.TransportDroids","Транспортные дроиды","","Robotics research card title"
+"StarWarsOverhaul.Research.TransportDroids.desc","Складской дроид в стиле AP-5 • Дроид безопасности KX • Энергетический дроид GNK","","Models unlocked by this research"
+"StarWarsOverhaul.Research.SupportDroids","Вспомогательные дроиды","","Robotics research card title"
+"StarWarsOverhaul.Research.SupportDroids.desc","Дроид серии BD • Админмех WDD • Протокольный дроид","","Models unlocked by this research"
+"StarWarsOverhaul.Research.BattleDroids","Боевые дроиды","","Robotics research card title"
+"StarWarsOverhaul.Research.BattleDroids.desc","Боевой дроид B1 • Супербоевой дроид B2 • Дройдека","","Models unlocked by this research"
+"StarWarsOverhaul.Research.AdvancedBattleDroids","Улучшенные боевые дроиды","","Robotics research card title"
+"StarWarsOverhaul.Research.AdvancedBattleDroids.desc","Дроид-коммандос BX • Дроид серии IG • Имперский тёмный штурмовик","","Models unlocked by this research"
+"StarWarsOverhaul.Legacy.All","Предыдущие исследования уже открыли все эти каркасы.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Medical","GH-7 и FX-7 уже доступны. Новый каркас 2-1B.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Support","BD и WDD уже доступны. Новый каркас протокольного дроида.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Cost","Исследование требует датоидов и места на диске и учитывается при переходе на следующий уровень.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Decks.Operations","Командная палуба","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Habitation","Жилая палуба","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Defense","Тактика","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Industry","Литейная","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Medical","Медотсек","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PowerGrid","Электросеть","","Construction department or group heading"
+"StarWarsOverhaul.Decks.FlightSystems","Системы полёта","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipSupport","Обеспечение корабля","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Bridge","Мостик","","Construction department or group heading"
+"StarWarsOverhaul.Decks.InformationSystems","Информационные системы","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PlanetaryOperations","Планетарные операции","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewLiving","Каюты экипажа","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewServices","Обслуживание экипажа","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipArmament","Вооружение корабля","","Construction department or group heading"
+"StarWarsOverhaul.Decks.DefensiveSystems","Защитные системы","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Production","Производство","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ResourceRecovery","Извлечение ресурсов","","Construction department or group heading"

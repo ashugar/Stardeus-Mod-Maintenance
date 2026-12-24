@@ -114,6 +114,7 @@ namespace Game.Systems.StarWarsOverhaul
         if(!Compatible() || !ProcessHookLifecycle.Ensure(ref declaration,"RancorHabitat",Owner,originals,patches,kinds) || !RancorAggressionPatch.InstalledPattern || !CombatPatterns() || !Membership()) throw new InvalidOperationException("required habitat hooks unavailable; observed targets/owners: "+string.Join("; ",originals.Distinct().Select(m=>m.DeclaringType.FullName+"."+m.Name+"="+string.Join(",",Harmony.GetPatchInfo(m)?.Owners.ToArray() ?? new string[0]))));
         readiness.Initialize(originals.Concat(RancorAvailability.Targets));
         if(!revisionReported) { revisionReported=true; ProcessHookLifecycle.SafeInfo(readiness.FastAvailable ? "[StarWarsOverhaul] Rancor hook revision fast path armed; unchanged code metadata reuses strict validation." : "[StarWarsOverhaul] Rancor hook revision cache unavailable; strict validation fallback active."); }
+        RancorAlert.Install();
         listener=Loaded; S.Sig.AfterLoadState.AddListener(listener);
       }
       catch(Exception e) { Close(); ProcessHookLifecycle.SafeWarn("[StarWarsOverhaul] Rancor habitat unavailable; do not introduce Rancors. "+e.GetBaseException().Message); }
@@ -182,6 +183,14 @@ namespace Game.Systems.StarWarsOverhaul
       patches=patches.Concat(new[]{AccessTools.DeclaredMethod(typeof(RancorCombatIntegration),"InStart"),AccessTools.DeclaredMethod(typeof(RancorCombatIntegration),"ManualEnd")}).ToArray();
       kinds=kinds.Concat(new[]{FrameworkHookKind.Prefix,FrameworkHookKind.Finalizer}).ToArray();
       originals=originals.Concat(new[]{nativeStart}).ToArray(); patches=patches.Concat(new[]{AccessTools.DeclaredMethod(typeof(RancorCombatIntegration),"Started")}).ToArray(); kinds=kinds.Concat(new[]{FrameworkHookKind.Postfix}).ToArray();
+      var shift = Exact(typeof(Game.Commands.CmdMoveSectionBase),"MoveBeings",typeof(void),typeof(int),typeof(int),typeof(bool));
+      if (AccessTools.DeclaredField(shift.DeclaringType,"bTemp")?.FieldType != typeof(Dictionary<int,List<Being>>) ||
+          AccessTools.DeclaredField(shift.DeclaringType,"fTemp")?.FieldType != typeof(Dictionary<int,Tile>))
+        throw new InvalidOperationException("Ship move sets changed");
+      originals=originals.Concat(new[]{shift,shift}).ToArray();
+      patches=patches.Concat(new[]{AccessTools.DeclaredMethod(typeof(RancorHabitatSys),nameof(BeginShift)),
+        AccessTools.DeclaredMethod(typeof(RancorHabitatSys),nameof(EndShift))}).ToArray();
+      kinds=kinds.Concat(new[]{FrameworkHookKind.Prefix,FrameworkHookKind.Finalizer}).ToArray();
       if(overrideField==null || stunField==null) throw new MissingFieldException("MotionControl.posIdxOverride");
     }
     // Permit only the exact callbacks declared by this candidate's other feature.
@@ -231,8 +240,43 @@ namespace Game.Systems.StarWarsOverhaul
     }
     static bool Attempt(MotionControl __instance,int tpIn,int tpOut,ref bool __result)
     { return Own(__instance)==null || Check(__instance,__instance.Position.Idx,tpIn,tpOut) || Refuse(__instance,ref __result); }
+    // Core moves occupants before placing their floors. Never use a world-wide winch bypass.
+    sealed class Shift
+    {
+      internal int X,Y;
+      internal bool Carried;
+      internal Dictionary<int,List<Being>> Occupants;
+      internal Dictionary<int,Tile> Floors;
+      internal bool Includes(Being who,int from) => who != null && who.IsActive &&
+        (who.Carrier != null)==Carried && Occupants.TryGetValue(from,out var list) && list.Contains(who);
+    }
+    [ThreadStatic] static Shift shifting;
+    static void BeginShift(int __0,int __1,bool __2, Dictionary<int,List<Being>> ___bTemp,
+      Dictionary<int,Tile> ___fTemp,out Shift __state)
+    {
+      __state=shifting;
+      shifting=new Shift{X=__0,Y=__1,Carried=__2,Occupants=___bTemp,Floors=___fTemp};
+    }
+    static void EndShift(Shift __state) { shifting=__state; }
+
+    internal static int ShiftAnchor(int anchor,int dx,int dy)
+    {
+      var move=shifting;
+      return anchor!=0 && move!=null && move.X==dx && move.Y==dy && move.Floors.ContainsKey(anchor)
+        ? Pos.NeighborAt(anchor,dx,dy) : anchor;
+    }
+
+    static bool ShipTranslation(MotionControl motion,Vector2 target,int effective)
+    {
+      var move=shifting;
+      if(move==null || !move.Includes(motion.Being,motion.Position.Idx)) return false;
+      int next=Pos.NeighborAt(motion.Position.Idx,move.X,move.Y);
+      return next!=Pos.Invalid && (effective!=0 ? effective : Pos.FromVector(target))==next &&
+        target.Equals(motion.Position.Exact + new Vector2(move.X,move.Y));
+    }
     static bool Teleport(MotionControl __instance,Vector2 pos)
     { var own=Own(__instance); if(own==null) return true; var p=(int)overrideField.GetValue(__instance);
+      if(ShipTranslation(__instance,pos,p)) return true;
       if(own!=null && own.InitialSynchronization(Pos.FromVector(pos),p)) return true;
       if(Check(__instance,__instance.Position.Idx,Pos.FromVector(pos),p!=0?p:Pos.FromVector(pos))) return true; __instance.Fail("Rancor habitat boundary"); return false; }
     static bool Shuffle(MotionControl __instance,int posIdx)

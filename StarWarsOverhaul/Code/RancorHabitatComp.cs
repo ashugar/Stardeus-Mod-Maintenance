@@ -25,6 +25,11 @@ namespace Game.Components
     [SelfInit] private static void Register() => AddComponentPrototype(new RancorHabitatComp());
     public override void OnReady(bool wasLoaded) { removed=false; loaded=false; prey=0; }
     public override void OnLateReady(bool wasLoaded) { if(spawn==0) spawn=Being.PosIdx; loaded=true; RancorHabitatSys.RequestRestore(S); }
+    public override void UpdatePosIdx(int pos,int dx,int dy)
+    {
+      spawn=RancorHabitatSys.ShiftAnchor(spawn,dx,dy);
+      lastBed=RancorHabitatSys.ShiftAnchor(lastBed,dx,dy);
+    }
     protected override void OnLoad(ComponentData data)
     { PolicyTargetDataId=(uint)data.GetLong("PolicyTargetDataId",0); spawn=data.GetInt("SpawnAnchor",0); lastBed=data.GetInt("LastValidBed",0); lastBedId=data.GetInt("LastValidBedId",0); }
     public override void OnSave()

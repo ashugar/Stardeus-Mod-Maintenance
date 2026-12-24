@@ -99,6 +99,5 @@
   ],
   "NameKey": "StarWarsOverhaul.Structure.Gungan.FloorVent01",
   "DescKey": "structure.floors.floorvent01.desc",
-  "UseParentTexts": false,
-  "BuildGroup": "StarWarsOverhaul.Gungan.Floor"
+  "UseParentTexts": false
 }

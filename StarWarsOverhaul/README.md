@@ -1,6 +1,24 @@
 # Star Wars Overhaul
 
-Current release **0.5.1** · 13 December 2026
+Release **0.5.2** · 23 December 2026
+
+## Starting factions and construction
+
+Choose a faction in Custom Start or a Custom Scenario. Your choice applies to that colony and shapes crew, stasis, civilian arrivals, available structures, equipment and production. Choose **None** for unrestricted faction access. Quick Start skips faction selection. Existing saves without a starting faction use None.
+
+Open Construction to find **Shipyard**, **Engineering**, **Command Deck**, **Crew Deck**, **Tactical**, **Foundry** and **Medbay**. Expand the available styles in Shipyard to compare floors, walls, doors and hulls. Under **Edit → Edit layout → Tabs**, Automatic follows the requested stacked layout when space allows. Compact places icons beside the text.
+
+## Droid research and manufacturing
+
+Six research cards group Construction, Medical, Transport, Support, Battle and Advanced Battle Droids. The Protocol Droid and 2-1B Medical Droid now have manufacturing recipes. Older colonies that completed the original R-Series research retain manufacturing access to previously unlocked models. The two new recipes require their respective research.
+
+## Required mods
+
+Enable [Auto Utilities Mod Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) 1.5.0 or later, [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) and [Construction Sections](https://steamcommunity.com/sharedfiles/filedetails/?id=3860792697). Construction Sections 1.5.0 introduced schema 8. Use 1.5.1 or later for the stacked tab fix.
+
+NPC faction conversions remain on the [roadmap](ROADMAP.md). See [validation and compatibility](CURRENT-STATUS.md) for outstanding checks.
+
+Earlier entries record the scope and validation status of each build at the time.
 
 ## 0.5.1 — Performance and compatibility
 
@@ -8,7 +26,7 @@ Species headwear and Rancor integrations reuse strict compatibility checks while
 
 This update also handles late TACC registration, separates equipment eligibility from preference and checks the relevant Expanded Traits, LocalLog and Hotel and Hospitality callbacks individually. The optional mods retain control of their own behavior.
 
-Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged. Further faction rules remain scheduled for Phase 6A.4 and later.
+Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged.
 
 ## Phase 5 complete
 
@@ -84,13 +102,7 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 
 A Star Wars overhaul for Stardeus: equipment, faction-style structures, robotic designs, organic races and a growing collection of droids and pets, built around native mechanics.
 
-See [current status](CURRENT-STATUS.md) for installed content, promotional artwork, population/stasis integration, lifecycle diagnostics and pending validation. The [full roadmap](ROADMAP.md) marks completed Phases 1â€“4 and keeps Phase 5 in progress, followed by faction, raid, personalization, building, asset-review and deferred cleanup work.
-
-Requires **Auto Utilities Mod Framework 1.5.0** and the separate **[Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222)** mod. Both dependencies must be installed and enabled. Some assets fit imperfectly and remain scheduled for [Phase 10](PHASE10-ASSET-REVIEW.md). The roadmap may change as the project develops.
-
-SWO 0.5.1 requires AUMF and Scrollable Research Cards. Workshop publication is pending.
-
-## Current installation and review status
+## Content and earlier validation
 
 Phases 1–5 are complete for the approved scope. The 19 pets are Porg, Tooka/Loth-cat, Voorpak, Convor, Kowakian Monkey-Lizard, Charhound, Vulptex, Kaadu, Eopie, Bantha, Tauntaun, Blurrg, Varactyl, Nexu, Rancor, K-9, Massiff, Puffer Pig and Falumpaset.
 
@@ -98,7 +110,7 @@ Tooka and Loth-cat share one appearance. HK-series and IG-100 were excluded by c
 
 Porg's controlled 0.4.97 installation completed with verified file parity and rollback copies. The 0.4.109 startup verified the weapon/headwear hook groups. Porg gameplay and save/load remain pending. The historical 0.4.113 startup refused Rancor initialization and species cap fitting; later startup verified the restored integrations, and the user confirmed the 0.4.118 active-Rancor test described above. The user did confirm visible Droideka rolling and accepted the final six-times-original animation rate; that narrow acceptance does not establish firing, docking or save/load behavior.
 
-See [current status](CURRENT-STATUS.md), the [full roadmap](ROADMAP.md), [Phase 10 asset review](PHASE10-ASSET-REVIEW.md) and [deferred Phase 11 cleanup](PHASE11-CODE-RESOURCE-CLEANUP.md). Phases 6â€“11 remain future work. The latest user-confirmed Workshop publication and GitHub mirror are 0.4.97. The 0.4.98 through 0.4.119 batches await the next Workshop update; GitHub mirroring remains on hold and is normally limited to at most once every seven days.
+See [current status](CURRENT-STATUS.md), the [full roadmap](ROADMAP.md), [Phase 10 asset review](PHASE10-ASSET-REVIEW.md) and [deferred Phase 11 cleanup](PHASE11-CODE-RESOURCE-CLEANUP.md).
 
 The release entries below preserve historical candidate, approval and validation states. They are not current pending-content lists. Older asset-review references to Phase 9 now belong to Phase 10; Phase 9 is building reskins per faction.
 
@@ -564,9 +576,9 @@ Adds Ewoks as one additional native-mechanics species with cinnamon, tan and cha
 
 Adds Wookiees as one additional native-mechanics species with chestnut, dark brown and grey fur, fitted body/head/eye art, compatible anatomy and names in all 15 locales. Preserves native faction assignment. Neutral/Default catalogue metadata is reserved for Phase 6 and does not create a diplomacy faction. Startup, eyes, equipment fit and save/load require in-game validation.
 
-# v0.4.54 - Genosian structural set
+# v0.4.54 - Geonosian structural set
 
-Adds 75 Genosian structural choices with ochre, rust and gunmetal floors, walls, doors, four foundations and three exterior hull styles. Includes a separate Genosian menu section and localized names in all 15 locales, preserving neutral content and existing faction groups.
+Adds 75 Geonosian structural choices with ochre, rust and gunmetal floors, walls, doors, four foundations and three exterior hull styles. Includes a separate Geonosian menu section and localized names in all 15 locales, preserving neutral content and existing faction groups.
 
 # v0.4.53 - Naboo structural set
 
@@ -951,4 +963,3 @@ Adds the E-11D, DLT-19, EC-17, and T-7 alongside Night Trooper armor and helmet.
 ## Rebel Alliance equipment - 0.4.20
 
 Adds the Fleet Trooper helmet, Hoth parka and headgear, Endor fatigues and cap, and Pathfinder field outfit. Each uses native clothing or Hat mechanics, with localized names and descriptions in all fifteen existing locales.
-

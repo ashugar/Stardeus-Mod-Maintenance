@@ -1,0 +1,19 @@
+{
+  "Id": "SWOHistorySecurity",
+  "Species": [
+    "B2SuperBattleDroid",
+    "Droideka",
+    "IGSeriesDroid",
+    "ImperialDarkTrooper",
+    "KXSecurityDroid"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

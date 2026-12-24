@@ -35,7 +35,11 @@ namespace Game.Systems.StarWarsOverhaul
       if(!Membership()) throw new InvalidOperationException("Rancor introduction installed membership unavailable");
     }
     static bool Stock(GameState s,Species species,ref bool __result)
-    { if(species?.Id!="Rancor" || Ready(s)) return true; __result=false; return false; }
+    {
+      if(!FactionPopulation.AllowsStock(s,species) || !PetRolls.AllowsNewPet(s,species)){__result=false;return false;}
+      if(species?.Id!="Rancor" || Ready(s)) return true;
+      __result=false; return false;
+    }
     static bool Trade(GameState s,Species species,bool selling,ref bool __result)
     { if(selling || species?.Id!="Rancor" || Ready(s)) return true; __result=false; return false; }
     static bool Craft(CraftingOrder __instance,GameState s,ref bool __result)

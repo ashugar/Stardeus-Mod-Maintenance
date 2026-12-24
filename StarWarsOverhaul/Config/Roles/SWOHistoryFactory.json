@@ -1,0 +1,29 @@
+{
+  "Id": "SWOHistoryFactory",
+  "Species": [
+    "AnalysisDroidGH7",
+    "ASPGeneralPurposeDroid",
+    "B1BattleDroid",
+    "B2SuperBattleDroid",
+    "BDSeriesDroid",
+    "BXCommandoDroid",
+    "Droideka",
+    "GNKPowerDroid",
+    "IGSeriesDroid",
+    "ImperialDarkTrooper",
+    "InventoryDroidAP5",
+    "KXSecurityDroid",
+    "MedicalAssistantFX7",
+    "MedicalDroid21B",
+    "PitDroid",
+    "ProtocolDroid",
+    "WDDAdminmech"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "Childhood"
+  ]
+}

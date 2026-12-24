@@ -38,3 +38,9 @@ On 13 December 2026 the maintainer authorized this mirror before Workshop public
 The selected payload contains 13,548 files. The 48 previously sanitized PNGs retain identical decoded pixels. The DLL SHA-256 is 0B0B61398480EFF40601AD1CDB32AB32C4E01F2448A0D93BA277885FD8AB3053. The private selected-file manifest SHA-256 is CF048C394BA75085B0ECF71135C3E517BE498346CB5CA8DA3975F0A4384E4354.
 
 Runtime observations cover the preceding development build. The release rebuild updates the consumer and assembly version. Fresh gameplay validation remains pending.
+
+## Player faction snapshot — 0.5.2
+
+On 23 December 2026 the maintainer requested this snapshot before Workshop publication. The exception applies to this release only. Future mirrors retain the publication trigger and seven-day interval.
+
+The snapshot includes the player faction work through 6A.9.5.1. NPC faction conversion remains in planning. Workshop publication is pending. See [current status](CURRENT-STATUS.md) for the distinction between development gameplay evidence and the release rebuild.

@@ -4,7 +4,7 @@
   "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewGNKPowerDroid01",
   "Researchable": {
     "Prerequisites": [
-      "Research/Robotics/Robot"
+      "Research/Robotics/SWOTransportDroids"
     ]
   },
   "Components": [

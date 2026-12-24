@@ -11,7 +11,7 @@
     <RootNamespace>Game.Systems.StarWarsOverhaul.BuildMenu</RootNamespace>
     <AssemblyName>StarWarsOverhaul.BuildMenu</AssemblyName>
     <OutputPath>Libraries</OutputPath>
-    <VersionPrefix>0.5.1.0</VersionPrefix>
+    <VersionPrefix>0.5.2.0</VersionPrefix>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -27,6 +27,7 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="ConstructionSections" HintPath="../ConstructionSections/Libraries/ConstructionSections.dll" Private="False" />
     <Compile Include="Code/**/*.cs" />
     <Reference Include="AutoUtilitiesModFramework" HintPath="$(AumfPath)" Private="False" />
     <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="False" />

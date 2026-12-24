@@ -1,0 +1,28 @@
+{
+  "Id": "Research/Robotics/SWOMedicalDroids",
+  "Tier": 3,
+  "IsAbstract": true,
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewMedicalDroid21B01",
+  "NameKey": "StarWarsOverhaul.Research.MedicalDroids",
+  "DescKey": "StarWarsOverhaul.Research.MedicalDroids.desc",
+  "Researchable": {
+    "IsTreeNode": true,
+    "Prerequisites": [
+      "Research/Robotics/PartsImproved"
+    ],
+    "DatoidCosts": [
+      {
+        "TypeId": "DatoidSynthetic",
+        "StackSize": 8
+      },
+      {
+        "TypeId": "DatoidEnergy",
+        "StackSize": 5
+      },
+      {
+        "TypeId": "DatoidTechHigh",
+        "StackSize": 8
+      }
+    ]
+  }
+}

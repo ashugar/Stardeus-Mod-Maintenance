@@ -1172,82 +1172,82 @@ StarWarsOverhaul.Structure.Naboo.Window02,Naboo wizjer wewnętrzny,,Naboo struct
 StarWarsOverhaul.Structure.Naboo.WindowArmored01,Naboo Opancerzony wizjer,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.Structure.Naboo.WindowReinforced01,Naboo Wzmocniony wizjer,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.BuildMenu.Naboo,Naboo,,Naboo build menu heading. AI-translated.
-StarWarsOverhaul.Structure.Genosian.Door01,Genosian drzwi pancerne,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Door02,Genosian drzwi wewnętrzne,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Genosian śluza powietrzna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Genosian podłoga chłodząca,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01,Genosian płyty pokładowe,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Angle,Genosian płyty pokładowe (skośne),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Lit,Genosian płyty pokładowe (podświetlane),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02,Genosian płyty pokładowe w szachownicę,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Angle,Genosian płyty pokładowe w szachownicę (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Lit,Genosian płyty pokładowe w szachownicę (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03,Genosian geometryczne płyty pokładowe,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Angle,Genosian geometryczne płyty pokładowe (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Lit,Genosian geometryczne płyty pokładowe (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04,Genosian pasiaste płyty pokładowe,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Angle,Genosian pasiaste płyty pokładowe (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Lit,Genosian pasiaste płyty pokładowe (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01,Genosian Opancerzone płyty pokładowe,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Genosian Opancerzone płyty pokładowe (skośne),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Genosian Opancerzone płyty pokładowe (podświetlane),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02,Genosian segmentowy pokład pancerny,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Genosian segmentowy pokład pancerny (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Genosian segmentowy pokład pancerny (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03,Genosian pokład pancerny z czterema panelami,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Genosian pokład pancerny z czterema panelami (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Genosian pokład pancerny z czterema panelami (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04,Genosian wentylowany pokład pancerny,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Genosian wentylowany pokład pancerny (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Genosian wentylowany pokład pancerny (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05,Genosian pokład pancerny z krzyżowymi wzmocnieniami,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Genosian pokład pancerny z krzyżowymi wzmocnieniami (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Genosian pokład pancerny z krzyżowymi wzmocnieniami (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01,Genosian pokład obserwacyjny,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Genosian pokład obserwacyjny (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble01,Genosian pokład z białego kamienia,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble02,Genosian pokład z ciemnego kamienia,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Genosian Wzmocnione płyty pokładowe,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Genosian Wzmocnione płyty pokładowe (skośne),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Genosian Wzmocnione płyty pokładowe (podświetlane),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Genosian pokład z ukośnymi wzmocnieniami,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Genosian pokład z ukośnymi wzmocnieniami (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Genosian pokład z ukośnymi wzmocnieniami (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Genosian Wzmocniony pokład z pasami ostrzegawczymi,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Genosian Wzmocniony pokład z pasami ostrzegawczymi (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Genosian Wzmocniony pokład z pasami ostrzegawczymi (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Genosian Wzmocniony pokład z zazębiającymi się panelami,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Genosian Wzmocniony pokład z zazębiającymi się panelami (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Genosian Wzmocniony pokład z zazębiającymi się panelami (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Genosian Wzmocniony pokład z kratą sześciokątną,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Genosian Wzmocniony pokład z kratą sześciokątną (wariant skośny),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Genosian Wzmocniony pokład z kratą sześciokątną (wariant podświetlany),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorVent01,Genosian podłoga wentylacyjna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood01,Genosian Podłoga kwater oficerów,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood02,Genosian Ukośna podłoga kwater,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame01,Genosian szkielet pokładu,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame02,Genosian ukośny szkielet pokładu,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Genosian podłoga grzewcza,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Genosian podłoga podtrzymywania życia,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Genosian cel wiązki ściągającej,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TrapFloor,Genosian podłoga pułapki bezpieczeństwa,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent01,Genosian kratka wentylacyjna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent02,Genosian wewnętrzna kratka wentylacyjna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentArmored01,Genosian Opancerzona kratka wentylacyjna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentReinforced01,Genosian Wzmocniona kratka wentylacyjna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall01,Genosian gródź,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall02,Genosian gródź wewnętrzna,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallArmored01,Genosian Opancerzona gródź,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallReinforced01,Genosian Wzmocniona gródź,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket01,Genosian złącze zasilania,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket02,Genosian wewnętrzne złącze zasilania,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Genosian Opancerzone złącze zasilania,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Genosian Wzmocnione złącze zasilania,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window01,Genosian wizjer,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window02,Genosian wizjer wewnętrzny,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowArmored01,Genosian Opancerzony wizjer,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Genosian Wzmocniony wizjer,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; proper name.
+StarWarsOverhaul.Structure.Genosian.Door01,Geonosjański · drzwi pancerne,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Door02,Geonosjański · drzwi wewnętrzne,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Geonosjański · śluza powietrzna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Geonosjański · podłoga chłodząca,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01,Geonosjański · płyty pokładowe,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Angle,Geonosjański · płyty pokładowe (skośne),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Lit,Geonosjański · płyty pokładowe (podświetlane),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02,Geonosjański · płyty pokładowe w szachownicę,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Angle,Geonosjański · płyty pokładowe w szachownicę (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Lit,Geonosjański · płyty pokładowe w szachownicę (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03,Geonosjański · geometryczne płyty pokładowe,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Angle,Geonosjański · geometryczne płyty pokładowe (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Lit,Geonosjański · geometryczne płyty pokładowe (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04,Geonosjański · pasiaste płyty pokładowe,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Angle,Geonosjański · pasiaste płyty pokładowe (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Lit,Geonosjański · pasiaste płyty pokładowe (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01,Geonosjański · Opancerzone płyty pokładowe,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Geonosjański · Opancerzone płyty pokładowe (skośne),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Geonosjański · Opancerzone płyty pokładowe (podświetlane),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02,Geonosjański · segmentowy pokład pancerny,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Geonosjański · segmentowy pokład pancerny (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Geonosjański · segmentowy pokład pancerny (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03,Geonosjański · pokład pancerny z czterema panelami,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Geonosjański · pokład pancerny z czterema panelami (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Geonosjański · pokład pancerny z czterema panelami (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04,Geonosjański · wentylowany pokład pancerny,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Geonosjański · wentylowany pokład pancerny (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Geonosjański · wentylowany pokład pancerny (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05,Geonosjański · pokład pancerny z krzyżowymi wzmocnieniami,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Geonosjański · pokład pancerny z krzyżowymi wzmocnieniami (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Geonosjański · pokład pancerny z krzyżowymi wzmocnieniami (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01,Geonosjański · pokład obserwacyjny,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Geonosjański · pokład obserwacyjny (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble01,Geonosjański · pokład z białego kamienia,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble02,Geonosjański · pokład z ciemnego kamienia,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Geonosjański · Wzmocnione płyty pokładowe,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Geonosjański · Wzmocnione płyty pokładowe (skośne),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Geonosjański · Wzmocnione płyty pokładowe (podświetlane),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Geonosjański · pokład z ukośnymi wzmocnieniami,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Geonosjański · pokład z ukośnymi wzmocnieniami (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Geonosjański · pokład z ukośnymi wzmocnieniami (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Geonosjański · Wzmocniony pokład z pasami ostrzegawczymi,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Geonosjański · Wzmocniony pokład z pasami ostrzegawczymi (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Geonosjański · Wzmocniony pokład z pasami ostrzegawczymi (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Geonosjański · Wzmocniony pokład z zazębiającymi się panelami,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Geonosjański · Wzmocniony pokład z zazębiającymi się panelami (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Geonosjański · Wzmocniony pokład z zazębiającymi się panelami (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Geonosjański · Wzmocniony pokład z kratą sześciokątną,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Geonosjański · Wzmocniony pokład z kratą sześciokątną (wariant skośny),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Geonosjański · Wzmocniony pokład z kratą sześciokątną (wariant podświetlany),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorVent01,Geonosjański · podłoga wentylacyjna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood01,Geonosjański · Podłoga kwater oficerów,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood02,Geonosjański · Ukośna podłoga kwater,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame01,Geonosjański · szkielet pokładu,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame02,Geonosjański · ukośny szkielet pokładu,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Geonosjański · podłoga grzewcza,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Geonosjański · podłoga podtrzymywania życia,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Geonosjański · cel wiązki ściągającej,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TrapFloor,Geonosjański · podłoga pułapki bezpieczeństwa,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent01,Geonosjański · kratka wentylacyjna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent02,Geonosjański · wewnętrzna kratka wentylacyjna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentArmored01,Geonosjański · Opancerzona kratka wentylacyjna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentReinforced01,Geonosjański · Wzmocniona kratka wentylacyjna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall01,Geonosjański · gródź,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall02,Geonosjański · gródź wewnętrzna,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallArmored01,Geonosjański · Opancerzona gródź,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallReinforced01,Geonosjański · Wzmocniona gródź,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket01,Geonosjański · złącze zasilania,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket02,Geonosjański · wewnętrzne złącze zasilania,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Geonosjański · Opancerzone złącze zasilania,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Geonosjański · Wzmocnione złącze zasilania,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window01,Geonosjański · wizjer,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window02,Geonosjański · wizjer wewnętrzny,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowArmored01,Geonosjański · Opancerzony wizjer,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Geonosjański · Wzmocniony wizjer,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.BuildMenu.Genosian,Geonosjański,,Geonosian build menu heading; proper name.
 "species.Wookiee","Wookiee","","Species proper name; one species with three shared fur tints."
 "bodypart.Body.BodyWookiee","Wookiee: Ciało","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyWookiee.desc","Wookiee: Ciało","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -1265,8 +1265,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderWookiee.desc","Wookiee: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmWookiee","Wookiee: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmWookiee.desc","Wookiee: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandWookiee","Wookiee: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandWookiee.desc","Wookiee: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandWookiee","Wookiee: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandWookiee.desc","Wookiee: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipWookiee","Wookiee: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipWookiee.desc","Wookiee: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegWookiee","Wookiee: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1290,8 +1290,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderEwok.desc","Ewok: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmEwok","Ewok: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmEwok.desc","Ewok: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandEwok","Ewok: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandEwok.desc","Ewok: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandEwok","Ewok: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandEwok.desc","Ewok: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipEwok","Ewok: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipEwok.desc","Ewok: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegEwok","Ewok: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1316,8 +1316,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderJawa.desc","Jawa: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmJawa","Jawa: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmJawa.desc","Jawa: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandJawa","Jawa: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandJawa.desc","Jawa: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandJawa","Jawa: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandJawa.desc","Jawa: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipJawa","Jawa: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipJawa.desc","Jawa: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegJawa","Jawa: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1342,8 +1342,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderGungan.desc","Gungan: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmGungan","Gungan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmGungan.desc","Gungan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandGungan","Gungan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandGungan.desc","Gungan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandGungan","Gungan: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandGungan.desc","Gungan: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipGungan","Gungan: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipGungan.desc","Gungan: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegGungan","Gungan: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1368,8 +1368,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderKaminoan.desc","Kaminoan: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmKaminoan","Kaminoan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmKaminoan.desc","Kaminoan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandKaminoan","Kaminoan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandKaminoan.desc","Kaminoan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandKaminoan","Kaminoan: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandKaminoan.desc","Kaminoan: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipKaminoan","Kaminoan: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipKaminoan.desc","Kaminoan: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegKaminoan","Kaminoan: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1393,8 +1393,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderTwiLek.desc","Twi'lek: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmTwiLek","Twi'lek: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmTwiLek.desc","Twi'lek: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandTwiLek","Twi'lek: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandTwiLek.desc","Twi'lek: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandTwiLek","Twi'lek: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandTwiLek.desc","Twi'lek: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipTwiLek","Twi'lek: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipTwiLek.desc","Twi'lek: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegTwiLek","Twi'lek: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1418,39 +1418,39 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderLasat.desc","Lasat: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmLasat","Lasat: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmLasat.desc","Lasat: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandLasat","Lasat: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandLasat.desc","Lasat: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandLasat","Lasat: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandLasat.desc","Lasat: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipLasat","Lasat: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipLasat.desc","Lasat: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegLasat","Lasat: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Leg.LegLasat.desc","Lasat: Noga","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Foot.FootLasat","Lasat: Stopa","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Foot.FootLasat.desc","Lasat: Stopa","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"species.Geonosian","Geonosian","","Species proper name; one species with two shared skin palettes."
-"bodypart.Body.BodyGeonosian","Geonosian: Ciało","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Body.BodyGeonosian.desc","Geonosian: Ciało","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Head.HeadGeonosian","Geonosian: Głowa","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Head.HeadGeonosian.desc","Geonosian: Głowa","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Brain.BrainGeonosian","Geonosian: Mózg","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Brain.BrainGeonosian.desc","Geonosian: Mózg","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Jaw.JawGeonosian","Geonosian: Szczęka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Jaw.JawGeonosian.desc","Geonosian: Szczęka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Eye.EyeGeonosian","Geonosian: Oko","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Eye.EyeGeonosian.desc","Geonosian: Oko","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Ear.EarGeonosian","Geonosian: Ucho","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Ear.EarGeonosian.desc","Geonosian: Ucho","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Shoulder.ShoulderGeonosian","Geonosian: Bark","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosian: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Arm.ArmGeonosian","Geonosian: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Arm.ArmGeonosian.desc","Geonosian: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandGeonosian","Geonosian: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandGeonosian.desc","Geonosian: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hip.HipGeonosian","Geonosian: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hip.HipGeonosian.desc","Geonosian: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Leg.LegGeonosian","Geonosian: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Leg.LegGeonosian.desc","Geonosian: Noga","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Foot.FootGeonosian","Geonosian: Stopa","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Foot.FootGeonosian.desc","Geonosian: Stopa","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"species.Geonosian","Geonosjanin","","Species proper name; one species with two shared skin palettes."
+"bodypart.Body.BodyGeonosian","Geonosjanin: Ciało","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Body.BodyGeonosian.desc","Geonosjanin: Ciało","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Head.HeadGeonosian","Geonosjanin: Głowa","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Head.HeadGeonosian.desc","Geonosjanin: Głowa","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Brain.BrainGeonosian","Geonosjanin: Mózg","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Brain.BrainGeonosian.desc","Geonosjanin: Mózg","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Jaw.JawGeonosian","Geonosjanin: Szczęka","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Jaw.JawGeonosian.desc","Geonosjanin: Szczęka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Eye.EyeGeonosian","Geonosjanin: Oko","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Eye.EyeGeonosian.desc","Geonosjanin: Oko","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Ear.EarGeonosian","Geonosjanin: Ucho","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Ear.EarGeonosian.desc","Geonosjanin: Ucho","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Shoulder.ShoulderGeonosian","Geonosjanin: Bark","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosjanin: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Arm.ArmGeonosian","Geonosjanin: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Arm.ArmGeonosian.desc","Geonosjanin: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandGeonosian","Geonosjanin: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandGeonosian.desc","Geonosjanin: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hip.HipGeonosian","Geonosjanin: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hip.HipGeonosian.desc","Geonosjanin: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Leg.LegGeonosian","Geonosjanin: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Leg.LegGeonosian.desc","Geonosjanin: Noga","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Foot.FootGeonosian","Geonosjanin: Stopa","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Foot.FootGeonosian.desc","Geonosjanin: Stopa","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "species.Umbaran","Umbaran","","Species proper name; one species with two shared skin palettes."
 "bodypart.Body.BodyUmbaran","Umbaran: Ciało","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyUmbaran.desc","Umbaran: Ciało","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -1468,8 +1468,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderUmbaran.desc","Umbaran: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmUmbaran","Umbaran: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmUmbaran.desc","Umbaran: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandUmbaran","Umbaran: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandUmbaran.desc","Umbaran: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandUmbaran","Umbaran: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandUmbaran.desc","Umbaran: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipUmbaran","Umbaran: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipUmbaran.desc","Umbaran: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegUmbaran","Umbaran: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1493,8 +1493,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderTrandoshan.desc","Trandoshan: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmTrandoshan","Trandoshan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmTrandoshan.desc","Trandoshan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandTrandoshan","Trandoshan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandTrandoshan.desc","Trandoshan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandTrandoshan","Trandoshan: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandTrandoshan.desc","Trandoshan: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipTrandoshan","Trandoshan: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipTrandoshan.desc","Trandoshan: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegTrandoshan","Trandoshan: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1518,8 +1518,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderPauan.desc","Pau'an: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmPauan","Pau'an: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmPauan.desc","Pau'an: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandPauan","Pau'an: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandPauan.desc","Pau'an: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandPauan","Pau'an: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandPauan.desc","Pau'an: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipPauan","Pau'an: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipPauan.desc","Pau'an: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegPauan","Pau'an: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1543,8 +1543,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderKelDor.desc","Kel Dor: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmKelDor","Kel Dor: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmKelDor.desc","Kel Dor: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandKelDor","Kel Dor: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandKelDor.desc","Kel Dor: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandKelDor","Kel Dor: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandKelDor.desc","Kel Dor: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipKelDor","Kel Dor: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipKelDor.desc","Kel Dor: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegKelDor","Kel Dor: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1568,8 +1568,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderZabrak.desc","Zabrak: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmZabrak","Zabrak: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmZabrak.desc","Zabrak: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandZabrak","Zabrak: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandZabrak.desc","Zabrak: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandZabrak","Zabrak: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandZabrak.desc","Zabrak: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipZabrak","Zabrak: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipZabrak.desc","Zabrak: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegZabrak","Zabrak: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1593,8 +1593,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderPantoran.desc","Pantoran: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmPantoran","Pantoran: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmPantoran.desc","Pantoran: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandPantoran","Pantoran: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandPantoran.desc","Pantoran: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandPantoran","Pantoran: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandPantoran.desc","Pantoran: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipPantoran","Pantoran: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipPantoran.desc","Pantoran: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegPantoran","Pantoran: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1618,8 +1618,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderKyuzo.desc","Kyuzo: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmKyuzo","Kyuzo: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmKyuzo.desc","Kyuzo: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandKyuzo","Kyuzo: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandKyuzo.desc","Kyuzo: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandKyuzo","Kyuzo: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandKyuzo.desc","Kyuzo: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipKyuzo","Kyuzo: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipKyuzo.desc","Kyuzo: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegKyuzo","Kyuzo: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1643,8 +1643,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderChiss.desc","Chiss: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmChiss","Chiss: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmChiss.desc","Chiss: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandChiss","Chiss: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandChiss.desc","Chiss: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandChiss","Chiss: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandChiss.desc","Chiss: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipChiss","Chiss: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipChiss.desc","Chiss: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegChiss","Chiss: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -1668,8 +1668,8 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Shoulder.ShoulderBothan.desc","Bothan: Bark","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Arm.ArmBothan","Bothan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Arm.ArmBothan.desc","Bothan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandBothan","Bothan: Ręka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandBothan.desc","Bothan: Ręka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandBothan","Bothan: Dłoń","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandBothan.desc","Bothan: Dłoń","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Hip.HipBothan","Bothan: Biodro","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Hip.HipBothan.desc","Bothan: Biodro","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Leg.LegBothan","Bothan: Noga","","Native localized anatomy noun; species-native Human-equivalent part."
@@ -2343,3 +2343,111 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Foot.TrotterRearFalumpaset.desc","Falumpaset — Tylna stopa","","Native Pig counterpart description; functional part."
 "bodypart.Tail.TailFalumpaset","Falumpaset — Ogon","","Native Pig functional anatomy counterpart."
 "bodypart.Tail.TailFalumpaset.desc","Falumpaset — Ogon","","Native Pig counterpart description; functional part."
+"role.SWOHistoryFactory","Kontrola fabryczna","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryTrials","Testy diagnostyczne","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryReserve","Droid rezerwowy","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryStation","Dyżur na stacji","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFleet","Służba we flocie","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryClinic","Asystent w klinice","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySurgery","Asysta przy operacjach","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLab","Laborant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryArchive","Archiwista","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryAnalysis","Analityk danych","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryWorkshop","Pomocnik w warsztacie","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryMaintenance","Ekipa konserwacyjna","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryConstruction","Ekipa budowlana","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryCargo","Pracownik przeładunkowy","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryDepot","Pracownik magazynu zaopatrzenia","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryInventory","Pracownik ewidencji zapasów","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPower","Mobilne źródło zasilania","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryProtocol","Oficer protokołu","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLiaison","Łącznik dyplomatyczny","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySecurity","Oddział ochrony","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryEscort","Eskorta konwoju","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPatrol","Patrol garnizonowy","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFront","Służba na pierwszej linii","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryRecon","Oddział rozpoznawczy","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySpecial","Operacje specjalne","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Companion","Przyjaciel załogi","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Watch","Pies stróżujący","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Tracking","Pies tropiący","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Service","Pies służbowy","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Pet","Maskotka statku","","SWO droid or K9 backstory. AI-generated label."
+StarWarsOverhaul.Hull.GeonosianArmored,Geonosjański kadłub pancerny,,Geonosian armored outer hull
+StarWarsOverhaul.Hull.GeonosianBulkhead,Geonosjańska gródź,,Geonosian bulkhead outer hull
+StarWarsOverhaul.Tabs.Shipyard,Stocznia,,SWO build menu tab (Shipyard). AI-generated label.
+StarWarsOverhaul.Tabs.Engineering,Inżynieria,,SWO build menu tab (Engineering). AI-generated label.
+StarWarsOverhaul.Tabs.Operations,Operacje,,SWO build menu tab (Operations). AI-generated label.
+StarWarsOverhaul.Tabs.Habitation,Strefa mieszkalna,,SWO build menu tab (Habitation). AI-generated label.
+StarWarsOverhaul.Tabs.Defense,Obrona,,SWO build menu tab (Defense). AI-generated label.
+StarWarsOverhaul.Tabs.Power,Zasilanie,,SWO build menu tab (Power). AI-generated label.
+StarWarsOverhaul.Tabs.ShipSystems,Systemy statku,,SWO build menu tab (Ship Systems). AI-generated label.
+StarWarsOverhaul.Tabs.Command,Dowodzenie,,SWO build menu tab (Command). AI-generated label.
+StarWarsOverhaul.Tabs.Computing,Informatyka,,SWO build menu tab (Computing). AI-generated label.
+StarWarsOverhaul.Tabs.CrewQuarters,Kwatery załogi,,SWO build menu tab (Crew Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Amenities,Udogodnienia,,SWO build menu tab (Amenities). AI-generated label.
+StarWarsOverhaul.Tabs.Weapons,Broń,,SWO build menu tab (Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Protection,Ochrona,,SWO build menu tab (Protection). AI-generated label.
+StarWarsOverhaul.Tabs.PowerGeneration,Wytwarzanie energii,,SWO build menu tab (Power Generation). AI-generated label.
+StarWarsOverhaul.Tabs.PowerStorage,Magazynowanie energii,,SWO build menu tab (Power Storage). AI-generated label.
+StarWarsOverhaul.Tabs.Distribution,Dystrybucja energii,,SWO build menu tab (Distribution). AI-generated label.
+StarWarsOverhaul.Tabs.Propulsion,Napęd,,SWO build menu tab (Propulsion). AI-generated label.
+StarWarsOverhaul.Tabs.Maintenance,Konserwacja,,SWO build menu tab (Maintenance). AI-generated label.
+StarWarsOverhaul.Tabs.Navigation,Dowodzenie i nawigacja,,SWO build menu tab (Command & Navigation). AI-generated label.
+StarWarsOverhaul.Tabs.Communications,Łączność,,SWO build menu tab (Communications). AI-generated label.
+StarWarsOverhaul.Tabs.Research,Badania,,SWO build menu tab (Research). AI-generated label.
+StarWarsOverhaul.Tabs.Sleeping,Sypialnie,,SWO build menu tab (Sleeping Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Furnishings,Umeblowanie,,SWO build menu tab (Furnishings). AI-generated label.
+StarWarsOverhaul.Tabs.Sanitation,Sanitariaty,,SWO build menu tab (Sanitation). AI-generated label.
+StarWarsOverhaul.Tabs.FoodRecreation,Wyżywienie i rekreacja,,SWO build menu tab (Food & Recreation). AI-generated label.
+StarWarsOverhaul.Tabs.Automated,Broń wewnętrzna,,SWO build menu tab (Internal Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Heavy,Broń zewnętrzna,,SWO build menu tab (External Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.EnvironmentalControl,Kontrola środowiska,,SWO build menu tab (Environmental Control). AI-generated label.
+StarWarsOverhaul.Tabs.Shields,Osłony i ochrona,,SWO build menu tab (Shields & Protection). AI-generated label.
+StarWarsOverhaul.Tabs.Tactical,Wsparcie taktyczne,,SWO build menu tab (Tactical Support). AI-generated label.
+StarWarsOverhaul.Tabs.Industry,Przemysł,,SWO build menu tab (Industry). AI-generated label.
+StarWarsOverhaul.Tabs.Medical,Medycyna,,SWO build menu tab (Medical). AI-generated label.
+StarWarsOverhaul.Tabs.Storage,Magazynowanie,,SWO build menu tab (Storage). AI-generated label.
+StarWarsOverhaul.Tabs.ShipManipulation,Manipulowanie statkiem,,SWO build menu tab (Ship Manipulation). AI-generated label.
+StarWarsOverhaul.Tabs.Transport,Transport,,SWO build menu tab (Transport). AI-generated label.
+StarWarsOverhaul.Tabs.Terraforming,Terraformowanie,,SWO build menu tab (Terraforming). AI-generated label.
+StarWarsOverhaul.Tabs.Manufacturing,Produkcja,,SWO build menu tab (Manufacturing). AI-generated label.
+StarWarsOverhaul.Tabs.Processing,Przetwarzanie,,SWO build menu tab (Processing). AI-generated label.
+StarWarsOverhaul.Tabs.Extraction,Wydobycie,,SWO build menu tab (Extraction). AI-generated label.
+StarWarsOverhaul.Tabs.Recycling,Recykling,,SWO build menu tab (Recycling). AI-generated label.
+StarWarsOverhaul.Tabs.Treatment,Leczenie,,SWO build menu tab (Medical Treatment). AI-generated label.
+StarWarsOverhaul.Tabs.Biological,Usługi biologiczne,,SWO build menu tab (Biological Services). AI-generated label.
+StarWarsOverhaul.Tabs.Consciousness,Zarządzanie świadomością,,SWO build menu tab (Consciousness Management). AI-generated label.
+"StarWarsOverhaul.Research.ConstructionDroids","Droidy budowlane","","Robotics research card title"
+"StarWarsOverhaul.Research.ConstructionDroids.desc","Droid budowlany serii R • Droid wielozadaniowy ASP • Droid serwisowy • K-9","","Models unlocked by this research"
+"StarWarsOverhaul.Research.MedicalDroids","Droidy medyczne","","Robotics research card title"
+"StarWarsOverhaul.Research.MedicalDroids.desc","Droid medyczny 2-1B • Droid analityczny GH-7 • Asystent medyczny FX-7","","Models unlocked by this research"
+"StarWarsOverhaul.Research.TransportDroids","Droidy transportowe","","Robotics research card title"
+"StarWarsOverhaul.Research.TransportDroids.desc","Droid magazynowy w stylu AP-5 • Droid ochronny KX • Droid energetyczny GNK","","Models unlocked by this research"
+"StarWarsOverhaul.Research.SupportDroids","Droidy wsparcia","","Robotics research card title"
+"StarWarsOverhaul.Research.SupportDroids.desc","Droid serii BD • Adminmech WDD • Droid protokolarny","","Models unlocked by this research"
+"StarWarsOverhaul.Research.BattleDroids","Droidy bojowe","","Robotics research card title"
+"StarWarsOverhaul.Research.BattleDroids.desc","Droid bojowy B1 • Superdroid bojowy B2 • Droideka","","Models unlocked by this research"
+"StarWarsOverhaul.Research.AdvancedBattleDroids","Zaawansowane droidy bojowe","","Robotics research card title"
+"StarWarsOverhaul.Research.AdvancedBattleDroids.desc","Droid komandos BX • Droid serii IG • Imperialny Mroczny Żołnierz","","Models unlocked by this research"
+"StarWarsOverhaul.Legacy.All","Wcześniejsze badania odblokowały już wszystkie te ramy.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Medical","GH-7 i FX-7 są już dostępne. Nowa rama 2-1B.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Support","BD i WDD są już dostępne. Nowa rama droida protokolarnego.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Cost","Badanie zużywa datoidy i miejsce na dysku oraz liczy się do postępu poziomu.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Decks.Operations","Pokład dowodzenia","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Habitation","Pokład załogi","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Defense","Taktyka","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Industry","Odlewnia","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Medical","Ambulatorium","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PowerGrid","Sieć energetyczna","","Construction department or group heading"
+"StarWarsOverhaul.Decks.FlightSystems","Systemy lotu","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipSupport","Obsługa statku","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Bridge","Mostek","","Construction department or group heading"
+"StarWarsOverhaul.Decks.InformationSystems","Systemy informatyczne","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PlanetaryOperations","Operacje planetarne","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewLiving","Kwatery załogi","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewServices","Usługi dla załogi","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipArmament","Uzbrojenie statku","","Construction department or group heading"
+"StarWarsOverhaul.Decks.DefensiveSystems","Systemy obronne","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Production","Produkcja","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ResourceRecovery","Odzysk surowców","","Construction department or group heading"

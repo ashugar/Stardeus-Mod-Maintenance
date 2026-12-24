@@ -1,0 +1,1448 @@
+{
+  "SchemaVersion": 8,
+  "Tabs": [
+    {
+      "Id": "Shipyard",
+      "Title": "Shipyard",
+      "TranslationKey": "StarWarsOverhaul.Tabs.Shipyard",
+      "Order": 10,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "293747",
+        "TabText": "D4E6FA",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "233D51",
+        "Text": "C7E6FA",
+        "Count": "C7E6FA",
+        "Content": "080E14",
+        "Button": "182633",
+        "Border": "486278",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "Imperial",
+          "Order": 1,
+          "Fallback": "Galactic Empire",
+          "TranslationKey": "StarWarsOverhaul.BuildMenu.Imperial",
+          "Colors": {
+            "Heading": "36232D",
+            "Content": "11151D",
+            "Button": "232934",
+            "Border": "EE5146",
+            "Text": "FFB9AA",
+            "Count": "FFB9AA",
+            "Name": "F1F3FB"
+          },
+          "Include": {
+            "Definitions": [
+              "Structure/Floors/Floor01",
+              "Structure/Floors/Floor01Angle",
+              "Structure/Floors/Floor02",
+              "Structure/Floors/Floor02Angle",
+              "Structure/Floors/Floor03",
+              "Structure/Floors/Floor03Angle",
+              "Structure/Floors/Floor04",
+              "Structure/Floors/Floor04Angle",
+              "Structure/Floors/Frame01",
+              "Structure/Floors/Frame02",
+              "Structure/Floors/FloorReinforced01",
+              "Structure/Floors/FloorReinforced01Angle",
+              "Structure/Floors/FloorReinforced02",
+              "Structure/Floors/FloorReinforced02Angle",
+              "Structure/Floors/FloorReinforced03",
+              "Structure/Floors/FloorReinforced03Angle",
+              "Structure/Floors/FloorReinforced04",
+              "Structure/Floors/FloorReinforced04Angle",
+              "Structure/Floors/FloorReinforced05",
+              "Structure/Floors/FloorReinforced05Angle",
+              "Structure/Floors/FloorArmored01",
+              "Structure/Floors/FloorArmored01Angle",
+              "Structure/Floors/FloorArmored02",
+              "Structure/Floors/FloorArmored02Angle",
+              "Structure/Floors/FloorArmored03",
+              "Structure/Floors/FloorArmored03Angle",
+              "Structure/Floors/FloorArmored04",
+              "Structure/Floors/FloorArmored04Angle",
+              "Structure/Floors/FloorArmored05",
+              "Structure/Floors/FloorArmored05Angle",
+              "Structure/Floors/FloorGlass01",
+              "Structure/Floors/FloorWood01",
+              "Structure/Floors/FloorWood02",
+              "Structure/Floors/FloorMarble01",
+              "Structure/Floors/FloorMarble02",
+              "Structure/Walls/Wall01",
+              "Structure/Walls/Wall02",
+              "Structure/Walls/WallSocket01",
+              "Structure/Walls/WallSocket02",
+              "Structure/Walls/WallReinforced01",
+              "Structure/Walls/WallSocketReinforced01",
+              "Structure/Walls/WallArmored01",
+              "Structure/Walls/WallSocketArmored01",
+              "Structure/Doors/Door01",
+              "Structure/Doors/Door02",
+              "Structure/Doors/DoorAirlock01",
+              "Structure/Walls/Window01",
+              "Structure/Walls/Window02",
+              "Structure/Walls/WindowReinforced01",
+              "Structure/Walls/WindowArmored01",
+              "Structure/Walls/Vent01",
+              "Structure/Walls/Vent02",
+              "Structure/Walls/VentReinforced01",
+              "Structure/Walls/VentArmored01",
+              "Structure/Floors/Floor01Lit",
+              "Structure/Floors/Floor02Lit",
+              "Structure/Floors/Floor03Lit",
+              "Structure/Floors/Floor04Lit",
+              "Structure/Floors/FloorGlass01Lit",
+              "Structure/Floors/FloorReinforced01Lit",
+              "Structure/Floors/FloorReinforced02Lit",
+              "Structure/Floors/FloorReinforced03Lit",
+              "Structure/Floors/FloorReinforced04Lit",
+              "Structure/Floors/FloorReinforced05Lit",
+              "Structure/Floors/FloorArmored01Lit",
+              "Structure/Floors/FloorArmored02Lit",
+              "Structure/Floors/FloorArmored03Lit",
+              "Structure/Floors/FloorArmored04Lit",
+              "Structure/Floors/FloorArmored05Lit",
+              "Structure/Floors/FloorVent01",
+              "Structure/Floors/CoolMaticFloor",
+              "Structure/Floors/HeatMaticFloor",
+              "Structure/Floors/OxyMaticFloor",
+              "Structure/Floors/TractorBeamTarget",
+              "Structure/Floors/TrapFloor"
+            ]
+          },
+          "SortMode": "DefinitionOrder",
+          "DefaultCollapsed": true,
+          "ShowCount": true,
+          "SingleVisibleExpansion": true,
+          "Icon": "Interface/Badges/Imperial.png",
+          "HeaderArtwork": "Interface/Styles/Imperial.png"
+        },
+        {
+          "Id": "Gungan",
+          "Order": 2,
+          "Fallback": "Gungan",
+          "TranslationKey": "StarWarsOverhaul.BuildMenu.Gungan",
+          "Colors": {
+            "Heading": "094651",
+            "Content": "051F2C",
+            "Button": "0F3543",
+            "Border": "38CFC9",
+            "Text": "89FFF0",
+            "Count": "89FFF0",
+            "Name": "F1F3FB"
+          },
+          "Include": {
+            "Definitions": [
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor01Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor02",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor02Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor03",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor03Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor04",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor04Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Frame01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Frame02",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced01Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced02",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced02Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced03",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced03Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced04",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced04Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced05",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced05Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored01Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored02",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored02Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored03",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored03Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored04",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored04Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored05",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored05Angle",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorGlass01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorWood01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorWood02",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorMarble01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorMarble02",
+              "Structure/Walls/StarWarsOverhaul/Gungan/Wall01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/Wall02",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallArmored01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocketArmored01",
+              "Structure/Doors/StarWarsOverhaul/Gungan/Door01",
+              "Structure/Doors/StarWarsOverhaul/Gungan/Door02",
+              "Structure/Doors/StarWarsOverhaul/Gungan/DoorAirlock01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/Window01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/Window02",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WindowReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WindowArmored01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/Vent01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/Vent02",
+              "Structure/Walls/StarWarsOverhaul/Gungan/VentReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/VentArmored01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor01Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor02Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor03Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/Floor04Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorGlass01Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced01Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced02Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced03Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced04Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorReinforced05Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored01Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored02Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored03Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored04Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorArmored05Lit",
+              "Structure/Floors/StarWarsOverhaul/Gungan/FloorVent01",
+              "Structure/Floors/StarWarsOverhaul/Gungan/CoolMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Gungan/HeatMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Gungan/OxyMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Gungan/TractorBeamTarget",
+              "Structure/Floors/StarWarsOverhaul/Gungan/TrapFloor"
+            ]
+          },
+          "SortMode": "DefinitionOrder",
+          "DefaultCollapsed": true,
+          "ShowCount": true,
+          "SingleVisibleExpansion": true,
+          "Icon": "Interface/Badges/Gungan.png",
+          "HeaderArtwork": "Interface/Styles/Gungan.png"
+        },
+        {
+          "Id": "SithOrder",
+          "Order": 3,
+          "Fallback": "Sith Order",
+          "TranslationKey": "StarWarsOverhaul.BuildMenu.SithOrder",
+          "Colors": {
+            "Heading": "410D24",
+            "Content": "100914",
+            "Button": "241020",
+            "Border": "C01A50",
+            "Text": "FF85AB",
+            "Count": "FF85AB",
+            "Name": "F1F3FB"
+          },
+          "Include": {
+            "Definitions": [
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor01Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor02",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor02Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor03",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor03Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor04",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor04Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Frame01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Frame02",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced01Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced02",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced02Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced03",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced03Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced04",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced04Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced05",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced05Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored01Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored02",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored02Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored03",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored03Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored04",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored04Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored05",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored05Angle",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorGlass01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorWood01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorWood02",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorMarble01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorMarble02",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/Wall01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/Wall02",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallReinforced01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallArmored01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocketArmored01",
+              "Structure/Doors/StarWarsOverhaul/SithOrder/Door01",
+              "Structure/Doors/StarWarsOverhaul/SithOrder/Door02",
+              "Structure/Doors/StarWarsOverhaul/SithOrder/DoorAirlock01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/Window01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/Window02",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WindowReinforced01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WindowArmored01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/Vent01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/Vent02",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/VentReinforced01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/VentArmored01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor01Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor02Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor03Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/Floor04Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorGlass01Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced01Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced02Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced03Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced04Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorReinforced05Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored01Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored02Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored03Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored04Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorArmored05Lit",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/FloorVent01",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/CoolMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/HeatMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/OxyMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/TractorBeamTarget",
+              "Structure/Floors/StarWarsOverhaul/SithOrder/TrapFloor"
+            ]
+          },
+          "SortMode": "DefinitionOrder",
+          "DefaultCollapsed": true,
+          "ShowCount": true,
+          "SingleVisibleExpansion": true,
+          "Icon": "Interface/Badges/SithOrder.png",
+          "HeaderArtwork": "Interface/Styles/SithOrder.png"
+        },
+        {
+          "Id": "Kaminoan",
+          "Order": 4,
+          "Fallback": "Kaminoan",
+          "TranslationKey": "StarWarsOverhaul.BuildMenu.Kaminoan",
+          "Colors": {
+            "Heading": "29475F",
+            "Content": "101F30",
+            "Button": "20354B",
+            "Border": "8FC9F3",
+            "Text": "D4F1FF",
+            "Count": "D4F1FF",
+            "Name": "F1F3FB"
+          },
+          "Include": {
+            "Definitions": [
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor01Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor02",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor02Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor03",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor03Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor04",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor04Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Frame01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Frame02",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced01Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced02",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced02Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced03",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced03Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced04",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced04Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced05",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced05Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored01Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored02",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored02Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored03",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored03Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored04",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored04Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored05",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored05Angle",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorGlass01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorWood01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorWood02",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorMarble01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorMarble02",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/Wall01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/Wall02",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallArmored01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocketArmored01",
+              "Structure/Doors/StarWarsOverhaul/Kaminoan/Door01",
+              "Structure/Doors/StarWarsOverhaul/Kaminoan/Door02",
+              "Structure/Doors/StarWarsOverhaul/Kaminoan/DoorAirlock01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/Window01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/Window02",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WindowReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WindowArmored01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/Vent01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/Vent02",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/VentReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/VentArmored01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor01Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor02Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor03Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/Floor04Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorGlass01Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced01Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced02Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced03Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced04Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorReinforced05Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored01Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored02Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored03Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored04Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorArmored05Lit",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/FloorVent01",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/CoolMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/HeatMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/OxyMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/TractorBeamTarget",
+              "Structure/Floors/StarWarsOverhaul/Kaminoan/TrapFloor"
+            ]
+          },
+          "SortMode": "DefinitionOrder",
+          "DefaultCollapsed": true,
+          "ShowCount": true,
+          "SingleVisibleExpansion": true,
+          "Icon": "Interface/Badges/Kaminoan.png",
+          "HeaderArtwork": "Interface/Styles/Kaminoan.png"
+        },
+        {
+          "Id": "Naboo",
+          "Order": 5,
+          "Fallback": "Naboo",
+          "TranslationKey": "StarWarsOverhaul.BuildMenu.Naboo",
+          "Colors": {
+            "Heading": "202E56",
+            "Content": "0B132C",
+            "Button": "152344",
+            "Border": "DCB453",
+            "Text": "FFE298",
+            "Count": "FFE298",
+            "Name": "F1F3FB"
+          },
+          "Include": {
+            "Definitions": [
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor01Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor02",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor02Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor03",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor03Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor04",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor04Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Frame01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Frame02",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced01Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced02",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced02Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced03",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced03Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced04",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced04Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced05",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced05Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored01Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored02",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored02Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored03",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored03Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored04",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored04Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored05",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored05Angle",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorGlass01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorWood01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorWood02",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorMarble01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorMarble02",
+              "Structure/Walls/StarWarsOverhaul/Naboo/Wall01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/Wall02",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallArmored01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocketArmored01",
+              "Structure/Doors/StarWarsOverhaul/Naboo/Door01",
+              "Structure/Doors/StarWarsOverhaul/Naboo/Door02",
+              "Structure/Doors/StarWarsOverhaul/Naboo/DoorAirlock01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/Window01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/Window02",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WindowReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WindowArmored01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/Vent01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/Vent02",
+              "Structure/Walls/StarWarsOverhaul/Naboo/VentReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/VentArmored01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor01Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor02Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor03Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/Floor04Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorGlass01Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced01Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced02Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced03Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced04Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorReinforced05Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored01Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored02Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored03Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored04Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorArmored05Lit",
+              "Structure/Floors/StarWarsOverhaul/Naboo/FloorVent01",
+              "Structure/Floors/StarWarsOverhaul/Naboo/CoolMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Naboo/HeatMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Naboo/OxyMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Naboo/TractorBeamTarget",
+              "Structure/Floors/StarWarsOverhaul/Naboo/TrapFloor"
+            ]
+          },
+          "SortMode": "DefinitionOrder",
+          "DefaultCollapsed": true,
+          "ShowCount": true,
+          "SingleVisibleExpansion": true,
+          "Icon": "Interface/Badges/Naboo.png",
+          "HeaderArtwork": "Interface/Styles/Naboo.png"
+        },
+        {
+          "Id": "Genosian",
+          "Order": 6,
+          "Fallback": "Geonosian",
+          "TranslationKey": "StarWarsOverhaul.BuildMenu.Genosian",
+          "Colors": {
+            "Heading": "572E21",
+            "Content": "25160F",
+            "Button": "3A251C",
+            "Border": "E58037",
+            "Text": "FFC289",
+            "Count": "FFC289",
+            "Name": "F1F3FB"
+          },
+          "Include": {
+            "Definitions": [
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor01Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor02",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor02Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor03",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor03Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor04",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor04Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Frame01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Frame02",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced01Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced02",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced02Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced03",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced03Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced04",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced04Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced05",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced05Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored01Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored02",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored02Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored03",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored03Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored04",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored04Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored05",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored05Angle",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorGlass01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorWood01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorWood02",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorMarble01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorMarble02",
+              "Structure/Walls/StarWarsOverhaul/Genosian/Wall01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/Wall02",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallArmored01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocketArmored01",
+              "Structure/Doors/StarWarsOverhaul/Genosian/Door01",
+              "Structure/Doors/StarWarsOverhaul/Genosian/Door02",
+              "Structure/Doors/StarWarsOverhaul/Genosian/DoorAirlock01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/Window01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/Window02",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WindowReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WindowArmored01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/Vent01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/Vent02",
+              "Structure/Walls/StarWarsOverhaul/Genosian/VentReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/VentArmored01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor01Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor02Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor03Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/Floor04Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorGlass01Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced01Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced02Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced03Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced04Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorReinforced05Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored01Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored02Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored03Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored04Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorArmored05Lit",
+              "Structure/Floors/StarWarsOverhaul/Genosian/FloorVent01",
+              "Structure/Floors/StarWarsOverhaul/Genosian/CoolMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Genosian/HeatMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Genosian/OxyMaticFloor",
+              "Structure/Floors/StarWarsOverhaul/Genosian/TractorBeamTarget",
+              "Structure/Floors/StarWarsOverhaul/Genosian/TrapFloor"
+            ]
+          },
+          "SortMode": "DefinitionOrder",
+          "DefaultCollapsed": true,
+          "ShowCount": true,
+          "SingleVisibleExpansion": true,
+          "Icon": "Interface/Badges/Genosian.png",
+          "HeaderArtwork": "Interface/Styles/Genosian.png"
+        }
+      ],
+      "Icon": "Interface/Tabs/Shipyard.png",
+      "IconLayout": "Stacked"
+    },
+    {
+      "Id": "Engineering",
+      "Title": "Engineering",
+      "TranslationKey": "StarWarsOverhaul.Tabs.Engineering",
+      "Order": 20,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "49351C",
+        "TabText": "FFD58A",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "49351C",
+        "Text": "FFD58A",
+        "Count": "FFD58A",
+        "Content": "18130D",
+        "Button": "2C2114",
+        "Border": "A47B3C",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "PowerGrid",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.PowerGrid",
+          "Fallback": "Power Grid",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/PowerGrid.png"
+        },
+        {
+          "Id": "Power",
+          "Order": 1,
+          "Fallback": "Power Generation",
+          "TranslationKey": "StarWarsOverhaul.Tabs.PowerGeneration",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/SolarPanel",
+              "Objects/Devices/SolarPanelArray",
+              "Objects/Devices/SolarPanelArray2",
+              "Objects/Devices/MatterReactorMini",
+              "Objects/Devices/MatterReactor",
+              "Objects/Devices/NuclearReactor"
+            ]
+          },
+          "ParentId": "PowerGrid"
+        },
+        {
+          "Id": "PowerStorage",
+          "Order": 2,
+          "Fallback": "Power Storage",
+          "TranslationKey": "StarWarsOverhaul.Tabs.PowerStorage",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Battery",
+              "Objects/Devices/Battery2",
+              "Objects/Devices/Battery3"
+            ]
+          },
+          "ParentId": "PowerGrid"
+        },
+        {
+          "Id": "Distribution",
+          "Order": 3,
+          "Fallback": "Distribution",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Distribution",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/EnergyConnector",
+              "Objects/Devices/EnergyConnectorBig",
+              "Objects/Devices/EnergyConnectorLong",
+              "Objects/Devices/Switch",
+              "Objects/Devices/FloorSocket",
+              "Structure/Walls/WallSocket01",
+              "Structure/Walls/WallSocket02",
+              "Structure/Walls/WallSocketReinforced01",
+              "Structure/Walls/WallSocketArmored01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Gungan/WallSocketArmored01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/SithOrder/WallSocketArmored01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Kaminoan/WallSocketArmored01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Naboo/WallSocketArmored01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocket01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocket02",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocketReinforced01",
+              "Structure/Walls/StarWarsOverhaul/Genosian/WallSocketArmored01"
+            ]
+          },
+          "ParentId": "PowerGrid"
+        },
+        {
+          "Id": "FlightSystems",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.FlightSystems",
+          "Fallback": "Flight Systems",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/FlightSystems.png"
+        },
+        {
+          "Id": "Propulsion",
+          "Order": 4,
+          "Fallback": "Propulsion",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Propulsion",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Thruster",
+              "Objects/Devices/PrecisionThruster",
+              "Objects/Devices/FusionDrive",
+              "Objects/Devices/FTLDrive",
+              "Objects/Devices/WarpDriveMini",
+              "Objects/Devices/WarpDrive",
+              "Objects/Devices/VoidRipper"
+            ]
+          },
+          "ParentId": "FlightSystems"
+        },
+        {
+          "Id": "ShipSupport",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.ShipSupport",
+          "Fallback": "Ship Support",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/ShipSupport.png"
+        },
+        {
+          "Id": "ShipSystems",
+          "Order": 5,
+          "Fallback": "Maintenance",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Maintenance",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/ChargeStation",
+              "Objects/Devices/RepairStation",
+              "Objects/Devices/BotDock",
+              "Objects/Devices/NanobotHive",
+              "Objects/Devices/AutoPainter"
+            ]
+          },
+          "ParentId": "ShipSupport"
+        },
+        {
+          "Id": "EnvironmentalControl",
+          "Order": 6,
+          "Fallback": "Environmental Control",
+          "TranslationKey": "StarWarsOverhaul.Tabs.EnvironmentalControl",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/HeatSink",
+              "Objects/Devices/HeaterMini",
+              "Objects/Devices/Heater",
+              "Objects/Devices/OxygenPumpMini",
+              "Objects/Devices/OxygenPump",
+              "Objects/Devices/Radiator"
+            ]
+          },
+          "ParentId": "ShipSupport"
+        },
+        {
+          "Id": "Storage",
+          "Order": 7,
+          "Fallback": "Storage",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Storage",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/StorageMini",
+              "Objects/Devices/Storage",
+              "Objects/Devices/PartStorage"
+            ]
+          },
+          "ParentId": "ShipSupport"
+        },
+        {
+          "Id": "ShipManipulation",
+          "Order": 8,
+          "Fallback": "Ship Manipulation",
+          "TranslationKey": "StarWarsOverhaul.Tabs.ShipManipulation",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/WinchAnchor",
+              "Objects/Devices/WinchHook"
+            ]
+          },
+          "ParentId": "FlightSystems"
+        }
+      ],
+      "Icon": "Interface/Tabs/Engineering.png",
+      "IconLayout": "Stacked"
+    },
+    {
+      "Id": "Operations",
+      "Title": "Command Deck",
+      "TranslationKey": "StarWarsOverhaul.Decks.Operations",
+      "Order": 30,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "123B48",
+        "TabText": "8CEAFF",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "123B48",
+        "Text": "8CEAFF",
+        "Count": "8CEAFF",
+        "Content": "08181F",
+        "Button": "102B36",
+        "Border": "398BA5",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "Bridge",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.Bridge",
+          "Fallback": "Bridge",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/Bridge.png"
+        },
+        {
+          "Id": "Command",
+          "Order": 1,
+          "Fallback": "Command & Navigation",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Navigation",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/BridgeControls",
+              "Objects/Devices/Radar",
+              "Objects/Devices/SystemScanner"
+            ]
+          },
+          "ParentId": "Bridge"
+        },
+        {
+          "Id": "Communications",
+          "Order": 2,
+          "Fallback": "Communications",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Communications",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Communicator",
+              "Objects/Devices/Telescope"
+            ]
+          },
+          "ParentId": "Bridge"
+        },
+        {
+          "Id": "InformationSystems",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.InformationSystems",
+          "Fallback": "Information Systems",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/InformationSystems.png"
+        },
+        {
+          "Id": "Computing",
+          "Order": 3,
+          "Fallback": "Computing",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Computing",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/CPUModuleMini",
+              "Objects/Devices/CPUModule",
+              "Objects/Devices/DiskModuleMini",
+              "Objects/Devices/DiskModule",
+              "Objects/Devices/GPUModuleMini",
+              "Objects/Devices/GPUModule",
+              "Objects/Devices/MemoryModuleMini",
+              "Objects/Devices/MemoryModule",
+              "Objects/Devices/ShipComputer",
+              "Objects/Devices/QuantumShipComputer"
+            ]
+          },
+          "ParentId": "InformationSystems"
+        },
+        {
+          "Id": "Research",
+          "Order": 4,
+          "Fallback": "Research",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Research",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/ResearchStation",
+              "Objects/Devices/DataHarvesterBasic",
+              "Objects/Devices/DataHarvesterAdvanced",
+              "Objects/Devices/DataHarvesterQuantum",
+              "Objects/Devices/DatoidLoader",
+              "Objects/Devices/MLBooth"
+            ]
+          },
+          "ParentId": "InformationSystems"
+        },
+        {
+          "Id": "PlanetaryOperations",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.PlanetaryOperations",
+          "Fallback": "Planetary Operations",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/PlanetaryOperations.png"
+        },
+        {
+          "Id": "Transport",
+          "Order": 5,
+          "Fallback": "Transport",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Transport",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/CargoCopter",
+              "Objects/Devices/ReturnBeacon",
+              "Objects/Devices/Shuttle",
+              "Objects/Devices/Teleporter",
+              "Objects/Devices/TradePortal"
+            ]
+          },
+          "ParentId": "PlanetaryOperations"
+        },
+        {
+          "Id": "Terraforming",
+          "Order": 6,
+          "Fallback": "Terraforming",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Terraforming",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/TerraformControls",
+              "Objects/Devices/TerraformerAqua",
+              "Objects/Devices/TerraformerAtmo",
+              "Objects/Devices/TerraformerBio",
+              "Objects/Devices/TerraformerTerrain"
+            ]
+          },
+          "ParentId": "PlanetaryOperations"
+        }
+      ],
+      "Icon": "Interface/Tabs/Operations.png",
+      "IconLayout": "Stacked"
+    },
+    {
+      "Id": "Habitation",
+      "Title": "Crew Deck",
+      "TranslationKey": "StarWarsOverhaul.Decks.Habitation",
+      "Order": 40,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "1E4037",
+        "TabText": "A0E8C3",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "1E4037",
+        "Text": "A0E8C3",
+        "Count": "A0E8C3",
+        "Content": "0D1C18",
+        "Button": "142C24",
+        "Border": "468D73",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "CrewLiving",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.CrewLiving",
+          "Fallback": "Crew Quarters",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/CrewLiving.png"
+        },
+        {
+          "Id": "CrewQuarters",
+          "Order": 1,
+          "Fallback": "Sleeping Quarters",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Sleeping",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Furniture/BedSteel",
+              "Objects/Furniture/BedSteelDouble",
+              "Objects/Furniture/BedWood",
+              "Objects/Furniture/BedWoodDouble",
+              "Objects/Devices/SleepingPod",
+              "Objects/Furniture/PetBed",
+              "Objects/Furniture/PetBed02"
+            ]
+          },
+          "ParentId": "CrewLiving"
+        },
+        {
+          "Id": "Furnishings",
+          "Order": 2,
+          "Fallback": "Furnishings",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Furnishings",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Furniture/WardrobeSteel",
+              "Objects/Furniture/Armchair",
+              "Objects/Furniture/Sofa",
+              "Objects/Furniture/ChairSteel",
+              "Objects/Furniture/ChairWood",
+              "Objects/Furniture/TableSteel1x2",
+              "Objects/Furniture/TableSteel1x3",
+              "Objects/Furniture/TableWood1x2",
+              "Objects/Furniture/TableWood1x3",
+              "Objects/Furniture/Cabinet",
+              "Objects/Furniture/ChairCaptain",
+              "Objects/Devices/LightBlock"
+            ]
+          },
+          "ParentId": "CrewLiving"
+        },
+        {
+          "Id": "CrewServices",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.CrewServices",
+          "Fallback": "Crew Services",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/CrewServices.png"
+        },
+        {
+          "Id": "Sanitation",
+          "Order": 3,
+          "Fallback": "Sanitation",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Sanitation",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Shower",
+              "Objects/Devices/Toilet"
+            ]
+          },
+          "ParentId": "CrewServices"
+        },
+        {
+          "Id": "Amenities",
+          "Order": 4,
+          "Fallback": "Food & Recreation",
+          "TranslationKey": "StarWarsOverhaul.Tabs.FoodRecreation",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/CoffeeMaker",
+              "Objects/Devices/Fridge",
+              "Objects/Devices/Freezer",
+              "Objects/Devices/BeverageCooler",
+              "Objects/Devices/CookingStation",
+              "Objects/Devices/AutoKitchen",
+              "Objects/Devices/ArcadeCabinet",
+              "Objects/Devices/Jukebox",
+              "Objects/Devices/KaraokeMachine",
+              "Objects/Devices/Treadmill",
+              "Objects/Devices/PlanterMini",
+              "Objects/Devices/Planter",
+              "Objects/Devices/TubeFeeder",
+              "Objects/Furniture/Pantry",
+              "Objects/Furniture/LargePantry",
+              "Objects/Furniture/PetBowl"
+            ]
+          },
+          "ParentId": "CrewServices"
+        }
+      ],
+      "Icon": "Interface/Tabs/Habitation.png",
+      "IconLayout": "Stacked"
+    },
+    {
+      "Id": "Defense",
+      "Title": "Tactical",
+      "TranslationKey": "StarWarsOverhaul.Decks.Defense",
+      "Order": 50,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "49232B",
+        "TabText": "FFA5A5",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "49232B",
+        "Text": "FFA5A5",
+        "Count": "FFA5A5",
+        "Content": "1C0D12",
+        "Button": "31191F",
+        "Border": "A64B59",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "ShipArmament",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.ShipArmament",
+          "Fallback": "Ship Armament",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/ShipArmament.png"
+        },
+        {
+          "Id": "Weapons",
+          "Order": 1,
+          "Fallback": "Internal Weapons",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Automated",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/MiniTurret",
+              "Objects/Devices/FluidCannon"
+            ]
+          },
+          "ParentId": "ShipArmament"
+        },
+        {
+          "Id": "Heavy",
+          "Order": 2,
+          "Fallback": "External Weapons",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Heavy",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/InterceptorTurret",
+              "Objects/Devices/RocketPod",
+              "Objects/Devices/HeavyLaser",
+              "Objects/Devices/GaussStriker",
+              "Objects/Devices/ShredderCannon",
+              "Objects/Devices/SectorNuke"
+            ]
+          },
+          "ParentId": "ShipArmament"
+        },
+        {
+          "Id": "DefensiveSystems",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.DefensiveSystems",
+          "Fallback": "Defensive Systems",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/DefensiveSystems.png"
+        },
+        {
+          "Id": "Protection",
+          "Order": 3,
+          "Fallback": "Shields & Protection",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Shields",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/ShieldEmitter",
+              "Objects/Devices/EmergencySiren",
+              "Objects/Devices/FirefoamCapsule"
+            ]
+          },
+          "ParentId": "DefensiveSystems"
+        },
+        {
+          "Id": "Tactical",
+          "Order": 4,
+          "Fallback": "Tactical Support",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Tactical",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Furniture/WeaponsLocker",
+              "Objects/Devices/BattleStation",
+              "Objects/Devices/BetaWaveEmitter",
+              "Objects/Devices/FluxCapacitor",
+              "Objects/Devices/FluxVent",
+              "Objects/Defenses/Sandbags01",
+              "Objects/Devices/TractorBeam",
+              "Objects/Devices/Xenodetector",
+              "Objects/Devices/IntrusionSuite"
+            ]
+          },
+          "ParentId": "DefensiveSystems"
+        }
+      ],
+      "Icon": "Interface/Tabs/Defense.png",
+      "IconLayout": "Stacked"
+    },
+    {
+      "Id": "Industry",
+      "Title": "Foundry",
+      "TranslationKey": "StarWarsOverhaul.Decks.Industry",
+      "Order": 60,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "492B1E",
+        "TabText": "FFB98A",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "492B1E",
+        "Text": "FFB98A",
+        "Count": "FFB98A",
+        "Content": "1B100C",
+        "Button": "322017",
+        "Border": "C77943",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "Production",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.Production",
+          "Fallback": "Production",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/Production.png"
+        },
+        {
+          "Id": "Manufacturing",
+          "Order": 1,
+          "Fallback": "Manufacturing",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Manufacturing",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/CraftingStation",
+              "Objects/Devices/Loom",
+              "Objects/Devices/Assembler",
+              "Objects/Devices/Fabricator",
+              "Objects/Devices/AssemblyHub"
+            ]
+          },
+          "ParentId": "Production"
+        },
+        {
+          "Id": "Processing",
+          "Order": 2,
+          "Fallback": "Processing",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Processing",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Grinder",
+              "Objects/Devices/Furnace",
+              "Objects/Devices/Refinery",
+              "Objects/Devices/Centrifuge",
+              "Objects/Devices/Converter",
+              "Objects/Devices/IceMaker"
+            ]
+          },
+          "ParentId": "Production"
+        },
+        {
+          "Id": "ResourceRecovery",
+          "GroupOnly": true,
+          "TranslationKey": "StarWarsOverhaul.Decks.ResourceRecovery",
+          "Fallback": "Resource Recovery",
+          "ShowCount": true,
+          "HeaderArtwork": "Interface/Groups/ResourceRecovery.png"
+        },
+        {
+          "Id": "Extraction",
+          "Order": 3,
+          "Fallback": "Extraction",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Extraction",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/BeamDrill",
+              "Objects/Devices/AutodrillRig",
+              "Objects/Devices/NutrientExtractor"
+            ]
+          },
+          "ParentId": "ResourceRecovery"
+        },
+        {
+          "Id": "Recycling",
+          "Order": 4,
+          "Fallback": "Recycling",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Recycling",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Disassembler",
+              "Objects/Devices/Recycler"
+            ]
+          },
+          "ParentId": "ResourceRecovery"
+        }
+      ],
+      "Icon": "Interface/Tabs/Industry.png",
+      "IconLayout": "Stacked"
+    },
+    {
+      "Id": "Medical",
+      "Title": "Medbay",
+      "TranslationKey": "StarWarsOverhaul.Decks.Medical",
+      "Order": 70,
+      "InsertAfter": "Security",
+      "Colors": {
+        "Tab": "173847",
+        "TabText": "B5F6FF",
+        "Selected": "F7C751",
+        "SelectedText": "101721",
+        "Heading": "173847",
+        "Text": "B5F6FF",
+        "Count": "B5F6FF",
+        "Content": "09191F",
+        "Button": "102C35",
+        "Border": "62C7C6",
+        "Name": "F1F3FB"
+      },
+      "Sections": [
+        {
+          "Id": "Treatment",
+          "Order": 1,
+          "Fallback": "Medical Treatment",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Treatment",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/AutoDoc",
+              "Objects/Devices/SurgeryHub"
+            ]
+          },
+          "HeaderArtwork": "Interface/Groups/Treatment.png"
+        },
+        {
+          "Id": "Biological",
+          "Order": 2,
+          "Fallback": "Biological Services",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Biological",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/CloningPod",
+              "Objects/Devices/OrganStorage",
+              "Objects/Devices/Morgue"
+            ]
+          },
+          "HeaderArtwork": "Interface/Groups/Biological.png"
+        },
+        {
+          "Id": "Consciousness",
+          "Order": 3,
+          "Fallback": "Consciousness Management",
+          "TranslationKey": "StarWarsOverhaul.Tabs.Consciousness",
+          "ShowCount": true,
+          "DefaultCollapsed": false,
+          "SortMode": "DefinitionOrder",
+          "Include": {
+            "Definitions": [
+              "Objects/Devices/Replicator",
+              "Objects/Devices/Mechuary",
+              "Objects/Devices/SuicideBooth"
+            ]
+          },
+          "HeaderArtwork": "Interface/Groups/Consciousness.png"
+        }
+      ],
+      "Icon": "Interface/Tabs/Medical.png",
+      "IconLayout": "Stacked"
+    }
+  ]
+}

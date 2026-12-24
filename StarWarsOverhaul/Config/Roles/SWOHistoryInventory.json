@@ -1,0 +1,16 @@
+{
+  "Id": "SWOHistoryInventory",
+  "Species": [
+    "InventoryDroidAP5",
+    "WDDAdminmech"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

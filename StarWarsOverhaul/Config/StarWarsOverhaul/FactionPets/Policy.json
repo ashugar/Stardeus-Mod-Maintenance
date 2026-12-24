@@ -1,0 +1,15 @@
+{
+  "Id": "SWOFactionPets",
+  "SchemaVersion": 1,
+  "PreferredPercent": 70,
+  "OtherPercent": 15,
+  "CorePercent": 15,
+  "Profiles": [
+    { "Faction": "RebelAlliance", "Preferred": ["Porg", "TookaLothCat", "Convor", "Tauntaun", "Vulptex"] },
+    { "Faction": "TradeFederation", "Preferred": ["Kaadu", "Falumpaset", "PufferPig", "Voorpak"] },
+    { "Faction": "GalacticRepublic", "Preferred": ["TookaLothCat", "Voorpak", "Convor", "Kaadu", "Charhound"] },
+    { "Faction": "HuttCartel", "Preferred": ["KowakianMonkeyLizard", "Massiff", "Nexu", "Blurrg", "Bantha"] },
+    { "Faction": "SalvagersGuild", "Preferred": ["Bantha", "Eopie", "Blurrg", "Massiff", "PufferPig"] },
+    { "Faction": "ImperialRemnant", "Preferred": ["K9", "Massiff", "Charhound", "Nexu", "Varactyl"] }
+  ]
+}

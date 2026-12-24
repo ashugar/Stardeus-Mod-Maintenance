@@ -7,6 +7,8 @@ using Game.Data;
 using Game.Data.Factions;
 using Game.Systems.AI.Combat;
 using Game.Systems.Creatures;
+using Game.Systems.Diplomacy;
+using Game.Systems.Ships;
 using Game.Systems.Naming;
 using Game.Systems.Quests;
 using Game.Systems.Story;
@@ -54,6 +56,8 @@ namespace Game.Systems.StarWarsOverhaul
         (typeof(CapsuleBeingStoryEvent), "OnStart") })
         Patch(entry.Item1, entry.Item2, typeof(void), new[] { typeof(StoryContext), typeof(StoryEventData) },
           transpiler: nameof(EventFactory));
+      Patch(typeof(GiftGen), "TryItem_Being_N2P", typeof(bool), new[] { typeof(Rng), typeof(GiftItem) },
+        transpiler: nameof(GiftFactory));
       Patch(typeof(SpawnPassengerQuestStep), "SpawnPassenger", typeof(void), Type.EmptyTypes,
         transpiler: nameof(PassengerFactory));
     }
@@ -92,9 +96,9 @@ namespace Game.Systems.StarWarsOverhaul
       if (warnings.Add(scope)) D.Warn("SWO population {0} disabled/fell back to Core: {1}", scope, error.Message);
     }
 
-    private static void Sleeper(ref Species __1, Rng __2)
+    private static void Sleeper(ManifestSys __instance, ref Species __1, Rng __2)
     {
-      try { __1 = PopulationPolicy.Choose(__1, __2, "Stasis"); }
+      try { __1 = PopulationPolicy.ChooseFor(__instance.S, __1, __2, "Stasis"); }
       catch (Exception error) { Warn("stasis selection", error); }
     }
 
@@ -104,9 +108,12 @@ namespace Game.Systems.StarWarsOverhaul
       catch (Exception error) { Warn("raid selection", error); }
     }
 
-    private static void SurvivorPool(FactionDef fac, Dictionary<Species, float> __result)
+    private static void SurvivorPool(GameState __0, FactionDef fac, Dictionary<Species, float> __result)
     {
-      try { PopulationPolicy.Redistribute(__result, "Survivor", fac); }
+      try {
+        if (!FactionPopulation.ApplySurvivors(__0,fac,__result))
+          PopulationPolicy.Redistribute(__result, "Survivor", fac);
+      }
       catch (Exception error) { Warn("survivor selection", error); }
     }
 
@@ -143,6 +150,44 @@ namespace Game.Systems.StarWarsOverhaul
       catch (Exception error) { Warn(__originalMethod.DeclaringType.Name, error); return original; }
     }
 
+    // Gifts borrow a raid pool. Change the selected civilian only inside the
+    // NPC-to-player gift builder. Never change the shared raid selector.
+    public static IEnumerable<CodeInstruction> GiftFactory(IEnumerable<CodeInstruction> instructions)
+    {
+      var original=instructions.ToList();
+      try
+      {
+        var ctor=AccessTools.Constructor(typeof(GenBeingVars),new[]{typeof(Species),typeof(BeingType)});
+        var state=AccessTools.DeclaredField(typeof(GiftGen),"S");
+        var ship=AccessTools.DeclaredField(typeof(GiftGen),"ship");
+        var factory=AccessTools.DeclaredMethod(typeof(PopulationIntegrationSys),nameof(GiftVars));
+        if(state?.FieldType!=typeof(GameState) || ship?.FieldType!=typeof(NPCShip) ||
+           state.IsStatic || ship.IsStatic || ctor==null || factory==null)
+          throw new InvalidOperationException("gift context unavailable");
+        var index=original.Select((op,i)=>(op,i)).Single(x=>x.op.opcode==OpCodes.Newobj && Equals(x.op.operand,ctor)).i;
+        var codes=original.Select(op=>new CodeInstruction(op)).ToList();
+        var first=new CodeInstruction(OpCodes.Ldarg_1);
+        first.labels.AddRange(codes[index].labels);
+        first.blocks.AddRange(codes[index].blocks);
+        codes.RemoveAt(index);
+        codes.InsertRange(index,new[]{first,new CodeInstruction(OpCodes.Ldarg_0),
+          new CodeInstruction(OpCodes.Ldfld,state),new CodeInstruction(OpCodes.Ldarg_0),
+          new CodeInstruction(OpCodes.Ldfld,ship),new CodeInstruction(OpCodes.Call,factory)});
+        return codes;
+      }
+      catch(Exception e){Warn("gift builder",e);return original;}
+    }
+    public static GenBeingVars GiftVars(Species original,BeingType type,Rng rng,GameState state,NPCShip ship)
+    {
+      var selected=original;
+      try
+      {
+        if(type==BeingType.Neutral)
+          selected=FactionPopulation.Select(state,original,rng,"Gift",ship?.Faction)??original;
+      }
+      catch(Exception e){Warn("gift population",e);}
+      return new GenBeingVars(selected,type);
+    }
     public static IEnumerable<CodeInstruction> PassengerFactory(IEnumerable<CodeInstruction> instructions,
       MethodBase __originalMethod)
     {

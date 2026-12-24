@@ -1,0 +1,28 @@
+{
+  "Id": "Research/Robotics/SWOBattleDroids",
+  "Tier": 3,
+  "IsAbstract": true,
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewB1BattleDroid01",
+  "NameKey": "StarWarsOverhaul.Research.BattleDroids",
+  "DescKey": "StarWarsOverhaul.Research.BattleDroids.desc",
+  "Researchable": {
+    "IsTreeNode": true,
+    "Prerequisites": [
+      "Research/Robotics/PartsImproved"
+    ],
+    "DatoidCosts": [
+      {
+        "TypeId": "DatoidSynthetic",
+        "StackSize": 7
+      },
+      {
+        "TypeId": "DatoidEnergy",
+        "StackSize": 6
+      },
+      {
+        "TypeId": "DatoidTechHigh",
+        "StackSize": 10
+      }
+    ]
+  }
+}

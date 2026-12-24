@@ -99,6 +99,5 @@
   ],
   "NameKey": "StarWarsOverhaul.Structure.SithOrder.FloorVent01",
   "DescKey": "structure.floors.floorvent01.desc",
-  "UseParentTexts": false,
-  "BuildGroup": "StarWarsOverhaul.SithOrder.Floor"
+  "UseParentTexts": false
 }

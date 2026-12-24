@@ -1,0 +1,16 @@
+{
+  "Id": "SWOHistoryDepot",
+  "Species": [
+    "GNKPowerDroid",
+    "InventoryDroidAP5"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

@@ -4,7 +4,7 @@
   "PreviewIcon": "Icons/Droideka",
   "Researchable": {
     "Prerequisites": [
-      "Research/Robotics/Robot"
+      "Research/Robotics/SWOBattleDroids"
     ]
   },
   "Components": [

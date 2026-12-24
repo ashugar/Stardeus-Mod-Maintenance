@@ -1,0 +1,28 @@
+{
+  "Id": "Research/Robotics/SWOSupportDroids",
+  "Tier": 3,
+  "IsAbstract": true,
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewBDSeriesDroid01",
+  "NameKey": "StarWarsOverhaul.Research.SupportDroids",
+  "DescKey": "StarWarsOverhaul.Research.SupportDroids.desc",
+  "Researchable": {
+    "IsTreeNode": true,
+    "Prerequisites": [
+      "Research/Robotics/PartsImproved"
+    ],
+    "DatoidCosts": [
+      {
+        "TypeId": "DatoidSynthetic",
+        "StackSize": 6
+      },
+      {
+        "TypeId": "DatoidEnergy",
+        "StackSize": 5
+      },
+      {
+        "TypeId": "DatoidTechHigh",
+        "StackSize": 8
+      }
+    ]
+  }
+}

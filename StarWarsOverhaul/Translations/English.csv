@@ -1281,82 +1281,82 @@ StarWarsOverhaul.Structure.Naboo.Window02,Naboo Interior Viewport,,Naboo structu
 StarWarsOverhaul.Structure.Naboo.WindowArmored01,Naboo Armored Viewport,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.Structure.Naboo.WindowReinforced01,Naboo Reinforced Viewport,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.BuildMenu.Naboo,Naboo,,Naboo build menu heading. AI-translated.
-StarWarsOverhaul.Structure.Genosian.Door01,Genosian Blast Door,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Door02,Genosian Interior Door,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Genosian Airlock,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Genosian Cooling Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01,Genosian Deck Plating,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Angle,Genosian Deck Plating (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Lit,Genosian Deck Plating (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02,Genosian Checkered Deck Plating,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Angle,Genosian Checkered Deck Plating (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Lit,Genosian Checkered Deck Plating (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03,Genosian Geometric Deck Plating,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Angle,Genosian Geometric Deck Plating (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Lit,Genosian Geometric Deck Plating (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04,Genosian Striped Deck Plating,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Angle,Genosian Striped Deck Plating (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Lit,Genosian Striped Deck Plating (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01,Genosian Armored Deck Plating,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Genosian Armored Deck Plating (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Genosian Armored Deck Plating (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02,Genosian Segmented Armored Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Genosian Segmented Armored Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Genosian Segmented Armored Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03,Genosian Quadrant Armored Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Genosian Quadrant Armored Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Genosian Quadrant Armored Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04,Genosian Vented Armored Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Genosian Vented Armored Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Genosian Vented Armored Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05,Genosian Cross-Braced Armored Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Genosian Cross-Braced Armored Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Genosian Cross-Braced Armored Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01,Genosian Observation Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Genosian Observation Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble01,Genosian White Stone Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble02,Genosian Dark Stone Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Genosian Reinforced Deck Plating,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Genosian Reinforced Deck Plating (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Genosian Reinforced Deck Plating (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Genosian Diagonal Reinforced Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Genosian Diagonal Reinforced Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Genosian Diagonal Reinforced Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Genosian Hazard Reinforced Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Genosian Hazard Reinforced Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Genosian Hazard Reinforced Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Genosian Interlocking Reinforced Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Genosian Interlocking Reinforced Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Genosian Interlocking Reinforced Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Genosian Hex-Grille Reinforced Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Genosian Hex-Grille Reinforced Deck (Angled),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Genosian Hex-Grille Reinforced Deck (Illuminated),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorVent01,Genosian Ventilation Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood01,Genosian Officers' Quarters Decking,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood02,Genosian Diagonal Quarters Decking,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame01,Genosian Deck Framework,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame02,Genosian Diagonal Deck Framework,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Genosian Heating Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Genosian Life-Support Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Genosian Tractor-Beam Target,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TrapFloor,Genosian Security Trap Deck,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent01,Genosian Ventilation Grille,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent02,Genosian Interior Ventilation Grille,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentArmored01,Genosian Armored Ventilation Grille,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentReinforced01,Genosian Reinforced Ventilation Grille,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall01,Genosian Bulkhead,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall02,Genosian Interior Bulkhead,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallArmored01,Genosian Armored Bulkhead,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallReinforced01,Genosian Reinforced Bulkhead,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket01,Genosian Power Coupling,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket02,Genosian Interior Power Coupling,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Genosian Armored Power Coupling,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Genosian Reinforced Power Coupling,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window01,Genosian Viewport,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window02,Genosian Interior Viewport,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowArmored01,Genosian Armored Viewport,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Genosian Reinforced Viewport,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; proper name.
+StarWarsOverhaul.Structure.Genosian.Door01,Geonosian Blast Door,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Door02,Geonosian Interior Door,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Geonosian Airlock,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Geonosian Cooling Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01,Geonosian Deck Plating,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Angle,Geonosian Deck Plating (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Lit,Geonosian Deck Plating (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02,Geonosian Checkered Deck Plating,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Angle,Geonosian Checkered Deck Plating (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Lit,Geonosian Checkered Deck Plating (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03,Geonosian Geometric Deck Plating,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Angle,Geonosian Geometric Deck Plating (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Lit,Geonosian Geometric Deck Plating (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04,Geonosian Striped Deck Plating,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Angle,Geonosian Striped Deck Plating (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Lit,Geonosian Striped Deck Plating (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01,Geonosian Armored Deck Plating,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Geonosian Armored Deck Plating (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Geonosian Armored Deck Plating (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02,Geonosian Segmented Armored Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Geonosian Segmented Armored Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Geonosian Segmented Armored Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03,Geonosian Quadrant Armored Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Geonosian Quadrant Armored Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Geonosian Quadrant Armored Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04,Geonosian Vented Armored Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Geonosian Vented Armored Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Geonosian Vented Armored Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05,Geonosian Cross-Braced Armored Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Geonosian Cross-Braced Armored Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Geonosian Cross-Braced Armored Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01,Geonosian Observation Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Geonosian Observation Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble01,Geonosian White Stone Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble02,Geonosian Dark Stone Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Geonosian Reinforced Deck Plating,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Geonosian Reinforced Deck Plating (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Geonosian Reinforced Deck Plating (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Geonosian Diagonal Reinforced Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Geonosian Diagonal Reinforced Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Geonosian Diagonal Reinforced Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Geonosian Hazard Reinforced Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Geonosian Hazard Reinforced Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Geonosian Hazard Reinforced Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Geonosian Interlocking Reinforced Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Geonosian Interlocking Reinforced Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Geonosian Interlocking Reinforced Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Geonosian Hex-Grille Reinforced Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Geonosian Hex-Grille Reinforced Deck (Angled),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Geonosian Hex-Grille Reinforced Deck (Illuminated),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorVent01,Geonosian Ventilation Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood01,Geonosian Officers' Quarters Decking,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood02,Geonosian Diagonal Quarters Decking,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame01,Geonosian Deck Framework,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame02,Geonosian Diagonal Deck Framework,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Geonosian Heating Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Geonosian Life-Support Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Geonosian Tractor-Beam Target,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TrapFloor,Geonosian Security Trap Deck,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent01,Geonosian Ventilation Grille,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent02,Geonosian Interior Ventilation Grille,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentArmored01,Geonosian Armored Ventilation Grille,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentReinforced01,Geonosian Reinforced Ventilation Grille,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall01,Geonosian Bulkhead,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall02,Geonosian Interior Bulkhead,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallArmored01,Geonosian Armored Bulkhead,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallReinforced01,Geonosian Reinforced Bulkhead,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket01,Geonosian Power Coupling,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket02,Geonosian Interior Power Coupling,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Geonosian Armored Power Coupling,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Geonosian Reinforced Power Coupling,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window01,Geonosian Viewport,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window02,Geonosian Interior Viewport,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowArmored01,Geonosian Armored Viewport,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Geonosian Reinforced Viewport,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.BuildMenu.Genosian,Geonosian,,Geonosian build menu heading; proper name.
 "species.Wookiee","Wookiee","","Species proper name; one species with three shared fur tints."
 "bodypart.Body.BodyWookiee","Wookiee: Body","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyWookiee.desc","Wookiee: Body","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -2452,3 +2452,111 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Foot.TrotterRearFalumpaset.desc","An organic Falumpaset foot.","","Native Pig counterpart description; functional part."
 "bodypart.Tail.TailFalumpaset","Falumpaset — Tail","","Native Pig functional anatomy counterpart."
 "bodypart.Tail.TailFalumpaset.desc","An organic Falumpaset tail.","","Native Pig counterpart description; functional part."
+"role.SWOHistoryFactory","Factory inspection","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryTrials","Diagnostic trials","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryReserve","Reserve unit","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryStation","Station duty","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFleet","Fleet service","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryClinic","Clinic assistant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySurgery","Surgical support","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLab","Laboratory assistant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryArchive","Archive attendant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryAnalysis","Data analyst","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryWorkshop","Workshop assistant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryMaintenance","Maintenance crew","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryConstruction","Construction crew","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryCargo","Cargo handler","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryDepot","Supply depot attendant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryInventory","Inventory clerk","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPower","Mobile power supply","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryProtocol","Protocol officer","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLiaison","Diplomatic liaison","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySecurity","Security detail","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryEscort","Convoy escort","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPatrol","Garrison patrol","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFront","Frontline service","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryRecon","Reconnaissance unit","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySpecial","Special operations","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Companion","Crew companion","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Watch","Watchdog","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Tracking","Tracking dog","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Service","Service dog","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Pet","Ship mascot","","SWO droid or K9 backstory. AI-generated label."
+StarWarsOverhaul.Hull.GeonosianArmored,Geonosian Armored,,Geonosian armored outer hull
+StarWarsOverhaul.Hull.GeonosianBulkhead,Geonosian Bulkhead,,Geonosian bulkhead outer hull
+StarWarsOverhaul.Tabs.Shipyard,Shipyard,,SWO build menu tab (Shipyard). AI-generated label.
+StarWarsOverhaul.Tabs.Engineering,Engineering,,SWO build menu tab (Engineering). AI-generated label.
+StarWarsOverhaul.Tabs.Operations,Operations,,SWO build menu tab (Operations). AI-generated label.
+StarWarsOverhaul.Tabs.Habitation,Habitation,,SWO build menu tab (Habitation). AI-generated label.
+StarWarsOverhaul.Tabs.Defense,Defense,,SWO build menu tab (Defense). AI-generated label.
+StarWarsOverhaul.Tabs.Power,Power,,SWO build menu tab (Power). AI-generated label.
+StarWarsOverhaul.Tabs.ShipSystems,Ship Systems,,SWO build menu tab (Ship Systems). AI-generated label.
+StarWarsOverhaul.Tabs.Command,Command,,SWO build menu tab (Command). AI-generated label.
+StarWarsOverhaul.Tabs.Computing,Computing,,SWO build menu tab (Computing). AI-generated label.
+StarWarsOverhaul.Tabs.CrewQuarters,Crew Quarters,,SWO build menu tab (Crew Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Amenities,Amenities,,SWO build menu tab (Amenities). AI-generated label.
+StarWarsOverhaul.Tabs.Weapons,Weapons,,SWO build menu tab (Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Protection,Protection,,SWO build menu tab (Protection). AI-generated label.
+StarWarsOverhaul.Tabs.PowerGeneration,Power Generation,,SWO build menu tab (Power Generation). AI-generated label.
+StarWarsOverhaul.Tabs.PowerStorage,Power Storage,,SWO build menu tab (Power Storage). AI-generated label.
+StarWarsOverhaul.Tabs.Distribution,Distribution,,SWO build menu tab (Distribution). AI-generated label.
+StarWarsOverhaul.Tabs.Propulsion,Propulsion,,SWO build menu tab (Propulsion). AI-generated label.
+StarWarsOverhaul.Tabs.Maintenance,Maintenance,,SWO build menu tab (Maintenance). AI-generated label.
+StarWarsOverhaul.Tabs.Navigation,Command & Navigation,,SWO build menu tab (Command & Navigation). AI-generated label.
+StarWarsOverhaul.Tabs.Communications,Communications,,SWO build menu tab (Communications). AI-generated label.
+StarWarsOverhaul.Tabs.Research,Research,,SWO build menu tab (Research). AI-generated label.
+StarWarsOverhaul.Tabs.Sleeping,Sleeping Quarters,,SWO build menu tab (Sleeping Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Furnishings,Furnishings,,SWO build menu tab (Furnishings). AI-generated label.
+StarWarsOverhaul.Tabs.Sanitation,Sanitation,,SWO build menu tab (Sanitation). AI-generated label.
+StarWarsOverhaul.Tabs.FoodRecreation,Food & Recreation,,SWO build menu tab (Food & Recreation). AI-generated label.
+StarWarsOverhaul.Tabs.Automated,Internal Weapons,,SWO build menu tab (Internal Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Heavy,External Weapons,,SWO build menu tab (External Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.EnvironmentalControl,Environmental Control,,SWO build menu tab (Environmental Control). AI-generated label.
+StarWarsOverhaul.Tabs.Shields,Shields & Protection,,SWO build menu tab (Shields & Protection). AI-generated label.
+StarWarsOverhaul.Tabs.Tactical,Tactical Support,,SWO build menu tab (Tactical Support). AI-generated label.
+StarWarsOverhaul.Tabs.Industry,Industry,,SWO build menu tab (Industry). AI-generated label.
+StarWarsOverhaul.Tabs.Medical,Medical,,SWO build menu tab (Medical). AI-generated label.
+StarWarsOverhaul.Tabs.Storage,Storage,,SWO build menu tab (Storage). AI-generated label.
+StarWarsOverhaul.Tabs.ShipManipulation,Ship Manipulation,,SWO build menu tab (Ship Manipulation). AI-generated label.
+StarWarsOverhaul.Tabs.Transport,Transport,,SWO build menu tab (Transport). AI-generated label.
+StarWarsOverhaul.Tabs.Terraforming,Terraforming,,SWO build menu tab (Terraforming). AI-generated label.
+StarWarsOverhaul.Tabs.Manufacturing,Manufacturing,,SWO build menu tab (Manufacturing). AI-generated label.
+StarWarsOverhaul.Tabs.Processing,Processing,,SWO build menu tab (Processing). AI-generated label.
+StarWarsOverhaul.Tabs.Extraction,Extraction,,SWO build menu tab (Extraction). AI-generated label.
+StarWarsOverhaul.Tabs.Recycling,Recycling,,SWO build menu tab (Recycling). AI-generated label.
+StarWarsOverhaul.Tabs.Treatment,Medical Treatment,,SWO build menu tab (Medical Treatment). AI-generated label.
+StarWarsOverhaul.Tabs.Biological,Biological Services,,SWO build menu tab (Biological Services). AI-generated label.
+StarWarsOverhaul.Tabs.Consciousness,Consciousness Management,,SWO build menu tab (Consciousness Management). AI-generated label.
+"StarWarsOverhaul.Research.ConstructionDroids","Construction Droids","","Robotics research card title"
+"StarWarsOverhaul.Research.ConstructionDroids.desc","R-Series Construction Droid • ASP General Purpose Droid • Pit Droid • K-9","","Models unlocked by this research"
+"StarWarsOverhaul.Research.MedicalDroids","Medical Droids","","Robotics research card title"
+"StarWarsOverhaul.Research.MedicalDroids.desc","2-1B Medical Droid • GH-7 Analysis Droid • FX-7 Medical Assistant","","Models unlocked by this research"
+"StarWarsOverhaul.Research.TransportDroids","Transport Droids","","Robotics research card title"
+"StarWarsOverhaul.Research.TransportDroids.desc","AP-5-style Inventory Droid • KX Security Droid • GNK Power Droid","","Models unlocked by this research"
+"StarWarsOverhaul.Research.SupportDroids","Support Droids","","Robotics research card title"
+"StarWarsOverhaul.Research.SupportDroids.desc","BD-series Droid • WDD Adminmech • Protocol Droid","","Models unlocked by this research"
+"StarWarsOverhaul.Research.BattleDroids","Battle Droids","","Robotics research card title"
+"StarWarsOverhaul.Research.BattleDroids.desc","B1 Battle Droid • B2 Super Battle Droid • Droideka","","Models unlocked by this research"
+"StarWarsOverhaul.Research.AdvancedBattleDroids","Advanced Battle Droids","","Robotics research card title"
+"StarWarsOverhaul.Research.AdvancedBattleDroids.desc","BX Commando Droid • IG-series Droid • Imperial Dark Trooper","","Models unlocked by this research"
+"StarWarsOverhaul.Legacy.All","Earlier research already allows all these frames.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Medical","Earlier research covers GH-7 and FX-7. New frame: 2-1B.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Support","Earlier research covers BD and WDD. New frame: Protocol Droid.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Cost","Research costs Datoids and disk space and counts toward tier progress.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Decks.Operations","Command Deck","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Habitation","Crew Deck","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Defense","Tactical","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Industry","Foundry","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Medical","Medbay","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PowerGrid","Power Grid","","Construction department or group heading"
+"StarWarsOverhaul.Decks.FlightSystems","Flight Systems","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipSupport","Ship Support","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Bridge","Bridge","","Construction department or group heading"
+"StarWarsOverhaul.Decks.InformationSystems","Information Systems","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PlanetaryOperations","Planetary Operations","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewLiving","Crew Quarters","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewServices","Crew Services","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipArmament","Ship Armament","","Construction department or group heading"
+"StarWarsOverhaul.Decks.DefensiveSystems","Defensive Systems","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Production","Production","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ResourceRecovery","Resource Recovery","","Construction department or group heading"

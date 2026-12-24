@@ -1,0 +1,31 @@
+{
+  "Id": "SWOHistoryReserve",
+  "Species": [
+    "AnalysisDroidGH7",
+    "ASPGeneralPurposeDroid",
+    "B1BattleDroid",
+    "B2SuperBattleDroid",
+    "BDSeriesDroid",
+    "BXCommandoDroid",
+    "Droideka",
+    "GNKPowerDroid",
+    "IGSeriesDroid",
+    "ImperialDarkTrooper",
+    "InventoryDroidAP5",
+    "KXSecurityDroid",
+    "MedicalAssistantFX7",
+    "MedicalDroid21B",
+    "PitDroid",
+    "ProtocolDroid",
+    "WDDAdminmech"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 0.25,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}
