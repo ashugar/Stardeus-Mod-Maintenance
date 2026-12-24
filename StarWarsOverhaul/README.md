@@ -1,6 +1,6 @@
 # Star Wars Overhaul
 
-Release **0.5.2** · 23 December 2026
+Release **0.6.9** · 23 December 2026
 
 ## Starting factions and construction
 

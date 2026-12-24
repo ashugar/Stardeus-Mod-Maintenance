@@ -39,8 +39,8 @@ The selected payload contains 13,548 files. The 48 previously sanitized PNGs ret
 
 Runtime observations cover the preceding development build. The release rebuild updates the consumer and assembly version. Fresh gameplay validation remains pending.
 
-## Player faction snapshot — 0.5.2
+## Player faction snapshot — 0.6.9
 
-On 23 December 2026 the maintainer requested this snapshot before Workshop publication. The exception applies to this release only. Future mirrors retain the publication trigger and seven-day interval.
+On 23 December 2026 the maintainer requested a pre-publication mirror and its version correction. Version 0.6.9 supersedes the unpublished 0.5.2 candidate from PR #163. The correction follows the [release numbering convention](ROADMAP.md#release-numbering). The exception applies to this release only. Future mirrors retain the publication trigger and seven-day interval.
 
 The snapshot includes the player faction work through 6A.9.5.1. NPC faction conversion remains in planning. Workshop publication is pending. See [current status](CURRENT-STATUS.md) for the distinction between development gameplay evidence and the release rebuild.

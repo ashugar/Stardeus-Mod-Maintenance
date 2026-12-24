@@ -1,6 +1,12 @@
 # Star Wars Overhaul roadmap
 
-Release **0.5.2** · 23 December 2026
+Release **0.6.9** · 23 December 2026
+
+## Release numbering
+
+The middle number tracks the development phase. The last number counts release milestones within that phase. Phase 6A.9 maps to **0.6.9**, including the work through 6A.9.5.1. Internal iterations and test sessions do not advance the public version.
+
+Phase 6B.1 and 6B.2 continue with 0.6.10 and 0.6.11. Phases 7 through 11 start at 0.7.0, 0.8.0, 0.9.0, 0.10.0 and 0.11.0 respectively. The full release is reserved for 1.0.0. Earlier release numbers remain unchanged.
 
 ## Phase 6 progress
 

@@ -1,6 +1,6 @@
 # Phase 11 — Code and resource cleanup
 
-The user deferred this work on 4 December 2026. Cleanup remains deferred in SWO **0.5.2**. This document records future work; it does not authorize or claim a new cleanup implementation.
+The user deferred this work on 4 December 2026. Cleanup remains deferred in SWO **0.6.9**. This document records future work; it does not authorize or claim a new cleanup implementation.
 
 ## Why this remains on the roadmap
 

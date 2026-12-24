@@ -1,8 +1,8 @@
 # Star Wars Overhaul — current status
 
-Release **0.5.2** · 23 December 2026
+Release **0.6.9** · 23 December 2026
 
-## 0.5.2 — Player factions and droid research
+## 0.6.9 — Player factions and droid research
 
 The release includes changes through Phase 6A.9.5.1. Starting profiles control crew setup, workers, civilian arrivals, structures, research, equipment and manufacturing. The Separatist start uses droids in place of biological sleepers. NPC faction conversion is still in planning.
 
@@ -13,7 +13,7 @@ Enable [Auto Utilities Mod Framework](https://steamcommunity.com/sharedfiles/fil
 - Development builds passed controlled checks for worker restoration, 64 simulated profile roundtrips, 20 cloning recipes, 397 equipment entries across eight profiles and droid manufacturing entitlements.
 - Gameplay covered the five Tier 3 droid research purchases, Protocol and 2-1B manufacturing and assembly, and Auto Factory availability. The original research entitlement was correctly absent in a colony without that research.
 - Construction Sections 1.5.1 registered seven tabs, 41 sections and 1,075 assignments in the reviewed session. Gameplay confirmed stacked icons. User preferences and available space can change the layout.
-- Still to verify in play are a qualifying legacy droid save, advanced combat research, queued production across reloads, repeated colony switches, fresh and legacy Separatist progression, trader transactions and sustained performance. The development observations predate the 0.5.2 release rebuild.
+- Still to verify in play are a qualifying legacy droid save, advanced combat research, queued production across reloads, repeated colony switches, fresh and legacy Separatist progression, trader transactions and sustained performance. The development observations predate the 0.6.9 release rebuild.
 
 Earlier entries record the scope and validation status of each build at the time.
 
@@ -483,4 +483,4 @@ See ROADMAP.md for every phase. Historical README entries and installation/rollb
 
 ## Publication and mirror policy
 
-The maintainer requested a GitHub mirror of 0.5.2 before Workshop publication. Workshop publication is pending. The usual publication trigger and seven-day minimum interval apply to future mirrors.
+The unpublished 0.5.2 candidate was renumbered to 0.6.9 to reflect Phase 6A.9. Gameplay and save formats are unchanged by this correction. The maintainer requested a GitHub mirror of 0.6.9 before Workshop publication. Workshop publication is pending. The usual publication trigger and seven-day minimum interval apply to future mirrors.
