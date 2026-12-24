@@ -11,7 +11,7 @@
     <RootNamespace>Game.Systems.StarWarsOverhaul.BuildMenu</RootNamespace>
     <AssemblyName>StarWarsOverhaul.BuildMenu</AssemblyName>
     <OutputPath>Libraries</OutputPath>
-    <VersionPrefix>0.5.2.0</VersionPrefix>
+    <VersionPrefix>0.6.9.0</VersionPrefix>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
