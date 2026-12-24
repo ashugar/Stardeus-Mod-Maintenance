@@ -45,6 +45,10 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.5.1
+
+Fixed a menu-opening issue that could keep icons beside their labels in Automatic or Stacked mode. Short windows still use compact icons until there is enough room.
+
 ### 1.5.0
 
 - Added the tab icon layout selector and independent sizing for pinned and ordinary rows.

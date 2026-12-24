@@ -366,6 +366,9 @@ namespace Game.Systems.ConstructionSections
         float width = Mathf.Min(menu.Rect.rect.width, row.rect.width);
         if (width < 1)
           return;
+        // Retry a missing viewport during the existing active layout passes only.
+        if (settle > 0 && scroll == null && slots.Any(s => s.Icon != null))
+          scroll = BuildMenuSectionsSys.TabScroll(menu);
         if (settle > 0 || Mathf.Abs(TabSpace() - measuredSpace) > .5f ||
             Mathf.Abs(width - measured) > .5f || Mathf.Abs(row.rect.width - measuredRow) > .5f || selected != menu.CurrentTab)
         {

@@ -14,7 +14,7 @@ namespace Game.Systems.ConstructionSections
     internal const string ConsumerId = "ConstructionSections";
     // The framework uses the numeric mod version. The informational version
     // and diagnostics header distinguish release candidates.
-    internal const string ConsumerVersion = "1.5.0";
+    internal const string ConsumerVersion = "1.5.1";
     internal static bool RestartRequired
     {
       get; private set;
