@@ -192,7 +192,13 @@ namespace Game.Systems.ConstructionSections
     internal static ScrollRect TabScroll(BuildMenuWidget menu)
     {
       var host = (WGroup)contentField?.GetValue(menu);
-      return host != null && host.Container != null ? host.Container.GetComponentInParent<ScrollRect>() : null;
+      // Core calls Show and binds the tabs before activating the menu.
+      if (host == null || host.Container == null)
+        return null;
+      var scroll = host.Container.GetComponentInParent<ScrollRect>(true);
+      if (scroll == null || scroll.content == null)
+        return null;
+      return scroll.content == host.Container || host.Container.IsChildOf(scroll.content) ? scroll : null;
     }
 
     // Authorize artwork only for the actual shortcut spawned in this menu generation.
