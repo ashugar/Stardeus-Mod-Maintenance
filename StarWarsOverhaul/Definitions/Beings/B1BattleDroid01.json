@@ -4,7 +4,7 @@
   "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewB1BattleDroid01",
   "Researchable": {
     "Prerequisites": [
-      "Research/Robotics/Robot"
+      "Research/Robotics/SWOBattleDroids"
     ]
   },
   "Components": [

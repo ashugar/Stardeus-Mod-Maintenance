@@ -1,6 +1,16 @@
 # Star Wars Overhaul roadmap
 
-Current release **0.5.1** · 13 December 2026
+Release **0.5.2** · 23 December 2026
+
+## Phase 6 progress
+
+Phase 6A now covers player setup, crew and stasis, structure access, equipment, research, production and the Separatist start. The transition review through 6A.9.5.1 includes worker restoration, biological cloning, equipment access, six droid research cards, two new droid recipes and seven themed Construction Sections tabs.
+
+Phase 6B.1 is in planning. The proposed NPC mappings below remain subject to review. The next steps cover names and insignia, personnel, equipment, encounter behavior and compatibility checks. Keep native faction IDs, existing save references and special event behavior intact. Phase 6C covers additional factions and relationships.
+
+See [current status](CURRENT-STATUS.md) for dependencies, observed gameplay and outstanding transition checks.
+
+Earlier entries record the scope and validation status of each build at the time.
 
 ## 0.5.1 — Performance and compatibility
 
@@ -8,7 +18,7 @@ Species headwear and Rancor integrations reuse strict compatibility checks while
 
 This update also handles late TACC registration, separates equipment eligibility from preference and checks the relevant Expanded Traits, LocalLog and Hotel and Hospitality callbacks individually. The optional mods retain control of their own behavior.
 
-Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged. Further faction rules remain scheduled for Phase 6A.4 and later.
+Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged.
 
 ## Phase 5 complete
 
@@ -20,7 +30,7 @@ Phase 6 covers faction mapping. Shared civilian-droid arrivals and reserve candi
 
 Starting-faction work through 6A.3 and the five-step compatibility review are complete for the tested configuration. The review covered equipment selection, the optional combat observer, seven Hospitality callbacks, Harmony registry caching and combined regression testing. See [current status](CURRENT-STATUS.md) for scope and limitations.
 
-Phase 6A.4 remains next. Preserve independent equipment checks, optional peer ownership, Rancor safety and fresh strict validation when caching is unavailable. Earlier release notes describe historical behavior.
+Preserve independent equipment checks, optional peer ownership, Rancor safety and fresh strict validation when caching is unavailable. Earlier release notes describe historical behavior.
 
 ## Phase 5 release history
 
@@ -87,7 +97,7 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 | ~~1 — Equipment reskins and names~~ | Complete. Reskin and rename the native equipment set with Star Wars designs while preserving Core behavior. |
 | ~~2 — Structural reskins and names~~ | Complete. Imperial floors, walls, doors, foundations and exterior hulls form the default structural set. |
 | ~~3 — Robotic Beings~~ | Complete. Seven native robotic Being designs reskinned, with 95 robotic PNGs and localized labels installed. Native mechanics and layer layouts retained. The B'omarr-inspired Mindjar remains a deliberate cross-faction exception. |
-| ~~4 — Additional content~~ | Complete for the approved scope. Additional equipment, definitions, recipes, market/research integration and 15-locale additions installed. Gungan, Sith Order, Kaminoan, Naboo and Genosian structural additions coexist with the Imperial/default set. Build sections distinguish neutral content and faction content; other mods' content remains neutral. Emblem decks removed from build availability. Individual asset refinement remains Phase 10. [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) is a separate required QoL dependency; the user confirmed its scrolling feature works. |
+| ~~4 — Additional content~~ | Complete for the approved scope. Additional equipment, definitions, recipes, market/research integration and 15-locale additions installed. Gungan, Sith Order, Kaminoan, Naboo and Geonosian structural additions coexist with the Imperial/default set. Build sections distinguish neutral content and faction content; other mods' content remains neutral. Emblem decks removed from build availability. Individual asset refinement remains Phase 10. [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) is a separate required QoL dependency; the user confirmed its scrolling feature works. |
 | ~~5 — Additional races, droids and pets~~ | Complete. 17 organic families (20 species IDs), 17 added droid types and 19 pets. |
 | 6 — Factions | In progress. Define player allegiances, integrate game setup and patch the seven Core NPC factions before adding new factions. |
 | 7 — Immersive raiding parties | Associate races with suitable equipment, enforce coherent equipment sets, and prevent incompatible races or factions from sharing a raiding party. Add missing equipment where needed. Current population integration is not completed faction/equipment segregation. |
@@ -99,14 +109,16 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 
 ## Phase 6 implementation order
 
+The 6A entries describe the original objectives. See the progress summary above for current scope.
+
 - **6A.1** Define stable starting IDs, Core counterparts and validated selection rules. This stage supplies data and lookup logic only.
 - **6A.2** Add the SWO panel to Story Custom Start and all Custom Scenarios. Quick Start skips selection. Default to None. Validated in both setup routes with the right-side panel, faction summaries, None default, reset and open/close control. Check narrow screens, crew details, jobs, modifiers and Back during regression testing. No world changes in this step.
-- **6A.3** Persist the choice per game. Preserve Core Player ownership. Reset on new setup and use None for legacy saves. Staged with a dedicated SWO system record (schema 1). New-game and restore logs identify the chosen ID. In-game save/load verification pending.
+- **6A.3** Persist the choice per game. Preserve Core Player ownership. Reset on new setup and use None for legacy saves. SWO uses a dedicated system record (schema 1). New-game and restore logs identify the chosen ID. Repeated in-session switching remains to be checked.
 - **6A.4** Update Initial Crew, stasis previews, individual and group rerolls and job coverage. Keep ship settings intact.
 - **6A.5** Match generated crew to previews and filter civilian recruits, stasis and non-hostile arrivals. Keep hostile generation separate.
 - **6A.6** Apply structure access rules. Preserve unclassified infrastructure.
 - **6A.7** Apply equipment, crafting, research and acquisition rules. Check SRC compatibility.
-- **6A.8** Validate one dormant droid per biological crew sleeper for the Separatist Droid Army, no pets, and viable worker, quest and victory progression before enabling that start.
+- **6A.8** Provide one dormant droid per biological crew sleeper for the Separatist Droid Army and exclude pets. Check worker, quest and victory progression in play.
 - **6A.9** Test compatibility, performance, save/load and transitions between games.
 - **6B.1 — Patch the seven existing Core NPC factions through SWO.** Apply display names, descriptions, flags and approved generation rules while retaining native IDs, save references and special diplomacy and event behavior. Check police, rogue AI and piloted-Human paths. Leave Player, Trader, Crawler, Blank, AntiPlayer and AntiPlayerTemp unchanged.
 - **6C** Add new factions and diplomatic relationships.
@@ -122,7 +134,7 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 | ImperialRemnant | Imperial Remnant | Sentinel |
 | SeparatistDroidArmy | Separatist Droid Army | Virus |
 
-The player profile is separate from NPC diplomacy. None retains existing SWO generation, including the eligible 75/25 Human and SWO split. Named organic profiles normalize their listed weights proportionally. Only the Guild reserves 10% for unlisted families. Choose a family before choosing a variant. Human and primary-family equipment eligibility is separate from population eligibility. Imperial identifies the default themed set. Genosian is the existing structure key for Geonosian assets.
+The player profile is separate from NPC diplomacy. None retains existing SWO generation, including the eligible 75/25 Human and SWO split. Named organic profiles normalize their listed weights proportionally. Only the Guild reserves 10% for unlisted families. Choose a family before choosing a variant. Human and primary-family equipment eligibility is separate from population eligibility. Imperial identifies the default themed set. Geonosian assets retain the internal structure key Genosian for compatibility.
 
 ## Phase 5 final roster
 
@@ -139,7 +151,7 @@ Keep native job programming, no duplicate droid-family additions, neutral/defaul
 - AUMF 1.5.0 integration installed in 0.4.75: build-menu/headwear process hooks with per-world ownership cleanup. Population and stasis lifecycles were not migrated in that change.
 - Controlled collection captures completed: retained Harmony history growth fell from 792 to 196 entries/reload; idle-adjusted process-private growth across ten reloads fell from 686.13 to 378.06 MiB. Collection-level observations do not assign RAM to individual mods or prove all residual growth is a leak. Cleanup remains deferred to Phase 11.
 - Promotional collages created: clothing (76), Hat-slot equipment (32), Helmet-slot equipment (83), weapons (121), Suit-slot equipment (84), and 17 organic race-family representatives. Counts include the mod's reskinned Core items and added items. Race collage rebuilt directly from sprites and configured tints; it is an illustrative composition, not an in-game rendering test.
-- User cleaned/accepted the helmet collage and copied selected images into SWO. User reports placing the accepted revised cover in SWO; the cover combines equipment/portraits, a Super Star Destroyer backdrop, softened purple/cyan framing and the v0.15 compatibility badge. The user subsequently published 0.4.75 and then 0.4.97; no agent Workshop upload occurred. The 0.4.97 snapshot was mirrored through PR #123 under the user's one-time cadence exception. The 0.4.98, 0.4.99, 0.4.100, 0.4.101, 0.4.102, 0.4.103, 0.4.104, 0.4.105, 0.4.106 and 0.4.108 additions await the next Workshop update, with GitHub mirroring held.
+- User cleaned/accepted the helmet collage and copied selected images into SWO. User reports placing the accepted revised cover in SWO; the cover combines equipment/portraits, a Super Star Destroyer backdrop, softened purple/cyan framing and the v0.15 compatibility badge. The user subsequently published 0.4.75 and then 0.4.97; no agent Workshop upload occurred. The 0.4.97 snapshot was mirrored through PR #123 under the user's one-time cadence exception.
 
 ## Remaining validation
 
@@ -474,6 +486,3 @@ Shooting and Melee start at 7–9, Expedition at 4–6, with native Task support
 The default mobilizer is Mini Jet, protected by native generation settings without permanently granting Fly. A narrowly scoped fresh-ID-zero activation rule supplies an initial missing/different mobilizer, preserves existing part state and wounds, and refreshes appearance after successful activation. Installed wounded Mini Jets, later damage, player swaps and registered existing entities remain untouched. Pre-registered dormant data, already loaded custom slots and factories bypassing activation are not a universal every-event guarantee. Ownership/framework failure logs a native-default fallback. No periodic repair, new shield or armor bonus is added.
 
 Seven new translation keys in each of fifteen locales preserve existing rows. Neutral/default planning membership is included; faction restrictions and population shares remain separate work. Build and focused/independent checks passed; artwork and installation approved by user. Actual startup/registration, weapons, Expedition boarding/return, normal/damaged spawns, mobilizer transitions, docking, reload/save-load and translation fluency remain pending. GitHub mirroring remains held until user Workshop publication. Installation and rollback evidence are recorded separately.
-
-
-

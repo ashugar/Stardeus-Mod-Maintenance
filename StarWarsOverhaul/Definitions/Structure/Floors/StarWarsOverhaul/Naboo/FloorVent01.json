@@ -99,6 +99,5 @@
   ],
   "NameKey": "StarWarsOverhaul.Structure.Naboo.FloorVent01",
   "DescKey": "structure.floors.floorvent01.desc",
-  "UseParentTexts": false,
-  "BuildGroup": "StarWarsOverhaul.Naboo.Floor"
+  "UseParentTexts": false
 }

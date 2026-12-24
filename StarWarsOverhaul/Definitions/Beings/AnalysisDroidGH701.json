@@ -4,7 +4,7 @@
   "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewAnalysisDroidGH701",
   "Researchable": {
     "Prerequisites": [
-      "Research/Robotics/Robot"
+      "Research/Robotics/SWOMedicalDroids"
     ]
   },
   "Components": [

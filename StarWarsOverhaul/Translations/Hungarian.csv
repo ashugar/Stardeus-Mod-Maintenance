@@ -1172,82 +1172,82 @@ StarWarsOverhaul.Structure.Naboo.Window02,Naboo belső kémlelőablak,,Naboo str
 StarWarsOverhaul.Structure.Naboo.WindowArmored01,Naboo Páncélozott kémlelőablak,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.Structure.Naboo.WindowReinforced01,Naboo Megerősített kémlelőablak,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.BuildMenu.Naboo,Naboo,,Naboo build menu heading. AI-translated.
-StarWarsOverhaul.Structure.Genosian.Door01,Genosian páncélajtó,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Door02,Genosian belső ajtó,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Genosian légzsilip,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Genosian hűtőpadló,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01,Genosian fedélzetburkolat,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Angle,Genosian fedélzetburkolat (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Lit,Genosian fedélzetburkolat (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02,Genosian Sakktáblamintás fedélzetburkolat,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Angle,Genosian Sakktáblamintás fedélzetburkolat (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Lit,Genosian Sakktáblamintás fedélzetburkolat (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03,Genosian Geometrikus fedélzetburkolat,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Angle,Genosian Geometrikus fedélzetburkolat (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Lit,Genosian Geometrikus fedélzetburkolat (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04,Genosian Csíkos fedélzetburkolat,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Angle,Genosian Csíkos fedélzetburkolat (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Lit,Genosian Csíkos fedélzetburkolat (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01,Genosian Páncélozott fedélzetburkolat,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Genosian Páncélozott fedélzetburkolat (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Genosian Páncélozott fedélzetburkolat (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02,Genosian Tagolt páncélfedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Genosian Tagolt páncélfedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Genosian Tagolt páncélfedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03,Genosian Négymezős páncélfedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Genosian Négymezős páncélfedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Genosian Négymezős páncélfedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04,Genosian Szellőzőrácsos páncélfedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Genosian Szellőzőrácsos páncélfedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Genosian Szellőzőrácsos páncélfedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05,Genosian Keresztmerevítéses páncélfedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Genosian Keresztmerevítéses páncélfedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Genosian Keresztmerevítéses páncélfedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01,Genosian kilátófedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Genosian kilátófedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble01,Genosian Fehér kőből készült fedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble02,Genosian Sötét kőből készült fedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Genosian Megerősített fedélzetburkolat,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Genosian Megerősített fedélzetburkolat (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Genosian Megerősített fedélzetburkolat (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Genosian Átlósan megerősített fedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Genosian Átlósan megerősített fedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Genosian Átlósan megerősített fedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Genosian Figyelmeztető csíkos megerősített fedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Genosian Figyelmeztető csíkos megerősített fedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Genosian Figyelmeztető csíkos megerősített fedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Genosian Egymásba illeszkedő megerősített fedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Genosian Egymásba illeszkedő megerősített fedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Genosian Egymásba illeszkedő megerősített fedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Genosian Hatszögrácsos megerősített fedélzet,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Genosian Hatszögrácsos megerősített fedélzet (ferde),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Genosian Hatszögrácsos megerősített fedélzet (világított),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorVent01,Genosian szellőzőpadló,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood01,Genosian tiszti szállás padlózata,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood02,Genosian szállás átlós padlózata,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame01,Genosian fedélzetváz,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame02,Genosian Átlós fedélzetváz,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Genosian fűtőpadló,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Genosian létfenntartó padló,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Genosian vonósugár-célpont,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TrapFloor,Genosian biztonsági csapdapadló,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent01,Genosian szellőzőrács,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent02,Genosian belső szellőzőrács,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentArmored01,Genosian Páncélozott szellőzőrács,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentReinforced01,Genosian Megerősített szellőzőrács,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall01,Genosian válaszfal,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall02,Genosian belső válaszfal,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallArmored01,Genosian Páncélozott válaszfal,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallReinforced01,Genosian Megerősített válaszfal,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket01,Genosian elektromos csatlakozó,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket02,Genosian belső elektromos csatlakozó,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Genosian Páncélozott elektromos csatlakozó,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Genosian Megerősített elektromos csatlakozó,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window01,Genosian kémlelőablak,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window02,Genosian belső kémlelőablak,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowArmored01,Genosian Páncélozott kémlelőablak,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Genosian Megerősített kémlelőablak,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; proper name.
+StarWarsOverhaul.Structure.Genosian.Door01,Geonosisi páncélajtó,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Door02,Geonosisi belső ajtó,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Geonosisi légzsilip,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Geonosisi hűtőpadló,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01,Geonosisi fedélzetburkolat,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Angle,Geonosisi fedélzetburkolat (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Lit,Geonosisi fedélzetburkolat (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02,Geonosisi Sakktáblamintás fedélzetburkolat,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Angle,Geonosisi Sakktáblamintás fedélzetburkolat (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Lit,Geonosisi Sakktáblamintás fedélzetburkolat (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03,Geonosisi Geometrikus fedélzetburkolat,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Angle,Geonosisi Geometrikus fedélzetburkolat (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Lit,Geonosisi Geometrikus fedélzetburkolat (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04,Geonosisi Csíkos fedélzetburkolat,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Angle,Geonosisi Csíkos fedélzetburkolat (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Lit,Geonosisi Csíkos fedélzetburkolat (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01,Geonosisi Páncélozott fedélzetburkolat,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Geonosisi Páncélozott fedélzetburkolat (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Geonosisi Páncélozott fedélzetburkolat (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02,Geonosisi Tagolt páncélfedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Geonosisi Tagolt páncélfedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Geonosisi Tagolt páncélfedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03,Geonosisi Négymezős páncélfedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Geonosisi Négymezős páncélfedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Geonosisi Négymezős páncélfedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04,Geonosisi Szellőzőrácsos páncélfedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Geonosisi Szellőzőrácsos páncélfedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Geonosisi Szellőzőrácsos páncélfedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05,Geonosisi Keresztmerevítéses páncélfedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Geonosisi Keresztmerevítéses páncélfedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Geonosisi Keresztmerevítéses páncélfedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01,Geonosisi kilátófedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Geonosisi kilátófedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble01,Geonosisi Fehér kőből készült fedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble02,Geonosisi Sötét kőből készült fedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Geonosisi Megerősített fedélzetburkolat,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Geonosisi Megerősített fedélzetburkolat (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Geonosisi Megerősített fedélzetburkolat (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Geonosisi Átlósan megerősített fedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Geonosisi Átlósan megerősített fedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Geonosisi Átlósan megerősített fedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Geonosisi Figyelmeztető csíkos megerősített fedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Geonosisi Figyelmeztető csíkos megerősített fedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Geonosisi Figyelmeztető csíkos megerősített fedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Geonosisi Egymásba illeszkedő megerősített fedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Geonosisi Egymásba illeszkedő megerősített fedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Geonosisi Egymásba illeszkedő megerősített fedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Geonosisi Hatszögrácsos megerősített fedélzet,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Geonosisi Hatszögrácsos megerősített fedélzet (ferde),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Geonosisi Hatszögrácsos megerősített fedélzet (világított),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorVent01,Geonosisi szellőzőpadló,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood01,Geonosisi tiszti szállás padlózata,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood02,Geonosisi szállás átlós padlózata,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame01,Geonosisi fedélzetváz,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame02,Geonosisi Átlós fedélzetváz,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Geonosisi fűtőpadló,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Geonosisi létfenntartó padló,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Geonosisi vonósugár-célpont,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TrapFloor,Geonosisi biztonsági csapdapadló,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent01,Geonosisi szellőzőrács,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent02,Geonosisi belső szellőzőrács,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentArmored01,Geonosisi Páncélozott szellőzőrács,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentReinforced01,Geonosisi Megerősített szellőzőrács,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall01,Geonosisi válaszfal,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall02,Geonosisi belső válaszfal,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallArmored01,Geonosisi Páncélozott válaszfal,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallReinforced01,Geonosisi Megerősített válaszfal,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket01,Geonosisi elektromos csatlakozó,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket02,Geonosisi belső elektromos csatlakozó,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Geonosisi Páncélozott elektromos csatlakozó,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Geonosisi Megerősített elektromos csatlakozó,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window01,Geonosisi kémlelőablak,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window02,Geonosisi belső kémlelőablak,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowArmored01,Geonosisi Páncélozott kémlelőablak,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Geonosisi Megerősített kémlelőablak,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.BuildMenu.Genosian,Geonosisi,,Geonosian build menu heading; proper name.
 "species.Wookiee","Wookiee","","Species proper name; one species with three shared fur tints."
 "bodypart.Body.BodyWookiee","Wookiee: Test","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyWookiee.desc","Wookiee: Test","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -1426,31 +1426,31 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Leg.LegLasat.desc","Lasat: Láb","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Foot.FootLasat","Lasat: Lábfej","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Foot.FootLasat.desc","Lasat: Lábfej","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"species.Geonosian","Geonosian","","Species proper name; one species with two shared skin palettes."
-"bodypart.Body.BodyGeonosian","Geonosian: Test","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Body.BodyGeonosian.desc","Geonosian: Test","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Head.HeadGeonosian","Geonosian: Fej","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Head.HeadGeonosian.desc","Geonosian: Fej","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Brain.BrainGeonosian","Geonosian: Agy","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Brain.BrainGeonosian.desc","Geonosian: Agy","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Jaw.JawGeonosian","Geonosian: Állkapocs","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Jaw.JawGeonosian.desc","Geonosian: Állkapocs","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Eye.EyeGeonosian","Geonosian: Szem","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Eye.EyeGeonosian.desc","Geonosian: Szem","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Ear.EarGeonosian","Geonosian: Fül","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Ear.EarGeonosian.desc","Geonosian: Fül","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Shoulder.ShoulderGeonosian","Geonosian: Váll","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosian: Váll","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Arm.ArmGeonosian","Geonosian: Kar","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Arm.ArmGeonosian.desc","Geonosian: Kar","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandGeonosian","Geonosian: Kéz","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandGeonosian.desc","Geonosian: Kéz","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hip.HipGeonosian","Geonosian: Csípő","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hip.HipGeonosian.desc","Geonosian: Csípő","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Leg.LegGeonosian","Geonosian: Láb","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Leg.LegGeonosian.desc","Geonosian: Láb","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Foot.FootGeonosian","Geonosian: Lábfej","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Foot.FootGeonosian.desc","Geonosian: Lábfej","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"species.Geonosian","Geonosisi","","Species proper name; one species with two shared skin palettes."
+"bodypart.Body.BodyGeonosian","Geonosisi: Test","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Body.BodyGeonosian.desc","Geonosisi: Test","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Head.HeadGeonosian","Geonosisi: Fej","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Head.HeadGeonosian.desc","Geonosisi: Fej","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Brain.BrainGeonosian","Geonosisi: Agy","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Brain.BrainGeonosian.desc","Geonosisi: Agy","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Jaw.JawGeonosian","Geonosisi: Állkapocs","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Jaw.JawGeonosian.desc","Geonosisi: Állkapocs","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Eye.EyeGeonosian","Geonosisi: Szem","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Eye.EyeGeonosian.desc","Geonosisi: Szem","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Ear.EarGeonosian","Geonosisi: Fül","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Ear.EarGeonosian.desc","Geonosisi: Fül","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Shoulder.ShoulderGeonosian","Geonosisi: Váll","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosisi: Váll","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Arm.ArmGeonosian","Geonosisi: Kar","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Arm.ArmGeonosian.desc","Geonosisi: Kar","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandGeonosian","Geonosisi: Kéz","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandGeonosian.desc","Geonosisi: Kéz","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hip.HipGeonosian","Geonosisi: Csípő","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hip.HipGeonosian.desc","Geonosisi: Csípő","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Leg.LegGeonosian","Geonosisi: Láb","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Leg.LegGeonosian.desc","Geonosisi: Láb","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Foot.FootGeonosian","Geonosisi: Lábfej","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Foot.FootGeonosian.desc","Geonosisi: Lábfej","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "species.Umbaran","Umbaran","","Species proper name; one species with two shared skin palettes."
 "bodypart.Body.BodyUmbaran","Umbaran: Test","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyUmbaran.desc","Umbaran: Test","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -2343,3 +2343,111 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Foot.TrotterRearFalumpaset.desc","Falumpaset — Hátsó mancs","","Native Pig counterpart description; functional part."
 "bodypart.Tail.TailFalumpaset","Falumpaset — Farok","","Native Pig functional anatomy counterpart."
 "bodypart.Tail.TailFalumpaset.desc","Falumpaset — Farok","","Native Pig counterpart description; functional part."
+"role.SWOHistoryFactory","Gyári ellenőrzés","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryTrials","Diagnosztikai tesztek","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryReserve","Tartalék droid","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryStation","Állomási ügyelet","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFleet","Flottaszolgálat","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryClinic","Klinikai asszisztens","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySurgery","Műtéti asszisztencia","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLab","Laboratóriumi asszisztens","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryArchive","Irattáros","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryAnalysis","Adatelemző","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryWorkshop","Műhelysegéd","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryMaintenance","Karbantartó csapat","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryConstruction","Építőbrigád","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryCargo","Rakománykezelő","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryDepot","Ellátóraktári dolgozó","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryInventory","Készletnyilvántartó","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPower","Mobil áramforrás","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryProtocol","Protokolltiszt","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLiaison","Diplomáciai összekötő","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySecurity","Biztonsági osztag","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryEscort","Konvojkíséret","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPatrol","Helyőrségi járőr","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFront","Frontszolgálat","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryRecon","Felderítőegység","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySpecial","Különleges műveletek","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Companion","A legénység társa","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Watch","Őrkutya","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Tracking","Nyomkövető kutya","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Service","Szolgálati kutya","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Pet","A hajó kabalaállata","","SWO droid or K9 backstory. AI-generated label."
+StarWarsOverhaul.Hull.GeonosianArmored,Geonosisi páncélozott hajótest,,Geonosian armored outer hull
+StarWarsOverhaul.Hull.GeonosianBulkhead,Geonosisi válaszfal,,Geonosian bulkhead outer hull
+StarWarsOverhaul.Tabs.Shipyard,Hajógyár,,SWO build menu tab (Shipyard). AI-generated label.
+StarWarsOverhaul.Tabs.Engineering,Gépészet,,SWO build menu tab (Engineering). AI-generated label.
+StarWarsOverhaul.Tabs.Operations,Üzemeltetés,,SWO build menu tab (Operations). AI-generated label.
+StarWarsOverhaul.Tabs.Habitation,Lakótér,,SWO build menu tab (Habitation). AI-generated label.
+StarWarsOverhaul.Tabs.Defense,Védelem,,SWO build menu tab (Defense). AI-generated label.
+StarWarsOverhaul.Tabs.Power,Energiaellátás,,SWO build menu tab (Power). AI-generated label.
+StarWarsOverhaul.Tabs.ShipSystems,Hajórendszerek,,SWO build menu tab (Ship Systems). AI-generated label.
+StarWarsOverhaul.Tabs.Command,Parancsnokság,,SWO build menu tab (Command). AI-generated label.
+StarWarsOverhaul.Tabs.Computing,Számítástechnika,,SWO build menu tab (Computing). AI-generated label.
+StarWarsOverhaul.Tabs.CrewQuarters,Legénységi szállás,,SWO build menu tab (Crew Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Amenities,Kényelmi berendezések,,SWO build menu tab (Amenities). AI-generated label.
+StarWarsOverhaul.Tabs.Weapons,Fegyverek,,SWO build menu tab (Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Protection,Védelmi eszközök,,SWO build menu tab (Protection). AI-generated label.
+StarWarsOverhaul.Tabs.PowerGeneration,Energiatermelés,,SWO build menu tab (Power Generation). AI-generated label.
+StarWarsOverhaul.Tabs.PowerStorage,Energiatárolás,,SWO build menu tab (Power Storage). AI-generated label.
+StarWarsOverhaul.Tabs.Distribution,Energiaelosztás,,SWO build menu tab (Distribution). AI-generated label.
+StarWarsOverhaul.Tabs.Propulsion,Meghajtás,,SWO build menu tab (Propulsion). AI-generated label.
+StarWarsOverhaul.Tabs.Maintenance,Karbantartás,,SWO build menu tab (Maintenance). AI-generated label.
+StarWarsOverhaul.Tabs.Navigation,Irányítás és navigáció,,SWO build menu tab (Command & Navigation). AI-generated label.
+StarWarsOverhaul.Tabs.Communications,Kommunikáció,,SWO build menu tab (Communications). AI-generated label.
+StarWarsOverhaul.Tabs.Research,Kutatás,,SWO build menu tab (Research). AI-generated label.
+StarWarsOverhaul.Tabs.Sleeping,Hálóhelyiségek,,SWO build menu tab (Sleeping Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Furnishings,Berendezési tárgyak,,SWO build menu tab (Furnishings). AI-generated label.
+StarWarsOverhaul.Tabs.Sanitation,Higiénia,,SWO build menu tab (Sanitation). AI-generated label.
+StarWarsOverhaul.Tabs.FoodRecreation,Étkezés és kikapcsolódás,,SWO build menu tab (Food & Recreation). AI-generated label.
+StarWarsOverhaul.Tabs.Automated,Belső fegyverek,,SWO build menu tab (Internal Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Heavy,Külső fegyverek,,SWO build menu tab (External Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.EnvironmentalControl,Környezetszabályozás,,SWO build menu tab (Environmental Control). AI-generated label.
+StarWarsOverhaul.Tabs.Shields,Pajzsok és védelem,,SWO build menu tab (Shields & Protection). AI-generated label.
+StarWarsOverhaul.Tabs.Tactical,Taktikai támogatás,,SWO build menu tab (Tactical Support). AI-generated label.
+StarWarsOverhaul.Tabs.Industry,Ipar,,SWO build menu tab (Industry). AI-generated label.
+StarWarsOverhaul.Tabs.Medical,Egészségügy,,SWO build menu tab (Medical). AI-generated label.
+StarWarsOverhaul.Tabs.Storage,Tárolás,,SWO build menu tab (Storage). AI-generated label.
+StarWarsOverhaul.Tabs.ShipManipulation,Hajómanipuláció,,SWO build menu tab (Ship Manipulation). AI-generated label.
+StarWarsOverhaul.Tabs.Transport,Szállítás,,SWO build menu tab (Transport). AI-generated label.
+StarWarsOverhaul.Tabs.Terraforming,Terraformálás,,SWO build menu tab (Terraforming). AI-generated label.
+StarWarsOverhaul.Tabs.Manufacturing,Gyártás,,SWO build menu tab (Manufacturing). AI-generated label.
+StarWarsOverhaul.Tabs.Processing,Feldolgozás,,SWO build menu tab (Processing). AI-generated label.
+StarWarsOverhaul.Tabs.Extraction,Kitermelés,,SWO build menu tab (Extraction). AI-generated label.
+StarWarsOverhaul.Tabs.Recycling,Újrahasznosítás,,SWO build menu tab (Recycling). AI-generated label.
+StarWarsOverhaul.Tabs.Treatment,Orvosi kezelés,,SWO build menu tab (Medical Treatment). AI-generated label.
+StarWarsOverhaul.Tabs.Biological,Biológiai szolgáltatások,,SWO build menu tab (Biological Services). AI-generated label.
+StarWarsOverhaul.Tabs.Consciousness,Tudatkezelés,,SWO build menu tab (Consciousness Management). AI-generated label.
+"StarWarsOverhaul.Research.ConstructionDroids","Építődroidok","","Robotics research card title"
+"StarWarsOverhaul.Research.ConstructionDroids.desc","R-sorozatú építődroid • ASP általános célú droid • Szerelődroid • K-9","","Models unlocked by this research"
+"StarWarsOverhaul.Research.MedicalDroids","Orvosi droidok","","Robotics research card title"
+"StarWarsOverhaul.Research.MedicalDroids.desc","2-1B orvosi droid • GH-7 elemződroid • FX-7 orvosi asszisztens","","Models unlocked by this research"
+"StarWarsOverhaul.Research.TransportDroids","Szállítódroidok","","Robotics research card title"
+"StarWarsOverhaul.Research.TransportDroids.desc","AP-5 stílusú raktári droid • KX biztonsági droid • GNK energiadroid","","Models unlocked by this research"
+"StarWarsOverhaul.Research.SupportDroids","Támogató droidok","","Robotics research card title"
+"StarWarsOverhaul.Research.SupportDroids.desc","BD sorozatú droid • WDD adminmech • Protokolldroid","","Models unlocked by this research"
+"StarWarsOverhaul.Research.BattleDroids","Harci droidok","","Robotics research card title"
+"StarWarsOverhaul.Research.BattleDroids.desc","B1 harci droid • B2 szuper harci droid • Droideka","","Models unlocked by this research"
+"StarWarsOverhaul.Research.AdvancedBattleDroids","Fejlett harci droidok","","Robotics research card title"
+"StarWarsOverhaul.Research.AdvancedBattleDroids.desc","BX kommandós droid • IG sorozatú droid • Birodalmi sötét rohamosztagos","","Models unlocked by this research"
+"StarWarsOverhaul.Legacy.All","A korábbi kutatások már elérhetővé tették az összes itteni vázat.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Medical","A GH-7 és FX-7 már elérhető. Új váz a 2-1B.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Support","A BD és WDD már elérhető. Új a protokolldroid váza.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Cost","A kutatás datoidokat és lemezterületet igényel, és beleszámít a szintlépésbe.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Decks.Operations","Parancsnoki fedélzet","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Habitation","Legénységi fedélzet","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Defense","Taktika","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Industry","Öntöde","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Medical","Gyengélkedő","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PowerGrid","Elektromos hálózat","","Construction department or group heading"
+"StarWarsOverhaul.Decks.FlightSystems","Repülési rendszerek","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipSupport","Hajóellátás","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Bridge","Parancsnoki híd","","Construction department or group heading"
+"StarWarsOverhaul.Decks.InformationSystems","Információs rendszerek","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PlanetaryOperations","Bolygófelszíni műveletek","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewLiving","Legénységi szállások","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewServices","Legénységi szolgáltatások","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipArmament","Hajófegyverzet","","Construction department or group heading"
+"StarWarsOverhaul.Decks.DefensiveSystems","Védelmi rendszerek","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Production","Gyártás","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ResourceRecovery","Nyersanyagkinyerés","","Construction department or group heading"

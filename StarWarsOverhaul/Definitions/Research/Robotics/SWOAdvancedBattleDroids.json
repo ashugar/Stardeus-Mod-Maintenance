@@ -1,0 +1,29 @@
+{
+  "Id": "Research/Robotics/SWOAdvancedBattleDroids",
+  "Tier": 4,
+  "IsAbstract": true,
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewBXCommandoDroid01",
+  "NameKey": "StarWarsOverhaul.Research.AdvancedBattleDroids",
+  "DescKey": "StarWarsOverhaul.Research.AdvancedBattleDroids.desc",
+  "Researchable": {
+    "IsTreeNode": true,
+    "Prerequisites": [
+      "Research/Robotics/SWOBattleDroids",
+      "Research/Robotics/PartsAdvanced"
+    ],
+    "DatoidCosts": [
+      {
+        "TypeId": "DatoidNuclear",
+        "StackSize": 10
+      },
+      {
+        "TypeId": "DatoidAlien",
+        "StackSize": 10
+      },
+      {
+        "TypeId": "DatoidQuantum",
+        "StackSize": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "target": "Config/Roles/Homeless.json",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Bothan"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Chiss"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Ewok"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Geonosian"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "GunganOlive"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "GunganTan"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "JawaOffworld"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "JawaTatooine"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "KaminoanBlueGrey"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "KaminoanPearl"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "KelDor"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Kyuzo"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Lasat"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Pantoran"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Pauan"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Trandoshan"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "TwiLek"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Umbaran"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Wookiee"
+    },
+    {
+      "op": "add",
+      "path": "/Species/-",
+      "value": "Zabrak"
+    }
+  ]
+}

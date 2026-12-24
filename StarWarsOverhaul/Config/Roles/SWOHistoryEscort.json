@@ -1,0 +1,17 @@
+{
+  "Id": "SWOHistoryEscort",
+  "Species": [
+    "B1BattleDroid",
+    "IGSeriesDroid",
+    "KXSecurityDroid"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

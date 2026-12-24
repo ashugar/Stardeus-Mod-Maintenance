@@ -12,7 +12,7 @@ namespace Game.Systems.StarWarsOverhaul
   internal static class ProcessHookLifecycle
   {
     internal const string ConsumerId = "StarWarsOverhaul";
-    internal const string ConsumerVersion = "0.5.1";
+    internal const string ConsumerVersion = "0.5.2";
     internal static bool RestartRequired { get; private set; }
     private static bool restartReported;
 
@@ -21,7 +21,7 @@ namespace Game.Systems.StarWarsOverhaul
     {
       if (RestartRequired) return false;
       try { return RegisterFramework() && EnsureFramework(ref declaration, group, owner, originals, patches,
-        prefixes.Select(value => value ? AutoUtilitiesModFramework.FrameworkHookKind.Prefix : AutoUtilitiesModFramework.FrameworkHookKind.Postfix).ToArray()); }
+        prefixes.Select(value => value ? AutoUtilitiesModFramework.FrameworkHookKind.Prefix : AutoUtilitiesModFramework.FrameworkHookKind.Postfix).ToArray(), 400); }
       catch (Exception error)
       {
         Stop("framework integration unavailable: " + error.GetBaseException().Message);
@@ -30,10 +30,14 @@ namespace Game.Systems.StarWarsOverhaul
     }
 
     internal static bool Ensure(ref object declaration, string group, string owner,
-      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds)
+      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds) =>
+      Ensure(ref declaration, group, owner, originals, patches, kinds, 400);
+
+    internal static bool Ensure(ref object declaration, string group, string owner,
+      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds, int priority)
     {
       if (RestartRequired) return false;
-      try { return RegisterFramework() && EnsureFramework(ref declaration, group, owner, originals, patches, kinds); }
+      try { return RegisterFramework() && EnsureFramework(ref declaration, group, owner, originals, patches, kinds, priority); }
       catch (Exception error) { Stop("framework integration unavailable: " + error.GetBaseException().Message); return false; }
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -42,7 +46,7 @@ namespace Game.Systems.StarWarsOverhaul
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static bool EnsureFramework(ref object declaration, string group, string owner,
-      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds)
+      MethodBase[] originals, MethodInfo[] patches, AutoUtilitiesModFramework.FrameworkHookKind[] kinds, int priority)
     {
       if (declaration == null)
       {
@@ -50,7 +54,7 @@ namespace Game.Systems.StarWarsOverhaul
         for (var index = 0; index < originals.Length; index++)
           descriptors[index] = new AutoUtilitiesModFramework.ProcessHookPatch(originals[index], patches[index],
             kinds[index],
-            400, null, null);
+            priority, null, null);
         declaration = new AutoUtilitiesModFramework.ProcessHookGroup(ConsumerId, group, owner, descriptors);
       }
       var result = AutoUtilitiesModFramework.AutoUtilitiesApi.EnsureProcessHooks(

@@ -1,0 +1,17 @@
+{
+  "Id": "SWOHistoryAnalysis",
+  "Species": [
+    "AnalysisDroidGH7",
+    "BDSeriesDroid",
+    "WDDAdminmech"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

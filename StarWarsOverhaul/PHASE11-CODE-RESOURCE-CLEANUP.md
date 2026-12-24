@@ -1,6 +1,6 @@
 # Phase 11 — Code and resource cleanup
 
-Status: **deferred by the user**, 4 December 2026. Cleanup remains deferred in SWO **0.5.1**. This document records future work; it does not authorize or claim a new cleanup implementation.
+The user deferred this work on 4 December 2026. Cleanup remains deferred in SWO **0.5.2**. This document records future work; it does not authorize or claim a new cleanup implementation.
 
 ## Why this remains on the roadmap
 
@@ -25,3 +25,19 @@ SWO's build-menu/headwear process-hook integration was migrated to AUMF 1.5.0 in
 No new cleanup timers, world-wide resource sweeps, save migration or publication step is included in the current documentation update. Further investigation or implementation waits for the user's instruction.
 
 See [current status](CURRENT-STATUS.md), [asset review](PHASE10-ASSET-REVIEW.md) and the [full roadmap](ROADMAP.md).
+
+## Deferred investigation — persistent atlas and buffer warnings, 19 December 2026
+
+Cleanup remains deferred. This is a read-only investigation record for Stardeus 0.15.27.3277 and SWO 0.5.1. No cleanup patch, disposal hook, forced collection or cache purge was introduced.
+
+Both retained sessions reported the same 60 unique persistent texture names at shutdown. All 34 SWO atlas declarations matched one page each, comprising 32 head pages and the Convor and Droideka state pages. The other 26 included Core atlas and standalone textures. Ordinary unnamed texture reports occurred in groups of 5 + 5 previously and 3 + 3 most recently. Graphics buffer reports were 7 + 7 and 8 + 8 respectively, followed by 7 and 8 finalizer messages. Repeated reports need not represent distinct allocations.
+
+Core owns loading and registration. In the inspected Game.dll, CachedAtlasLoader.Finish names and registers textures. Game.Alloc.Register(Texture2D) records textures as persistent when The.R is null. The.CleanupAfterGame calls Alloc.Validate(false), which skips persistent entries. At shutdown Bootstrap.OnDestroy calls The.End, which calls RenderingService.Sprites.Unload before Alloc.Validate(true). The compiled Unload body is a single ret instruction on this build. Validation reports remaining tracked entries. The tracker supplies no allocation trace here. The inspected SWO DLL had no direct Texture2D, GraphicsBuffer or allocator references. SWO content names identify atlas inputs, not disposal responsibility.
+
+This supports investigating Core shutdown first. It establishes neither progressive growth nor an SWO leak. There is no demonstrated link to Construction Sections. Buffer ownership remains unresolved. Core candidates include VFXParticleRendererShard, VFXLinesBuffer, VFXTilesBuffer and GPUBaseSpriteRenderer. Each has disposal paths whose execution needs verification.
+
+For a future separately approved capture, recheck compiled methods on the then-current build. Record registration, release, instance IDs, live counts and memory at equivalent checkpoints before and after repeated world changes and on exit. Distinguish surviving shared pages from duplicate live instances and correlate the two validation passes. Check buffer owners independently. Preserve Core and shared assets throughout world changes.
+
+## Follow-up · 23 December 2026
+
+Two later shutdown logs listed the same 59 persistent textures, including 34 SWO pages. That observation alone cannot establish memory growth or determine who should release the textures. Cleanup remains deferred.

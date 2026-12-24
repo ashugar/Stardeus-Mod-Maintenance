@@ -38,6 +38,7 @@ namespace Game.Systems.StarWarsOverhaul
     };
     internal static string ValidId(string id) => id != null && counterparts.ContainsKey(id) ? id : "None";
     private readonly Dictionary<string,StartingProfile> byId = new Dictionary<string,StartingProfile>();
+    internal readonly Dictionary<string,string[]> Variants = new Dictionary<string,string[]> { {"Human", new[]{"Human"}} };
     internal IReadOnlyList<StartingProfile> Options { get; }
     internal StartingProfile Resolve(string id) =>
       id != null && byId.TryGetValue(id, out var value) ? value : byId["None"];
@@ -56,6 +57,7 @@ namespace Game.Systems.StarWarsOverhaul
             || family.Species.Any(x => string.IsNullOrWhiteSpace(x) || !species.Add(x)))
           throw new InvalidOperationException("Invalid SWO population family");
         ids.Add(family.Id);
+        Variants.Add(family.Id, family.Species.ToArray());
       }
       var menu = new List<StartingProfile>();
       foreach (var row in file.Profiles)

@@ -1,0 +1,15 @@
+{
+  "Id": "SWOHistoryArchive",
+  "Species": [
+    "WDDAdminmech"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

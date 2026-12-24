@@ -1,0 +1,18 @@
+{
+  "Id": "SWOHistoryPatrol",
+  "Species": [
+    "B1BattleDroid",
+    "B2SuperBattleDroid",
+    "BXCommandoDroid",
+    "Droideka"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

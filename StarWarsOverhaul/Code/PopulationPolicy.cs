@@ -72,7 +72,7 @@ namespace Game.Systems.StarWarsOverhaul
     }
 
     private static bool ValidShare(float value) => !float.IsNaN(value) && value >= 0f && value <= 1f;
-    public static void Clear() => Rules = null;
+    public static void Clear() { Rules = null; FactionPopulation.Clear(); }
 
     public static List<List<Species>> Eligible(string source, FactionDef faction)
     {
@@ -96,9 +96,15 @@ namespace Game.Systems.StarWarsOverhaul
       return result;
     }
 
-    public static Species Choose(Species original, Rng rng, string source, FactionDef faction = null)
+    public static Species Choose(Species original, Rng rng, string source, FactionDef faction = null) =>
+      ChooseFor(A.S, original, rng, source, faction);
+
+    internal static Species ChooseFor(GameState state, Species original, Rng rng, string source, FactionDef faction = null)
     {
-      if (original?.Id != "Human" || rng == null || Rules == null) return original;
+      if (Rules == null || rng == null) return original;
+      var selected = FactionPopulation.Select(state, original, rng, source, faction);
+      if (selected != null) return selected;
+      if (original?.Id != "Human") return original;
       var families = Eligible(source, faction);
       if (families.Count == 0 || !rng.Chance(Rules.OrganicHumanShare)) return original;
       if (AllowsProtocol(source, faction) && Find("ProtocolDroid") is Species protocol
@@ -136,7 +142,7 @@ namespace Game.Systems.StarWarsOverhaul
 
     public static GenBeingVars CapsuleVars(Species original, BeingType type, Rng rng)
     {
-      return new GenBeingVars(Choose(original, rng, "Capsule"), type);
+      return new GenBeingVars(original?.IsPet==true ? PetRolls.Capsule(original,rng) : Choose(original, rng, "Capsule"), type);
     }
 
     private static bool AllowsProtocol(string source, FactionDef faction)

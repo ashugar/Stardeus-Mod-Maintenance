@@ -1,6 +1,21 @@
 # Star Wars Overhaul — current status
 
-Current release **0.5.1** · 13 December 2026
+Release **0.5.2** · 23 December 2026
+
+## 0.5.2 — Player factions and droid research
+
+The release includes changes through Phase 6A.9.5.1. Starting profiles control crew setup, workers, civilian arrivals, structures, research, equipment and manufacturing. The Separatist start uses droids in place of biological sleepers. NPC faction conversion is still in planning.
+
+Enable [Auto Utilities Mod Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) 1.5.0 or later, [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) and [Construction Sections](https://steamcommunity.com/sharedfiles/filedetails/?id=3860792697). Construction Sections 1.5.0 introduced schema 8. Use 1.5.1 or later for the stacked tab fix.
+
+### Evidence and remaining checks
+
+- Development builds passed controlled checks for worker restoration, 64 simulated profile roundtrips, 20 cloning recipes, 397 equipment entries across eight profiles and droid manufacturing entitlements.
+- Gameplay covered the five Tier 3 droid research purchases, Protocol and 2-1B manufacturing and assembly, and Auto Factory availability. The original research entitlement was correctly absent in a colony without that research.
+- Construction Sections 1.5.1 registered seven tabs, 41 sections and 1,075 assignments in the reviewed session. Gameplay confirmed stacked icons. User preferences and available space can change the layout.
+- Still to verify in play are a qualifying legacy droid save, advanced combat research, queued production across reloads, repeated colony switches, fresh and legacy Separatist progression, trader transactions and sustained performance. The development observations predate the 0.5.2 release rebuild.
+
+Earlier entries record the scope and validation status of each build at the time.
 
 ## 0.5.1 — Performance and compatibility
 
@@ -8,7 +23,7 @@ Species headwear and Rancor integrations reuse strict compatibility checks while
 
 This update also handles late TACC registration, separates equipment eligibility from preference and checks the relevant Expanded Traits, LocalLog and Hotel and Hospitality callbacks individually. The optional mods retain control of their own behavior.
 
-Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged. Further faction rules remain scheduled for Phase 6A.4 and later.
+Custom Start and Custom Scenario include starting-faction selection and persistence through Phase 6A.3. Quick Start is unchanged.
 
 ## Phase 5 complete
 
@@ -102,11 +117,9 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 - Added race families: Wookiee, Ewok, Jawa, Gungan, Kaminoan, Twi'lek, Lasat, Geonosian, Umbaran, Trandoshan, Pau'an, Kel Dor, Zabrak, Pantoran, Kyuzo, Chiss and Bothan. Variants and candidate exclusions remain in the Phase 5 checklist.
 - Neutral/default affiliation groundwork is planning metadata; full faction restrictions and raid equipment segregation remain Phases 6–7.
 - Population selection and tutorial stasis safety installed in 0.4.73/0.4.74; AUMF 1.5.0 build-menu/headwear lifecycle integration installed in 0.4.75. Requires AUMF 1.5.0. Do not confuse these separate feature scopes.
-- [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) is now a required separate dependency, alongside AUMF 1.5.0. The user previously confirmed its scrolling feature works; dependency declaration does not imply every current asset has been tested.
+- See the dependency list above for the current release.
 
-SWO 0.5.1 requires AUMF and Scrollable Research Cards. Workshop publication is pending.
-
-## Current validation boundaries
+## Historical validation boundaries
 
 The 0.4.97 installation copied 70 selected files: 23 replacements with verified rollback copies and 47 additions. Complete installed-file parity passed; all 12,460 unselected files were preserved. Source changes in the release build were version-only. This is installation evidence, not a game-startup, gameplay or save-safety guarantee.
 
@@ -470,5 +483,4 @@ See ROADMAP.md for every phase. Historical README entries and installation/rollb
 
 ## Publication and mirror policy
 
-The latest user-confirmed Workshop publication is SWO 0.4.75; its GitHub snapshot was merged through PR 115. Installed additions after that snapshot, through current 0.4.97, await the user's next Workshop update. No publication or GitHub mirror is claimed by this documentation pass. Further mirrors occur only after a Workshop update, no more than once every seven days; no recurring automation is configured. Historical prepublication wording elsewhere describes earlier snapshots.
-
+The maintainer requested a GitHub mirror of 0.5.2 before Workshop publication. Workshop publication is pending. The usual publication trigger and seven-day minimum interval apply to future mirrors.

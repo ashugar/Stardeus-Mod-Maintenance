@@ -1,0 +1,28 @@
+{
+  "Id": "Research/Robotics/SWOTransportDroids",
+  "Tier": 3,
+  "IsAbstract": true,
+  "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewInventoryDroidAP501",
+  "NameKey": "StarWarsOverhaul.Research.TransportDroids",
+  "DescKey": "StarWarsOverhaul.Research.TransportDroids.desc",
+  "Researchable": {
+    "IsTreeNode": true,
+    "Prerequisites": [
+      "Research/Robotics/PartsImproved"
+    ],
+    "DatoidCosts": [
+      {
+        "TypeId": "DatoidSynthetic",
+        "StackSize": 6
+      },
+      {
+        "TypeId": "DatoidEnergy",
+        "StackSize": 6
+      },
+      {
+        "TypeId": "DatoidTechHigh",
+        "StackSize": 7
+      }
+    ]
+  }
+}

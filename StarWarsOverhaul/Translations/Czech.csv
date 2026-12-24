@@ -1172,82 +1172,82 @@ StarWarsOverhaul.Structure.Naboo.Window02,Naboo vnitřní průzor,,Naboo structu
 StarWarsOverhaul.Structure.Naboo.WindowArmored01,Naboo Pancéřovaný průzor,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.Structure.Naboo.WindowReinforced01,Naboo Zesílený průzor,,Naboo structural style; AI-translated prefix.
 StarWarsOverhaul.BuildMenu.Naboo,Naboo,,Naboo build menu heading. AI-translated.
-StarWarsOverhaul.Structure.Genosian.Door01,Genosian pancéřové dveře,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Door02,Genosian vnitřní dveře,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Genosian přechodová komora,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Genosian chladicí podlaha,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01,Genosian palubní pláty,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Angle,Genosian palubní pláty (šikmé),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor01Lit,Genosian palubní pláty (osvětlené),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02,Genosian palubní pláty se šachovnicovým vzorem,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Angle,Genosian palubní pláty se šachovnicovým vzorem (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor02Lit,Genosian palubní pláty se šachovnicovým vzorem (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03,Genosian geometrické palubní pláty,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Angle,Genosian geometrické palubní pláty (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor03Lit,Genosian geometrické palubní pláty (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04,Genosian pruhované palubní pláty,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Angle,Genosian pruhované palubní pláty (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Floor04Lit,Genosian pruhované palubní pláty (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01,Genosian Pancéřované palubní pláty,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Genosian Pancéřované palubní pláty (šikmé),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Genosian Pancéřované palubní pláty (osvětlené),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02,Genosian segmentovaná pancéřová paluba,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Genosian segmentovaná pancéřová paluba (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Genosian segmentovaná pancéřová paluba (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03,Genosian pancéřová paluba se čtyřmi panely,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Genosian pancéřová paluba se čtyřmi panely (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Genosian pancéřová paluba se čtyřmi panely (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04,Genosian větraná pancéřová paluba,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Genosian větraná pancéřová paluba (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Genosian větraná pancéřová paluba (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05,Genosian pancéřová paluba s křížovými výztuhami,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Genosian pancéřová paluba s křížovými výztuhami (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Genosian pancéřová paluba s křížovými výztuhami (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01,Genosian vyhlídková paluba,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Genosian vyhlídková paluba (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble01,Genosian paluba z bílého kamene,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorMarble02,Genosian paluba z tmavého kamene,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Genosian Zesílené palubní pláty,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Genosian Zesílené palubní pláty (šikmé),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Genosian Zesílené palubní pláty (osvětlené),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Genosian Zesílená paluba s diagonálními drážkami,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Genosian Zesílená paluba s diagonálními drážkami (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Genosian Zesílená paluba s diagonálními drážkami (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Genosian Zesílená paluba s výstražnými pruhy,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Genosian Zesílená paluba s výstražnými pruhy (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Genosian Zesílená paluba s výstražnými pruhy (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Genosian Zesílená paluba s propojenými panely,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Genosian Zesílená paluba s propojenými panely (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Genosian Zesílená paluba s propojenými panely (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Genosian Zesílená paluba s šestihrannou mříží,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Genosian Zesílená paluba s šestihrannou mříží (šikmá varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Genosian Zesílená paluba s šestihrannou mříží (osvětlená varianta),,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorVent01,Genosian ventilační podlaha,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood01,Genosian Podlaha kajut ch důstojníků,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.FloorWood02,Genosian Diagonální podlaha ch kajut,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame01,Genosian palubní konstrukce,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Frame02,Genosian Diagonální palubní konstrukce,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Genosian vyhřívaná podlaha,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Genosian podlaha podpory života,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Genosian cíl vlečného paprsku,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.TrapFloor,Genosian bezpečnostní podlaha s pastí,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent01,Genosian ventilační mřížka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Vent02,Genosian vnitřní ventilační mřížka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentArmored01,Genosian Pancéřovaná ventilační mřížka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.VentReinforced01,Genosian Zesílená ventilační mřížka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall01,Genosian přepážka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Wall02,Genosian vnitřní přepážka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallArmored01,Genosian Pancéřovaná přepážka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallReinforced01,Genosian Zesílená přepážka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket01,Genosian elektrická spojka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocket02,Genosian vnitřní elektrická spojka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Genosian Pancéřovaná elektrická spojka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Genosian Zesílená elektrická spojka,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window01,Genosian průzor,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.Window02,Genosian vnitřní průzor,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowArmored01,Genosian Pancéřovaný průzor,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Genosian Zesílený průzor,,Genosian structural style; proper name with translated descriptor.
-StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; proper name.
+StarWarsOverhaul.Structure.Genosian.Door01,Geonosianský · pancéřové dveře,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Door02,Geonosianský · vnitřní dveře,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.DoorAirlock01,Geonosianský · přechodová komora,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.CoolMaticFloor,Geonosianský · chladicí podlaha,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01,Geonosianský · palubní pláty,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Angle,Geonosianský · palubní pláty (šikmé),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor01Lit,Geonosianský · palubní pláty (osvětlené),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02,Geonosianský · palubní pláty se šachovnicovým vzorem,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Angle,Geonosianský · palubní pláty se šachovnicovým vzorem (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor02Lit,Geonosianský · palubní pláty se šachovnicovým vzorem (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03,Geonosianský · geometrické palubní pláty,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Angle,Geonosianský · geometrické palubní pláty (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor03Lit,Geonosianský · geometrické palubní pláty (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04,Geonosianský · pruhované palubní pláty,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Angle,Geonosianský · pruhované palubní pláty (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Floor04Lit,Geonosianský · pruhované palubní pláty (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01,Geonosianský · Pancéřované palubní pláty,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Angle,Geonosianský · Pancéřované palubní pláty (šikmé),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored01Lit,Geonosianský · Pancéřované palubní pláty (osvětlené),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02,Geonosianský · segmentovaná pancéřová paluba,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Angle,Geonosianský · segmentovaná pancéřová paluba (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored02Lit,Geonosianský · segmentovaná pancéřová paluba (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03,Geonosianský · pancéřová paluba se čtyřmi panely,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Angle,Geonosianský · pancéřová paluba se čtyřmi panely (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored03Lit,Geonosianský · pancéřová paluba se čtyřmi panely (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04,Geonosianský · větraná pancéřová paluba,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Angle,Geonosianský · větraná pancéřová paluba (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored04Lit,Geonosianský · větraná pancéřová paluba (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05,Geonosianský · pancéřová paluba s křížovými výztuhami,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Angle,Geonosianský · pancéřová paluba s křížovými výztuhami (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorArmored05Lit,Geonosianský · pancéřová paluba s křížovými výztuhami (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01,Geonosianský · vyhlídková paluba,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorGlass01Lit,Geonosianský · vyhlídková paluba (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble01,Geonosianský · paluba z bílého kamene,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorMarble02,Geonosianský · paluba z tmavého kamene,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01,Geonosianský · Zesílené palubní pláty,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Angle,Geonosianský · Zesílené palubní pláty (šikmé),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced01Lit,Geonosianský · Zesílené palubní pláty (osvětlené),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02,Geonosianský · Zesílená paluba s diagonálními drážkami,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Angle,Geonosianský · Zesílená paluba s diagonálními drážkami (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced02Lit,Geonosianský · Zesílená paluba s diagonálními drážkami (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03,Geonosianský · Zesílená paluba s výstražnými pruhy,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Angle,Geonosianský · Zesílená paluba s výstražnými pruhy (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced03Lit,Geonosianský · Zesílená paluba s výstražnými pruhy (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04,Geonosianský · Zesílená paluba s propojenými panely,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Angle,Geonosianský · Zesílená paluba s propojenými panely (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced04Lit,Geonosianský · Zesílená paluba s propojenými panely (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05,Geonosianský · Zesílená paluba s šestihrannou mříží,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Angle,Geonosianský · Zesílená paluba s šestihrannou mříží (šikmá varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorReinforced05Lit,Geonosianský · Zesílená paluba s šestihrannou mříží (osvětlená varianta),,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorVent01,Geonosianský · ventilační podlaha,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood01,Geonosianský · Podlaha kajut ch důstojníků,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.FloorWood02,Geonosianský · Diagonální podlaha ch kajut,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame01,Geonosianský · palubní konstrukce,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Frame02,Geonosianský · Diagonální palubní konstrukce,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.HeatMaticFloor,Geonosianský · vyhřívaná podlaha,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.OxyMaticFloor,Geonosianský · podlaha podpory života,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TractorBeamTarget,Geonosianský · cíl vlečného paprsku,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.TrapFloor,Geonosianský · bezpečnostní podlaha s pastí,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent01,Geonosianský · ventilační mřížka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Vent02,Geonosianský · vnitřní ventilační mřížka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentArmored01,Geonosianský · Pancéřovaná ventilační mřížka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.VentReinforced01,Geonosianský · Zesílená ventilační mřížka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall01,Geonosianský · přepážka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Wall02,Geonosianský · vnitřní přepážka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallArmored01,Geonosianský · Pancéřovaná přepážka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallReinforced01,Geonosianský · Zesílená přepážka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket01,Geonosianský · elektrická spojka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocket02,Geonosianský · vnitřní elektrická spojka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketArmored01,Geonosianský · Pancéřovaná elektrická spojka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WallSocketReinforced01,Geonosianský · Zesílená elektrická spojka,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window01,Geonosianský · průzor,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.Window02,Geonosianský · vnitřní průzor,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowArmored01,Geonosianský · Pancéřovaný průzor,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.Structure.Genosian.WindowReinforced01,Geonosianský · Zesílený průzor,,Geonosian structural style; proper name with translated descriptor.
+StarWarsOverhaul.BuildMenu.Genosian,Geonosianský,,Geonosian build menu heading; proper name.
 "species.Wookiee","Wookiee","","Species proper name; one species with three shared fur tints."
 "bodypart.Body.BodyWookiee","Wookiee: Tělo","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyWookiee.desc","Wookiee: Tělo","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -1426,31 +1426,31 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Leg.LegLasat.desc","Lasat: Noha","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "bodypart.Foot.FootLasat","Lasat: Chodidlo","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Foot.FootLasat.desc","Lasat: Chodidlo","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"species.Geonosian","Geonosian","","Species proper name; one species with two shared skin palettes."
-"bodypart.Body.BodyGeonosian","Geonosian: Tělo","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Body.BodyGeonosian.desc","Geonosian: Tělo","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Head.HeadGeonosian","Geonosian: Hlava","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Head.HeadGeonosian.desc","Geonosian: Hlava","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Brain.BrainGeonosian","Geonosian: Mozek","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Brain.BrainGeonosian.desc","Geonosian: Mozek","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Jaw.JawGeonosian","Geonosian: Čelist","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Jaw.JawGeonosian.desc","Geonosian: Čelist","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Eye.EyeGeonosian","Geonosian: Oko","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Eye.EyeGeonosian.desc","Geonosian: Oko","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Ear.EarGeonosian","Geonosian: Ucho","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Ear.EarGeonosian.desc","Geonosian: Ucho","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Shoulder.ShoulderGeonosian","Geonosian: Rameno","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosian: Rameno","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Arm.ArmGeonosian","Geonosian: Paže","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Arm.ArmGeonosian.desc","Geonosian: Paže","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hand.HandGeonosian","Geonosian: Ruka","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hand.HandGeonosian.desc","Geonosian: Ruka","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Hip.HipGeonosian","Geonosian: Kyčel","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Hip.HipGeonosian.desc","Geonosian: Kyčel","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Leg.LegGeonosian","Geonosian: Noha","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Leg.LegGeonosian.desc","Geonosian: Noha","","Concise description reuses native localized anatomy noun without inventing species grammar."
-"bodypart.Foot.FootGeonosian","Geonosian: Chodidlo","","Native localized anatomy noun; species-native Human-equivalent part."
-"bodypart.Foot.FootGeonosian.desc","Geonosian: Chodidlo","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"species.Geonosian","Geonosan","","Species proper name; one species with two shared skin palettes."
+"bodypart.Body.BodyGeonosian","Geonosan: Tělo","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Body.BodyGeonosian.desc","Geonosan: Tělo","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Head.HeadGeonosian","Geonosan: Hlava","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Head.HeadGeonosian.desc","Geonosan: Hlava","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Brain.BrainGeonosian","Geonosan: Mozek","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Brain.BrainGeonosian.desc","Geonosan: Mozek","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Jaw.JawGeonosian","Geonosan: Čelist","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Jaw.JawGeonosian.desc","Geonosan: Čelist","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Eye.EyeGeonosian","Geonosan: Oko","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Eye.EyeGeonosian.desc","Geonosan: Oko","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Ear.EarGeonosian","Geonosan: Ucho","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Ear.EarGeonosian.desc","Geonosan: Ucho","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Shoulder.ShoulderGeonosian","Geonosan: Rameno","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Shoulder.ShoulderGeonosian.desc","Geonosan: Rameno","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Arm.ArmGeonosian","Geonosan: Paže","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Arm.ArmGeonosian.desc","Geonosan: Paže","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hand.HandGeonosian","Geonosan: Ruka","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hand.HandGeonosian.desc","Geonosan: Ruka","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Hip.HipGeonosian","Geonosan: Kyčel","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Hip.HipGeonosian.desc","Geonosan: Kyčel","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Leg.LegGeonosian","Geonosan: Noha","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Leg.LegGeonosian.desc","Geonosan: Noha","","Concise description reuses native localized anatomy noun without inventing species grammar."
+"bodypart.Foot.FootGeonosian","Geonosan: Chodidlo","","Native localized anatomy noun; species-native Human-equivalent part."
+"bodypart.Foot.FootGeonosian.desc","Geonosan: Chodidlo","","Concise description reuses native localized anatomy noun without inventing species grammar."
 "species.Umbaran","Umbaran","","Species proper name; one species with two shared skin palettes."
 "bodypart.Body.BodyUmbaran","Umbaran: Tělo","","Native localized anatomy noun; species-native Human-equivalent part."
 "bodypart.Body.BodyUmbaran.desc","Umbaran: Tělo","","Concise description reuses native localized anatomy noun without inventing species grammar."
@@ -2343,3 +2343,111 @@ StarWarsOverhaul.BuildMenu.Genosian,Genosian,,Genosian build menu heading; prope
 "bodypart.Foot.TrotterRearFalumpaset.desc","Falumpaset — Zadní chodidlo","","Native Pig counterpart description; functional part."
 "bodypart.Tail.TailFalumpaset","Falumpaset — Ocas","","Native Pig functional anatomy counterpart."
 "bodypart.Tail.TailFalumpaset.desc","Falumpaset — Ocas","","Native Pig counterpart description; functional part."
+"role.SWOHistoryFactory","Tovární kontrola","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryTrials","Diagnostické zkoušky","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryReserve","Záložní droid","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryStation","Služba na stanici","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFleet","Služba ve flotile","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryClinic","Asistent na klinice","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySurgery","Asistence při operacích","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLab","Laborant","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryArchive","Archivář","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryAnalysis","Datový analytik","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryWorkshop","Pomocník v dílně","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryMaintenance","Tým údržby","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryConstruction","Stavební četa","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryCargo","Manipulant s nákladem","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryDepot","Pracovník zásobovacího skladu","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryInventory","Referent evidence zásob","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPower","Mobilní zdroj energie","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryProtocol","Protokolární důstojník","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryLiaison","Diplomatická spojka","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySecurity","Bezpečnostní oddíl","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryEscort","Doprovod konvoje","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryPatrol","Posádková hlídka","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryFront","Služba v první linii","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryRecon","Průzkumná jednotka","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistorySpecial","Speciální operace","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Companion","Společník posádky","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Watch","Hlídací pes","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Tracking","Stopovací pes","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Service","Služební pes","","SWO droid or K9 backstory. AI-generated label."
+"role.SWOHistoryK9Pet","Maskot lodi","","SWO droid or K9 backstory. AI-generated label."
+StarWarsOverhaul.Hull.GeonosianArmored,Geonosianský pancéřovaný trup,,Geonosian armored outer hull
+StarWarsOverhaul.Hull.GeonosianBulkhead,Geonosianská přepážka,,Geonosian bulkhead outer hull
+StarWarsOverhaul.Tabs.Shipyard,Loděnice,,SWO build menu tab (Shipyard). AI-generated label.
+StarWarsOverhaul.Tabs.Engineering,Technika,,SWO build menu tab (Engineering). AI-generated label.
+StarWarsOverhaul.Tabs.Operations,Provoz,,SWO build menu tab (Operations). AI-generated label.
+StarWarsOverhaul.Tabs.Habitation,Bydlení,,SWO build menu tab (Habitation). AI-generated label.
+StarWarsOverhaul.Tabs.Defense,Obrana,,SWO build menu tab (Defense). AI-generated label.
+StarWarsOverhaul.Tabs.Power,Energie,,SWO build menu tab (Power). AI-generated label.
+StarWarsOverhaul.Tabs.ShipSystems,Lodní systémy,,SWO build menu tab (Ship Systems). AI-generated label.
+StarWarsOverhaul.Tabs.Command,Velení,,SWO build menu tab (Command). AI-generated label.
+StarWarsOverhaul.Tabs.Computing,Výpočetní technika,,SWO build menu tab (Computing). AI-generated label.
+StarWarsOverhaul.Tabs.CrewQuarters,Kajuty posádky,,SWO build menu tab (Crew Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Amenities,Vybavení,,SWO build menu tab (Amenities). AI-generated label.
+StarWarsOverhaul.Tabs.Weapons,Zbraně,,SWO build menu tab (Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Protection,Ochrana,,SWO build menu tab (Protection). AI-generated label.
+StarWarsOverhaul.Tabs.PowerGeneration,Výroba energie,,SWO build menu tab (Power Generation). AI-generated label.
+StarWarsOverhaul.Tabs.PowerStorage,Ukládání energie,,SWO build menu tab (Power Storage). AI-generated label.
+StarWarsOverhaul.Tabs.Distribution,Rozvod energie,,SWO build menu tab (Distribution). AI-generated label.
+StarWarsOverhaul.Tabs.Propulsion,Pohon,,SWO build menu tab (Propulsion). AI-generated label.
+StarWarsOverhaul.Tabs.Maintenance,Údržba,,SWO build menu tab (Maintenance). AI-generated label.
+StarWarsOverhaul.Tabs.Navigation,Velení a navigace,,SWO build menu tab (Command & Navigation). AI-generated label.
+StarWarsOverhaul.Tabs.Communications,Komunikace,,SWO build menu tab (Communications). AI-generated label.
+StarWarsOverhaul.Tabs.Research,Výzkum,,SWO build menu tab (Research). AI-generated label.
+StarWarsOverhaul.Tabs.Sleeping,Ubikace,,SWO build menu tab (Sleeping Quarters). AI-generated label.
+StarWarsOverhaul.Tabs.Furnishings,Vybavení interiéru,,SWO build menu tab (Furnishings). AI-generated label.
+StarWarsOverhaul.Tabs.Sanitation,Hygiena,,SWO build menu tab (Sanitation). AI-generated label.
+StarWarsOverhaul.Tabs.FoodRecreation,Stravování a zábava,,SWO build menu tab (Food & Recreation). AI-generated label.
+StarWarsOverhaul.Tabs.Automated,Vnitřní zbraně,,SWO build menu tab (Internal Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.Heavy,Vnější zbraně,,SWO build menu tab (External Weapons). AI-generated label.
+StarWarsOverhaul.Tabs.EnvironmentalControl,Řízení prostředí,,SWO build menu tab (Environmental Control). AI-generated label.
+StarWarsOverhaul.Tabs.Shields,Štíty a ochrana,,SWO build menu tab (Shields & Protection). AI-generated label.
+StarWarsOverhaul.Tabs.Tactical,Taktická podpora,,SWO build menu tab (Tactical Support). AI-generated label.
+StarWarsOverhaul.Tabs.Industry,Průmysl,,SWO build menu tab (Industry). AI-generated label.
+StarWarsOverhaul.Tabs.Medical,Zdravotnictví,,SWO build menu tab (Medical). AI-generated label.
+StarWarsOverhaul.Tabs.Storage,Skladování,,SWO build menu tab (Storage). AI-generated label.
+StarWarsOverhaul.Tabs.ShipManipulation,Manipulace s lodí,,SWO build menu tab (Ship Manipulation). AI-generated label.
+StarWarsOverhaul.Tabs.Transport,Doprava,,SWO build menu tab (Transport). AI-generated label.
+StarWarsOverhaul.Tabs.Terraforming,Terraformace,,SWO build menu tab (Terraforming). AI-generated label.
+StarWarsOverhaul.Tabs.Manufacturing,Výroba,,SWO build menu tab (Manufacturing). AI-generated label.
+StarWarsOverhaul.Tabs.Processing,Zpracování,,SWO build menu tab (Processing). AI-generated label.
+StarWarsOverhaul.Tabs.Extraction,Těžba,,SWO build menu tab (Extraction). AI-generated label.
+StarWarsOverhaul.Tabs.Recycling,Recyklace,,SWO build menu tab (Recycling). AI-generated label.
+StarWarsOverhaul.Tabs.Treatment,Léčba,,SWO build menu tab (Medical Treatment). AI-generated label.
+StarWarsOverhaul.Tabs.Biological,Biologické služby,,SWO build menu tab (Biological Services). AI-generated label.
+StarWarsOverhaul.Tabs.Consciousness,Správa vědomí,,SWO build menu tab (Consciousness Management). AI-generated label.
+"StarWarsOverhaul.Research.ConstructionDroids","Stavební droidi","","Robotics research card title"
+"StarWarsOverhaul.Research.ConstructionDroids.desc","Stavební droid řady R • Univerzální droid ASP • Servisní droid • K-9","","Models unlocked by this research"
+"StarWarsOverhaul.Research.MedicalDroids","Lékařští droidi","","Robotics research card title"
+"StarWarsOverhaul.Research.MedicalDroids.desc","Lékařský droid 2-1B • Analytický droid GH-7 • Lékařský asistent FX-7","","Models unlocked by this research"
+"StarWarsOverhaul.Research.TransportDroids","Transportní droidi","","Robotics research card title"
+"StarWarsOverhaul.Research.TransportDroids.desc","Skladový droid ve stylu AP-5 • Bezpečnostní droid KX • Energetický droid GNK","","Models unlocked by this research"
+"StarWarsOverhaul.Research.SupportDroids","Podpůrní droidi","","Robotics research card title"
+"StarWarsOverhaul.Research.SupportDroids.desc","Droid řady BD • Adminmech WDD • Protokolární droid","","Models unlocked by this research"
+"StarWarsOverhaul.Research.BattleDroids","Bojoví droidi","","Robotics research card title"
+"StarWarsOverhaul.Research.BattleDroids.desc","Bojový droid B1 • Superbojový droid B2 • Droideka","","Models unlocked by this research"
+"StarWarsOverhaul.Research.AdvancedBattleDroids","Pokročilí bojoví droidi","","Robotics research card title"
+"StarWarsOverhaul.Research.AdvancedBattleDroids.desc","Komandový droid BX • Droid řady IG • Imperiální temný voják","","Models unlocked by this research"
+"StarWarsOverhaul.Legacy.All","Dřívější výzkum již zpřístupnil všechny tyto rámy.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Medical","Již dostupné rámy GH-7 a FX-7. Nový rám 2-1B.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Support","Již dostupné rámy BD a WDD. Nový rám protokolárního droida.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Legacy.Cost","Výzkum stojí datoidy a místo na disku a započítává se do postupu na další úroveň.","","Legacy droid manufacturing research tooltip"
+"StarWarsOverhaul.Decks.Operations","Velitelská paluba","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Habitation","Paluba posádky","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Defense","Taktika","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Industry","Slévárna","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Medical","Ošetřovna","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PowerGrid","Elektrická síť","","Construction department or group heading"
+"StarWarsOverhaul.Decks.FlightSystems","Letové systémy","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipSupport","Podpora lodi","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Bridge","Můstek","","Construction department or group heading"
+"StarWarsOverhaul.Decks.InformationSystems","Informační systémy","","Construction department or group heading"
+"StarWarsOverhaul.Decks.PlanetaryOperations","Planetární operace","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewLiving","Kajuty posádky","","Construction department or group heading"
+"StarWarsOverhaul.Decks.CrewServices","Služby pro posádku","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ShipArmament","Výzbroj lodi","","Construction department or group heading"
+"StarWarsOverhaul.Decks.DefensiveSystems","Obranné systémy","","Construction department or group heading"
+"StarWarsOverhaul.Decks.Production","Výroba","","Construction department or group heading"
+"StarWarsOverhaul.Decks.ResourceRecovery","Získávání surovin","","Construction department or group heading"

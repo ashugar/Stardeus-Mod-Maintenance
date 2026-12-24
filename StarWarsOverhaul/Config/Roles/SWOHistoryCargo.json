@@ -1,0 +1,18 @@
+{
+  "Id": "SWOHistoryCargo",
+  "Species": [
+    "ASPGeneralPurposeDroid",
+    "GNKPowerDroid",
+    "InventoryDroidAP5",
+    "KXSecurityDroid"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Id": "SWOHistoryWorkshop",
+  "Species": [
+    "ASPGeneralPurposeDroid",
+    "BDSeriesDroid",
+    "PitDroid"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

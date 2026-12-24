@@ -1,0 +1,21 @@
+{
+  "Type": "Organics1",
+  "ProductDefId": "Obj/Parts/Foot/FootPauan",
+  "ProductionTimeHours": 240,
+  "EnergyCost": 20,
+  "IgnoreMarket": true,
+  "Ingredients": [
+    {
+      "TypeId": "Protein",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "Water",
+      "StackSize": 1
+    },
+    {
+      "TypeId": "StemCells",
+      "StackSize": 2
+    }
+  ]
+}

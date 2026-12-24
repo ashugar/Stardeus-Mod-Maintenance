@@ -1,0 +1,15 @@
+{
+  "Id": "SWOHistoryConstruction",
+  "Species": [
+    "ASPGeneralPurposeDroid"
+  ],
+  "RoleTypes": [
+    "Once"
+  ],
+  "Rarity": 1.0,
+  "AgePhaseIds": [
+    "YoungAdult",
+    "MidLife",
+    "Retirement"
+  ]
+}

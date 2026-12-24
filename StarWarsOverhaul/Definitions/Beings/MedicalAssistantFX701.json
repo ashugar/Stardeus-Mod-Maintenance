@@ -4,7 +4,7 @@
   "PreviewIcon": "Icons/Color/StarWarsOverhaul/PreviewMedicalAssistantFX701",
   "Researchable": {
     "Prerequisites": [
-      "Research/Robotics/Robot"
+      "Research/Robotics/SWOMedicalDroids"
     ]
   },
   "Components": [
