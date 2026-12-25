@@ -656,7 +656,14 @@ public sealed class AggressiveAutoConnectSys : GameSystem
         // Ordinary hyperjumps and warp-drive jumps share these travel states.
         // A complete reconnect briefly removes every electrical connection,
         // which can make a running drive unavailable and abort the journey.
+#if STARDEUS_1_0_OR_NEWER
+        // A missing flight system is unsafe during world initialization.
+        return A.IsInHyperspace
+            || S.Sys.Ship.Flight is not Game.Galaxy.FlightSys flight
+            || flight.Leg.IsActive;
+#else
         return A.IsInHyperspace || S.Sys.ShipNav.WantsHyperspace;
+#endif
     }
 
     private void RebuildAllElectricalConnections()

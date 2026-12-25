@@ -41,6 +41,12 @@ initialization. Recovery activates after world load and disarms on unload.
 
 ## Release history
 
+### 1.2.3
+
+- The package uses the v0.15 build at the root and a separate build in `1.0/Libraries`.
+- Complete Grid Reconnect defers during departure, spooling, and hyperspace or warp travel on v1.0. It also defers if Core's flight system is unavailable.
+- Both builds retain the guarded cleanup for consumed electrical restoration records.
+
 ### Electrical restoration maintenance
 
 - Removes a matching saved electrical restoration record after Core consumes it, including partial restoration. This cleanup works without the Auto Connect Upgrade.
