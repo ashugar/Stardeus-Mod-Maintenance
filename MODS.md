@@ -20,7 +20,7 @@ Versions and dependencies come from the current manifests. These entries do not 
 | [Construction Sections](ConstructionSections/) | 1.5.1 | 0.15.27 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3860792697) |
 | [Intelligent Recycling](IntelligentRecycling/) | 1.5.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3775577154) |
 | [Metal Husks Revisited (v0.15 Update)](MetalHuskRevisited%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3749399478) |
-| [MolecularAssembler Fixed (v0.15 Update)](MolecularAssemblerFixed%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748810380) |
+| [MolecularAssembler Fixed (v0.15 Update)](MolecularAssemblerFixed%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | **Retired** — [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3306928875) |
 | [Orbotron Upgrades (v0.15 Update)](OrbotronUpgrade%28v0.15Update%29/) | 2.3.0 | 0.15.0 | Core | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748954299) |
 | [Part Restoration Unit](PartRestorationUnit/) | 1.1.4 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3792407697) |
 | [Planning Overhaul](PlanningOverhaul/) | 1.2.0 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3805289692) |

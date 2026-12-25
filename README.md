@@ -6,6 +6,8 @@ This repository replaces the retired Workshop maintenance scripts. The old scrip
 
 ## Mods
 
+**Retired — MolecularAssembler Fixed (v0.15 Update).** The original author has resumed maintenance. Please subscribe to [MolecularAssembler Fixed on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3306928875). The compatibility release is archived here for reference.
+
 See the [generated mod catalog](MODS.md) for current manifest versions, dependencies, package type, and Workshop links. Each mod's own documentation describes its features and validation status.
 
 ## Repository contents

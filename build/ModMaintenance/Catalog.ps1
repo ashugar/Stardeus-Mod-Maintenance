@@ -59,6 +59,10 @@ function Get-ModCatalogArtifacts {
             if ($workshopId -notmatch '\A[1-9][0-9]{0,19}\z') { throw 'catalog-invalid-workshop-id' }
             $workshop = '[Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=' + $workshopId + ')'
         }
+        # Preserve the retired release's Workshop identity in its archived files.
+        if ($workshopId -eq '3748810380') {
+            $workshop = '**Retired** — [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3306928875)'
+        }
         $libraryRoot = Join-Path $modRoot 'Libraries'
         $contents = 'Data'
         if (@($TrackedPaths | Where-Object { $_.StartsWith($folder + '/Libraries/', [StringComparison]::Ordinal) -and $_.EndsWith('.dll', [StringComparison]::OrdinalIgnoreCase) }).Count) {
