@@ -216,8 +216,10 @@ namespace Game.Systems.BotAutoHack {
             context.AddInfo(
                 IconId.CRobotEye,
                 "Hostile-bot conversion policy",
-                "30% to 54.5% conversion",
-                "Bot Auto Hack promotes Core's harmless 30% failure branch "
+                system.ConversionOverrideActive ? "30% to 54.5% conversion" : "Core outcomes",
+                !system.ConversionOverrideActive
+                ? "The conversion override is disabled for this Core contract."
+                : "Bot Auto Hack promotes Core's harmless 30% failure branch "
                 + "to conversion. Core's remaining 70% still uses its global "
                 + "time-since-last-conversion curve: 30% at 0 days, 33.5% at "
                 + "1 day, 44% at 3 days, and 54.5% at 7+ days or before the "

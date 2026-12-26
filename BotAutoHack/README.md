@@ -118,6 +118,13 @@ automatic entries; explicit manual or multi-selection requests remain queued.
 
 ## Version history
 
+### 1.1.3
+
+- Adds a Stardeus 1.0 build that routes promoted conversions through Core's
+  success path, including prisoner release when applicable.
+- Ships the previously validated 1.1.2 binary for Stardeus 0.15 in the same
+  Workshop package.
+
 ### 1.1.2
 
 - Updated the framework handshake to AUMF 1.5.0.

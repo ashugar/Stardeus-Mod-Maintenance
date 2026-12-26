@@ -22,6 +22,7 @@ internal static class TranspilerContractProgram {
         = "jleas.stardeus.botautohack.contract-test";
 
     private static int assertions;
+    private static ILGenerator originalGenerator;
 
     private static int Main(string[] args) {
         if (args.Length != 3) {
@@ -68,7 +69,7 @@ internal static class TranspilerContractProgram {
             Check(target != null, "Exact ResolveIntrusion target resolved");
 
             List<CodeInstruction> original
-                = PatchProcessor.GetOriginalInstructions(target);
+                = PatchProcessor.GetOriginalInstructions(target, out originalGenerator);
             MethodInfo transpiler = patch.GetMethod(
                 "Transpiler", BindingFlags.NonPublic | BindingFlags.Static);
             PropertyInfo replacementProperty = patch.GetProperty(
@@ -80,9 +81,13 @@ internal static class TranspilerContractProgram {
             Check(replacement == 1, "Exactly one Core failure branch replaced");
             Check(transformed.Count < original.Count,
                 "Audited log block replaced by smaller conversion block");
-            Check(transformed.Count(x => x.operand is MethodInfo m
-                    && m.Name == "PromoteHarmlessBranch") == 1,
-                "Exactly one promoted-conversion helper call emitted");
+            Check(transpiler.GetParameters().Length == 2
+                    ? transformed.Count(x => x.operand is MethodInfo m
+                        && m.DeclaringType?.FullName == "Game.Systems.Prisoners.PrisonerUtils"
+                        && m.Name == "EndRole") == 1
+                    : transformed.Count(x => x.operand is MethodInfo m
+                        && m.Name == "PromoteHarmlessBranch") == 1,
+                "Exactly one conversion implementation retained");
             Check(transformed.Count(x => x.operand is MethodInfo m
                     && m.DeclaringType?.FullName == "KL.Randomness.Rng"
                     && m.Name == "Chance") == 2,
@@ -131,6 +136,22 @@ internal static class TranspilerContractProgram {
             int failureReturn = original.FindIndex(
                 failureTextIndex, code => code.opcode == OpCodes.Ret);
             int blockStart = firstChance + 2;
+            if (transpiler.GetParameters().Length == 2) {
+                CodeInstruction jump = transformed[blockStart + 4];
+                int destination = transformed.FindIndex(code =>
+                    jump.operand is Label label && code.labels.Contains(label));
+                Check(jump.opcode == OpCodes.Br && destination > blockStart + 4
+                        && Equals(transformed[destination + 2].operand, timestamp),
+                    "Promoted outcome jumps directly to the native timestamp write");
+
+                List<CodeInstruction> wrongPrisonerFlag = Clone(original);
+                int endRole = wrongPrisonerFlag.FindIndex(code =>
+                    code.operand is MethodInfo method && method.Name == "EndRole");
+                ReplaceInstruction(wrongPrisonerFlag, endRole - 1,
+                    new CodeInstruction(OpCodes.Ldc_I4_0));
+                ExpectRejected(transpiler, replacementProperty, wrongPrisonerFlag,
+                    "Prisoner exit without joining the player is rejected");
+            }
             bool outsidePreserved = true;
             for (int i = 0; i < blockStart; i++) {
                 outsidePreserved &= ReferenceEquals(original[i], transformed[i]);
@@ -146,9 +167,7 @@ internal static class TranspilerContractProgram {
 
             List<CodeInstruction> padded = Clone(original);
             padded.Insert(0, new CodeInstruction(OpCodes.Nop));
-            Check(InvokeTranspiler(transpiler, padded).Any(code =>
-                    code.operand is MethodInfo method
-                    && method.Name == "PromoteHarmlessBranch"),
+            Check(InvokeTranspiler(transpiler, padded).Count < padded.Count,
                 "Harmless outside-seam no-op is accepted");
 
             List<CodeInstruction> longBranch = Clone(original);
@@ -163,9 +182,7 @@ internal static class TranspilerContractProgram {
                 original, new Dictionary<int, int> {
                     { 0, 2 }, { 1, 0 }, { 2, 1 }
                 });
-            Check(InvokeTranspiler(transpiler, renumberedLocals).Any(code =>
-                    code.operand is MethodInfo method
-                    && method.Name == "PromoteHarmlessBranch"),
+            Check(InvokeTranspiler(transpiler, renumberedLocals).Count < original.Count,
                 "Role-consistent local renumbering is accepted");
 
             List<CodeInstruction> labeledEntryNop = Clone(original);
@@ -359,8 +376,11 @@ internal static class TranspilerContractProgram {
     private static List<CodeInstruction> InvokeTranspiler(
             MethodInfo transpiler,
             IEnumerable<CodeInstruction> instructions) {
+        object[] arguments = transpiler.GetParameters().Length == 2
+            ? new object[] { instructions, originalGenerator }
+            : new object[] { instructions };
         return ((IEnumerable<CodeInstruction>)transpiler.Invoke(
-            null, new object[] { instructions })).ToList();
+            null, arguments)).ToList();
     }
 
     private static List<CodeInstruction> Clone(

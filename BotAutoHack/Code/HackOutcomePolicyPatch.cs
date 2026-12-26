@@ -98,6 +98,10 @@ namespace Game.Systems.BotAutoHack {
         private sealed class ContractMatch {
             internal int BlockStart;
             internal int BlockEnd;
+#if STARDEUS_1_0_OR_NEWER
+            internal CodeInstruction[] CombatSetup;
+            internal CodeInstruction ConversionEntry;
+#endif
         }
 
         private static MethodBase TargetMethod() {
@@ -108,11 +112,22 @@ namespace Game.Systems.BotAutoHack {
 
         [HarmonyTranspiler]
         private static IEnumerable<CodeInstruction> Transpiler(
-                IEnumerable<CodeInstruction> instructions) {
+                IEnumerable<CodeInstruction> instructions
+#if STARDEUS_1_0_OR_NEWER
+                , ILGenerator generator
+#endif
+                ) {
             ReplacementCount = 0;
             List<CodeInstruction> codes
                 = new List<CodeInstruction>(instructions);
             ContractMatch match = AnalyzeContract(codes);
+#if STARDEUS_1_0_OR_NEWER
+            Label conversion = generator.DefineLabel();
+            match.ConversionEntry.labels.Add(conversion);
+            var replacement = new List<CodeInstruction>(match.CombatSetup) {
+                new CodeInstruction(OpCodes.Br, conversion)
+            };
+#else
             MethodInfo promote = AccessTools.Method(
                 typeof(ConditionHackedResolveIntrusionPatch),
                 nameof(PromoteHarmlessBranch));
@@ -124,6 +139,7 @@ namespace Game.Systems.BotAutoHack {
                 new CodeInstruction(OpCodes.Call, promote),
                 new CodeInstruction(OpCodes.Ret)
             };
+#endif
 
             codes.RemoveRange(
                 match.BlockStart,
@@ -246,19 +262,19 @@ namespace Game.Systems.BotAutoHack {
                 }
             }
 
-            ValidateFalsePath(codes, falseTargetIndex, chance,
-                stateSystems);
-            return new ContractMatch {
+            var match = new ContractMatch {
                 BlockStart = blockStart,
                 BlockEnd = blockEnd
             };
+            ValidateFalsePath(codes, falseTargetIndex, chance, stateSystems, match);
+            return match;
         }
 
         private static void ValidateFalsePath(
                 List<CodeInstruction> codes,
                 int start,
                 MethodInfo chance,
-                FieldInfo stateSystems) {
+                FieldInfo stateSystems, ContractMatch match) {
             FieldInfo combatField = RequireMember(AccessTools.Field(
                 typeof(GameSystems), nameof(GameSystems.Combat)),
                 "GameSystems.Combat");
@@ -380,10 +396,26 @@ namespace Game.Systems.BotAutoHack {
             }
 
             int conversionStart = secondDraw + 4;
+#if STARDEUS_1_0_OR_NEWER
+            MethodInfo endRole = RequireMember(AccessTools.DeclaredMethod(
+                typeof(Game.Systems.Prisoners.PrisonerUtils), "EndRole",
+                new[] { typeof(GameState), typeof(BeingData), typeof(bool) }),
+                "PrisonerUtils.EndRole(GameState, BeingData, bool)");
+            const int prisonerInstructions = 5;
+#else
+            const int prisonerInstructions = 0;
+#endif
             Func<CodeInstruction, bool>[] conversionBlock = {
                 code => LoadsLocal(code, combatLocal),
                 code => LoadsArgument(code, 3),
                 code => IsField(code, OpCodes.Stfld, lastConversion),
+#if STARDEUS_1_0_OR_NEWER
+                code => LoadsArgument(code, 0),
+                code => LoadsArgument(code, 1),
+                code => LoadsInt32(code, 1),
+                code => IsCall(code, OpCodes.Call, endRole),
+                code => IsBranchTrue(code.opcode),
+#endif
                 code => LoadsArgument(code, 1),
                 code => IsField(code, OpCodes.Ldfld, mindField),
                 code => code.opcode == OpCodes.Dup,
@@ -398,13 +430,27 @@ namespace Game.Systems.BotAutoHack {
             };
             if (!SequenceMatches(codes, semantic, conversionStart,
                     conversionBlock)
-                    || !(codes[semantic[conversionStart + 6]].operand
+                    || !(codes[semantic[conversionStart + prisonerInstructions + 6]].operand
                         is Label conversionTarget)
                     || FindLabelTarget(codes, conversionTarget)
-                        != semantic[conversionStart + 9]) {
+                        != semantic[conversionStart + prisonerInstructions + 9]) {
                 throw new InvalidOperationException(
                     "Core hack-conversion faction path changed.");
             }
+#if STARDEUS_1_0_OR_NEWER
+            if (endRole.ReturnType != typeof(bool)
+                    || codes.Any(code => code.blocks.Count != 0)
+                    || !(codes[semantic[conversionStart + 7]].operand is Label released)
+                    || FindLabelTarget(codes, released)
+                        != semantic[conversionStart + conversionBlock.Length - 1]) {
+                throw new InvalidOperationException(
+                    "Core hack-conversion prisoner return path changed.");
+            }
+            match.ConversionEntry = codes[semantic[conversionStart]];
+            match.CombatSetup = semantic.Skip(combat).Take(4)
+                .Select(index => new CodeInstruction(codes[index].opcode,
+                    codes[index].operand)).ToArray();
+#endif
 
             int burnoutStart = FindLabelTarget(codes, burnoutTarget);
             int burnoutSemantic = conversionStart + conversionBlock.Length;

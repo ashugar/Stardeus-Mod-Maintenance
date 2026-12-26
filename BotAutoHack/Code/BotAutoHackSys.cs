@@ -25,7 +25,7 @@ namespace Game.Systems.BotAutoHack {
     public sealed class BotAutoHackSys : GameSystem, ISaveable {
         public const string SysId = "BotAutoHackSys";
         public const string ConsumerId = "BotAutoHack";
-        public const string ModVersion = "1.1.2";
+        public const string ModVersion = "1.1.3";
         public const string RequiredUtilitiesVersion = "1.5.0";
         internal const int FirewallChipIdH = -922567253;
         internal const int HackedConditionIdH = -908119600;
@@ -52,6 +52,7 @@ namespace Game.Systems.BotAutoHack {
         private bool hackCountDirty;
         private bool frameworkReady;
         private Harmony harmony;
+        internal bool ConversionOverrideActive { get; private set; }
         private BotAutoHackPanel panel;
 
         internal static BotAutoHackSys Instance { get; private set; }
@@ -108,12 +109,22 @@ namespace Game.Systems.BotAutoHack {
                 return;
             }
 
+            bool conversionSupported = false;
             try {
                 HackOutcomePolicyContract.Validate();
+                conversionSupported = true;
+            } catch (Exception ex) {
+                D.Warn("[Bot Auto Hack] Using native conversion outcomes: {0}", ex.Message);
+            }
+
+            try {
                 harmony = new Harmony(HarmonyId);
                 harmony.CreateClassProcessor(typeof(HackActionCanHackPatch)).Patch();
-                harmony.CreateClassProcessor(typeof(ConditionHackedResolveIntrusionPatch)).Patch();
-                ConditionHackedResolveIntrusionPatch.VerifyOwnedPatch(HarmonyId);
+                if (conversionSupported) {
+                    harmony.CreateClassProcessor(typeof(ConditionHackedResolveIntrusionPatch)).Patch();
+                    ConditionHackedResolveIntrusionPatch.VerifyOwnedPatch(HarmonyId);
+                    ConversionOverrideActive = true;
+                }
                 var result = AutoUtilitiesApi.EnsureProcessHooks(new ProcessHookGroup(
                     ConsumerId, "MultiHack", HarmonyId, new[] {
                         new ProcessHookPatch(
@@ -159,9 +170,8 @@ namespace Game.Systems.BotAutoHack {
             }
 
             S.Sig.AfterLoadState.AddListener(OnAfterLoadState);
-            D.Warn("[Bot Auto Hack] {0} initialized. Conversion override "
-                + "active at 30%-54.5%. Automation defaults to off for new "
-                + "saves.", consumerVersion);
+            D.Warn("[Bot Auto Hack] {0} initialized. Conversion policy: {1}.",
+                consumerVersion, ConversionOverrideActive ? "30%-54.5%" : "Core");
         }
 
         private void OnAfterLoadState(GameState state) {
@@ -752,8 +762,11 @@ namespace Game.Systems.BotAutoHack {
                 AccessTools.DeclaredMethod(typeof(HackAction), "CanHack",
                     new[] { typeof(GameState), typeof(Being) }),
                 HarmonyPatchType.Postfix, HarmonyId);
-            harmony.Unpatch(HackOutcomePolicyContract.TargetMethod,
-                HarmonyPatchType.Transpiler, HarmonyId);
+            if (HackOutcomePolicyContract.TargetMethod != null) {
+                harmony.Unpatch(HackOutcomePolicyContract.TargetMethod,
+                    HarmonyPatchType.Transpiler, HarmonyId);
+            }
+            ConversionOverrideActive = false;
         }
 
         public override void Unload() {

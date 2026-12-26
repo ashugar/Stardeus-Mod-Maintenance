@@ -10,8 +10,10 @@
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>Game.Systems.BotAutoHack</RootNamespace>
     <AssemblyName>BotAutoHack</AssemblyName>
-    <OutputPath>../Libraries</OutputPath>
-    <VersionPrefix>1.1.2.0</VersionPrefix>
+    <OutputPath>../0.15/Libraries</OutputPath>
+    <OutputPath Condition="'$(StardeusTarget)' == '1.0'">../1.0/Libraries</OutputPath>
+    <DefineConstants Condition="'$(StardeusTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
+    <VersionPrefix>1.1.3.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>

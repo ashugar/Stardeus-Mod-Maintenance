@@ -149,10 +149,10 @@
       "Folder": "BotAutoHack",
       "Id": "BotAutoHack",
       "Project": ".vscode/mod.csproj",
-      "Dlls": [
-        "BotAutoHack.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/BotAutoHack.dll",
+        "1.0/Libraries/BotAutoHack.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "Off.jpg",
