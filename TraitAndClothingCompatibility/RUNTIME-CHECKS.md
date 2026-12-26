@@ -1,3 +1,12 @@
+# TACC 1.1.9 dual-version acceptance
+
+| Target | Selected DLL | Build and static evidence | User-run evidence pending |
+| --- | --- | --- | --- |
+| v0.15 | 0.15/Libraries/TraitAndClothingCompatibility.dll (1.1.8) | Previously accepted DLL retained byte-for-byte. Archived reference set lacks required UI and JSON assemblies, so no fresh v0.15 build is claimed. | Startup, clothing and reload with the versioned folder selected. |
+| v1.0 rc18.3291 | 1.0/Libraries/TraitAndClothingCompatibility.dll (1.1.9) | Built with installed Core and AUMF. Core calls AddTrait before mind registration during frame quirk generation. The notification returns before querying a zero ID. | Startup, new-game robot creation and frame traits, clothing with existing and newly added minds, and save/reload. |
+
+For the v1.0 case, use a disposable colony, confirm frame quirks still roll and inspect the fresh log for zero-ID errors and duplicate effects. Check that a registered mind's trait changes and clothing decisions still take effect after registration and reload. For v0.15, check that the same versioned package selects the retained DLL. Test each target using its matching AUMF build. Keep separate Player.log captures and patch provenance for each target. Diagnostic fingerprint changes remain visible.
+
 # TACC 1.1.8 with AUMF 1.5.0
 
 Fresh startup and gameplay validation remain pending. Start a fresh game process with TACC 1.1.8 and AUMF 1.5.0. Confirm the handshake, panel, diagnostics, and first-world feature activation. During a single process, reload the same colony and open a different colony. Confirm retained hooks and active clothing automation in each world, including after a load failure. If AUMF reports a restart-required hook failure, end the test and restart the process.

@@ -849,10 +849,10 @@
       "Folder": "TraitAndClothingCompatibility",
       "Id": "TraitAndClothingCompatibility",
       "Project": ".vscode/mod.csproj",
-      "Dlls": [
-        "TraitAndClothingCompatibility.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/TraitAndClothingCompatibility.dll",
+        "1.0/Libraries/TraitAndClothingCompatibility.dll",
         "ModInfo.json",
         "Colonists.jpg",
         "ModCover.jpg",

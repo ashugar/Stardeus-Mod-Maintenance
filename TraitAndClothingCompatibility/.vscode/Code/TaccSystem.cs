@@ -26,7 +26,7 @@ namespace TraitAndClothingCompatibility {
         public const string SysId = "TraitAndClothingCompatibilitySys";
         public const string ConsumerId = "TraitAndClothingCompatibility";
         public const string DisplayName = "Trait and Clothing Compatibility Mod (TACC)";
-        public const string ModVersion = "1.1.8";
+        public const string ModVersion = "1.1.9";
         public const string RequiredUtilitiesVersion = "1.5.0";
         internal const string HarmonyId = "TraitAndClothingCompatibility.Notifications";
         internal const int LogLimit = 200;
@@ -154,7 +154,7 @@ namespace TraitAndClothingCompatibility {
 
         internal void OnTraitChanged(BeingTraits traits) {
             Mind owner = traits?.Owner;
-            if (owner != null && ActiveFor(loadedState) == this
+            if (owner != null && owner.Id != 0 && ActiveFor(loadedState) == this
                 && ReferenceEquals(loadedState.Query.FindMind.Ask(owner.Id), owner)) RequestScan();
         }
         private void OnBeingAdded(Being being) => RequestScan();
