@@ -13,6 +13,7 @@ $originalPayload = (Get-Item Function:Set-InstallPayloadFile).ScriptBlock
 $originalWrite = (Get-Item Function:Write-InstallNewFile).ScriptBlock
 $originalProcess = (Get-Item Function:Assert-InstallGameClosed).ScriptBlock
 $originalRecovery = (Get-Item Function:Invoke-ModInstallRecovery).ScriptBlock
+$originalRemoveOwned = (Get-Item Function:Remove-InstallOwnedFile).ScriptBlock
 
 function Assert-Test {
     param([bool]$Condition, [string]$Message)
@@ -66,8 +67,8 @@ function New-TestFixture {
     [pscustomobject]@{Root=$root;Repo=$repo;Mods=$mods;Rollback=$rollback;ModRoot=$modRoot;Snapshot=$snapshot;PlanPath=(Join-Path $root 'approved-plan.json')}
 }
 function Save-TestPlan {
-    param($Fixture)
-    $plan = New-ModInstallPlan $Fixture.Snapshot $Fixture.Repo $Fixture.Mods $Fixture.Rollback
+    param($Fixture, [string]$RetireLibrary)
+    $plan = New-ModInstallPlan $Fixture.Snapshot $Fixture.Repo $Fixture.Mods $Fixture.Rollback $RetireLibrary
     $bytes = Get-InstallJsonBytes $plan
     Write-InstallNewFile $Fixture.PlanPath $bytes
     [pscustomobject]@{Value=$plan;Sha256=(Get-InstallSha256 $bytes)}
@@ -387,6 +388,63 @@ try {
     $null = Invoke-TestApply $removed $removedPlan
     $removed.Snapshot.Files = @($removed.Snapshot.Files | Where-Object RelativePath -ne 'Config/Rules.json')
     Assert-Refusal { New-ModInstallPlan $removed.Snapshot $removed.Repo $removed.Mods $removed.Rollback } 'install-removed-owned-file-refused'
+
+    $migration = New-TestFixture
+    $oldPlan = Save-TestPlan $migration
+    $null = Invoke-TestApply $migration $oldPlan
+    $beforeMigration = Get-TestTree $migration.ModRoot
+    $receiptPath = Get-InstallReceiptPath $migration.Rollback $migration.ModRoot
+    $oldReceipt = Get-InstallFileState $receiptPath
+    $beforeReceipt = $oldReceipt.Sha256
+    $oldPath = 'Libraries/Fixture.dll'
+    $rootDll = Join-Path $migration.ModRoot $oldPath
+    $rootPayload = @($migration.Snapshot.Files | Where-Object RelativePath -CEQ $oldPath)[0]
+    $migration.Snapshot.Files = @($migration.Snapshot.Files | Where-Object RelativePath -CNE $oldPath)
+    foreach ($version in @('0.15','1.0')) {
+        $migration.Snapshot.Files += [pscustomobject]@{
+            RelativePath = "$version/$oldPath"; Bytes = $rootPayload.Bytes; Length = $rootPayload.Length
+            Sha256 = $rootPayload.Sha256; InstallPolicy = 'replace'
+        }
+    }
+    Assert-Refusal { New-ModInstallPlan $migration.Snapshot $migration.Repo $migration.Mods $migration.Rollback } 'install-unexpected-dll-refused'
+    Assert-Refusal { New-ModInstallPlan $migration.Snapshot $migration.Repo $migration.Mods $migration.Rollback 'Config/Rules.json' } 'install-retire-root-dll-required'
+    Write-TestFile $rootDll 'later-player-edit'
+    Assert-Refusal { New-ModInstallPlan $migration.Snapshot $migration.Repo $migration.Mods $migration.Rollback $oldPath } 'install-retire-preimage-mismatch'
+    Assert-Test ([IO.File]::ReadAllText($rootDll) -ceq 'later-player-edit') 'changed owned DLL survives refused retirement'
+    [IO.File]::WriteAllBytes($rootDll, $rootPayload.Bytes)
+    $duplicatedReceipt = Read-InstallJson $receiptPath
+    $duplicatedReceipt.Files += @($duplicatedReceipt.Files | Where-Object RelativePath -CEQ $oldPath)
+    [IO.File]::WriteAllBytes($receiptPath, (Get-InstallJsonBytes $duplicatedReceipt))
+    Assert-Refusal { New-ModInstallPlan $migration.Snapshot $migration.Repo $migration.Mods $migration.Rollback $oldPath } 'install-removed-owned-file-refused'
+    [IO.File]::WriteAllBytes($receiptPath, $oldReceipt.Bytes)
+    $migration.PlanPath = Join-Path $migration.Root 'migration-plan.json'
+    $migrationPlan = Save-TestPlan $migration $oldPath
+    Assert-Test (@($migrationPlan.Value.Files | Where-Object Action -CEQ 'retire').Count -eq 1) 'digest-bound plan contains one retirement'
+    Assert-Test ((Get-TestTree $migration.ModRoot) -ceq $beforeMigration) 'retirement planning leaves live fixture unchanged'
+    try {
+        Set-Item Function:Remove-InstallOwnedFile {
+            param([string]$Path, [string]$ExpectedSha256)
+            & $originalRemoveOwned $Path $ExpectedSha256
+            if ($Path -ieq $rootDll) { throw 'fixture-interrupted-retirement' }
+        }
+        Assert-Refusal { Invoke-TestApply $migration $migrationPlan } 'fixture-interrupted-retirement'
+    } finally { Set-Item Function:Remove-InstallOwnedFile $originalRemoveOwned }
+    Assert-Test ((Get-TestTree $migration.ModRoot) -ceq $beforeMigration) 'failure after removal restores original tree while journal is still writing'
+    Assert-Test ((Get-InstallFileState $receiptPath).Sha256 -ceq $beforeReceipt) 'interrupted retirement restores original receipt'
+    $migrationResult = Invoke-TestApply $migration $migrationPlan
+    Assert-Test (-not [IO.File]::Exists($rootDll)) 'transaction removes retired root DLL'
+    Assert-Test (@((Read-InstallJson $receiptPath).Files | Where-Object RelativePath -CEQ $oldPath).Count -eq 0) 'retired file omitted from new receipt'
+    Assert-Test ((Get-InstallFileState (Join-Path $migration.ModRoot "0.15/$oldPath")).Sha256 -ceq $rootPayload.Sha256) 'legacy version selects preserved binary'
+    Assert-Test ((Get-InstallFileState (Join-Path $migration.ModRoot "1.0/$oldPath")).Sha256 -ceq $rootPayload.Sha256) 'modern payload also installed'
+    $null = Invoke-ModInstallRecovery $migrationResult.JournalPath $migrationPlan.Sha256
+    Assert-Test ((Get-TestTree $migration.ModRoot) -ceq $beforeMigration) 'recovery restores old root DLL and original tree'
+    Assert-Test ((Get-InstallFileState $receiptPath).Sha256 -ceq $beforeReceipt) 'recovery restores original ownership receipt'
+    $migrationResult = Invoke-TestApply $migration $migrationPlan
+    Write-TestFile $rootDll 'replacement-after-migration'
+    $migrationConflictTree = Get-TestTree $migration.ModRoot
+    Assert-Refusal { Invoke-ModInstallRecovery $migrationResult.JournalPath $migrationPlan.Sha256 } 'install-recovery-concurrent-changes-preserved'
+    Assert-Test ([IO.File]::ReadAllText($rootDll) -ceq 'replacement-after-migration') 'recovery preserves a post-migration file at the retired path'
+    Assert-Test ((Get-TestTree $migration.ModRoot) -ceq $migrationConflictTree) 'retirement conflict is refused before recovery changes any live file'
 
     foreach ($relative in @('../escape','Libraries/../outside','/rooted','folder/file:stream','file.','NUL.txt','a//b','a\b')) {
         Assert-Refusal { Assert-InstallRelativePath $relative } 'install-unsafe-relative-path'

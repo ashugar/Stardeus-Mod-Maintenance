@@ -167,7 +167,7 @@ function Read-InstallJson {
 }
 
 function Assert-InstallTargetIdentity {
-    param($Snapshot, [string]$ModRoot)
+    param($Snapshot, [string]$ModRoot, [string]$RetireLibrary)
     Assert-InstallNoReparse $ModRoot
     if ([IO.File]::Exists($ModRoot)) { throw 'install-mod-root-is-file' }
     if ([IO.Directory]::Exists($ModRoot)) {
@@ -183,12 +183,19 @@ function Assert-InstallTargetIdentity {
             $id = [Text.UTF8Encoding]::new($false, $true).GetString($workshop.Bytes).Trim()
             if ($id -notmatch '^\d+$' -or $id -cne [string]$Snapshot.WorkshopItemId) { throw 'install-workshop-id-conflict' }
         }
-        $libraries = Join-Path $ModRoot 'Libraries'
-        Assert-InstallNoReparse $libraries
-        if ([IO.Directory]::Exists($libraries)) {
+        $libraryRoots = @('Libraries')
+        if ($RetireLibrary) { $libraryRoots += @('0.15/Libraries', '1.0/Libraries') }
+        foreach ($libraryRoot in $libraryRoots) {
+            $libraries = Join-Path $ModRoot $libraryRoot
+            Assert-InstallNoReparse $libraries
+            if (-not [IO.Directory]::Exists($libraries)) { continue }
             $allowed = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
             $observed = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
-            foreach ($file in @($Snapshot.Files)) { if ($file.RelativePath -match '(?i)^Libraries/.+\.dll$') { $null = $allowed.Add($file.RelativePath) } }
+            foreach ($file in @($Snapshot.Files)) {
+                if ($file.RelativePath.StartsWith($libraryRoot + '/', [StringComparison]::OrdinalIgnoreCase) -and
+                    $file.RelativePath.EndsWith('.dll', [StringComparison]::OrdinalIgnoreCase)) { $null = $allowed.Add($file.RelativePath) }
+            }
+            if ($RetireLibrary -and $libraryRoot -ceq 'Libraries') { $null = $allowed.Add($RetireLibrary) }
             foreach ($file in Get-ChildItem -LiteralPath $libraries -Recurse -Force) {
                 Assert-InstallNoReparse $file.FullName
                 if ($file.Extension -ieq '.dll') {
@@ -201,7 +208,7 @@ function Assert-InstallTargetIdentity {
 }
 
 function New-ModInstallPlan {
-    param($Snapshot, [string]$RepoRoot, [string]$ModsRoot, [string]$RollbackRoot)
+    param($Snapshot, [string]$RepoRoot, [string]$ModsRoot, [string]$RollbackRoot, [string]$RetireLibrary)
     $repo = Resolve-InstallPath $RepoRoot
     $mods = Resolve-InstallPath $ModsRoot
     $rollback = Resolve-InstallPath $RollbackRoot
@@ -209,7 +216,23 @@ function New-ModInstallPlan {
     Assert-InstallRelativePath $Snapshot.Folder
     if ($Snapshot.Folder.Contains('/')) { throw 'install-one-folder-required' }
     $modRoot = Join-Path $mods $Snapshot.Folder
-    Assert-InstallTargetIdentity $Snapshot $modRoot
+    if ($RetireLibrary) {
+        Assert-InstallRelativePath $RetireLibrary
+        if ($RetireLibrary -cnotmatch '^Libraries/([^/]+\.dll)$') { throw 'install-retire-root-dll-required' }
+        $libraryName = $Matches[1]
+        foreach ($version in @('0.15', '1.0')) {
+            $versionPath = "$version/Libraries/$libraryName"
+            $versionFiles = @($Snapshot.Files | Where-Object RelativePath -CEQ $versionPath)
+            if ($versionFiles.Count -ne 1 -or $versionFiles[0].InstallPolicy -cne 'replace') { throw 'install-retire-versioned-dll-required' }
+        }
+        $commonPre = Join-Path $modRoot 'CommonPre/Libraries'
+        Assert-InstallNoReparse $commonPre
+        if ([IO.Directory]::Exists($commonPre) -or
+            @($Snapshot.Files | Where-Object { $_.RelativePath.StartsWith('CommonPre/Libraries/', [StringComparison]::OrdinalIgnoreCase) }).Count) {
+            throw 'install-retire-shadowed-versioned-library'
+        }
+    }
+    Assert-InstallTargetIdentity $Snapshot $modRoot $RetireLibrary
     $paths = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     $files = @(foreach ($file in @($Snapshot.Files)) {
         Assert-InstallRelativePath $file.RelativePath
@@ -222,13 +245,28 @@ function New-ModInstallPlan {
     if ($files.Count -eq 0) { throw 'install-empty-payload' }
     $receiptPath = Get-InstallReceiptPath $rollback $modRoot
     $receiptState = Get-InstallFileState $receiptPath
+    $retiredRow = $null
+    if ($RetireLibrary -and $paths.Contains($RetireLibrary)) { throw 'install-retire-still-in-payload' }
     if ($receiptState.Exists) {
         $receipt = Read-InstallJson $receiptPath
         if ($receipt.SchemaVersion -ne 1 -or $receipt.Id -cne $Snapshot.Id -or $receipt.ModRoot -ine $modRoot) { throw 'install-receipt-identity-conflict' }
         foreach ($file in @($receipt.Files)) {
             Assert-InstallRelativePath $file.RelativePath
-            if (-not $paths.Contains($file.RelativePath)) { throw 'install-removed-owned-file-refused' }
+            if ($paths.Contains($file.RelativePath)) { continue }
+            if (-not $RetireLibrary -or $file.RelativePath -cne $RetireLibrary -or $retiredRow) {
+                throw 'install-removed-owned-file-refused'
+            }
+            $old = Get-InstallFileState (Join-Path $modRoot $RetireLibrary)
+            $legacy = @($Snapshot.Files | Where-Object RelativePath -CEQ "0.15/Libraries/$libraryName")[0]
+            if (-not $old.Exists -or $old.Sha256 -cne $file.Sha256 -or $old.Sha256 -cne $legacy.Sha256) {
+                throw 'install-retire-preimage-mismatch'
+            }
+            $retiredRow = [ordered]@{ RelativePath = $RetireLibrary; InstallPolicy = 'retire'; PayloadLength = 0; PayloadSha256 = $null; BeforeExists = $true; BeforeSha256 = $old.Sha256; Action = 'retire' }
         }
+    }
+    if ($RetireLibrary) {
+        if (-not $retiredRow) { throw 'install-retire-owned-file-required' }
+        $files += $retiredRow
     }
     [ordered]@{ SchemaVersion = 1; Repository = $Snapshot.Repository; ReviewedCommit = $Snapshot.ReviewedCommit; RecipeSha256 = $Snapshot.RecipeSha256; Folder = $Snapshot.Folder; Id = $Snapshot.Id; ModVersion = $Snapshot.ModVersion; RepoRoot = $repo; ModsRoot = $mods; ModRoot = $modRoot; RollbackRoot = $rollback; ReceiptBeforeSha256 = $receiptState.Sha256; Files = $files; MissingDirectories = @(Get-InstallMissingDirectories $modRoot $files) }
 }
@@ -309,9 +347,13 @@ function Invoke-ModInstallApply {
     try {
         $lock = Enter-InstallLock $plan.ModRoot
         Assert-InstallGameClosed
-        $fresh = New-ModInstallPlan $Snapshot $RepoRoot $plan.ModsRoot $plan.RollbackRoot
+        $retireRows = @($plan.Files | Where-Object Action -CEQ 'retire')
+        if ($retireRows.Count -gt 1) { throw 'install-retire-single-file-required' }
+        $retireLibrary = if ($retireRows.Count -eq 1) { $retireRows[0].RelativePath }
+        $fresh = New-ModInstallPlan $Snapshot $RepoRoot $plan.ModsRoot $plan.RollbackRoot $retireLibrary
         if ((Get-InstallSha256 (Get-InstallJsonBytes $fresh)) -cne $PlanSha256) { throw 'install-plan-no-longer-matches' }
-        $alreadyCurrent = @($fresh.Files | Where-Object Action -eq 'copy').Count -eq 0
+        $changes = @($fresh.Files | Where-Object { $_.Action -in @('copy', 'retire') })
+        $alreadyCurrent = $changes.Count -eq 0
         $transactionId = [Guid]::NewGuid().ToString('N')
         $transactionRoot = Join-Path $fresh.RollbackRoot $transactionId
         Assert-InstallNoReparse $transactionRoot
@@ -320,7 +362,7 @@ function Invoke-ModInstallApply {
         $preimages = Join-Path $transactionRoot 'preimages'
         $null = [IO.Directory]::CreateDirectory($preimages)
         Write-InstallNewFile (Join-Path $transactionRoot 'plan.json') $planState.Bytes
-        $items = @(foreach ($file in @($fresh.Files | Where-Object Action -eq 'copy')) {
+        $items = @(foreach ($file in $changes) {
             $current = Get-InstallFileState (Join-Path $fresh.ModRoot $file.RelativePath)
             if ($current.Exists -ne $file.BeforeExists -or $current.Sha256 -cne $file.BeforeSha256) { throw 'install-concurrent-file-change' }
             if ($current.Exists) {
@@ -342,18 +384,22 @@ function Invoke-ModInstallApply {
         $journalPath = Join-Path $transactionRoot 'journal.json'
         Save-InstallJournal $journalPath $journal
         Assert-InstallGameClosed
-        $again = New-ModInstallPlan $Snapshot $RepoRoot $plan.ModsRoot $plan.RollbackRoot
+        $again = New-ModInstallPlan $Snapshot $RepoRoot $plan.ModsRoot $plan.RollbackRoot $retireLibrary
         if ((Get-InstallSha256 (Get-InstallJsonBytes $again)) -cne $PlanSha256) { throw 'install-plan-no-longer-matches' }
         $journal.State = 'applying'
         Save-InstallJournal $journalPath $journal
         foreach ($directory in @($journal.CreatedDirectories)) { Assert-InstallNoReparse $directory; Assert-InstallGameClosed; $null = [IO.Directory]::CreateDirectory($directory) }
         foreach ($item in $journal.Items) {
             Assert-InstallRoots $fresh.RepoRoot $fresh.ModsRoot $fresh.RollbackRoot
-            $file = @($Snapshot.Files | Where-Object RelativePath -CEQ $item.RelativePath)[0]
             $row = @($fresh.Files | Where-Object RelativePath -CEQ $item.RelativePath)[0]
             $item.State = 'writing'
             Save-InstallJournal $journalPath $journal
-            Set-InstallPayloadFile (Join-Path $fresh.ModRoot $item.RelativePath) $file.Bytes $row.BeforeExists $row.BeforeSha256 $transactionId
+            if ($row.Action -eq 'retire') {
+                Remove-InstallOwnedFile (Join-Path $fresh.ModRoot $item.RelativePath) $row.BeforeSha256
+            } else {
+                $file = @($Snapshot.Files | Where-Object RelativePath -CEQ $item.RelativePath)[0]
+                Set-InstallPayloadFile (Join-Path $fresh.ModRoot $item.RelativePath) $file.Bytes $row.BeforeExists $row.BeforeSha256 $transactionId
+            }
             $item.State = 'written'
             Save-InstallJournal $journalPath $journal
         }
@@ -405,13 +451,13 @@ function Invoke-ModInstallRecovery {
         Assert-InstallGameClosed
         $currentManifest = Join-Path $plan.ModRoot 'ModInfo.json'
         if ([IO.File]::Exists($currentManifest) -and (Read-InstallJson $currentManifest).Id -cne $plan.Id) { throw 'install-recovery-mod-id-conflict' }
-        $copies = @($plan.Files | Where-Object Action -eq 'copy')
-        if (@($journal.Items).Count -ne $copies.Count) { throw 'install-recovery-items-invalid' }
+        $changes = @($plan.Files | Where-Object { $_.Action -in @('copy', 'retire') })
+        if (@($journal.Items).Count -ne $changes.Count) { throw 'install-recovery-items-invalid' }
         $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
         foreach ($item in @($journal.Items)) {
             Assert-InstallRelativePath $item.RelativePath
             if (-not $seen.Add($item.RelativePath) -or $item.State -notin @('prepared', 'writing', 'written', 'restoring', 'restored')) { throw 'install-recovery-items-invalid' }
-            $rows = @($copies | Where-Object RelativePath -CEQ $item.RelativePath)
+            $rows = @($changes | Where-Object RelativePath -CEQ $item.RelativePath)
             if ($rows.Count -ne 1) { throw 'install-recovery-items-invalid' }
             $row = $rows[0]
             if ($row.BeforeExists -and (Get-InstallFileState (Join-Path (Join-Path $transactionRoot 'preimages') $row.RelativePath)).Sha256 -cne $row.BeforeSha256) { throw 'install-recovery-preimage-invalid' }
@@ -421,6 +467,25 @@ function Invoke-ModInstallRecovery {
         $expectedReceipt = [ordered]@{ SchemaVersion = 1; Id = $plan.Id; ModRoot = $plan.ModRoot; ReviewedCommit = $plan.ReviewedCommit; Files = @($plan.Files | Where-Object InstallPolicy -eq 'replace' | ForEach-Object { [ordered]@{ RelativePath = $_.RelativePath; Sha256 = $_.PayloadSha256 } }) }
         $expectedReceiptSha = Get-InstallSha256 (Get-InstallJsonBytes $expectedReceipt)
         if ($expectedReceiptSha -cne $journal.NewReceiptSha256 -or (Get-InstallFileState (Join-Path $transactionRoot 'receipt-new.json')).Sha256 -cne $expectedReceiptSha) { throw 'install-recovery-receipt-invalid' }
+        $retireRows = @($changes | Where-Object Action -CEQ 'retire')
+        if ($retireRows.Count) {
+            $retired = $retireRows[0]
+            if ($retireRows.Count -ne 1 -or -not $plan.ReceiptBeforeSha256 -or -not $retired.BeforeExists -or
+                $retired.RelativePath -cnotmatch '^Libraries/[^/]+\.dll$' -or
+                $retired.InstallPolicy -cne 'retire' -or $retired.PayloadSha256) { throw 'install-recovery-items-invalid' }
+            $oldReceipt = Read-InstallJson (Join-Path $transactionRoot 'receipt-preimage.json')
+            $oldRows = @($oldReceipt.Files | Where-Object RelativePath -CEQ $retired.RelativePath)
+            if ($oldReceipt.Id -cne $plan.Id -or $oldReceipt.ModRoot -ine $plan.ModRoot -or
+                $oldRows.Count -ne 1 -or $oldRows[0].Sha256 -cne $retired.BeforeSha256) { throw 'install-recovery-receipt-preimage-invalid' }
+            $actualReceiptSha = (Get-InstallFileState $receiptPath).Sha256
+            if ($actualReceiptSha -cne $plan.ReceiptBeforeSha256 -and $actualReceiptSha -cne $expectedReceiptSha) {
+                throw 'install-recovery-concurrent-changes-preserved'
+            }
+            $actualRetired = Get-InstallFileState (Join-Path $plan.ModRoot $retired.RelativePath)
+            if ($actualRetired.Exists -and $actualRetired.Sha256 -cne $retired.BeforeSha256) {
+                throw 'install-recovery-concurrent-changes-preserved'
+            }
+        }
         if ((Get-InstallSha256 (Get-InstallJsonBytes @($journal.CreatedDirectories))) -cne (Get-InstallSha256 (Get-InstallJsonBytes @($plan.MissingDirectories)))) { throw 'install-recovery-directory-invalid' }
         foreach ($directory in @($journal.CreatedDirectories)) {
             $canonical = Resolve-InstallPath $directory
@@ -431,7 +496,7 @@ function Invoke-ModInstallRecovery {
         Save-InstallJournal $journalFile $journal
         $conflicts = [Collections.Generic.List[string]]::new()
         foreach ($item in @($journal.Items)) {
-            $row = @($copies | Where-Object RelativePath -CEQ $item.RelativePath)[0]
+            $row = @($changes | Where-Object RelativePath -CEQ $item.RelativePath)[0]
             $path = Join-Path $plan.ModRoot $row.RelativePath
             $temporary = $path + '.stardeus-' + $journal.TransactionId + '.tmp'
             if ($item.State -eq 'restoring') {
@@ -444,6 +509,14 @@ function Invoke-ModInstallRecovery {
             if ($item.State -in @('writing', 'written', 'restoring', 'restored')) {
                 $current = Get-InstallFileState $path
                 if ($current.Exists -eq $row.BeforeExists -and $current.Sha256 -ceq $row.BeforeSha256) { $item.State = 'restored' }
+                elseif ($row.Action -eq 'retire' -and -not $current.Exists) {
+                    $preimage = Get-InstallFileState (Join-Path (Join-Path $transactionRoot 'preimages') $row.RelativePath)
+                    if ($preimage.Sha256 -cne $row.BeforeSha256) { throw 'install-recovery-preimage-invalid' }
+                    $item.State = 'restoring'
+                    Save-InstallJournal $journalFile $journal
+                    Set-InstallPayloadFile $path $preimage.Bytes $false $null $journal.TransactionId
+                    $item.State = 'restored'
+                }
                 elseif ($current.Exists -and $current.Sha256 -ceq $row.PayloadSha256) {
                     if ($row.BeforeExists) {
                         $preimage = Get-InstallFileState (Join-Path (Join-Path $transactionRoot 'preimages') $row.RelativePath)
@@ -495,7 +568,7 @@ function Invoke-ModInstallRecovery {
         }
         # Journal states guide safe mutations; only verified preimages can establish
         # completed recovery, including items recorded as prepared but never restored.
-        foreach ($row in $copies) {
+        foreach ($row in $changes) {
             $final = Get-InstallFileState (Join-Path $plan.ModRoot $row.RelativePath)
             if ($final.Exists -ne $row.BeforeExists -or $final.Sha256 -cne $row.BeforeSha256) { $conflicts.Add($row.RelativePath) }
         }

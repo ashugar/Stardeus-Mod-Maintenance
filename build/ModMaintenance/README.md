@@ -43,6 +43,8 @@ pwsh -NoProfile -File build/ModMaintenance/Install-Mod.ps1 -Prepare `
 
 Create the private rollback/plan parent directory first; use a new plan filename. Preparation writes a private plan and reports its SHA-256. It leaves destination files unchanged. Inspect the plan's source commit, intended mod identity, destination, before/after hashes and every action. It can explicitly plan a fresh installation when the target mod folder is absent. An existing folder must have the matching mod identity and compatible Workshop ID. Unexpected DLLs and removed previously managed payloads require reconciliation rather than blind copying.
 
+For a reviewed migration from a single root DLL to separate v0.15 and v1.0 Libraries folders, prepare the plan with `-RetireLibrary 'Libraries/Name.dll'`. This names exactly one root DLL. Its live bytes must match both the previous ownership receipt and the reviewed v0.15 DLL. The reviewed payload must supply both version-specific copies. Review the explicit retirement action and its preimage alongside the other plan actions. Apply backs up the retired DLL and old receipt in the same transaction before it removes the root DLL. Recovery restores that preimage when the destination is empty and preserves a later replacement as a conflict. Use the original rollback root so the installer can locate its receipt.
+
 ## Apply the reviewed plan
 
 After reviewing the exact plan bytes, use their reported digest for the one-command installation:

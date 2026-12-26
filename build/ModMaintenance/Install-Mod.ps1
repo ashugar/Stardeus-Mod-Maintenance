@@ -8,6 +8,7 @@ param(
     [Parameter(Mandatory, ParameterSetName = 'Prepare')][Parameter(Mandatory, ParameterSetName = 'Apply')][string]$ReviewedCommit,
     [Parameter(Mandatory, ParameterSetName = 'Prepare')][string]$ModsRoot,
     [Parameter(Mandatory, ParameterSetName = 'Prepare')][string]$RollbackRoot,
+    [Parameter(ParameterSetName = 'Prepare')][string]$RetireLibrary,
     [Parameter(Mandatory, ParameterSetName = 'Prepare')][Parameter(Mandatory, ParameterSetName = 'Apply')][string]$PlanPath,
     [Parameter(Mandatory, ParameterSetName = 'Apply')][Parameter(Mandatory, ParameterSetName = 'Recover')][string]$PlanSha256,
     [Parameter(Mandatory, ParameterSetName = 'Recover')][string]$JournalPath
@@ -35,7 +36,7 @@ try {
         $lock = $null
         try {
             $lock = Enter-InstallLock $modRoot
-            $plan = New-ModInstallPlan -Snapshot $snapshot -RepoRoot $RepoRoot -ModsRoot $ModsRoot -RollbackRoot $RollbackRoot
+            $plan = New-ModInstallPlan -Snapshot $snapshot -RepoRoot $RepoRoot -ModsRoot $ModsRoot -RollbackRoot $RollbackRoot -RetireLibrary $RetireLibrary
             $output = Resolve-InstallPath $PlanPath
             Assert-InstallNoReparse $output
             if ((Test-InstallWithin $plan.RepoRoot $output) -or (Test-InstallWithin $plan.ModsRoot $output) -or -not [IO.Directory]::Exists([IO.Path]::GetDirectoryName($output))) { throw 'install-plan-private-existing-parent-required' }
