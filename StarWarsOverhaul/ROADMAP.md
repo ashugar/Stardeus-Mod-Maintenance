@@ -1,6 +1,6 @@
 # Star Wars Overhaul roadmap
 
-Release **0.6.9** · 23 December 2026
+Release **0.6.10** · 26 December 2026
 
 ## Release numbering
 
@@ -12,7 +12,7 @@ Phase 6B.1 and 6B.2 continue with 0.6.10 and 0.6.11. Phases 7 through 11 start a
 
 Phase 6A now covers player setup, crew and stasis, structure access, equipment, research, production and the Separatist start. The transition review through 6A.9.5.1 includes worker restoration, biological cloning, equipment access, six droid research cards, two new droid recipes and seven themed Construction Sections tabs.
 
-Phase 6B.1 is in planning. The proposed NPC mappings below remain subject to review. The next steps cover names and insignia, personnel, equipment, encounter behavior and compatibility checks. Keep native faction IDs, existing save references and special event behavior intact. Phase 6C covers additional factions and relationships.
+Release 0.6.10 includes the seven NPC conversions, insignias, hover previews, inline faction icons and five organic population profiles through 6B.1.3.1. Phase 6B.1.C7 is closed. Dual-version support was accepted for Stardeus 0.15 and 1.0. Native faction IDs and save references are preserved. Further personnel and encounter work remains open. Equipment restrictions belong to Phase 7. Phase 6C covers additional factions and relationships.
 
 See [current status](CURRENT-STATUS.md) for dependencies, observed gameplay and outstanding transition checks.
 
@@ -109,9 +109,30 @@ Build and 342 focused diagnostic checks passed; controlled installation and inde
 | 7 — Immersive raiding parties | Associate races with suitable equipment, enforce coherent equipment sets, and prevent incompatible races or factions from sharing a raiding party. Add missing equipment where needed. Current population integration is not completed faction/equipment segregation. |
 | 8 — Droid personalization | Research individual droid colors. Start with a random color per droid. Aim for player-selected colors from an RGB palette, with a preset palette as the fallback. Retain color choices through save/load. |
 | 8B — Sandbox faction tabs | Planned after the Phase 6 faction mapping. The original prepublication target was not completed; this feature remains future work. Organize Star Wars Overhaul assets in the Sandbox build windows under named faction tabs such as Clone Army and Remnant, in place of the mixed Spawn Object listing for those assets. |
-| 9 — Reskin Buildings Per Faction | Alter each of the buildings to reflect the Faction they come from, while retaining Core definitions so players can understand what the buildings are supposed to represent. Buildings retain original behavior, just a new skin for each Faction. |
+| 9 — Faction building art and terminology | Give buildings faction-specific visuals, names, descriptions and controls while preserving recognizable functions, Core definitions, behavior and save compatibility. See [Phase 9 scope](#phase-9-scope). |
 | 10 — In-game asset verification and refinement | After asset creation is complete, review each asset individually in-game, record inconsistencies, and fix them one at a time. Includes all retained garment/headwear fit, facing, coverage, positioning and provisional-view issues. See [Phase 10 review list](PHASE10-ASSET-REVIEW.md). |
 | 11 — Code and resource cleanup | Deferred. Review code/resource lifecycles and investigate shutdown texture warnings and residual reload retention. Implement only evidence-backed, owner-scoped fixes after review; preserve native behavior and shared resources. See [Phase 11 cleanup scope](PHASE11-CODE-RESOURCE-CLEANUP.md). |
+
+## Phase 9 scope
+
+### Separatist Droid Army
+
+Approved for future development on both branches. Retain the Core Stasis Array identity, saved occupants and device behavior. Apply these labels only to the Separatist Droid Army, consistently across the selection panel, tabs, tooltips and tutorial.
+
+| Current interface | Separatist wording |
+|---|---|
+| Stasis Array | Droid Stasis Chamber |
+| Holds colonists in long-term cryosleep. | Stores inactive droids in a low-power standby state until reactivation. |
+| Used Chambers | Occupied Compartments |
+| Manifest | Droid Manifest |
+| Send to Stasis | Deactivate Droid |
+| Request Wake Up | Request Reactivation |
+| Advanced Life Support | Advanced Preservation Systems |
+| Make Stasis Area Survivable | Prepare Droid Reactivation Chamber |
+
+Use industrial droid storage racks with Separatist markings, mechanical docking connections and blue status indicators.
+
+Review tutorial objectives separately from the visual changes. Keep connection, enclosure and pressurization. For droid-only occupants, plan to waive heating and organic temperature objectives and assess whether mandatory Mini Oxygen Pumps can be waived while retaining pressurization. Preserve awakening and tutorial progression and protect organic occupants in mixed crews. Review food, sleeping and biological life-support objectives for the same distinction. Bring this review forward if the tutorial blocks Separatist progression.
 
 ## Phase 6 implementation order
 

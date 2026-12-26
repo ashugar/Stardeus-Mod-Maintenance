@@ -1,0 +1,10 @@
+{
+  "target": "Graphics/Structure/Hull/Bulkhead/HullStyle.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Slope/Color",
+      "value": "#787778"
+    }
+  ]
+}

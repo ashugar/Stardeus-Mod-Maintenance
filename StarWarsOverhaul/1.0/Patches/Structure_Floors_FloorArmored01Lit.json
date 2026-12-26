@@ -1,0 +1,20 @@
+{
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/FloorArmored01Lit"
+    },
+    {
+      "op": "add",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorArmored01Lit"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "structure.floors.floorarmored01lit.desc"
+    }
+  ],
+  "target": "Definitions/Structure/Floors/FloorArmored01Lit.json"
+}

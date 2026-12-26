@@ -1,0 +1,25 @@
+{
+  "target": "Definitions/Structure/Floors/FloorReinforced05.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/FloorReinforced05",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorReinforced05",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.floorreinforced01.desc",
+      "op": "add"
+    },
+    {
+      "path": "/UseParentTexts",
+      "value": false,
+      "op": "add"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "target": "Definitions/Structure/Floors/FloorArmored02Angle.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/FloorArmored02Angle",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorArmored02Angle",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.floorarmored01angle.desc",
+      "op": "add"
+    },
+    {
+      "path": "/UseParentTexts",
+      "value": false,
+      "op": "add"
+    }
+  ]
+}

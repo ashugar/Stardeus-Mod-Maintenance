@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Walls/WindowArmored01.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Walls/StarWarsOverhaul/WindowArmored01/WindowArmored01",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.WindowArmored01",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.walls.windowarmored01.desc",
+      "op": "add"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Clothing/ClownCostume01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Beings/Clothing/StarWarsOverhaul/Human/ClownCostume01/[BODY_TYPE]/[BODY_TYPE]ClownCostume01"
+    }
+  ]
+}

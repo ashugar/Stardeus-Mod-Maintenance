@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Clothing/SpaceSuit02.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Beings/Clothing/StarWarsOverhaul/Human/SpaceSuit02/SpaceSuit02"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.SpaceSuit02"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.clothing.spacesuit02.desc"
+    }
+  ]
+}

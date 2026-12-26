@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Production/AssaultArmor.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Beings/Clothing/StarWarsOverhaul/Human/AssaultArmor01/AssaultArmor01"
+    }
+  ]
+}

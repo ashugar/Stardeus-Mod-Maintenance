@@ -1,0 +1,10 @@
+{
+  "Id": "Obj/Equipment/StarWarsOverhaul/NienNunbFlightOutfit",
+  "Type": "CFD",
+  "Groups": [
+    "Equipment"
+  ],
+  "Value": 80.0,
+  "Rarity": 0.7,
+  "Volatility": 0.0025
+}

@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Obj/Parts/Body/BodySentry.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Sentry01.Frame"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "bodypart.Body.BodySentry.desc"
+    }
+  ]
+}

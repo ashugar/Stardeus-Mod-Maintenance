@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Weapons/SniperRifle01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Weapons/SniperRifle01/SniperRifle01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.SniperRifle01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.weapons.sniperrifle01.desc"
+    }
+  ]
+}

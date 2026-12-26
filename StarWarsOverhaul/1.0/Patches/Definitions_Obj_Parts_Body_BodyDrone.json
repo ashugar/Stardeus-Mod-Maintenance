@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Obj/Parts/Body/BodyDrone.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Drone01.Frame"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "bodypart.Body.BodyDrone.desc"
+    }
+  ]
+}

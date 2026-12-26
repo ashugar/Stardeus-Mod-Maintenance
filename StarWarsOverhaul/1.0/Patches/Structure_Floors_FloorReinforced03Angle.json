@@ -1,0 +1,30 @@
+{
+  "target": "Definitions/Structure/Floors/FloorReinforced03Angle.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/FloorReinforced03Angle",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorReinforced03Angle",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.floorreinforced01angle.desc",
+      "op": "add"
+    },
+    {
+      "path": "/UseParentTexts",
+      "value": false,
+      "op": "add"
+    },
+    {
+      "op": "add",
+      "path": "/BuildGroup",
+      "value": "StarWarsOverhaul.Imperial.HazardFloors"
+    }
+  ]
+}

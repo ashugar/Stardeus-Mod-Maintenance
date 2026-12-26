@@ -1,0 +1,26 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/NabooSecurityCap",
+  "SlotId": "Hat",
+  "SpriteId": "Beings/Hats/StarWarsOverhaul/Human/NabooSecurityCap/NabooSecurityCap",
+  "Rarity": 1.0,
+  "ColorGroupId": "Clothing",
+  "AddsStatModifiers": [
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.5
+        },
+        {
+          "Key": "Value",
+          "Float": 0.03
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/TrapFloor.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/TrapFloor01",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.TrapFloor",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.trapfloor.desc",
+      "op": "add"
+    }
+  ]
+}

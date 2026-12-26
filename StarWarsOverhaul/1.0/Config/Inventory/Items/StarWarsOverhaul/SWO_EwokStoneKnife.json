@@ -1,0 +1,64 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/EwokStoneKnife",
+  "SlotId": "Weapon",
+  "SpriteId": "Obj/Weapons/StarWarsOverhaul/EwokStoneKnife/EwokStoneKnife",
+  "Rarity": 0.5,
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "AddsAttackMethods": [
+    {
+      "Component": "Cut",
+      "Properties": [
+        {
+          "Key": "AttackAction",
+          "String": "Melee"
+        },
+        {
+          "Key": "DPS",
+          "Float": 4.475
+        },
+        {
+          "Key": "AttackType",
+          "String": "Sharp"
+        },
+        {
+          "Key": "ChargeSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "CooldownSec",
+          "Float": 2.0
+        },
+        {
+          "Key": "MoveSpeedMul",
+          "Float": 0.05
+        },
+        {
+          "Key": "StunChanceBio",
+          "Float": 0.23
+        },
+        {
+          "Key": "StunChanceRobo",
+          "Float": 0.0
+        },
+        {
+          "Key": "BleedChance",
+          "Float": 0.25
+        },
+        {
+          "Key": "ArmorPenetration",
+          "Float": 0.15
+        },
+        {
+          "Key": "FatalHitChanceMul",
+          "Float": 0.75
+        },
+        {
+          "Key": "InternalHitChanceMul",
+          "Float": 1.25
+        }
+      ]
+    }
+  ]
+}

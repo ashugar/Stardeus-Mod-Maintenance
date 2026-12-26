@@ -1,0 +1,20 @@
+{
+  "operations": [
+    {
+      "value": "Structure/Walls/StarWarsOverhaul/WallArmored01",
+      "op": "replace",
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String"
+    },
+    {
+      "value": "StarWarsOverhaul.Structure.WallArmored01",
+      "op": "add",
+      "path": "/NameKey"
+    },
+    {
+      "value": "structure.walls.wallarmored01.desc",
+      "op": "add",
+      "path": "/DescKey"
+    }
+  ],
+  "target": "Definitions/Structure/Walls/WallArmored01.json"
+}

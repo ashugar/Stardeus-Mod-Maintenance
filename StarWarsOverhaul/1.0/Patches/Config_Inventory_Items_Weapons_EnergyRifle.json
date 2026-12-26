@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Weapons/EnergyRifle.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Obj/StarWarsOverhaul/Weapons/EnergyRifle01/EnergyRifle01"
+    }
+  ]
+}

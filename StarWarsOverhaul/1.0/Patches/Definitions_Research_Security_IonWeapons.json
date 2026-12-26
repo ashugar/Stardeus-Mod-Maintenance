@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/IonWeapons.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/IonDisruptor01/IonDisruptor01"
+    }
+  ]
+}

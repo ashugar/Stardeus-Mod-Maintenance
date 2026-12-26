@@ -1,0 +1,14 @@
+{
+  "Id": "Obj/Parts/Brain/BrainWookiee",
+  "Type": "CFD",
+  "Groups": [
+    "BodyPart",
+    "BlackMarket"
+  ],
+  "Value": 5000.0,
+  "PlayerBuyPriceMultiplier": 2.0,
+  "PlayerSellPriceMultiplier": 0.2,
+  "Rarity": 0.1,
+  "MinDanger": 0.75,
+  "Volatility": 0.00017
+}

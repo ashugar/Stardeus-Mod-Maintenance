@@ -1,0 +1,35 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/NightbrotherWarriorWraps",
+  "SlotId": "Clothing",
+  "SpriteId": "Beings/Clothing/StarWarsOverhaul/Human/NightbrotherWarriorWraps/[BODY_TYPE]/[BODY_TYPE]NightbrotherWarriorWraps",
+  "ColorGroupId": "Clothing",
+  "Rarity": 1.0,
+  "AddsStatModifiers": [
+    {
+      "Component": "TempMin",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": -15.0
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "TempMax",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": -5.0
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ]
+}

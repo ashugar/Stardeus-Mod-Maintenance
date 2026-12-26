@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/WeaponsBasic.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/Knife01/Knife01"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ namespace Game.Systems.StarWarsOverhaul
   internal static class ProcessHookLifecycle
   {
     internal const string ConsumerId = "StarWarsOverhaul";
-    internal const string ConsumerVersion = "0.6.9";
+    internal const string ConsumerVersion = "0.6.10";
     internal static bool RestartRequired { get; private set; }
     private static bool restartReported;
 

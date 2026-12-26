@@ -1,10 +1,22 @@
 # Star Wars Overhaul — current status
 
-Release **0.6.9** · 23 December 2026
+Release **0.6.10** · 26 December 2026
+
+## 0.6.10 — NPC factions and dual-version support
+
+Phase 6B.1.C7 closed on 26 December 2026 with player acceptance of dual-version compatibility. Seven NPC factions use new names and insignias. Five have faction-specific organic populations for eligible hostile encounters. See the [roadmap](ROADMAP.md) for the mappings and [README](README.md) for dependencies and controls.
+
+The 0.15 and 1.0 libraries share a save format. On 1.0 the mod uses danger thresholds, current research aliases and native inline icons. Existing droid manufacturing exemptions still require a prior grant. Economy values and research costs are unchanged.
+
+### Validation scope
+
+- The development candidate ran on 1.0.0-rc18.3291 with save and reload, and on 0.15.28.3278 in a shorter existing-colony session. Both selected the matching library and registered the five population profiles.
+- These sessions predate the 0.6.10 release rebuild. Registration alone cannot confirm every encounter distribution. A qualifying legacy manufacturing grant and full coverage of rare encounters remain unverified.
+- Phase 9 droid chamber presentation and tutorial changes, Phase 10 artwork review and Phase 11 resource cleanup remain future work.
 
 ## 0.6.9 — Player factions and droid research
 
-The release includes changes through Phase 6A.9.5.1. Starting profiles control crew setup, workers, civilian arrivals, structures, research, equipment and manufacturing. The Separatist start uses droids in place of biological sleepers. NPC faction conversion is still in planning.
+The release includes changes through Phase 6A.9.5.1. Starting profiles control crew setup, workers, civilian arrivals, structures, research, equipment and manufacturing. The Separatist start uses droids in place of biological sleepers. NPC faction conversion was still in planning at that milestone.
 
 Enable [Auto Utilities Mod Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) 1.5.0 or later, [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) and [Construction Sections](https://steamcommunity.com/sharedfiles/filedetails/?id=3860792697). Construction Sections 1.5.0 introduced schema 8. Use 1.5.1 or later for the stacked tab fix.
 

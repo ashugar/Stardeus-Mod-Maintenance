@@ -14,7 +14,14 @@ namespace Game.Systems.StarWarsOverhaul
 {
   internal static class DroidLegacy
   {
-    const string Robot="Research/Robotics/Robot", Root="Research/Robotics/SWO";
+    const string OriginalRobot="Research/Robotics/Robot", Root="Research/Robotics/SWO";
+#if STARDEUS_1_0_OR_NEWER
+    // Core folds several nodes into this one on load. The separate SWO save
+    // entitlement must still come from the original Robot row or a saved grant.
+    const string Robot="Research/Robotics/PartsImproved";
+#else
+    const string Robot=OriginalRobot;
+#endif
     const string Medical=Root+"MedicalDroids", Transport=Root+"TransportDroids",
       Support=Root+"SupportDroids", Battle=Root+"BattleDroids", Advanced=Root+"AdvancedBattleDroids";
     static object hooks;
@@ -45,6 +52,12 @@ namespace Game.Systems.StarWarsOverhaul
     {
       if (!ready || !applied || ProcessHookLifecycle.RestartRequired || state?.Research==null ||
           !GameState.IsCurrent(state) || !StartingFactionSys.Legacy(state)) return null;
+#if STARDEUS_1_0_OR_NEWER
+      if (Game.Migrations.LegacyResearch.ResearchId(OriginalRobot)!=Robot) {
+        Warn("Robot research migration changed");
+        return null;
+      }
+#endif
       return state.Research.Progress.TryGetValue(robotHash,out var existing) &&
         existing?.Id==Robot && existing.InternalUnlocked && ReferenceEquals(existing.S,state) ? existing : null;
     }

@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Weapons/StunBaton01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Obj/StarWarsOverhaul/Weapons/StunBaton01/StunBaton01"
+    }
+  ]
+}

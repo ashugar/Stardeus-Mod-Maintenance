@@ -1,6 +1,16 @@
 # Star Wars Overhaul
 
-Release **0.6.9** · 23 December 2026
+Release **0.6.10** · 26 December 2026
+
+## Stardeus 0.15 and 1.0
+
+One Workshop subscription covers both branches. Stardeus selects the matching library and configuration. Keep a separate save for each branch and back up a colony before migrating it. Loading a newer save in an older game is unsupported.
+
+## NPC factions
+
+Seven existing factions now have Star Wars names, descriptions and insignias. Hover over a small faction icon in the Codex or Diplomacy to enlarge it. The 0.15 Galaxy Map also supports ship badge previews. The 1.0 map uses its native faction text.
+
+The Rebel Alliance, Trade Federation, Galactic Republic, Hutt Cartel and Salvager's Guild draw from different organic species pools in ordinary raids, hostile crew remnants and hostile derelict survivor encounters. Individual groups vary. The player's starting faction does not set the enemy population. Friendly rescues, gifts and scripted species choices retain their existing rules.
 
 ## Starting factions and construction
 
@@ -16,7 +26,69 @@ Six research cards group Construction, Medical, Transport, Support, Battle and A
 
 Enable [Auto Utilities Mod Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) 1.5.0 or later, [Scrollable Research Cards](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) and [Construction Sections](https://steamcommunity.com/sharedfiles/filedetails/?id=3860792697). Construction Sections 1.5.0 introduced schema 8. Use 1.5.1 or later for the stacked tab fix.
 
-NPC faction conversions remain on the [roadmap](ROADMAP.md). See [validation and compatibility](CURRENT-STATUS.md) for outstanding checks.
+See the [roadmap](ROADMAP.md) for planned faction equipment and encounter work. See [validation and compatibility](CURRENT-STATUS.md) for outstanding checks.
+
+## Changelog
+
+### 0.6.10 — NPC factions and dual-version support · 26 December 2026
+
+- **NPC factions.** Seven existing factions gained Star Wars names, descriptions, flags and insignias. Their internal IDs and existing save references stayed intact.
+- **Faction previews.** Hovering over a small faction icon in the Codex or Diplomacy now shows an enlarged insignia. Inline icons also changed. The 0.15 Galaxy Map retains ship badge previews, while 1.0 uses its native faction text.
+- **Hostile crews.** The Rebel Alliance, Trade Federation, Galactic Republic, Hutt Cartel and Salvager's Guild gained distinct organic species pools for ordinary raids, hostile crew remnants and hostile derelict survivors. Friendly rescues, gifts and forced species choices kept their existing rules.
+- **Branch support.** A single package now serves Stardeus 0.15 and 1.0. The 1.0 update adapted trader and loot thresholds, droid research migration and Rancor combat alerts. It preserved the existing balance values and previously earned manufacturing access.
+
+### 0.6.9 — Player factions and droid research · 23 December 2026
+
+Version 0.5.1 introduced faction selection and saved the choice with each colony. Version 0.6.9 put that choice into effect across crew generation, construction, equipment and production. The development candidate numbered 0.5.2 became 0.6.9 before publication to reflect the completion of Phase 6A.9.
+
+#### Crew, stasis and recruitment · 6A.4–6A.5
+
+- Initial Crew and stasis previews, individual rerolls and group rerolls began using the selected faction's species pool. Starting crew generation also accounts for job coverage.
+- Civilian recruits, sleepers and other non-hostile arrivals began following the colony's population profile. The Salvager's Guild reserves 10% of its organic family selection for families outside its main roster.
+- **None** keeps unrestricted faction access. Colonies without a saved faction default to None. Quick Start still skips the selector.
+
+#### Construction, equipment and production · 6A.6–6A.7
+
+Faction choice determines which themed building sets appear alongside shared construction options.
+
+| Starting faction | Available themed sets |
+|---|---|
+| Rebel Alliance | Imperial, Gungan, Naboo |
+| Trade Federation | Imperial |
+| Galactic Republic | Imperial, Sith Order, Kaminoan |
+| Hutt Cartel | Geonosian |
+| Salvager's Guild | Geonosian |
+| Imperial Remnant | Imperial |
+| Separatist Droid Army | Imperial, Sith Order |
+| None | All six sets |
+
+Equipment access now follows faction and species rules across research, crafting and trader purchases. Shared equipment remains available where permitted. Trader offers are filtered for the buyer without changing the trader's inventory.
+
+#### Separatist Droid Army · 6A.8
+
+- Each biological sleeper slot receives a dormant droid. The starting worker allocation uses one robot and one drone.
+- Equipment is limited to weapons. Pets, including K-9, are excluded.
+- Droid colonies skip the introductory bed and food production lessons. The Stasis Array still uses the standard atmosphere tutorial.
+
+#### Progression and manufacturing · 6A.9–6A.9.4
+
+- Updated starting worker restoration, biological cloning recipes and equipment availability across faction profiles.
+- Split droid manufacturing into six research cards. The five Tier 3 cards follow Improved Robotic Parts. Advanced Battle Droids requires both Battle Droids and Advanced Robotic Parts.
+
+| Research card | Tier | Manufacturing unlocks |
+|---|---|---|
+| Construction | 3 | R-Series, ASP, Pit Droid, K-9 |
+| Medical | 3 | 2-1B, GH-7, FX-7 |
+| Transport | 3 | AP-5, KX, GNK |
+| Support | 3 | BD-series, WDD Adminmech, Protocol Droid |
+| Battle | 3 | B1, B2, Droideka |
+| Advanced Battle | 4 | BX Commando, IG-series, Imperial Dark Trooper |
+
+**Existing colonies.** Qualifying saves that completed the original R-Series research retained manufacturing access to the 13 models moved to other cards. Research tooltips explain this access. The migration grants no research credit. The two new recipes still require Medical for the 2-1B and Support for the Protocol Droid.
+
+#### Construction menu · 6A.9.5–6A.9.5.1
+
+Added seven themed tabs with custom icons, faction banners, colors and collapsible sections. Shipyard groups faction-specific hulls, floors, walls and doors. Construction Sections 1.5.1 or later supports the stacked icon layout. Compact mode keeps icons beside the labels.
 
 Earlier entries record the scope and validation status of each build at the time.
 

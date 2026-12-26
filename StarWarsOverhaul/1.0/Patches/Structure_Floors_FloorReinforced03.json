@@ -1,0 +1,30 @@
+{
+  "target": "Definitions/Structure/Floors/FloorReinforced03.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/FloorReinforced03",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.FloorReinforced03",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.floorreinforced01.desc",
+      "op": "add"
+    },
+    {
+      "path": "/UseParentTexts",
+      "value": false,
+      "op": "add"
+    },
+    {
+      "op": "add",
+      "path": "/BuildGroup",
+      "value": "StarWarsOverhaul.Imperial.HazardFloors"
+    }
+  ]
+}

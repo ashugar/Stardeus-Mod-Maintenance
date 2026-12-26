@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Clothing/PowerArmor01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Beings/Clothing/StarWarsOverhaul/Human/PowerArmor01/[BODY_TYPE]/[BODY_TYPE]PowerArmor01"
+    }
+  ]
+}

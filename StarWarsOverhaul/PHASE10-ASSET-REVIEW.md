@@ -1,6 +1,6 @@
 # Phase 10 — In-game asset verification and refinement
 
-The 11 December 2026 review list carries forward to SWO **0.6.9**. This is pending work, not a claim that all assets have been tested or that every listed concern is a confirmed runtime defect.
+The 11 December 2026 review list carries forward to SWO **0.6.10**. This is pending work, not a claim that all assets have been tested or that every listed concern is a confirmed runtime defect.
 
 Older release notes call this asset-review phase “Phase 9.” Those historical references now map here. Phase 9 is **Reskin Buildings Per Faction**, retaining native building behavior. The full plan is in [ROADMAP.md](ROADMAP.md).
 
