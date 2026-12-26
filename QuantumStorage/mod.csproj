@@ -10,8 +10,9 @@
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>Game.Systems.QuantumStorage</RootNamespace>
     <AssemblyName>QuantumStorage</AssemblyName>
-    <OutputPath>Libraries</OutputPath>
-    <VersionPrefix>1.3.13.0</VersionPrefix>
+    <OutputPath>$(StardeusTargetVersion)/Libraries</OutputPath>
+    <IntermediateOutputPath>obj/$(StardeusTargetVersion)/$(Configuration)/</IntermediateOutputPath>
+    <VersionPrefix>1.3.14.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <!-- Keep mapped source diagnostics without embedding checkout paths in SourceLink. -->
     <EnableSourceLink>false</EnableSourceLink>
@@ -27,6 +28,9 @@
     <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
     <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(StardeusTargetVersion)' == '1.0'">
+    <DefineConstants>$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition="'$(RelayQueryBaseline)' == 'true'">
     <DefineConstants>$(DefineConstants);QUANTUM_RELAY_QUERY_BASELINE</DefineConstants>
@@ -45,7 +49,8 @@
     <Reference Include="netstandard" HintPath="$(StardeusManagedPath)/netstandard.dll" Private="False" />
     <Reference Include="System" HintPath="$(StardeusManagedPath)/System.dll" Private="False" />
     <Reference Include="System.Core" HintPath="$(StardeusManagedPath)/System.Core.dll" Private="False" />
-    <Reference Include="System.Reflection.Metadata" HintPath="$(StardeusManagedPath)/System.Reflection.Metadata.dll" Private="False" />
-    <Reference Include="System.Collections.Immutable" HintPath="$(StardeusManagedPath)/System.Collections.Immutable.dll" Private="False" />
   </ItemGroup>
+  <Target Name="ValidateStardeusTarget" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(StardeusTargetVersion)' != '0.15' and '$(StardeusTargetVersion)' != '1.0'" Text="Set StardeusTargetVersion to 0.15 or 1.0 and StardeusManagedPath to that target's verified reference set." />
+  </Target>
 </Project>

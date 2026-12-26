@@ -596,10 +596,11 @@
       "Folder": "QuantumStorage",
       "Id": "QuantumStorage",
       "Project": "mod.csproj",
-      "Dlls": [
-        "QuantumStorage.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/QuantumStorage.dll",
+        "1.0/Libraries/QuantumStorage.dll",
+        "SOURCE-VERSIONS.md",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",

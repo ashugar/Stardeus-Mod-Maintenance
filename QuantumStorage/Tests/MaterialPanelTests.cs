@@ -23,6 +23,7 @@ static partial class Program
     static void MaterialPanelTests()
     {
         int firstCheck = checks;
+        ActualNativeGateMetadataTests();
         var patch = ModAssembly.GetType("Game.Systems.QuantumStorage.QuantumMaterialPanelPatch", true);
         var coreMethod = AccessTools.DeclaredMethod(typeof(Game.Systems.UIUX.MatStorageTab), "BuildContentsList", Type.EmptyTypes);
         Check((bool)AccessTools.Method(patch, "Prepare").Invoke(null, null), "optional UI behavior contract enables on installed Core");
@@ -93,6 +94,27 @@ static partial class Program
         Console.WriteLine($"PASS: {checks-firstCheck} material-panel checks; 1000 rows retained, 10000 quantity notifications -> 10000 label writes / zero row replacements. Unity rendering and click interaction require in-game validation.");
     }
 
+    static void ActualNativeGateMetadataTests()
+    {
+        var patch = ModAssembly.GetType("Game.Systems.QuantumStorage.QuantumMaterialPanelPatch", true);
+        var policy = AccessTools.Method(patch, "RequiresNative");
+        if (policy == null) return; // Frozen legacy payload predates this new policy.
+        var empty = new List<KeyValuePair<Game.Constants.MatType, int>>();
+        Check((bool)policy.Invoke(null, new object[] { null }), "compiled null snapshot stays native");
+        Check((bool)policy.Invoke(null, new object[] { empty }), "compiled empty snapshot stays native");
+        Check((bool)policy.Invoke(null, new object[] { new List<KeyValuePair<Game.Constants.MatType,int>> { new(null, 1) } }), "compiled unknown material fails closed");
+        var tab = (Game.Systems.UIUX.MatStorageTab)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Game.Systems.UIUX.MatStorageTab));
+        var table = patch.GetField("Panels", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+        var panel = Activator.CreateInstance(patch.GetNestedType("Panel", BindingFlags.NonPublic), nonPublic: true);
+        table.GetType().GetMethod("Add").Invoke(table, new[] { (object)tab, panel });
+        var finalizer = AccessTools.Method(patch, "Finalizer");
+        Check(finalizer.ReturnType == typeof(Exception) && finalizer.GetParameters().Select(p => p.ParameterType).SequenceEqual(new[] { typeof(Game.Systems.UIUX.MatStorageTab), typeof(Exception) }), "compiled finalizer preserves Harmony exception contract");
+        var failure = new InvalidOperationException("native fixture sentinel");
+        Check(ReferenceEquals(finalizer.Invoke(null, new object[] { tab, failure }), failure), "compiled finalizer returns original exception identity");
+        object[] lookup = { tab, null };
+        Check(!(bool)table.GetType().GetMethod("TryGetValue").Invoke(table, lookup), "compiled native exception invalidates prior cache");
+        Check(finalizer.Invoke(null, new object[] { tab, null }) == null, "compiled success finalizer preserves null");
+    }
     static IEnumerable<Type> PanelTypes(Type type)
     {
         yield return type;

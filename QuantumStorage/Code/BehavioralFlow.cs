@@ -53,6 +53,7 @@ namespace Game.Systems.QuantumStorage
             internal string Failure; internal string Debug;
             internal List<Path> Paths = new List<Path>(); internal List<Event> Reached = new List<Event>(); internal List<int[]> Backedges = new List<int[]>();
             internal List<Event> Events => Reached;
+            internal Dictionary<int,List<Value>> BranchTests = new Dictionary<int,List<Value>>();
             internal bool Accepted => Failure == null;
         }
         internal sealed class Instruction { internal int Offset, Next; internal OpCode Code; internal object Operand; }
@@ -116,10 +117,10 @@ namespace Game.Systems.QuantumStorage
             if(!SupportedSignature(ctor)||ctor.GetParameters().Length!=0)return false;var f=Analyze(ctor);
             return f.Accepted&&f.Events.All(e=>e.Kind=="call"&&e.Member is ConstructorInfo c&&c.DeclaringType==typeof(object)&&e.Args.Length==0&&e.Receiver.Same(Value.Arg(0))||e.Kind=="call"&&NanobotAdvisoryBehaviorContract.SafeDiagnostic(e)||e.Kind=="store"&&e.Member.DeclaringType==ctor.DeclaringType&&e.Receiver.Same(Value.Arg(0))&&e.Args[0].Kind=="const");
         }
-        internal static Result Analyze(MethodBase method, Dictionary<string,Value> heap=null, Value receiver=null)
+        internal static Result Analyze(MethodBase method, Dictionary<string,Value> heap=null, Value receiver=null, Func<Instruction,Result,bool> panelLabelBranch=null)
         {
             var result=new Result();
-            try { Run(method,heap,receiver,result); }
+            try { Run(method,heap,receiver,result,panelLabelBranch); }
             catch(Exception ex) { result.Failure="unsupported-flow"; result.Debug += ":"+ex.GetType().Name; }
             return result;
         }
@@ -141,7 +142,7 @@ namespace Game.Systems.QuantumStorage
                 return false;
             }
             return true;
-        }        private static void Run(MethodBase method,Dictionary<string,Value> heap,Value receiver,Result result)
+        }        private static void Run(MethodBase method,Dictionary<string,Value> heap,Value receiver,Result result,Func<Instruction,Result,bool> panelLabelBranch)
         {
             if(!SupportedSignature(method))throw new NotSupportedException();
             var il=Decode(method); var instructions=il.ToDictionary(x=>x.Offset);
@@ -209,6 +210,8 @@ namespace Game.Systems.QuantumStorage
                         Value test;bool taken=true;
                         if(n.StartsWith("brtrue",StringComparison.Ordinal)||n.StartsWith("brfalse",StringComparison.Ordinal)){test=s.Pop();taken=n.StartsWith("brtrue",StringComparison.Ordinal);}
                         else {var b=s.Pop();var a=s.Pop();string op=n.Split('.')[0];if(op=="beq"||op=="bne"){test=new Value("ceq",null,a,b);taken=op=="beq";}else if(op=="bge"||op=="blt"){test=new Value(n.Contains(".un")?"clt.un":"clt",null,a,b);taken=op=="blt";}else if(op=="ble"||op=="bgt"){test=new Value(n.Contains(".un")?"cgt.un":"cgt",null,a,b);taken=op=="bgt";}else throw new NotSupportedException();}
+                        if(!result.BranchTests.TryGetValue(i.Offset,out var tests))result.BranchTests[i.Offset]=tests=new List<Value>();
+                        tests.Add(test);
                         var branch=s.Clone();if(AddFact(branch,test,taken)){branch.Pc=(int)i.Operand;if(branch.Pc<=i.Offset){branch.Visits.TryGetValue(branch.Pc,out int v);if(v<2){branch.Visits[branch.Pc]=v+1;pending.Add(branch);}else {result.Backedges.Add(new[]{i.Offset,branch.Pc});result.Paths.Add(new Path{Events=branch.Events,Facts=branch.Facts,Result=new Value("loop-summary")});}}else pending.Add(branch);}
                         if(!AddFact(s,test,!taken))done=true;continue;
                     }
@@ -223,7 +226,10 @@ namespace Game.Systems.QuantumStorage
                 var branches=loop.Where(x=>x.Code.FlowControl==FlowControl.Cond_Branch).ToList();
                 var continuations=branches.Where(branch=>loop.TakeWhile(x=>x!=branch).LastOrDefault(x=>x.Code!=OpCodes.Nop)?.Operand is MethodInfo move&&move.Name=="MoveNext"&&move.ReturnType==typeof(bool)&&move.GetParameters().Length==0&&move.DeclaringType==typeof(System.Collections.IEnumerator)).ToList();
                 if(continuations.Count!=1) {result.Failure="unsupported-loop-summary";return;}
-                foreach(var branch in branches.Where(x=>x!=continuations[0]))if(!IsolatedDiagnosticBranch(branch,loop,result.Reached,il,continuations[0].Offset)) {result.Failure="unsupported-loop-summary";return;}            }
+                foreach(var branch in branches.Where(x=>x!=continuations[0]))if(!IsolatedDiagnosticBranch(branch,loop,result.Reached,il,continuations[0].Offset)&&
+                    // Explicit caller opt-in: symbolic execution still explores both
+                    // arms, and the panel contract proves the complete label flow.
+                    !(panelLabelBranch!=null&&branch.Operand is int target&&target>branch.Next&&target<continuations[0].Offset&&panelLabelBranch(branch,result))) {result.Failure="unsupported-loop-summary";return;}            }
         }
     }
 }
