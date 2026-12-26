@@ -1,8 +1,8 @@
 # Trait and Clothing Compatibility Mod (TACC)
 
-Version **1.1.8** — clothing automation and Washing Machine build for Stardeus **v0.15.12.3259**. Requires AUMF **1.5.0**.
+Version **1.1.9** packages TACC for Stardeus **v0.15 and v1.0**. Requires AUMF **1.5.0**.
 
-**Validation status:** TACC 1.1.8 uses AUMF 1.5.0 to install its trait and equipment hooks once per process and verify them when a world loads. The active world owns its listeners and urgency cache. TACC 1.1.7 was accepted and published by the user. Fresh startup, world transitions, gameplay and Workshop publication for 1.1.8 remain pending. See `RUNTIME-CHECKS.md`.
+**Validation status:** The v1.0 candidate was built against rc18.3291 and fixes a robot creation notification that could query a mind before registration. The v0.15 folder carries the previously accepted 1.1.8 DLL byte-for-byte. Fresh startup, gameplay and reload validation are pending for both selected payloads. See `RUNTIME-CHECKS.md`.
 
 TACC configures each living player colonist's clothing policy from their traits. It uses Stardeus's existing equipment-policy and replacement system, but ranks eligible clothing by the total mood result for that wearer before Core's ordinary item comparison. Its Washing Machine can replace the **Taken from the dead** origin with **Second-hand** after a completed wash job. TACC does not change clothing mood formulas or item quality.
 
@@ -110,7 +110,7 @@ Thrifty colonists can choose second-hand clothing ahead of new clothing when the
 
 ## Installation and removal
 
-Requires the separately installed **Auto Utilities Mod Framework 1.5.0**. TACC declares the dependency and uses the four-argument compatibility handshake with its own version **1.1.8** and tested framework level **1.5.0**. Expanded Traits and Quantum Storage are optional. No AUMF, Core, Unity, Harmony, Newtonsoft, Expanded Traits, or Quantum Storage DLL is bundled.
+Requires the separately installed **Auto Utilities Mod Framework 1.5.0**. TACC declares the dependency and uses the four-argument compatibility handshake with its selected binary version (**1.1.8** on v0.15, **1.1.9** on v1.0) and tested framework level **1.5.0**. Expanded Traits and Quantum Storage are optional. No AUMF, Core, Unity, Harmony, Newtonsoft, Expanded Traits, or Quantum Storage DLL is bundled.
 
 The installed framework's [API usage guide](../AutoUtilitiesModFramework/USAGE.md) and [theme guide](../AutoUtilitiesModFramework/THEME_TESTING.md) confirm that these existing helpers retain their signatures and need no consumer UI migration. TACC does not call the new optional custom theme bindings or state-card APIs, so no new feature gate is needed. Its native pooled controls should not receive extra theme bindings.
 
@@ -124,7 +124,7 @@ TACC stores its settings, originals, ownership snapshots, and diagnostic history
 
 ## Source/build and validation
 
-Source project: `.vscode/mod.csproj`; source: `.vscode/Code`; embedded validated references: `.vscode/Resources/BaselineTraits.json`, `BaselineExpandedTraits.json`, and `BaselineEquipment.json`; runtime library: `Libraries/TraitAndClothingCompatibility.dll`. Source and automated checks remain repository development data. The curated Workshop package excludes `.vscode`, `Tests`, and generated build outputs.
+Source project: `.vscode/mod.csproj`; source: `.vscode/Code`; embedded validated references: `.vscode/Resources/BaselineTraits.json`, `BaselineExpandedTraits.json`, and `BaselineEquipment.json`; runtime libraries: `0.15/Libraries/TraitAndClothingCompatibility.dll` and `1.0/Libraries/TraitAndClothingCompatibility.dll`. Source and automated checks remain repository development data. The curated Workshop package excludes `.vscode`, `Tests`, and generated build outputs.
 
 Build with the installed Stardeus managed assemblies and the exact installed AUMF DLL. `StardeusManagedPath` and `AumfDll` MSBuild properties can override reference locations. Build-only references use `Private=False`.
 
@@ -155,6 +155,11 @@ On **2026-10-10**, the **1.1.3** review checked Core rc324.3201, Quantum Storage
 On **2026-10-19**, the **1.1.4** review checked Core rc337.3219, Quantum Storage 1.3.5, and optional Expanded Traits 0.1.4 while retaining the exact reviewed 0.1.3 compatibility route. Core renamed the loose-item forbidden property from `IsHaulingForbidden` to `IsForbidden`; TACC now patches and reads that current property while keeping the same equipment-search-only override. Initialization after the AUMF handshake publishes the system only after successful setup. On failure it clears the active instance and attempts listener, UI, and Harmony cleanup independently before rethrowing the original error. The Core reference now includes Stoic and Wimp and the reviewed Enlightened threshold changes; its other 49 trait snapshots and all 12 equipment values are unchanged. The production build passed with **0 warnings and 0 errors**, and the public optional-reference harness passed **187 assertions**. The user subsequently confirmed 1.1.4 working in game with a clear diagnostic log on the same date. Runtime acceptance is recorded for that installation; TACC is back in maintenance mode. See `COMPATIBILITY-REVIEW-rc337.3219.md`.
 
 ## Changelog
+
+### 1.1.9
+
+- Defer TACC trait notifications for unregistered, zero-ID minds during v1.0 robot frame quirk generation. Core owns the trait roll; TACC reconciles after normal registration.
+- Package the existing v0.15 DLL and new v1.0 DLL in separate Libraries folders.
 
 ### 1.1.8
 
