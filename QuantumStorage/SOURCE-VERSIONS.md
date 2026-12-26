@@ -1,6 +1,6 @@
 # Source and binary versions
 
-Package version: 1.3.14. Root ModInfo.json, cover and Workshop identity are shared. Loader selection, not the GameVersion display label, selects these complete Libraries payloads:
+Package version: 1.3.14. Root ModInfo.json, cover and Workshop identity are shared. The intentionally empty DLLFiles list selects the first complete Libraries directory, containing only the Quantum Storage DLL, for each target. Loader selection, not the GameVersion display label, selects these payloads:
 
 | Game | Shipped binary | Source and provenance |
 | --- | --- | --- |

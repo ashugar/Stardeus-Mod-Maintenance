@@ -6,7 +6,5 @@
   "ModVersion": "1.3.14",
   "GameVersion": "0.15.0",
   "Dependencies": [],
-  "DLLFiles": [
-    "QuantumStorage.dll"
-  ]
+  "DLLFiles": []
 }
