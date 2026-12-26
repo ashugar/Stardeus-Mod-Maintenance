@@ -10,7 +10,9 @@ Set absolute paths locally, then run:
 
 Run from the mod folder, or supply the script's absolute path. OutputRoot must be a new private directory outside the checkout, game, player data and input directories. All fixture copies and build artifacts stay there. The runner pins selected input/test-source hashes, retains each case's exact private report/console output and returns nonzero on any failure.
 
-The 33 cases include:
+For the 1.0 build add `-AgeContracts` to run six additional refusal cases covering age admission, getter visibility, slot age flags, work eligibility, baby ownership and combat versus work lookup. Use separate output directories for each target.
+
+The 33 shared cases include:
 
 - The actual current native binary, a changed module identity, and a semantic metadata rebuild that changes token allocation, local numbers, branch encoding and harmless nops.
 - Wrong insertion priority, level provenance or ownership; wrong existing-slot return and existing-slot mutation.

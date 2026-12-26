@@ -73,10 +73,30 @@ namespace OrbotronUpgrade
                 RecoveryBooleanProof.Or(V(lacks, A(0)), permanent)), "permanent/temporary incapability changed");
             var doable = M(slot, "get_IsDoable", typeof(bool));
             var di = new RecoveryIl(doable); var df = new RecoveryFlow(di); Acyclic(di, df);
+            var capable = RecoveryBooleanProof.Not(C(getter, A(0)));
+#if STARDEUS_1_0_OR_NEWER
+            AgeEligibility();
+            var age = M(slot, "get_TooYoungUntil", typeof(int));
+            var storage = F(slot, "<TooYoungUntil>k__BackingField");
+            var ai = new RecoveryIl(age); var af = new RecoveryFlow(ai); Acyclic(ai, af);
+            Only(ai, af, Array.Empty<FieldInfo>(), Array.Empty<MethodBase>());
+            ai.Require(storage.FieldType == typeof(int) && af.Paths.All(p =>
+                p.Returned != null && p.Returned.Same(V(storage, A(0)))), "age storage changed");
+            var young = M(slot, "get_TooYoung", typeof(bool));
+            var yi = new RecoveryIl(young); var yf = new RecoveryFlow(yi); Acyclic(yi, yf);
+            yi.Require(slot.IsVisible && young.IsPublic && !young.IsVirtual,
+                "age flag must remain publicly callable on the slot");
+            Only(yi, yf, Array.Empty<FieldInfo>(), new[] { age });
+            yi.Require(RecoveryBooleanProof.Equivalent(yi, RecoveryBooleanProof.ReturnValue(yf.Paths),
+                new RecoveryValue("cgt", null, C(age, A(0)), N(0))), "age restriction changed");
+            Only(di, df, Array.Empty<FieldInfo>(), new[] { getter, young });
+            capable = RecoveryBooleanProof.And(capable, RecoveryBooleanProof.Not(C(young, A(0))));
+#else
             Only(di, df, Array.Empty<FieldInfo>(), new[] { getter });
+#endif
             var positive = new RecoveryValue("cgt", null, V(priority, A(0)), N(0));
             di.Require(RecoveryBooleanProof.Equivalent(di, RecoveryBooleanProof.ReturnValue(df.Paths),
-                RecoveryBooleanProof.And(RecoveryBooleanProof.Not(C(getter, A(0))), positive)),
+                RecoveryBooleanProof.And(capable, positive)),
                 "doable requires capability and positive priority");
         }
     }

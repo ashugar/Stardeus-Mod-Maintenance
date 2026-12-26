@@ -178,6 +178,21 @@ switch(mode){
   var refresh=module.GetType("Game.Systems.Stats.SkillStatSource").Methods.Single(m=>m.Name=="Refresh");
   var key=refresh.Body.Instructions.Single(i=>i.OpCode==OpCodes.Ldfld&&i.Operand is FieldReference f&&f.Name=="StatIdH");
   key.OpCode=OpCodes.Pop;key.Operand=null;refresh.Body.GetILProcessor().InsertAfter(key,Instruction.Create(OpCodes.Ldc_I4_0));Widen(refresh);break;
+ case "age-admission":
+  ReturnOnly(module.Types.Single(t=>t.Name=="JobAges").Methods.Single(m=>m.Name=="IsTooYoungFor"),false);break;
+ case "age-access":
+  var ageGetter=slot.Methods.Single(m=>m.Name=="get_TooYoung");
+  ageGetter.Attributes=(ageGetter.Attributes & ~MethodAttributes.MemberAccessMask)|MethodAttributes.Assembly;break;
+ case "age-flag":
+  ReturnOnly(slot.Methods.Single(m=>m.Name=="get_TooYoung"),false);break;
+ case "work-age":
+  slot.Methods.Single(m=>m.Name=="get_IsDoable").Body.Instructions.Single(i=>i.Operand is MethodReference m&&m.Name=="get_TooYoung").Operand=slot.Methods.Single(m=>m.Name=="get_Incapable");break;
+ case "baby-owner":
+  ReturnOnly(jobs.Methods.Single(m=>m.Name=="get_IsOwnerBaby"),false);break;
+ case "combat-work":
+  foreach(var call in module.Types.Single(t=>t.Name=="Body").Methods.Single(m=>m.Name=="ValidateAttackMethods").Body.Instructions.Where(i=>i.Operand is MethodReference m&&m.Name=="CanFightWith"))
+   call.Operand=jobs.Methods.Single(m=>m.Name=="CanDo"&&m.Parameters.Count==1&&m.Parameters[0].ParameterType.FullName=="System.Int32");
+  break;
  case "attack-refresh":
   ReturnOnly(module.Types.Single(t=>t.Name=="Body").Methods.Single(m=>m.Name=="ValidateAttackMethods"));break;
  case "action-availability":

@@ -119,6 +119,14 @@ namespace OrbotronUpgrade
                         throw new InvalidOperationException("An unsupported internal starter job was found.");
                     configured[i] = job;
                     if (jobs.TryJob(job.IdHash, out _)) continue;
+#if STARDEUS_1_0_OR_NEWER
+                    // Planning runs again before insertion. Defer the entire mind
+                    // without synchronizing age flags on existing slots.
+                    if (mind.Owner == null || !ReferenceEquals(mind.Owner.Mind, mind))
+                        throw new InvalidOperationException("The mind has no current owner.");
+                    if (JobAges.IsTooYoungFor(mind.Owner, job.IdHash))
+                        throw new InvalidOperationException("Restore jobs when this mind and body meet all missing jobs' age requirements.");
+#endif
                     var flags = JobAffinityFlags.None;
                     if (roles != null) foreach (var role in roles.Values)
                     {
@@ -224,6 +232,9 @@ namespace OrbotronUpgrade
                         if (entry.Level == 0) slot.Level = 0; // Only permanent native incapability, never lost parts.
                         callbacks.AfterInsert?.Invoke(i, slot);
                         if (!plan.Jobs.TryJob(entry.Job.IdHash, out stored) || !ReferenceEquals(slot, stored)
+#if STARDEUS_1_0_OR_NEWER
+                            || slot.TooYoung || JobAges.IsTooYoungFor(plan.Mind.Owner, entry.Job.IdHash)
+#endif
                             || slot.Level != entry.Level || slot.Priority != entry.Priority || slot.Flags != entry.Flags
                             || slot.LacksAbilities != entry.LacksAbilities || slot.LevelProgress != 0f || slot.XpToday != 0f)
                             throw new InvalidOperationException("A new job changed during initialization.");
