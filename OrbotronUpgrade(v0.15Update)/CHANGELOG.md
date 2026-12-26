@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 — Stardeus v0.15 and v1.0
+
+- Ship separate recovery libraries in one Workshop item with the same additive species patches.
+- On v1.0, respect Core's work-age restrictions and separate combat rules. If any missing job is age-restricted, skip that mind until it qualifies.
+- Keep the v0.15 recovery rules. Preserve existing skills, priorities, Orbotron-only selection and missing-only restoration on both versions.
+
 ## 2.3.0 — Method-specific recovery contracts
 
 - Replace exact-Core-module approval with narrow native behavioral validation. Harmless rebuild metadata no longer determines compatibility; missing, ambiguous or unsupported required behavior refuses only missing-job recovery.

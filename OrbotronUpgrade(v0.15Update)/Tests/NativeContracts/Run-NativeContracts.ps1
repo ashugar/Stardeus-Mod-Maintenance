@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$CandidateDll,
     [Parameter(Mandatory)][string]$ManagedRoot,
     [Parameter(Mandatory)][string]$CecilAssemblyPath,
+    [switch]$AgeContracts,
     [Parameter(Mandatory)][string]$OutputRoot
 )
 $ErrorActionPreference='Stop'
@@ -50,6 +51,7 @@ if($LASTEXITCODE -ne 0){throw 'probe-build-failed'}
 & dotnet build (Join-Path $PSScriptRoot 'Mutator.csproj') --disable-build-servers --artifacts-path (Join-Path $output 'mutator-artifacts') -c Release -o $mutatorBuild --nologo --verbosity quiet "-p:CecilAssemblyPath=$cecil" -noAutoResponse -p:ImportDirectoryBuildProps=false -p:ImportDirectoryBuildTargets=false -p:ImportDirectoryPackagesProps=false
 if($LASTEXITCODE -ne 0){throw 'mutator-build-failed'}
 $cases=@('current','mvid','harmless-rebuild','priority','level','owner','hit-reference','hit-write','missing-add','ambiguous-add','static-add','generic-add','slot-internal','ability-any','affinity-precedence','coordinated-affinity-enum','skill-refresh','skill-wrong-stat','attack-refresh','action-availability','action-index','extra-effect','tryjob-indirect-owner','add-indirect-owner','owner-after-level','foreign-symbol','signal-delivery','signal-stale-count','callback-after-refresh','contains-early-false','diagnostic-wrong-overload','diagnostic-foreign','diagnostic-callee-effect')
+if($AgeContracts){$cases+=@('age-admission','age-access','age-flag','work-age','baby-owner','combat-work')}
 $rows=@(foreach($case in $cases){
     $folder=Join-Path $output ('cases/'+$case)
     $null=New-Item -ItemType Directory -Path $folder

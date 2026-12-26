@@ -457,10 +457,10 @@
       "Folder": "OrbotronUpgrade(v0.15Update)",
       "Id": "OrbotronUpgrade(v0.15Update)",
       "Project": "mod.csproj",
-      "Dlls": [
-        "OrbotronUpgrade.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/OrbotronUpgrade.dll",
+        "1.0/Libraries/OrbotronUpgrade.dll",
         "ModInfo.json",
         "CHANGELOG.md",
         "ModCover.jpg",

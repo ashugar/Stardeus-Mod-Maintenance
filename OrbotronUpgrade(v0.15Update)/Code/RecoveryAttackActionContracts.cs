@@ -87,7 +87,11 @@ namespace OrbotronUpgrade
             var item = list.GetMethod("get_Item", new[] { typeof(int) });
             var add = list.GetMethod("Add", new[] { attack });
             var remove = list.GetMethod("RemoveAt", new[] { typeof(int) });
+#if STARDEUS_1_0_OR_NEWER
+            var canDo = CombatCapability(jobs);
+#else
             var canDo = M(jobs, "CanDo", typeof(bool), typeof(int));
+#endif
             var il = new RecoveryIl(M(body, "ValidateAttackMethods", typeof(void)));
             var flow = new RecoveryFlow(il); RecoveryLoopProof.Verify(il, flow);
             il.Require(il.Exceptions.Count == 0 && !active.IsStatic && !disabled.IsStatic &&
