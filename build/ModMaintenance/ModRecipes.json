@@ -10,6 +10,7 @@
       ],
       "IncludeFiles": [
         "ModInfo.json",
+        "1.0/Libraries/AggressiveAutoConnectUpgrade.dll",
         "CompleteGridReconnect.jpg",
         "ModCover.jpg",
         "ModDisabled.jpg",

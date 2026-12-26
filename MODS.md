@@ -6,7 +6,7 @@ Versions and dependencies come from the current manifests. These entries do not 
 
 | Mod | Version | Game version | Dependencies | Contents | Workshop |
 | --- | --- | --- | --- | --- | --- |
-| [Aggressive Auto Connect Upgrade](AggressiveAutoConnectUpgrade/) | 1.2.2 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3770671842) |
+| [Aggressive Auto Connect Upgrade](AggressiveAutoConnectUpgrade/) | 1.2.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3770671842) |
 | [Auto Factory](AutoFactory/) | 1.5.16 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784267361) |
 | [Auto Hauling](AutoHauling/) | 1.2.1 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3783767356) |
 | [Auto Utilities Mod Framework](AutoUtilitiesModFramework/) | 1.5.0 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) |

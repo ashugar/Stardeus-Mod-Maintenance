@@ -10,7 +10,9 @@
     <RootNamespace>AggressiveAutoConnectUpgrade</RootNamespace>
     <AssemblyName>AggressiveAutoConnectUpgrade</AssemblyName>
     <OutputPath>../Libraries</OutputPath>
-    <VersionPrefix>1.2.2.0</VersionPrefix>
+    <OutputPath Condition="'$(StardeusTarget)' == '1.0'">../1.0/Libraries</OutputPath>
+    <DefineConstants Condition="'$(StardeusTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
+    <VersionPrefix>1.2.3.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
