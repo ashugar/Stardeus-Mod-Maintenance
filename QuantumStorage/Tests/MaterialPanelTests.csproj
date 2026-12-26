@@ -10,6 +10,7 @@
   </Target>
   <ItemGroup>
     <Compile Remove="BehavioralContracts/**/*.cs" />
+    <Compile Remove="PanelNativeGates/**/*.cs" />
     <Compile Remove="RelayQueryBaseline/**/*.cs" />
     <Compile Remove="RelayFocusedQuery/**/*.cs" />
     <Compile Remove="RelayMaterialQuery/**/*.cs" />

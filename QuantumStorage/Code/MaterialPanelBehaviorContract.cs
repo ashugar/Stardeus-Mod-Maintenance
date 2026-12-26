@@ -22,7 +22,11 @@ namespace Game.Systems.QuantumStorage
         static BehaviorContractResult Root(MethodInfo m)
         {
             if(m==null||m.DeclaringType.FullName!=Tab||m.Name!="BuildContentsList"||m.IsStatic||m.ReturnType!=typeof(void)||m.GetParameters().Length!=0||m.IsGenericMethod)return No("BuildContentsList","signature");
-            var flow=BehavioralFlow.Analyze(m);if(!flow.Accepted)return No("BuildContentsList",flow.Failure);
+            var flow=BehavioralFlow.Analyze(m
+#if STARDEUS_1_0_OR_NEWER
+                ,panelLabelBranch:(branch,result)=>PanelLabelBranch(branch,result,m.DeclaringType)
+#endif
+                );if(!flow.Accepted)return No("BuildContentsList",flow.Failure);
             if(!ForeachProtocol(m,flow))return No("BuildContentsList","iterator-advance-current-finally-cleanup");
             var self=V.Arg(0);var storage=Field(self,m.DeclaringType,"storage");var oldLife=Field(self,m.DeclaringType,"contentsLifetime");
             var creations=flow.Events.Where(e=>Is(e,"Game.Utils.Lifetime","CreateChild")).ToList();
@@ -42,7 +46,7 @@ namespace Game.Systems.QuantumStorage
             foreach(var row in rows) {
                 if(row.Args.Length!=4||!Action(row.Args[3])||!Widget(row.Receiver,"Game.Systems.UIUX.WButtonIconText2",storage,self))return No("BuildContentsList","row-widget-lifetime-container");
                 V material=row.Args[0].Inputs.FirstOrDefault();
-                if(!BehavioralFlow.FieldIs(row.Args[0],"Game.Constants.MatType","IconId")||!BehavioralFlow.Call(row.Args[1],"Game.Constants.MatType","get_NameT")||!row.Args[1].Inputs[0].Same(material)||!ItemKey(material,storage))return No("BuildContentsList","row-material-origin");
+                if(!BehavioralFlow.FieldIs(row.Args[0],"Game.Constants.MatType","IconId")||!RowLabel(row,storage,material)||!ItemKey(material,storage))return No("BuildContentsList","row-material-origin");
                 if(!BehavioralFlow.Call(row.Args[2],"Game.Utils.Units","Num")||!ItemValue(row.Args[2].Inputs[0],material))return No("BuildContentsList","displayed-quantity-origin");
                 var tip=flow.Paths.Where(p=>p.Events.Contains(row)).All(p=>p.Events.Any(e=>Is(e,"Game.UI.UIUtils","AddCodexTooltip")&&e.Args.Length==8&&e.Args[0].Same(row.Receiver.Inputs[0])&&e.Args[2].Same(row.Receiver)&&BehavioralFlow.FieldIs(e.Args[3],"Game.Constants.MatType","Def")&&e.Args[3].Inputs[0].Same(material)&&e.Args[1].Inputs.Length==1&&e.Args[1].Inputs[0].Same(row.Receiver)&&e.Args[4].IsConst(1)&&e.Args[5].IsConst(0f)&&e.Args[6].IsConst(0)&&e.Args[7].IsConst(1)));
                 if(!tip)return No("BuildContentsList","tooltip-widget-material-lifetime");
@@ -61,18 +65,83 @@ namespace Game.Systems.QuantumStorage
             foreach(var path in flow.Paths) {
                 var sorted=path.Events.FirstOrDefault(e=>Is(e,Storage,"get_SortedContents"));
                 var count=path.Events.FirstOrDefault(e=>e.Kind=="call"&&e.Member.DeclaringType==typeof(Enumerable)&&e.Member.Name=="Count");
+#if STARDEUS_1_0_OR_NEWER
+                bool empty=path.Events.Any(e=>Is(e,Spawn,"Note"));
+                if(path.Events.Where(e=>Is(e,Spawn,"Note")).Any(e=>!EmptyNote(e,self,m.DeclaringType,path)))return No("BuildContentsList","empty-note-lifetime-container-text-prefab");
+#else
                 bool empty=path.Events.Any(e=>Is(e,"Game.Systems.UIUX.WIconText","Load"));
+#endif
                 if(sorted==null||!sorted.Receiver.Same(storage))return No("BuildContentsList","sorted-storage-origin");
                 if(empty) {
+#if STARDEUS_1_0_OR_NEWER
+                    if(path.Events.Count(e=>Is(e,Spawn,"Note"))!=1||path.Events.Any(e=>Is(e,Spawn,"Widget")))return No("BuildContentsList","empty-note-only");
+#endif
                     if(!BehavioralFlow.Implies(path.Facts,sorted.Result,false)&&!(count!=null&&BehavioralFlow.Implies(path.Facts,count.Result,false)))return No("BuildContentsList","empty-state-condition");
                     if(path.Events.Any(e=>Is(e,"Game.Systems.UIUX.WButtonText","Load")||Is(e,"Game.Systems.UIUX.WButtonIconText2","Load")))return No("BuildContentsList","empty-state-only");
                 }else {
                     if(count==null||!BehavioralFlow.Implies(path.Facts,sorted.Result,true)||!BehavioralFlow.Implies(path.Facts,count.Result,true))return No("BuildContentsList","nonempty-state-condition");
                     if(path.Result.Kind!="loop-summary"&&path.Events.Count(e=>Is(e,"Game.Systems.UIUX.WButtonText","Load"))!=1)return No("BuildContentsList","nonempty-eject-all");
                 }
-            }            foreach(var e in flow.Events)if(!RootEffect(e,self))return No("BuildContentsList","unproved-refresh-effect");
+            }            foreach(var e in flow.Events)if(!RootEffect(e,self)
+#if STARDEUS_1_0_OR_NEWER
+                &&!PanelLabelEffect(e,flow,storage)
+#endif
+                )return No("BuildContentsList","unproved-refresh-effect");
             return BehaviorContractResult.Pass("BuildContentsList");
         }
+        static bool PlainName(V label,V material) => BehavioralFlow.Call(label,"Game.Constants.MatType","get_NameT")&&Sig(label.Data as MemberInfo,false,"System.String")&&label.Inputs.Length==1&&label.Inputs[0].Same(material);
+        static bool RowLabel(E row,V storage,V material)
+        {
+#if STARDEUS_1_0_OR_NEWER
+            var flagMethod=((FieldInfo)row.Args[0].Data).DeclaringType.GetProperty("CarriesLots")?.GetGetMethod();
+            if(!Sig(flagMethod,false,"System.Boolean"))return false;
+            var flag=new V("call",flagMethod,material);
+            if(PlainName(row.Args[1],material))return BehavioralFlow.Implies(row.Facts,flag,false);
+            var label=row.Args[1];
+            if(!BehavioralFlow.Call(label,"System.String","Concat")||!Sig(label.Data as MemberInfo,true,"System.String","System.String","System.String")||label.Inputs.Length!=2||!PlainName(label.Inputs[0],material)||!BehavioralFlow.Implies(row.Facts,flag,true))return false;
+            var suffix=label.Inputs[1];
+            return BehavioralFlow.Call(suffix,"Game.Systems.Inventory.MatLotUI","StorageLotTag")&&Sig(suffix.Data as MemberInfo,true,"System.String",Storage,"Game.Constants.MatType")&&Same(suffix.Inputs,storage,material);
+#else
+            return PlainName(row.Args[1],material);
+#endif
+        }
+#if STARDEUS_1_0_OR_NEWER
+        // This opt-in does not admit general branches. Both exact label arms must
+        // reach their own row; all effects are independently checked by Root.
+        static bool PanelLabelBranch(BehavioralFlow.Instruction branch,BehavioralFlow.Result flow,Type tabType)
+        {
+            if(!flow.BranchTests.TryGetValue(branch.Offset,out var tests)||tests.Count==0)return false;
+            var storage=Field(V.Arg(0),tabType,"storage");
+            foreach(var test in tests) {
+                if(!BehavioralFlow.Call(test,"Game.Constants.MatType","get_CarriesLots")||!Sig(test.Data as MemberInfo,false,"System.Boolean")||test.Inputs.Length!=1||!ItemKey(test.Inputs[0],storage))return false;
+                foreach(bool truth in new[]{false,true}) {
+                    var paths=flow.Paths.Where(p=>BehavioralFlow.Implies(p.Facts,test,truth)).ToList();
+                    if(paths.Count==0||paths.Any(p=>!p.Events.Any(e=>Is(e,"Game.Systems.UIUX.WButtonIconText2","Load")&&e.Site>branch.Offset&&e.Args.Length==4&&BehavioralFlow.FieldIs(e.Args[0],"Game.Constants.MatType","IconId")&&e.Args[0].Inputs[0].Same(test.Inputs[0])&&BehavioralFlow.Implies(e.Facts,test,truth)&&RowLabel(e,storage,test.Inputs[0]))))return false;
+                }
+            }
+            return true;
+        }
+        static bool PanelLabelEffect(E e,BehavioralFlow.Result flow,V storage)
+        {
+            if(e.Kind!="call"||e.Result==null)return false;
+            if(Is(e,"Game.Constants.MatType","get_CarriesLots"))return Sig(e.Member,false,"System.Boolean")&&ItemKey(e.Receiver,storage)&&flow.BranchTests.Values.Any(t=>t.Any(v=>v.Same(e.Result)));
+            if(!Is(e,"Game.Systems.Inventory.MatLotUI","StorageLotTag")&&!Is(e,"System.String","Concat"))return false;
+            var paths=flow.Paths.Where(p=>p.Events.Contains(e)).ToList();
+            return paths.Count>0&&paths.All(path=> {
+                var uses=path.Events.Where(row=>Is(row,"Game.Systems.UIUX.WButtonIconText2","Load")&&row.Args.Length==4&&BehavioralFlow.FieldIs(row.Args[0],"Game.Constants.MatType","IconId")&&RowLabel(row,storage,row.Args[0].Inputs[0])&&row.Args[1].Contains(e.Result)&&e.Facts.All(f=>BehavioralFlow.Implies(row.Facts,f.Test,f.Truth))).ToList();
+                if(uses.Count!=1||path.Events.Count(other=>other.Kind=="call"&&Equals(other.Member,e.Member)&&other.Result!=null&&other.Result.Same(e.Result))!=1)return false;
+                var matched=uses[0];var material=matched.Args[0].Inputs[0];
+                var flagMethod=((FieldInfo)matched.Args[0].Data).DeclaringType.GetProperty("CarriesLots")?.GetGetMethod();
+                return BehavioralFlow.Implies(e.Facts,new V("call",flagMethod,material),true);
+            });
+        }
+        static bool EmptyNote(E note,V tab,Type tabType,BehavioralFlow.Path path)
+        {
+            if(!Sig(note.Member,true,"Game.Systems.UIUX.WText","Game.Utils.Lifetime","UnityEngine.RectTransform","System.Int32","System.String","System.String")||note.Args.Length!=5)return false;
+            var life=note.Args[0];
+            return BehavioralFlow.Call(life,"Game.Utils.Lifetime","CreateChild")&&life.Inputs.Length==4&&life.Inputs[0].Inputs[0].Same(tab)&&life.Inputs[1].IsConst("MatStorage.Contents")&&life.Inputs[2].IsConst(8)&&life.Inputs[3].IsConst(4)&&path.Events.Take(path.Events.IndexOf(note)).Any(e=>e.Kind=="store"&&BehavioralFlow.Member(e.Member,Tab,"contentsLifetime")&&e.Receiver.Same(tab)&&e.Args[0].Same(life))&&F(note.Args[1],"Game.Systems.UIUX.WGroup","Container",Field(tab,tabType,"contentsBlock"))&&note.Args[2].IsConst(0)&&BehavioralFlow.FieldIs(note.Args[3],"Game.Constants.T","StorageEmpty")&&((FieldInfo)note.Args[3].Data).IsStatic&&((FieldInfo)note.Args[3].Data).FieldType==typeof(string)&&note.Args[4].IsConst("WContentTextBlock");
+        }
+#endif
         static bool Widget(V v,string type,V storage,V tab) {
             if(!BehavioralFlow.Call(v,Spawn,"Widget")||!(((MethodInfo)v.Data).IsGenericMethod)||((MethodInfo)v.Data).GetGenericArguments()[0].FullName!=type||v.Inputs.Length!=4)return false;
             var life=v.Inputs[0];var container=v.Inputs[2];
@@ -142,6 +211,9 @@ namespace Game.Systems.QuantumStorage
         static bool Sig(MemberInfo m,bool s,string r,params string[] a)=>BehavioralFlow.Signature(m,s,r,a);
         static bool NativeSignature(MemberInfo member) {
             string t=member.DeclaringType.FullName,n=member.Name;
+#if STARDEUS_1_0_OR_NEWER
+            if(t==Spawn&&n=="Note")return Sig(member,true,"Game.Systems.UIUX.WText","Game.Utils.Lifetime","UnityEngine.RectTransform","System.Int32","System.String","System.String");
+#endif
             if(t==Spawn&&n=="Widget")return member is MethodInfo m&&m.IsStatic&&m.IsGenericMethod&&m.GetGenericArguments().Length==1&&m.ReturnType==m.GetGenericArguments()[0]&&m.GetParameters().Select(p=>p.ParameterType.FullName).SequenceEqual(new[]{"Game.Utils.Lifetime","System.String","UnityEngine.RectTransform","System.Int32"});
             if(t=="Game.Utils.Lifetime")return n=="Dispose"?Sig(member,false,"System.Void"):n=="CreateChild"&&Sig(member,false,"Game.Utils.Lifetime","System.String","System.Int32","System.Int32");
             if(t=="Game.Constants.MatType"&&n=="get_NameT")return Sig(member,false,"System.String");
@@ -211,7 +283,11 @@ namespace Game.Systems.QuantumStorage
             if(e.Member is MethodInfo&&!NativeSignature(e.Member))return false;
             if(e.Member is ConstructorInfo c)return c.DeclaringType==typeof(Action)&&e.Args.Length==2&&e.Args[1].Kind=="function";
             string t=e.Member.DeclaringType.FullName,n=e.Member.Name;
-            return t==Spawn&&n=="Widget"||t=="Game.Utils.Lifetime"&&(n=="Dispose"&&F(e.Receiver,Tab,"contentsLifetime",tab)&&e.Args.Length==0||n=="CreateChild"&&e.Receiver.Kind=="field"&&((FieldInfo)e.Receiver.Data).Name=="lifetime"&&e.Receiver.Inputs[0].Same(tab))||t==Storage&&n=="get_SortedContents"||t=="Game.Constants.MatType"&&(n=="get_IconId"||n=="get_NameT"||n=="get_Def")||t=="Game.Utils.Units"&&n=="Num"||t=="Game.Utils.Texts"&&n=="Italic"||t=="UnityEngine.Component"&&n=="get_gameObject"||t=="Game.UI.UIUtils"&&n=="AddCodexTooltip"||t=="Game.Systems.UIUX.WIconText"&&n=="Load"||t=="Game.Systems.UIUX.WButtonIconText2"&&n=="Load"||t=="Game.Systems.UIUX.WButtonText"&&n=="Load";
+            return t==Spawn&&(n=="Widget"
+#if STARDEUS_1_0_OR_NEWER
+                ||n=="Note"
+#endif
+                )||t=="Game.Utils.Lifetime"&&(n=="Dispose"&&F(e.Receiver,Tab,"contentsLifetime",tab)&&e.Args.Length==0||n=="CreateChild"&&e.Receiver.Kind=="field"&&((FieldInfo)e.Receiver.Data).Name=="lifetime"&&e.Receiver.Inputs[0].Same(tab))||t==Storage&&n=="get_SortedContents"||t=="Game.Constants.MatType"&&(n=="get_IconId"||n=="get_NameT"||n=="get_Def")||t=="Game.Utils.Units"&&n=="Num"||t=="Game.Utils.Texts"&&n=="Italic"||t=="UnityEngine.Component"&&n=="get_gameObject"||t=="Game.UI.UIUtils"&&n=="AddCodexTooltip"||t=="Game.Systems.UIUX.WIconText"&&n=="Load"||t=="Game.Systems.UIUX.WButtonIconText2"&&n=="Load"||t=="Game.Systems.UIUX.WButtonText"&&n=="Load";
         }
         static bool MenuEffect(E e) {
             if(e.Kind=="store")return e.Receiver.Kind=="new";

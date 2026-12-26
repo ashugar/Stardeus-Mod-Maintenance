@@ -4,7 +4,15 @@ Quantum Storage provides ten compact late-game storage endpoints. Matching endpo
 
 The first endpoint supplies a fixed initial capacity. Each additional endpoint of the same type doubles the network total.
 
-## Version 1.3.13 — method-specific compatibility checks
+## Version 1.3.14 — v0.15 and v1.0 panel compatibility
+
+One package now carries the unchanged 1.3.13 DLL for v0.15 and a separately built 1.3.14 DLL for v1.0. Ordinary-material lists retain row reuse. On v1.0, any current list containing lot-tracked materials uses the complete native panel and is never captured for reuse; empty lists also stay native. Core continues to own meal quality, freshness and chilled-egg labels, including power-driven refreshes when quantities have not changed. Native callbacks, quantity menus, Eject All, Relay buttons, inventories and reservations retain their existing ownership.
+
+The v1.0 method-specific guard validates the new conditional label and empty-note construction, while preserving iterator, lifetime and callback checks. Missing or unsupported required behavior retains native fallback. The Nanobot advisory guard and strict query fallback remain independent. Two generated research constants removed from v1.0 are represented by their exact legacy strings for compilation only; hashing and Core's research unlock/legacy-ID resolution calls are unchanged. No research costs or definitions were changed.
+
+The v0.15 binary is deliberately preserved byte-for-byte at the user's direction, rather than rebuilt with incomplete legacy references. Its assembly remains 1.3.13.0 while the package and v1.0 assembly are 1.3.14 / 1.3.14.0. See [SOURCE-VERSIONS.md](SOURCE-VERSIONS.md) for the immutable legacy source, current sources and build selection. Fresh candidate startup, panel actions and save/reload remain separate user-controlled checks for each target. No Workshop publication or new FPS result is claimed.
+
+## Previous version 1.3.13 — method-specific compatibility checks
 
 This candidate replaces the material-panel and Nanobot planning optimizations' whole-method hash approvals with separate behavioral contracts. Harmless metadata renumbering, generated closure names, local ordering, branch encodings and unrelated diagnostic instructions no longer need a new approval hash. Missing, changed, ambiguous or unsupported required behavior disables only the affected optimization: the panel uses its complete native builder, and Relay queries retain strict validation.
 

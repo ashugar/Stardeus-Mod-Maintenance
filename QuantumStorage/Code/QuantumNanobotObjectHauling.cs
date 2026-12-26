@@ -41,8 +41,15 @@ namespace Game.Systems.QuantumStorage
         private static readonly int WeaponGroupH = Hashes.S(WeaponGroupId);
         private static readonly int ClothingGroupH = Hashes.S(ClothingGroupId);
         private static readonly int NanobotsResearchH = Hashes.S(DefIds.ResearchRoboticsNanobots);
+#if STARDEUS_1_0_OR_NEWER
+        // Preserve the legacy IDs already embedded in 1.3.13. Core owns their
+        // resolution and unlock checks; this does not assign replacement research.
+        private static readonly int BasicBotPartsResearchH = Hashes.S("Research/Robotics/PartsBasic");
+        private static readonly int BasicSyntheticOrgansResearchH = Hashes.S("Research/LifeSupport/GrowingPartsBasic");
+#else
         private static readonly int BasicBotPartsResearchH = Hashes.S(DefIds.ResearchRoboticsPartsBasic);
         private static readonly int BasicSyntheticOrgansResearchH = Hashes.S(DefIds.ResearchLifeSupportGrowingPartsBasic);
+#endif
         private static readonly FieldInfo WorkingHivesField = AccessTools.Field(typeof(NanobotSys), "workingHives");
         private static readonly MethodInfo MarkHaulingWorkedMethod = AccessTools.Method(typeof(NanobotHiveComp), "MarkHaulingWorked");
 

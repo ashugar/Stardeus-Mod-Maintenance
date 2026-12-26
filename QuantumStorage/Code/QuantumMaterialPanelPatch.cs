@@ -146,6 +146,13 @@ namespace Game.Systems.QuantumStorage
             __state = true;
             try
             {
+                var contents = ___storage.SortedContents?.ToList() ?? new List<KeyValuePair<MatType, int>>();
+                if (RequiresNative(contents))
+                {
+                    Panels.Remove(__instance);
+                    Outcome(__instance, contents.Count == 0 ? "empty-native" : "special-native");
+                    return true;
+                }
                 if (!Panels.TryGetValue(__instance, out var panel))
                 { Outcome(__instance, "uncached"); return true; }
                 if (!ReferenceEquals(panel.Storage, ___storage) || !ReferenceEquals(panel.Block, ___contentsBlock) ||
@@ -153,7 +160,6 @@ namespace Game.Systems.QuantumStorage
                 { Outcome(__instance, "context-changed"); return true; }
                 if (panel.Life.IsDisposed) { Outcome(__instance, "lifetime-disposed"); return true; }
 
-                var contents = ___storage.SortedContents?.ToList() ?? new List<KeyValuePair<MatType, int>>();
                 bool invalidRow = false;
                 bool reused = panel.Rows.TryUpdate(contents,
                     row => {
@@ -188,6 +194,8 @@ namespace Game.Systems.QuantumStorage
                 if (___contentsBlock == null || ___contentsLifetime == null || ___contentsLifetime.IsDisposed)
                 { Outcome(__instance, "capture-context-refused"); return; }
                 var contents = ___storage.SortedContents?.ToList() ?? new List<KeyValuePair<MatType, int>>();
+                if (RequiresNative(contents))
+                { Outcome(__instance, contents.Count == 0 ? "capture-empty-native" : "capture-special-native"); return; }
                 var rows = ___contentsBlock.Container.GetComponentsInChildren<WButtonIconText2>(false);
                 if (rows.Length != contents.Count) { Outcome(__instance, "capture-count-refused"); return; }
                 var captured = new List<Row>(rows.Length);
@@ -214,6 +222,27 @@ namespace Game.Systems.QuantumStorage
                 Outcome(__instance, "captured");
             }
             catch (Exception ex) { Disable(__instance, ex); }
+        }
+
+        // The current full snapshot decides eligibility before any widget writes.
+        // Native owns lot labels and its power/lot refresh bindings.
+        internal static bool RequiresNative(IList<KeyValuePair<MatType, int>> contents)
+        {
+            if (contents == null || contents.Count == 0) { return true; }
+#if STARDEUS_1_0_OR_NEWER
+            for (int i = 0; i < contents.Count; i++)
+            {
+                if (contents[i].Key == null || contents[i].Key.CarriesLots) { return true; }
+            }
+#endif
+            return false;
+        }
+
+        private static Exception Finalizer(MatStorageTab __instance, Exception __exception)
+        {
+            // A failed native build must never leave an earlier cache trusted.
+            if (__exception != null && __instance != null) { Panels.Remove(__instance); }
+            return __exception;
         }
 
         private static void Disable(MatStorageTab tab, Exception ex)

@@ -1,3 +1,13 @@
+# Version 1.3.14 — dual-target panel checks
+
+The v0.15 payload is the unchanged 1.3.13 binary; the v1.0 payload is separately built from the current maintained source. See [SOURCE-VERSIONS.md](SOURCE-VERSIONS.md). The v1.0 optimization reuses only ordinary-material rows. Any lot-tracked material, mixed lot/ordinary list or empty list executes native construction without capture, preserving native labels and power/lot refreshes. Unknown contracts still refuse only the affected optimization.
+
+Check both targets separately: fresh load and retained hooks after reload; ordinary quantities, additions/removals, sorting, filters and Relay controls; transitions between ordinary, empty and lot-bearing lists; quality/freshness/chilled changes at unchanged quantities; relevant refrigeration power/developing-egg refresh; quantity menus, partial/full ejection and Eject All; same/different-save reload. Verify native inventory and reservation behavior. Compare native/reused rendering and actions rather than inferring gameplay from guard acceptance. The user operates sessions and branch switching.
+
+No new v0.15 rebuild, fresh gameplay acceptance, FPS measurement, memory saving or Workshop publication is asserted. Existing research conversion/cost warnings remain separate from this panel repair. Tests, private game assemblies and generated evidence are excluded from the payload.
+
+## Earlier artifact notes
+
 # Quantum Storage 1.3.13 — behavioral guard validation
 
 ## Current candidate scope
