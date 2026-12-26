@@ -44,3 +44,15 @@ Runtime observations cover the preceding development build. The release rebuild 
 On 23 December 2026 the maintainer requested a pre-publication mirror and its version correction. Version 0.6.9 supersedes the unpublished 0.5.2 candidate from PR #163. The correction follows the [release numbering convention](ROADMAP.md#release-numbering). The exception applies to this release only. Future mirrors retain the publication trigger and seven-day interval.
 
 The snapshot includes the player faction work through 6A.9.5.1. NPC faction conversion remains in planning. Workshop publication is pending. See [current status](CURRENT-STATUS.md) for the distinction between development gameplay evidence and the release rebuild.
+
+## Published snapshot — 0.6.10
+
+The maintainer confirmed Workshop publication of 0.6.9 and then 0.6.10. The 26 December 2026 mirror has a one-time exception to the seven-day interval. The standing schedule and publication requirement remain unchanged.
+
+This snapshot includes the revised changelog and dual-version cover. It replaces the shared library with branch-specific builds. The published package inventory contains 15,091 files. Existing repository-only records and previously sanitized artwork are retained. C7 acceptance covers the development builds. See [current status](CURRENT-STATUS.md) for validation limits.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| 0.15 library | B2DA7D1B556971E3F7DE8CB37B5242547CB9BDFA01E005A3E2C193F8DDB2982E |
+| 1.0 library | 3FF5BEE208DF52966145C14F83A686B8391D18CE9C81E53E034F9BA1F548A098 |
+| ModCover.jpg | 28149855663BCE9CF9A182924AAC8F7F7A7CBFDB5FDF91F67F28CCB9202D59AC |

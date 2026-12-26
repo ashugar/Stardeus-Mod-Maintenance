@@ -33,6 +33,7 @@ namespace Game.Systems.StarWarsOverhaul
 
     protected override void OnInitialize()
     {
+      NpcPopulation.Clear();
       try
       {
         var rules = The.ModLoader.LoadObjects<PopulationRules>("Config/StarWarsOverhaul/Population");
@@ -47,6 +48,7 @@ namespace Game.Systems.StarWarsOverhaul
       Patch(typeof(RaiderSpecies), "WeightedFor", typeof(void), new[] {
         typeof(FactionDef), typeof(int), typeof(bool), typeof(Dictionary<Species, float>),
         typeof(HashSet<Species>) }, postfix: nameof(RaidPool));
+      NpcPopulation.Initialize(S);
       Patch(typeof(SurvivorSpecies), "WeightedFor", typeof(Dictionary<Species, float>),
         new[] { typeof(GameState), typeof(FactionDef) }, postfix: nameof(SurvivorPool));
       foreach (var entry in new[] {
@@ -85,6 +87,7 @@ namespace Game.Systems.StarWarsOverhaul
 
     public override void Unload()
     {
+      NpcPopulation.Clear();
       harmony?.UnpatchAll(Owner);
       harmony = null;
       PopulationPolicy.Clear();
@@ -104,6 +107,7 @@ namespace Game.Systems.StarWarsOverhaul
 
     private static void RaidPool(FactionDef fac, Dictionary<Species, float> into)
     {
+      if (NpcPopulation.Scoped(into)) return;
       try { PopulationPolicy.Redistribute(into, "Raider", fac); }
       catch (Exception error) { Warn("raid selection", error); }
     }

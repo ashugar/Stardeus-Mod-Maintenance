@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Beings/Robot01.json",
+  "operations": [
+    {
+      "op": "add",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Robot01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.robot01.desc"
+    }
+  ]
+}

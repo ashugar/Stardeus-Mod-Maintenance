@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/EnergyWeapons.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/EnergyRifle01/EnergyRifle01"
+    }
+  ]
+}

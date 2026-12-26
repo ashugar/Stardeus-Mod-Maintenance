@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Misc/C42.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Misc/C42"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.C42"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.misc.c42.desc"
+    }
+  ]
+}

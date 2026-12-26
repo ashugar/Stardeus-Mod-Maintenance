@@ -1,0 +1,132 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/FennecShandHelmet",
+  "SlotId": "Helmet",
+  "SpriteId": "Beings/Hats/StarWarsOverhaul/Human/FennecShandHelmet/FennecShandHelmet",
+  "ColorGroupId": "Suit",
+  "Rarity": 1.0,
+  "CombatStrengthBonus": 0.25,
+  "LooksShowFlags": [
+    "Combat"
+  ],
+  "LooksHideFlags": [
+    "SafeEnv"
+  ],
+  "HidesLookParts": [
+    "Hair"
+  ],
+  "ProvidesStats": [
+    {
+      "Component": "SpaceSuitIntegrity",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.0
+        },
+        {
+          "Key": "Amount",
+          "Float": 0.1
+        },
+        {
+          "Key": "CompoundLimit",
+          "Float": 1.0
+        }
+      ]
+    }
+  ],
+  "AddsStatModifiers": [
+    {
+      "Component": "TempMin",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": -10
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "TempMax",
+      "Properties": [
+        {
+          "Key": "Value",
+          "Float": 15.0
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorSharp",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.07
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.02
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorPiercing",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.1
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    },
+    {
+      "Component": "ArmorEnergy",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 1.0
+        },
+        {
+          "Key": "Value",
+          "Float": 0.12
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ]
+}

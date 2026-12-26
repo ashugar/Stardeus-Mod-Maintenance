@@ -1,0 +1,10 @@
+{
+  "target": "Config/Inventory/Items/Weapons/Machete01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/SpriteId",
+      "value": "Obj/StarWarsOverhaul/Weapons/Machete01/Machete01"
+    }
+  ]
+}

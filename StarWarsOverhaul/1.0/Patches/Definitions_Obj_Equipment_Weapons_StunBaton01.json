@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Weapons/StunBaton01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Weapons/StunBaton01/StunBaton01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.StunBaton01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.weapons.stunbaton01.desc"
+    }
+  ]
+}

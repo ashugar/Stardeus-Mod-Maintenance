@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Hats/JesterHat.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Beings/Hats/StarWarsOverhaul/Human/JesterHat/JesterHat"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.JesterHat"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.hats.jesterhat.desc"
+    }
+  ]
+}

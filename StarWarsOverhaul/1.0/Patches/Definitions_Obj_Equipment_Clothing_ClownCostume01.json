@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Clothing/ClownCostume01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Beings/Clothing/StarWarsOverhaul/Human/ClownCostume01/ClownCostume01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.ClownCostume01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.clothing.clowncostume01.desc"
+    }
+  ]
+}

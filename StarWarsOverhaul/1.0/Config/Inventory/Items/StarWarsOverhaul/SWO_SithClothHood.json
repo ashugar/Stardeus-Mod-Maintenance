@@ -1,0 +1,26 @@
+{
+  "DefId": "Obj/Equipment/StarWarsOverhaul/SithClothHood",
+  "SlotId": "Hat",
+  "SpriteId": "Beings/Hats/StarWarsOverhaul/Human/SithClothHood/SithClothHood",
+  "Rarity": 1.0,
+  "ColorGroupId": "Clothing",
+  "AddsStatModifiers": [
+    {
+      "Component": "ArmorBlunt",
+      "Properties": [
+        {
+          "Key": "StateMul",
+          "Float": 0.5
+        },
+        {
+          "Key": "Value",
+          "Float": 1
+        },
+        {
+          "Key": "Type",
+          "String": "Adds"
+        }
+      ]
+    }
+  ]
+}

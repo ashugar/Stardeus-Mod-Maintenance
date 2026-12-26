@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Misc/ResonanceCharge.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Obj/StarWarsOverhaul/Misc/ResonanceCharge"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.ResonanceCharge"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.misc.resonancecharge.desc"
+    }
+  ]
+}

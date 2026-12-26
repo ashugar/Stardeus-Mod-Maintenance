@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Security/AdvancedMelee.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Obj/StarWarsOverhaul/Weapons/Vibroblade01/Vibroblade01"
+    }
+  ]
+}

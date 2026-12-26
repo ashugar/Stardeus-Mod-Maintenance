@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Floors/Frame01.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/Frame01",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.Frame01",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.frame01.desc",
+      "op": "add"
+    }
+  ]
+}

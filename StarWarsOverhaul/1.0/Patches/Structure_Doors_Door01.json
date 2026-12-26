@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Structure/Doors/Door01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "value": "Structure/Doors/StarWarsOverhaul/Door01/Door01",
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String"
+    },
+    {
+      "op": "add",
+      "value": "StarWarsOverhaul.Structure.Door01",
+      "path": "/NameKey"
+    },
+    {
+      "op": "add",
+      "value": "structure.doors.door01.desc",
+      "path": "/DescKey"
+    }
+  ]
+}

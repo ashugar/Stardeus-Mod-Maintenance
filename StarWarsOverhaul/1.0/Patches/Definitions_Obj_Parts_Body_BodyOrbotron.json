@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Obj/Parts/Body/BodyOrbotron.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Orbotron01.Frame"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "bodypart.Body.BodyOrbotron.desc"
+    }
+  ]
+}

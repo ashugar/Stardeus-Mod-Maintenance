@@ -1,0 +1,15 @@
+{
+  "target": "Definitions/Research/Robotics/Orbotron.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Beings.Orbotron01"
+    },
+    {
+      "op": "add",
+      "path": "/DescKey",
+      "value": "beings.orbotron01.desc"
+    }
+  ]
+}

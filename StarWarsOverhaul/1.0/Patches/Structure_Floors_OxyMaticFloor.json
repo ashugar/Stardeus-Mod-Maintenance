@@ -1,0 +1,30 @@
+{
+  "target": "Definitions/Structure/Floors/OxyMaticFloor.json",
+  "operations": [
+    {
+      "path": "/Components[Component=TileGraphics]/Properties[Key=Graphic]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/OxyMaticFloor",
+      "op": "replace"
+    },
+    {
+      "path": "/NameKey",
+      "value": "StarWarsOverhaul.Structure.OxyMaticFloor",
+      "op": "add"
+    },
+    {
+      "path": "/DescKey",
+      "value": "structure.floors.oxymaticfloor.desc",
+      "op": "add"
+    },
+    {
+      "path": "/Components[Component=TileAnimation]/Properties[Key=BaseSprite]/String",
+      "value": "Structure/Floors/StarWarsOverhaul/OxyMaticFloor",
+      "op": "replace"
+    },
+    {
+      "path": "/Components[Component=TileAnimation]/Properties[Key=AnimSprite]/String",
+      "value": "Objects/DeviceAnims/StarWarsOverhaul/OxyMaticFloor_Anim",
+      "op": "replace"
+    }
+  ]
+}

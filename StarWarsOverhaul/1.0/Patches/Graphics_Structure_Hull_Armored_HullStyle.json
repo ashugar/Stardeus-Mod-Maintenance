@@ -1,0 +1,10 @@
+{
+  "target": "Graphics/Structure/Hull/Armored/HullStyle.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Slope/Color",
+      "value": "#3E3E3F"
+    }
+  ]
+}

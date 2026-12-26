@@ -1,0 +1,12 @@
+{
+  "Id": "Obj/Parts/Eye/EyeTrandoshan",
+  "Type": "CFD",
+  "Groups": [
+    "BodyPart",
+    "BlackMarket"
+  ],
+  "Value": 500.0,
+  "Rarity": 0.1,
+  "MinDanger": 0.4,
+  "Volatility": 0.0018
+}

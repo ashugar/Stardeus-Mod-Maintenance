@@ -1,0 +1,10 @@
+{
+  "target": "Definitions/Research/Production/PowerArmor.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/PreviewIcon",
+      "value": "Beings/Clothing/StarWarsOverhaul/Human/PowerArmor01/PowerArmor01"
+    }
+  ]
+}

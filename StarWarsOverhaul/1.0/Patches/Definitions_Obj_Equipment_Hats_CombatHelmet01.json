@@ -1,0 +1,20 @@
+{
+  "target": "Definitions/Obj/Equipment/Hats/CombatHelmet01.json",
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/Components[Component=ObjGraphics]/Properties[Key=Graphic]/String",
+      "value": "Beings/Hats/StarWarsOverhaul/Human/CombatHelmet01/CombatHelmet01"
+    },
+    {
+      "path": "/NameKey",
+      "op": "add",
+      "value": "StarWarsOverhaul.Items.CombatHelmet01"
+    },
+    {
+      "path": "/DescKey",
+      "op": "add",
+      "value": "obj.equipment.hats.combathelmet01.desc"
+    }
+  ]
+}
