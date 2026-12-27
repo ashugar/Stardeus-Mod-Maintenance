@@ -26,6 +26,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'fixture git add failed' }
     $trackedPaths = @('AMod&More/ModInfo.json', 'AMod&More/SteamWorkshopItemId', 'ZMod(v0.15Update)/ModInfo.json', 'ZMod(v0.15Update)/SteamWorkshopItemId')
     $generated = Get-ModCatalogArtifacts $fixture $trackedPaths
+    foreach ($library in 'Libraries', '0.15/Libraries', '1.0/Libraries') {
+        $withDll = Get-ModCatalogArtifacts $fixture ($trackedPaths + "AMod&More/$library/Example.dll")
+        Assert-CatalogTest ($withDll.Catalog.Contains('| DLL + data |')) "missed $library"
+    }
+    $unrelated = Get-ModCatalogArtifacts $fixture ($trackedPaths + 'AMod&More/Tests/Libraries/Example.dll')
+    Assert-CatalogTest (-not $unrelated.Catalog.Contains('| DLL + data |')) 'counted test library'
     Assert-CatalogTest ($generated.Count -eq 2) 'wrong mod count'
     Assert-CatalogTest ($generated.Catalog.Contains('Name&#124;&#91;x&#93; next')) 'unsafe Markdown'
     Assert-CatalogTest ($generated.Catalog.Contains('ZMod%28v0.15Update%29/')) 'folder link not encoded'
