@@ -15,7 +15,7 @@ namespace Game.Systems.ConstructionSections
       internal int Offset;
     }
 
-    private static int Local(Step step, bool store)
+    internal static int Local(Step step, bool store)
     {
       string name = step.Op.Name, prefix = store ? "stloc" : "ldloc";
       if (name == prefix || name == prefix + ".s")
@@ -28,7 +28,13 @@ namespace Game.Systems.ConstructionSections
       MethodInfo Method(string name, params Type[] args) => widget.GetMethod(name, flags, null, args, null);
       var show = Method("Show");
       var open = Method("ShowFor", def);
+#if STARDEUS_1_0_OR_NEWER
+      var toggle = Method("Toggle", typeof(bool), typeof(string));
+      if (toggle?.IsPrivate != true)
+        return false;
+#else
       var toggle = Method("Toggle", typeof(bool));
+#endif
       var filter = Method("LoadFiltered");
       var load = Method("LoadTab", typeof(string), typeof(List<>).MakeGenericType(def));
       var current = widget.GetField("currentTab", flags);
@@ -56,12 +62,36 @@ namespace Game.Systems.ConstructionSections
       if (pick < 1 || click < pick + 7 || enter < 3 || search < 7 || search + 2 >= s.Count || render <= search + 2)
         return false;
       int slot = Local(a[pick + 1], true);
+#if STARDEUS_1_0_OR_NEWER
+      // Core marks the Codex tab before the HUD reveal can rebuild an open menu.
+      // The same category must reach both currentTab and the private Toggle(true, tabId).
+      var codex = current.DeclaringType.GetField("codexTab", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+      if (codex?.FieldType != typeof(string) || slot < 0 || click < pick + 17 ||
+        a[pick - 1].Op != OpCodes.Ldarg_1 || a[pick].Op != OpCodes.Call ||
+        a[pick + 2].Op != OpCodes.Ldarg_0 || Local(a[pick + 3], false) != slot ||
+        a[pick + 4].Op != OpCodes.Stfld || !Equals(a[pick + 4].Operand, codex) ||
+        a[pick + 7].Op != OpCodes.Ldfld || !(a[pick + 7].Operand is FieldInfo reveal) ||
+        reveal.Name != "RevealHudKey" || reveal.DeclaringType?.FullName != "Game.Systems.UIUX.UIQuery" ||
+        Local(a[pick + 8], false) != slot || a[pick + 9].Op != OpCodes.Call ||
+        !(a[pick + 9].Operand is MethodInfo key) || key.Name != "TabKey" ||
+        key.DeclaringType?.FullName != "Game.Systems.UIUX.HudRevealRules" || key.ReturnType != typeof(string) ||
+        a[pick + 10].Op != OpCodes.Callvirt || !(a[pick + 10].Operand is MethodInfo ask) ||
+        ask.DeclaringType != reveal.FieldType || ask.Name != "Ask" ||
+        BranchInto(a, pick - 1, pick + 10) || a.Skip(pick + 2).Take(click - pick - 8).Any(i => Local(i, true) == slot) ||
+        a[click - 6].Op != OpCodes.Ldarg_0 || Local(a[click - 5], false) != slot ||
+        a[click - 4].Op != OpCodes.Stfld || !Equals(a[click - 4].Operand, current) ||
+        a[click - 3].Op != OpCodes.Ldarg_0 || a[click - 2].Op != OpCodes.Ldc_I4_1 ||
+        Local(a[click - 1], false) != slot || a[click].Op != OpCodes.Call || BranchInto(a, click - 6, click) ||
+        t[enter].Op != OpCodes.Call || BranchInto(t, enter - 3, enter))
+        return false;
+#else
       // ShowFor passes the requested definition's category to currentTab before Toggle(true).
       if (a[click].Op != OpCodes.Callvirt || a[pick - 1].Op != OpCodes.Ldarg_1 || slot < 0 || a[click - 5].Op != OpCodes.Ldarg_0 ||
         Local(a[click - 4], false) != slot || a[click - 3].Op != OpCodes.Stfld || !Equals(a[click - 3].Operand, current) ||
         a[click - 2].Op != OpCodes.Ldarg_0 || a[click - 1].Op != OpCodes.Ldc_I4_1 ||
         BranchInto(a, click - 5, click) || a.Skip(pick + 2).Take(click - pick - 6).Any(i => Local(i, true) == slot))
         return false;
+#endif
       if (t[enter - 3].Op != OpCodes.Ldarg_1 || !FalseJump(t[enter - 2]) || (int)t[enter - 2].Operand <= t[enter].Offset ||
         t[enter - 1].Op != OpCodes.Ldarg_0)
         return false;

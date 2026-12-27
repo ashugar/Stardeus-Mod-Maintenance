@@ -45,6 +45,12 @@ Read [HowTo.md](HowTo.md) for JSON and C# examples. [Code](Code/) contains the C
 
 ## Changelog
 
+### 1.6.0
+
+- One package supports Stardeus 0.15 and 1.0. Keep both version folders when installing. The game selects the matching library automatically.
+- On 1.0, opening a building from the Codex keeps the requested tab. Refreshing an open menu respects Core's scroll restoration. Folding and reopening sections updates the native new-building badges.
+- Existing layouts, settings, consumer API and JSON schemas are unchanged.
+
 ### 1.5.1
 
 Fixed a menu-opening issue that could keep icons beside their labels in Automatic or Stacked mode. Short windows still use compact icons until there is enough room.

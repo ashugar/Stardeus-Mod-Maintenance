@@ -286,6 +286,8 @@
         "ConstructionSections.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/ConstructionSections.dll",
+        "1.0/Libraries/ConstructionSections.dll",
         "Code/AdvancedSearch.cs",
         "Code/Appearance.cs",
         "Code/BranchLayout.cs",
@@ -312,6 +314,7 @@
         "Code/JsonSections.cs",
         "Code/LocalDiagnostics.cs",
         "Code/ManagedTabs.cs",
+        "Code/NativeEntries.cs",
         "Code/NativeTheme.cs",
         "Code/NestedSections.cs",
         "Code/Organization.cs",
