@@ -10,7 +10,7 @@ One package now carries the unchanged 1.3.13 DLL for v0.15 and a separately buil
 
 The v1.0 method-specific guard validates the new conditional label and empty-note construction, while preserving iterator, lifetime and callback checks. Missing or unsupported required behavior retains native fallback. The Nanobot advisory guard and strict query fallback remain independent. Two generated research constants removed from v1.0 are represented by their exact legacy strings for compilation only; hashing and Core's research unlock/legacy-ID resolution calls are unchanged. No research costs or definitions were changed.
 
-The v0.15 binary is deliberately preserved byte-for-byte at the user's direction, rather than rebuilt with incomplete legacy references. Its assembly remains 1.3.13.0 while the package and v1.0 assembly are 1.3.14 / 1.3.14.0. See [SOURCE-VERSIONS.md](SOURCE-VERSIONS.md) for the immutable legacy source, current sources and build selection. Fresh candidate startup, panel actions and save/reload remain separate user-controlled checks for each target. No Workshop publication or new FPS result is claimed.
+The v0.15 binary is deliberately preserved byte-for-byte at the user's direction, rather than rebuilt with incomplete legacy references. Its assembly remains 1.3.13.0 while the package and v1.0 assembly are 1.3.14 / 1.3.14.0. See [SOURCE-VERSIONS.md](SOURCE-VERSIONS.md) for the immutable legacy source, current sources and build selection. Fresh v1.0 startup and loading an actual player save are confirmed on Stardeus v1.0.0-rc18.3291: the panel behavior contract verified, 58 hooks were retained, and Nanobot advisory and Relay material-source support became active after world loading. The user accepted the observed result. This confirms startup and activation, not individual panel actions, lot/freshness labels, quantities, ejection, advisory-versus-strict gameplay, FPS or save-mutation behavior. The earlier waiting-for-load observation covered demo mode only. No new v0.15 runtime test or Workshop publication is claimed.
 
 ## Previous version 1.3.13 — method-specific compatibility checks
 
@@ -36,9 +36,9 @@ Temporary Relay profiling is excluded from the normal release build and its loca
 
 ## Included source
 
-The installed mod and prepared release include all 39 C# source files in their original `Code/` folder structure, together with `mod.csproj`. These files match the reviewed release source. Game assemblies and build caches are not bundled. The retained diagnostic source is compile-gated; it does not enable profiling in the normal release DLL.
+The installed mod and prepared release include all 44 current maintained C# source files in their original `Code/` folder structure, together with `mod.csproj`. These files and the current project describe the v1.0 build; the frozen v0.15 binary retains its separately linked original source in [SOURCE-VERSIONS.md](SOURCE-VERSIONS.md). Game assemblies and build caches are not bundled. The retained diagnostic source is compile-gated; it does not enable profiling in the normal release DLL.
 
-To rebuild, use the .NET SDK and pass `-p:StardeusManagedPath="<Stardeus>/Stardeus_Data/Managed"` to `dotnet build mod.csproj -c Release`. Leave `RelayQueryBaseline` unset or false for the normal build. Tests remain available in the repository rather than the installed mod payload.
+To rebuild v1.0, use the .NET SDK and run `dotnet build mod.csproj -c Release --no-incremental -p:StardeusTargetVersion=1.0 -p:StardeusManagedPath="<Stardeus>/Stardeus_Data/Managed"` with verified v1.0 references. An explicit supported target is required; see [SOURCE-VERSIONS.md](SOURCE-VERSIONS.md) before deliberately rebuilding v0.15. Leave `RelayQueryBaseline` unset or false for the normal build. Tests remain available in the repository rather than the installed mod payload.
 
 ## Previous release — 1.3.11 validated research progression
 
