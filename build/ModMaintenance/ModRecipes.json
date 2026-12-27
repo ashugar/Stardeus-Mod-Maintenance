@@ -395,6 +395,11 @@
       "IncludeFiles": [
         "0.15/Libraries/EquipmentStatusPreview.dll",
         "1.0/Libraries/EquipmentStatusPreview.dll",
+        "Code/Comparison.cs",
+        "Code/Differences.cs",
+        "Code/PreviewSys.cs",
+        "mod.csproj",
+        "BUILDING.md",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",
