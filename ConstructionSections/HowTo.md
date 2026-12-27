@@ -1,4 +1,4 @@
-# Integrating with Construction Sections 1.5.1
+# Integrating with Construction Sections 1.6.0
 
 Automatic grouping needs no code. Leave buildings in their usual construction categories. Choose JSON for fixed layouts or C# when your layout depends on runtime state. Use one registration path for each feature.
 
@@ -292,12 +292,12 @@ The second mod adds Dining to Habitat. The capability condition checks provider 
 
 ## C# quick start
 
-Reference the installed `Libraries/ConstructionSections.dll` from the consumer project alongside your usual Stardeus references. Set the MSBuild property `ConstructionSectionsRoot` to the provider folder on your build machine.
+Reference the matching `0.15/Libraries/ConstructionSections.dll` or `1.0/Libraries/ConstructionSections.dll` alongside the game assemblies for that target. Set `StardeusTarget` to `0.15` or `1.0`. The root library mirrors the legacy build for packaging compatibility. Keep the provider DLL out of your consumer package. Set the MSBuild property `ConstructionSectionsRoot` to the provider folder on your build machine.
 
 ```xml
 <ItemGroup>
   <Reference Include="ConstructionSections">
-    <HintPath>$(ConstructionSectionsRoot)/Libraries/ConstructionSections.dll</HintPath>
+    <HintPath>$(ConstructionSectionsRoot)/$(StardeusTarget)/Libraries/ConstructionSections.dll</HintPath>
     <Private>false</Private>
   </Reference>
 </ItemGroup>

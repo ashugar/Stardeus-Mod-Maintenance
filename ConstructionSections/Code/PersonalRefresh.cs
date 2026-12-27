@@ -52,13 +52,48 @@ namespace Game.Systems.ConstructionSections
       int active = Call(m => m.Name == "get_activeSelf" && m.DeclaringType?.FullName == "UnityEngine.GameObject" && m.ReturnType == typeof(bool));
       int reopen = Call(m => Equals(m, show));
       if (!FromButtons(values) || !FromButtons(clear) || current <= values || despawn != current + 3 ||
-        clear <= despawn || active <= clear || reopen != active + 3 || reopen + 1 >= steps.Count)
+        clear <= despawn || active <= clear || reopen <= active || reopen + 1 >= steps.Count)
         return false;
       var branch = steps[active + 1];
       return steps[current + 1].Operand is MethodInfo getter && getter.Name == "get_gameObject" &&
         getter.DeclaringType?.FullName == "UnityEngine.Component" && steps[despawn - 1].Op == OpCodes.Ldc_I4_0 &&
         (branch.Op == OpCodes.Brfalse || branch.Op == OpCodes.Brfalse_S) && branch.Operand is int skip &&
-        skip == steps[reopen + 1].Offset && steps[reopen - 1].Op == OpCodes.Ldarg_0;
+#if STARDEUS_1_0_OR_NEWER
+        SameTabRefresh(widget, steps, active, reopen, skip);
+#else
+        reopen == active + 3 && skip == steps[reopen + 1].Offset && steps[reopen - 1].Op == OpCodes.Ldarg_0;
+#endif
     }
+
+#if STARDEUS_1_0_OR_NEWER
+    // Core restores the prior offset only if Show kept the same tab.
+    private static bool SameTabRefresh(Type widget, List<Step> steps, int active, int reopen, int skip)
+    {
+      if (reopen != active + 10 || reopen + 10 >= steps.Count ||
+        steps[reopen + 10].Op != OpCodes.Ret || steps[reopen + 10].Offset != skip)
+        return false;
+      var tab = widget.GetField("currentTab", Instance);
+      var scroll = widget.GetField("scroll", Instance);
+      if (tab?.FieldType != typeof(string) || scroll?.FieldType.FullName != "UnityEngine.UI.ScrollRect")
+        return false;
+      bool ReadField(int i, FieldInfo f) => steps[i - 1].Op == OpCodes.Ldarg_0 && steps[i].Op == OpCodes.Ldfld &&
+        Equals(steps[i].Operand, f);
+      bool UiCall(int i, string name, Type result, params Type[] args) => steps[i].Op == OpCodes.Call &&
+        steps[i].Operand is MethodInfo m && m.DeclaringType?.FullName == "Game.UI.UIUtils" &&
+        m.IsStatic && m.Name == name && m.ReturnType == result && m.GetParameters().Select(p => p.ParameterType).SequenceEqual(args);
+      int tabSlot = TabNavigationGuard.Local(steps[active + 4], true);
+      int offsetSlot = TabNavigationGuard.Local(steps[active + 8], true);
+      var changed = steps[reopen + 5];
+      return tabSlot >= 0 && offsetSlot >= 0 && tabSlot != offsetSlot &&
+        ReadField(active + 3, tab) && ReadField(active + 6, scroll) &&
+        UiCall(active + 7, "GetScrollOffset", typeof(float), scroll.FieldType) &&
+        steps[reopen - 1].Op == OpCodes.Ldarg_0 && steps[reopen].Op == OpCodes.Call &&
+        ReadField(reopen + 2, tab) && TabNavigationGuard.Local(steps[reopen + 3], false) == tabSlot &&
+        steps[reopen + 4].Op == OpCodes.Call && Equals(steps[reopen + 4].Operand, typeof(string).GetMethod("op_Equality", new[] { typeof(string), typeof(string) })) &&
+        (changed.Op == OpCodes.Brfalse || changed.Op == OpCodes.Brfalse_S) && Equals(changed.Operand, skip) &&
+        ReadField(reopen + 7, scroll) && TabNavigationGuard.Local(steps[reopen + 8], false) == offsetSlot &&
+        UiCall(reopen + 9, "RebuildScrollAt", typeof(void), scroll.FieldType, typeof(float));
+    }
+#endif
   }
 }

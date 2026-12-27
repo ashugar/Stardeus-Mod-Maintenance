@@ -104,6 +104,9 @@ namespace Game.Systems.ConstructionSections
 
     private sealed partial class SectionPanel
     {
+#if STARDEUS_1_0_OR_NEWER
+      private bool refreshBadges;
+#endif
       private readonly BuildMenuWidget menu;
       private readonly WButtonIconText prefab;
       private readonly RectTransform container;
@@ -586,11 +589,17 @@ namespace Game.Systems.ConstructionSections
         var contents = life.CreateChild("SectionItems");
         try
         {
+#if STARDEUS_1_0_OR_NEWER
+          var badges = new NativeEntries(menu, contents);
+#endif
           lifetimeField.SetValue(menu, contents);
           foreach (var entry in row.Items)
           {
             // A pooled button can start before the header. Resolve the anchor
             // only after Core has moved the reused button to a known position.
+#if STARDEUS_1_0_OR_NEWER
+            using var badge = new NativeEntries.Capture(badges, entry);
+#endif
             int target = anchor == null ? index++ : 0;
             if (entry.Group == null)
               spawnButton.Invoke(menu, new object[] { prefab, target, entry.Def });
@@ -608,6 +617,11 @@ namespace Game.Systems.ConstructionSections
               anchor = tile;
             }
           }
+#if STARDEUS_1_0_OR_NEWER
+          // Core refreshes the initial tab. Batch interactive changes once.
+          if (anchor != null)
+            refreshBadges = true;
+#endif
           row.Contents = contents;
           return index;
         }
@@ -757,6 +771,13 @@ namespace Game.Systems.ConstructionSections
       {
         if (!Active)
           return;
+#if STARDEUS_1_0_OR_NEWER
+        if (refreshBadges && menu.CurrentTab == tab)
+        {
+          refreshBadges = false;
+          NativeEntries.Refresh(menu);
+        }
+#endif
         LayoutRebuilder.MarkLayoutForRebuild(container);
         if (container.gameObject.activeInHierarchy)
           LayoutRebuilder.ForceRebuildLayoutImmediate(container);
