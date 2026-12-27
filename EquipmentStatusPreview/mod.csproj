@@ -3,6 +3,8 @@
     <Error Condition="'$(Branch)' != '0.15' and '$(Branch)' != '1.0'" Text="Set -p:Branch=0.15 or -p:Branch=1.0 and use the matching managed assemblies." />
   </Target>
   <PropertyGroup>
+    <!-- Standalone Workshop builds do not inherit the repository path map. -->
+    <PathMap Condition="'$(PathMap)' == ''">$(MSBuildThisFileDirectory)=/_/Stardeus-Mod-Maintenance/EquipmentStatusPreview/</PathMap>
     <LangVersion>9.0</LangVersion>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
