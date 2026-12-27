@@ -205,7 +205,7 @@ function Assert-ModVersionValue {
 function Assert-ModDllVersions {
     param([string]$Folder, [string]$Id, [string]$Workshop, [string]$Dll, [string]$Expected,
           [string]$AssemblyVersion, [string]$FileVersion, [string]$ProductVersion,
-          [Collections.Generic.List[object]]$Evidence)
+          [Collections.Generic.List[object]]$Evidence, [string]$LibraryPath = ("Libraries/" + $Dll))
 
     # Existing API consumers bind to this exact assembly identity across CS releases.
     $binding = $Expected
@@ -213,7 +213,7 @@ function Assert-ModDllVersions {
         $Workshop -ceq '3860792697' -and $Dll -ceq 'ConstructionSections.dll') {
         $binding = '0.1.0.0'
     }
-    $prefix = 'Libraries/' + $Dll + ':'
+    $prefix = $LibraryPath + ':'
     Assert-ModVersionValue $binding $AssemblyVersion ($prefix + 'AssemblyVersion') $Evidence
     Assert-ModVersionValue $Expected $FileVersion ($prefix + 'FileVersion') $Evidence
     if ($ProductVersion) { Assert-ModVersionValue $Expected $ProductVersion ($prefix + 'ProductVersion') $Evidence -Informational }
@@ -359,11 +359,24 @@ function Get-ModReleaseSnapshot {
         if ($found -eq 0) { throw 'runtime-directory-empty-or-missing' }
     }
     if (-not $paths.Contains('ModInfo.json')) { throw 'payload-manifest-required' }
+    $ownLibraries = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach ($dll in $selected.Dlls) {
         Assert-ModSafeRelativePath $dll
         if ($dll.Contains('/') -or $dll -cnotmatch '^[A-Za-z0-9_.-]+\.dll$') { throw 'unsafe-own-dll-name' }
         if ($dll -match '^(?i:Game(?:\..*)?|Unity.*|0?Harmony.*|System(?:\..*)?|mscorlib|netstandard|Mono\..*|Newtonsoft\.Json|MessagePack.*|KLUnityUtils)\.dll$') { throw 'bundled-game-dependency-refused' }
-        if (-not $paths.Add('Libraries/' + $dll)) { throw 'duplicate-payload-selection' }
+        $rootLibrary = 'Libraries/' + $dll
+        if ($tree.ContainsKey($prefix + $rootLibrary)) {
+            if (-not $paths.Add($rootLibrary)) { throw 'duplicate-payload-selection' }
+            $null = $ownLibraries.Add($rootLibrary)
+        } else {
+            # A version-only mod must explicitly select both copies of its declared DLL.
+            foreach ($branch in '0.15', '1.0') {
+                $relative = "$branch/Libraries/$dll"
+                if ($relative -cnotin $selected.IncludeFiles -or -not $ownLibraries.Add($relative)) {
+                    throw 'missing-or-duplicate-versioned-library'
+                }
+            }
+        }
         if ($dll -ceq 'AutoUtilitiesModFramework.dll' -and $manifest.Id -cne 'AutoUtilitiesModFramework') { throw 'bundled-framework-refused' }
     }
     $createOnly = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
@@ -385,8 +398,9 @@ function Get-ModReleaseSnapshot {
         $workshop = $script:ModUtf8.GetString((Get-ModBlob $root $tree ($prefix + 'SteamWorkshopItemId'))).Trim()
         if ($workshop -cnotmatch '\A[1-9][0-9]{0,19}\z') { throw 'invalid-workshop-identity' }
     }
-    foreach ($dll in $selected.Dlls) {
-        $file = @($files | Where-Object { $_.RelativePath -ceq ('Libraries/' + $dll) })[0]
+    foreach ($file in $files) {
+        if (-not $ownLibraries.Contains($file.RelativePath)) { continue }
+        $dll = [IO.Path]::GetFileName($file.RelativePath)
         $temp = Join-Path (New-ModPrivateDirectory $root) 'metadata.dll'
         try {
             [IO.File]::WriteAllBytes($temp, $file.Bytes)
@@ -394,7 +408,7 @@ function Get-ModReleaseSnapshot {
             $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($temp)
             if ($assembly.Name -cne [IO.Path]::GetFileNameWithoutExtension($dll)) { throw 'own-assembly-name-mismatch' }
             Assert-ModDllVersions $Mod $manifest.Id $workshop $dll $expected $assembly.Version.ToString() `
-                $version.FileVersion $version.ProductVersion $evidence
+                $version.FileVersion $version.ProductVersion $evidence -LibraryPath $file.RelativePath
         } finally { if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) } }
     }
     $dependencies = @()

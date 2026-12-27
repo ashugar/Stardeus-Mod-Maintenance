@@ -391,7 +391,7 @@
       "Folder": "EquipmentStatusPreview",
       "Id": "EquipmentStatusPreview",
       "Project": "mod.csproj",
-      "Dlls": [],
+      "Dlls": ["EquipmentStatusPreview.dll"],
       "IncludeFiles": [
         "0.15/Libraries/EquipmentStatusPreview.dll",
         "1.0/Libraries/EquipmentStatusPreview.dll",
