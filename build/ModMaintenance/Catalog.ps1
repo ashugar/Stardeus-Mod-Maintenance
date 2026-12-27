@@ -63,10 +63,10 @@ function Get-ModCatalogArtifacts {
         if ($workshopId -eq '3748810380') {
             $workshop = '**Retired** — [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3306928875)'
         }
-        $libraryRoot = Join-Path $modRoot 'Libraries'
         $contents = 'Data'
-        if (@($TrackedPaths | Where-Object { $_.StartsWith($folder + '/Libraries/', [StringComparison]::Ordinal) -and $_.EndsWith('.dll', [StringComparison]::OrdinalIgnoreCase) }).Count) {
-            Assert-CatalogPath $root $libraryRoot
+        $libraryPattern = '^' + [regex]::Escape($folder) + '/(?:(?:0\.15|1\.0)/)?Libraries/.+\.[dD][lL][lL]$'
+        foreach ($library in ($TrackedPaths -cmatch $libraryPattern)) {
+            Assert-CatalogPath $root (Join-Path $root $library)
             $contents = 'DLL + data'
         }
         $link = [Uri]::EscapeDataString($folder) + '/'

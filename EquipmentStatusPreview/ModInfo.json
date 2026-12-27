@@ -1,0 +1,11 @@
+{
+  "Id": "EquipmentStatusPreview",
+  "SteamWorkshop": true,
+  "Name": "Equipment Status Preview",
+  "ModVersion": "1.0.0",
+  "GameVersion": "0.15 / 1.0",
+  "Description": "[h2]Equipment Status Preview[/h2]\nIs that faster weapon worth the drop in accuracy? Will a new suit protect your crew better? Compare gear before you equip it.\n\n[h2]How to use[/h2]\nOpen a crew member’s [b]Management → Equipment[/b] panel and select a slot. Hover over a compatible item to see the equipped item on the left and the candidate on the right. Hover over an equipped item or an option for an empty slot to see a single preview.\n\n[h2]Reading the comparison[/h2]\n[list]\n[*]See attack stats, armor protection, abilities and stat modifiers at the item’s actual quality.\n[*]Green highlights improvements. Red highlights reductions. A shorter cooldown counts as an improvement.\n[*]Equal values and stats that cannot be reliably compared stay neutral. The Missing section shows effects you would lose, including penalties.\n[*]For mixed-quality groups, compare the highest and lowest qualities. Open the group and hover over an individual choice for a closer look.\n[/list]\nThe preview replaces the full Codex tooltip on equipped and selectable gear. Equipment rules, item stats and saves stay unchanged.\n\nIncludes builds for Stardeus v0.15 and v1.0.",
+  "DLLFiles": [
+    "EquipmentStatusPreview.dll"
+  ]
+}

@@ -263,6 +263,28 @@ class VersionHolder {
     Assert-Refused { Get-ModReleaseSnapshot $repo $bad 'Fixture' } 'unexpected-dependency-dll-refused'
     $recipes.Mods[0].Dlls = @('Fixture.dll')
     Write-Recipes $recipes
+    $rootBytes = [IO.File]::ReadAllBytes($dll)
+    $null = Invoke-ModGitBytes $repo @('rm', '--', 'Fixture/Libraries/Fixture.dll')
+    foreach ($branch in '0.15', '1.0') {
+        $relative = "$branch/Libraries/Fixture.dll"
+        $target = Join-Path $repo "Fixture/$relative"
+        $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target))
+        [IO.File]::WriteAllBytes($target, $rootBytes)
+        $recipes.Mods[0].IncludeFiles += $relative
+        Write-Recipes $recipes
+        $pairSha = Commit-Fixture "Add $branch library"
+        if ($branch -eq '0.15') {
+            Assert-Refused { Get-ModReleaseSnapshot $repo $pairSha 'Fixture' } 'incomplete-versioned-pair'
+        }
+    }
+    $dual = Get-ModReleaseSnapshot $repo $pairSha 'Fixture'
+    foreach ($branch in '0.15', '1.0') {
+        Assert-Test (@($dual.VersionEvidence | Where-Object Surface -CEQ "$branch/Libraries/Fixture.dll:AssemblyVersion").Count -eq 1) 'versioned-assembly-observed'
+    }
+    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dll))
+    [IO.File]::WriteAllBytes($dll, $rootBytes)
+    $recipes.Mods[0].IncludeFiles = $safeIncludeFiles
+    Write-Recipes $recipes
     $sha = Commit-Fixture 'Restore own DLL selection'
     $recipes.Mods[0].Project = $null
     $recipes.Mods[0].IncludeFiles = @($recipes.Mods[0].IncludeFiles | Where-Object { $_ -cne 'mod.csproj' })

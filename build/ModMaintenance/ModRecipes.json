@@ -388,6 +388,24 @@
       ]
     },
     {
+      "Folder": "EquipmentStatusPreview",
+      "Id": "EquipmentStatusPreview",
+      "Project": "mod.csproj",
+      "Dlls": ["EquipmentStatusPreview.dll"],
+      "IncludeFiles": [
+        "0.15/Libraries/EquipmentStatusPreview.dll",
+        "1.0/Libraries/EquipmentStatusPreview.dll",
+        "ModInfo.json",
+        "ModCover.jpg",
+        "README.md",
+        "CHANGELOG.md",
+        "SteamWorkshopItemId"
+      ],
+      "IncludeDirectories": [],
+      "CreateOnlyFiles": [],
+      "VersionSources": []
+    },
+    {
       "Folder": "IntelligentRecycling",
       "Id": "IntelligentRecycling",
       "Project": ".vscode/mod.csproj",

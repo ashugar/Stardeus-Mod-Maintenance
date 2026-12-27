@@ -50,6 +50,10 @@
       "Label": "mod:ConstructionSections"
     },
     {
+      "Folder": "EquipmentStatusPreview",
+      "Label": "mod:EquipmentStatusPreview"
+    },
+    {
       "Folder": "IntelligentRecycling",
       "Label": "mod:IntelligentRecycling"
     },
