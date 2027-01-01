@@ -255,10 +255,10 @@
       "Folder": "ColonistAndBotsAutoUpgrade",
       "Id": "ColonistAndBotsAutoUpgrade",
       "Project": ".vscode/mod.csproj",
-      "Dlls": [
-        "ColonistAndBotsAutoUpgrade.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/ColonistAndBotsAutoUpgrade.dll",
+        "1.0/Libraries/ColonistAndBotsAutoUpgrade.dll",
         "ModInfo.json",
         "CARAUOverviewImage.png",
         "DebugTab.png",

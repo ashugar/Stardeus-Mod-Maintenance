@@ -7,3 +7,8 @@ shutdown, Obey-only restoration after an explicit re-enable, invalid no-route
 state normalization and save projection, stable appended settings and tracking
 MessagePack keys, and invalid-priority fallback without requiring Stardeus to
 run.
+
+Run `pwsh -File Test-DualPackage.ps1 -PackageRoot <mod folder>` after both
+production builds or against an extracted release. It verifies the library
+chosen by each loader, the shared graphics path, and the absence of stale or
+bundled DLLs in the selected payload.
