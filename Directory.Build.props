@@ -19,6 +19,8 @@
     <InstalledAumfPath Condition="'$(InstalledAumfPath)' == ''">$(AutoUtilitiesModFrameworkPath)</InstalledAumfPath>
 
     <!-- Map the whole repository: .vscode projects also compile source in sibling Code folders. -->
+    <!-- Source Link can embed absolute checkout roots even with mapped PDB document names. -->
+    <EnableSourceLink>false</EnableSourceLink>
     <PathMap Condition="'$(PathMap)' == ''">$(StardeusRepositoryRoot)=/_/Stardeus-Mod-Maintenance/</PathMap>
   </PropertyGroup>
 </Project>

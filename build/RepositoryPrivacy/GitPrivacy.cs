@@ -176,16 +176,20 @@ internal static partial class Program
 
         List<GitFile> files = [];
         Dictionary<string, byte[]> trees = new(StringComparer.Ordinal);
-        HashSet<string> admissionRoots = workshopAdmission ? GetWorkshopRoots(commits, tags, tips, legacyBaseline) : [];
+        HashSet<string> sourceLinkRoots = privacy ? GetRequiredRoots(commits, tags, tips, SourceLinkLegacyBaseline) : [];
+        HashSet<string> strictBlobs = new(StringComparer.Ordinal);
+        HashSet<string> admissionRoots = workshopAdmission ? GetRequiredRoots(commits, tags, tips, legacyBaseline) : [];
         int entries = 0;
         foreach (string tree in privacy ? roots : admissionRoots)
         {
             List<GitFile> snapshot = [];
             ReadTree(tree, "", 0, snapshot);
             if (admissionRoots.Contains(tree)) InspectWorkshopSnapshot(batch, snapshot, findings);
+            if (sourceLinkRoots.Contains(tree))
+                foreach (GitFile file in snapshot) strictBlobs.Add(file.ObjectId);
             if (privacy) files.AddRange(snapshot);
         }
-        if (privacy) ScanGitFiles(batch, files, findings);
+        if (privacy) ScanGitFiles(batch, files, findings, strictBlobs);
         Console.WriteLine($"Selected history: {commits.Count} commits, {tags.Count} tags.");
         return PrintObjectFindings(privacy ? "history" : "workshop history", entries, findings);
 
@@ -224,7 +228,7 @@ internal static partial class Program
         }
     }
 
-    private static HashSet<string> GetWorkshopRoots(Dictionary<string, GitCommit> commits,
+    private static HashSet<string> GetRequiredRoots(Dictionary<string, GitCommit> commits,
         Dictionary<string, string> tags, List<string> tips, string legacyBaseline)
     {
         HashSet<string> exempt = new(StringComparer.Ordinal);
@@ -296,7 +300,8 @@ internal static partial class Program
         }
     }
 
-    private static void ScanGitFiles(GitBatch batch, List<GitFile> files, List<ObjectFinding> findings)
+    private static void ScanGitFiles(GitBatch batch, List<GitFile> files, List<ObjectFinding> findings,
+        HashSet<string>? strictBlobs = null)
     {
         Dictionary<string, List<GitFile>> blobs = new(StringComparer.Ordinal);
         foreach (GitFile file in files)
@@ -311,6 +316,7 @@ internal static partial class Program
             if (!contexts.Any(existing => string.Equals(existing.Path, file.Path, StringComparison.Ordinal)))
                 contexts.Add(file);
         }
+        HashSet<string> historicalPaths = new(StringComparer.Ordinal);
         foreach ((string id, List<GitFile> contexts) in blobs)
         {
             GitObject blob = batch.Read(id);
@@ -320,9 +326,16 @@ internal static partial class Program
                 string pathId = Hash(Utf8.GetBytes(file.Path))[..16];
                 List<Finding> local = [];
                 InspectContent(file.Path, blob.Bytes, local);
-                foreach (Finding finding in local) findings.Add(new(id, pathId, finding.Category));
+                foreach (Finding finding in local)
+                {
+                    if (finding.Category == SourceLinkPathCategory && strictBlobs != null && !strictBlobs.Contains(id))
+                        historicalPaths.Add(id);
+                    else findings.Add(new(id, pathId, finding.Category));
+                }
             }
         }
+        if (historicalPaths.Count > 0)
+            Console.WriteLine($"Historical Source Link path findings in {historicalPaths.Count} distinct legacy blobs.");
     }
 
     private static int PrintObjectFindings(string mode, int entries, List<ObjectFinding> findings)
@@ -368,7 +381,8 @@ internal static partial class Program
                 PeAnalysis pe = AnalyzePe(bytes);
                 if (!extension.Equals(".dll", StringComparison.OrdinalIgnoreCase) && !extension.Equals(".exe", StringComparison.OrdinalIgnoreCase))
                     findings.Add(new(location, "pe-extension-mismatch"));
-                if (pe.Leaking) findings.Add(new(location, "pe-debug-machine-path"));
+                if (pe.DebugPath) findings.Add(new(location, "pe-debug-machine-path"));
+                if (pe.SourceLinkPath) findings.Add(new(location, SourceLinkPathCategory));
                 // Tokens embedded as ASCII/UTF-16 literals/resources must not escape just because the file is a PE.
                 InspectBinarySecrets(location, bytes, findings);
             }

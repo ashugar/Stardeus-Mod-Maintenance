@@ -4,6 +4,8 @@
   </Target>
   <PropertyGroup>
     <!-- Standalone Workshop builds do not inherit the repository path map. -->
+    <!-- Source Link can embed absolute checkout roots even with mapped PDB document names. -->
+    <EnableSourceLink>false</EnableSourceLink>
     <PathMap Condition="'$(PathMap)' == ''">$(MSBuildThisFileDirectory)=/_/Stardeus-Mod-Maintenance/EquipmentStatusPreview/</PathMap>
     <LangVersion>9.0</LangVersion>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
