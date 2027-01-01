@@ -3,16 +3,27 @@
 Part Restoration Unit adds a Tier 3 automated facility for restoring the
 Condition of detached biological and robotic body parts.
 
-Version 1.1.4 integrates Auto Utilities Mod Framework 1.5.0 process hook groups
-for Nanobot delivery. Hook membership persists across world loads while delivery
-state, listeners, reservations, and readiness remain specific to the owning world.
+Version 1.1.5 packages separate Stardeus 0.15 and 1.0 binaries while sharing
+compatible definitions, graphics and translations. Auto Utilities Mod Framework
+1.5.0 process hook groups retain Nanobot hook membership across world loads;
+delivery state, listeners, reservations and readiness belong to the owning world.
 
 ## Operation
 
 Part Restoration remains Tier 3 and requires Medical Care and Maintenance.
 Its base research cost is 6 Biotic, 4 Synthetic, and 2 High-Tech datoids
-(weighted cost 56), placing this specialized facility near the entry cost of
-native Tier 3 research while respecting both prerequisite cost comparisons.
+(weighted cost 56 in the reviewed 0.15 baseline). Tier 3 and both prerequisites
+remain unchanged. In 1.0, Core converts the four Synthetic datoids to High-Tech
+at a 5/6 ratio and rounds the converted total upward, adding it to the existing
+two High-Tech datoids. The effective base cost is therefore 6 Biotic and
+6 High-Tech. Core performs this normalization before its tier multiplier and
+does not convert the normalized result again. Shared research data intentionally
+uses that native migration rather than duplicating the definition.
+
+With the inspected 1.0 material values this has weighted base cost 36. The
+captured 1.0 log warns that this is below its suggested 46.2 comparison against
+Makeshift Organs. This balance review remains open; compatibility packaging
+does not change research costs or suppress the native warning.
 
 1. Research **Part Restoration** after **Medical Care** and **Maintenance**.
 2. Build a **Part Restoration Unit** from the Facilities menu.
@@ -107,6 +118,62 @@ Fresh startup, reload, active delivery/save recovery, and Quantum Storage
 coexistence must be checked for the new binary. Retained membership alone does
 not establish gameplay safety, memory savings, or an FPS improvement.
 
+## Version 1.1.5
+
+- Separates compiled game references and outputs into `0.15/Libraries` and
+  `1.0/Libraries`, selected by the active game loader.
+- Shares definitions, graphics, translations and the root Workshop identity.
+- Preserves public API contract 1, save keys, research and native repair limits.
+- Build, startup, gameplay and save/reload results must be recorded separately
+  for each target; previous 1.1.4 validation does not validate these binaries.
+
+## Building and validation
+
+Build each target against its matching game Managed directory and matching
+Auto Utilities Mod Framework DLL. Build outputs and intermediate files are
+separate. No game dependency DLLs or debug symbols belong in the package.
+
+```powershell
+dotnet build mod.csproj -c Release -p:GameTarget=0.15 -p:StardeusManagedPath="$LegacyManagedPath" -p:AutoUtilitiesModFrameworkPath="$LegacyFrameworkDll"
+dotnet build mod.csproj -c Release -p:GameTarget=1.0 -p:StardeusManagedPath="$CurrentManagedPath" -p:AutoUtilitiesModFrameworkPath="$CurrentFrameworkDll"
+```
+
+The package contains both versioned Libraries folders and no root Libraries
+DLL. Definitions, Graphics and Translations remain shared root content. Keep
+the root manifest and SteamWorkshopItemId when installing or rolling back;
+verify the log names the intended versioned DLL before exercising repairs.
+
+Run `pwsh -NoProfile -File Tests/Test-DualPackage.ps1` after both builds to
+verify exact loader selection, matching binary versions and shared content.
+Build and automated results are recorded separately from startup, gameplay
+and save/reload evidence for each exact target and artifact.
+
+## Per-version gameplay checklist
+
+Run this checklist separately on 0.15 and 1.0 using disposable copies of saves;
+keep the original saves intact. Record the exact game build, PRU version and
+selected DLL before testing. Startup, gameplay and save/reload remain pending
+until the corresponding session is captured and reviewed.
+
+- **0.15:** confirm the log selects `PartRestorationUnit/0.15/Libraries/PartRestorationUnit.dll`.
+- **1.0:** confirm the log selects `PartRestorationUnit/1.0/Libraries/PartRestorationUnit.dll`;
+  check Tier 3, both prerequisites and native datoid conversion described above.
+- In each version, select mixed loose items and order Repair: only eligible
+  body parts receive orders. Check automatic storage intake with each filter,
+  disabled intake, switched-off power and resumed power; existing work and
+  player settings must be preserved.
+- Repair biological and robotic parts, including a permanently capped part:
+  each stops at its native maximum and keeps its Quality. Install Speed and
+  Energy Efficiency upgrades and check their native effects.
+- Exercise ordinary hauling and Nanobot delivery. With Quantum Storage enabled,
+  exercise concurrent work and check that a Hive is never assigned twice.
+- Save/reload with a loaded part and with a Nanobot delivery in transit. Confirm
+  the same parts resume without duplication or loss. Return to the menu, load
+  another disposable world and check that previous-world delivery stays inactive.
+- Before switching branches, preserve `Player.log`, `Patched.log` (when emitted),
+  the disposable save, exact versions and observed results. Review that evidence
+  before crediting the session or switching to the next target.
+
 ## Version 1.1.4
 
 - Declares AUMF 1.5.0 compatibility and uses its ProcessHookGroups service for
@@ -159,5 +226,5 @@ not establish gameplay safety, memory savings, or an FPS improvement.
 
 ## Requirements
 
-- Stardeus 0.15.0 or later
+- Stardeus 0.15 or 1.0, using the matching packaged binary
 - Auto Utilities Mod Framework 1.5.0
