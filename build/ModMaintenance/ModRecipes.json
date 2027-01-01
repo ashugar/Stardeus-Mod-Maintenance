@@ -36,6 +36,14 @@
         "AutoFactory.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/AutoFactory.dll",
+        "1.0/Libraries/AutoFactory.dll",
+        "1.0/Definitions/Objects/Devices/NanoCloningPod.json",
+        "1.0/Definitions/Objects/Devices/NanoFabricator.json",
+        "1.0/Definitions/Objects/Devices/NanoFoundry.json",
+        "1.0/Definitions/Research/LifeSupport/NanoCloning.json",
+        "1.0/Definitions/Research/Production/NanoFabrication.json",
+        "1.0/Definitions/Research/Production/NanoSmelting.json",
         "ModInfo.json",
         "ObjectIndexScope.modules",
         "AutoFactoryOff.jpg",

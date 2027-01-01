@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <LangVersion>9.0</LangVersion>
+        <EnableDefaultItems>false</EnableDefaultItems>
     </PropertyGroup>
     <PropertyGroup>
         <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
@@ -14,7 +15,10 @@
         <!-- Modify [RootNamespace], [AssemblyName], [OutputPath], [VersionPrefix] -->
         <RootNamespace>AutoFactory</RootNamespace>
         <AssemblyName>AutoFactory</AssemblyName>
-        <OutputPath>../Libraries</OutputPath>
+        <GameTarget Condition="'$(GameTarget)' == ''">0.15</GameTarget>
+        <OutputPath>../$(GameTarget)/Libraries</OutputPath>
+        <IntermediateOutputPath>obj/$(GameTarget)/$(Configuration)/</IntermediateOutputPath>
+        <DefineConstants Condition="'$(GameTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
         <VersionPrefix>1.5.16</VersionPrefix>
         <InformationalVersion>1.5.16</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -224,10 +228,6 @@
     </Reference>
     <Reference Include="Unity.Burst">
       <HintPath>$(StardeusManagedPath)\Unity.Burst.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Burst.Unsafe">
-      <HintPath>$(StardeusManagedPath)\Unity.Burst.Unsafe.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Collections">
@@ -582,10 +582,6 @@
       <HintPath>$(StardeusManagedPath)\UnityEngine.ShaderVariantAnalyticsModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityEngine.SharedInternalsModule">
-      <HintPath>$(StardeusManagedPath)\UnityEngine.SharedInternalsModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="UnityEngine.SpriteMaskModule">
       <HintPath>$(StardeusManagedPath)\UnityEngine.SpriteMaskModule.dll</HintPath>
       <Private>False</Private>
@@ -731,5 +727,9 @@
       <Private>False</Private>
     </Reference>
     </ItemGroup>
+    <Target Name="CheckAutoFactoryTarget" BeforeTargets="PrepareForBuild">
+        <Error Condition="'$(GameTarget)' != '0.15' and '$(GameTarget)' != '1.0'" Text="Select GameTarget 0.15 or 1.0." />
+        <Error Condition="!Exists('$(StardeusManagedPath)/Game.dll') or !Exists('$(AutoUtilitiesModFrameworkPath)')" Text="Supply the matching StardeusManagedPath and AutoUtilitiesModFrameworkPath." />
+    </Target>
 </Project>
 

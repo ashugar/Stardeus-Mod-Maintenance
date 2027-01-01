@@ -6,7 +6,7 @@ preserving the normal material requirements and Core lifecycle of each recipe.
 
 ## Requirements
 
-- Stardeus 0.15.x
+- Stardeus 0.15 or 1.0
 - Auto Utilities Mod Framework (AUMF) 1.5.0
 - The `Advanced Assembly` and `Nanobots` research projects must be completed
   before the Tier 5 `Nano Fabrication` research can be unlocked.
@@ -32,7 +32,28 @@ Fuel enforcement and recipe restrictions remain independent of framework UI
 registration. World listeners, UI handles, and caches retain their existing
 cleanup. No memory or FPS improvement is claimed by this compatibility update.
 
-## Research progression
+## Game versions
+
+Enable Auto Factory and Auto Utilities Mod Framework separately on each branch.
+The root manifest and Workshop item are shared. Each game loads its own
+versioned Libraries/AutoFactory.dll. Graphics, translations and the three
+building replacement patches are shared. 0.15 reads the six root definitions.
+1.0 reads all six from 1.0/Definitions. Its research uses the quantities Core
+would obtain by converting the old materials before difficulty scaling.
+
+| Project | 1.0 Datoids |
+| --- | --- |
+| Nano Smelting | 32 Basic, 21 High-Tech |
+| Nano Fabrication | 59 High-Tech |
+| Nano Cloning | 30 Biotic, 41 High-Tech |
+
+Core can still advise a lower cost for Nano Smelting and higher costs for
+some tier 6 projects after Nano Fabrication. These comparisons do not change
+the costs. Disposal-only recipes cannot become production orders. Core handles
+refunds for obsolete orders on 1.0. Use a separate copy of a save on each
+version. Do not overwrite an older save with one upgraded by 1.0.
+
+## Research progression on 0.15
 
 Version 1.5.3 adjusts the three research projects to fit Stardeus
 0.15.12.3259's research-cost comparisons while keeping their tiers,
@@ -927,7 +948,7 @@ catalog can be skipped. Ownership and hostility are evaluated live for eligible
 products. Registries above 131,072 rows use ordinary lookups throughout.
 
 Successful checks are silent. If the compatibility guard refuses reuse, it can
-write a reason to Logs/ObjectIndexScope.log. Repeated identical refusals are
+write a reason to the selected version folder under Logs/ObjectIndexScope.log. Repeated identical refusals are
 suppressed, with up to eight entries per guard instance and a 1 MiB file limit.
 Existing logs are preserved. Logging failures do not affect the count.
 
