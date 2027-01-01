@@ -10,8 +10,11 @@
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>Game.Systems.QuestRequestPreview</RootNamespace>
     <AssemblyName>QuestRequestPreview</AssemblyName>
-    <OutputPath>Libraries</OutputPath>
-    <VersionPrefix>1.0.3.0</VersionPrefix>
+    <OutputPath Condition="'$(StardeusTargetVersion)' == '0.15' or '$(StardeusTargetVersion)' == '1.0'">$(StardeusTargetVersion)/Libraries/</OutputPath>
+    <IntermediateOutputPath Condition="'$(StardeusTargetVersion)' == '0.15' or '$(StardeusTargetVersion)' == '1.0'">obj/$(StardeusTargetVersion)/$(Configuration)/</IntermediateOutputPath>
+    <DefineConstants Condition="'$(StardeusTargetVersion)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
+    <PathMap>$(MSBuildProjectDirectory)=/_/QuestRequestPreview</PathMap>
+    <VersionPrefix>1.0.4.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -26,6 +29,11 @@
     <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
+  <Target Name="ValidateStardeusInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(StardeusTargetVersion)' != '0.15' and '$(StardeusTargetVersion)' != '1.0'" Text="Set StardeusTargetVersion to 0.15 or 1.0." />
+    <Error Condition="'$(StardeusManagedPath)' == ''" Text="Supply the matching StardeusManagedPath." />
+    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')" Text="Missing game reference: %(Reference.HintPath)" />
+  </Target>
   <ItemGroup>
     <Compile Include="Code/**/*.cs" />
     <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="False" />
