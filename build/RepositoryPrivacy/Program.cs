@@ -32,8 +32,11 @@ internal static partial class Program
         public bool Overlaps(ByteSpan other) => Offset < other.End && other.Offset < End;
     }
     private sealed record DebugPayload(DebugDirectoryEntry Entry, ByteSpan Span);
-    private sealed record PeAnalysis(bool Leaking, List<ByteSpan> AllowedSpans, int Documents,
-        int PrivateDocuments, string MetadataSha256, string MethodBodiesSha256, Guid Mvid);
+    private sealed record PeAnalysis(bool DebugPath, List<ByteSpan> AllowedSpans, int Documents,
+        int PrivateDocuments, string MetadataSha256, string MethodBodiesSha256, Guid Mvid, bool SourceLinkPath)
+    {
+        public bool Leaking => DebugPath || SourceLinkPath;
+    }
     private sealed record PngChunk(string Type, ByteSpan Span, int DataOffset, int DataLength, bool Remove);
     private sealed record PngAnalysis(List<PngChunk> Chunks, int RemovedChunks, int Width, int Height,
         byte BitDepth, byte ColorType, string IdatSha256);
@@ -452,7 +455,7 @@ internal static partial class Program
             if (pe.DebugTableDirectory.Size == 0)
             {
                 if (pe.DebugTableDirectory.RelativeVirtualAddress != 0) throw new GuardFailure("empty-debug-directory-has-rva");
-                return new(false, [], 0, 0, HashSpan(bytes, metadataSpan), methods, mvid);
+                return new(false, [], 0, 0, HashSpan(bytes, metadataSpan), methods, mvid, false);
             }
             if (pe.DebugTableDirectory.Size % 28 != 0) throw new GuardFailure("invalid-debug-table-size");
             ByteSpan table = Span(bytes, RvaOffset(headers, bytes, pe.DebugTableDirectory.RelativeVirtualAddress, pe.DebugTableDirectory.Size), pe.DebugTableDirectory.Size);
@@ -481,7 +484,7 @@ internal static partial class Program
                 if (i > 0 && ordered[i - 1].Overlaps(ordered[i])) throw new GuardFailure("overlapping-debug-spans");
                 if (protectedSpans.Any(span => span.Overlaps(ordered[i]))) throw new GuardFailure("debug-overlaps-protected-data");
             }
-            bool leaking = false; int documents = 0; int privateDocuments = 0;
+            bool leaking = false; bool sourceLinkPath = false; int documents = 0; int privateDocuments = 0;
             foreach (DebugPayload payload in payloads)
             {
                 DebugDirectoryEntry entry = payload.Entry;
@@ -509,6 +512,7 @@ internal static partial class Program
                         throw new GuardFailure("invalid-embedded-pdb-header");
                     using MetadataReaderProvider provider = reader.ReadEmbeddedPortablePdbDebugDirectoryData(entry);
                     MetadataReader pdb = provider.GetMetadataReader();
+                    sourceLinkPath |= InspectSourceLink(pdb);
                     foreach (DocumentHandle handle in pdb.Documents)
                     {
                         documents++;
@@ -517,7 +521,7 @@ internal static partial class Program
                 }
             }
             List<ByteSpan> allowed = [new(debugField, 8), .. ordered];
-            return new(leaking, allowed, documents, privateDocuments, HashSpan(bytes, metadataSpan), methods, mvid);
+            return new(leaking, allowed, documents, privateDocuments, HashSpan(bytes, metadataSpan), methods, mvid, sourceLinkPath);
         }
         catch (GuardFailure) { throw; }
         catch (Exception error) when (error is BadImageFormatException or IOException or ArgumentException or OverflowException or InvalidOperationException)
@@ -646,6 +650,7 @@ internal static partial class Program
             try { action(); } catch (GuardFailure) { return; }
             throw new GuardFailure("self-test-rejection-missed");
         }
+        TestSourceLink(Check, Reject);
         Check(!ContainsMachinePath("https://example.invalid/project"));
         Check(ContainsMachinePath("{\"File\":\"Q:" + "\\\\fixture\\\\source.cs\"}"));
         Check(ContainsMachinePath("/" + "home/fixture/source.cs"));

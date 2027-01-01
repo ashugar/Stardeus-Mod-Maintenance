@@ -135,7 +135,7 @@ internal static partial class Program
             [WorkshopLegacyBaseline] = new("reviewed-clean-tree", []),
             [clean] = new("public-tip-tree", [WorkshopLegacyBaseline, obsoleteBoundary])
         };
-        HashSet<string> admittedTrees = GetWorkshopRoots(reintroduced,
+        HashSet<string> admittedTrees = GetRequiredRoots(reintroduced,
             new Dictionary<string, string>(StringComparer.Ordinal), [clean], WorkshopLegacyBaseline);
         Check(admittedTrees.Contains("old-unpublished-tree"));
         Check(admittedTrees.Contains("public-tip-tree"));
