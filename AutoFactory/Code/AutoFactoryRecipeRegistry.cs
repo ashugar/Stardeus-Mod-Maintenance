@@ -504,6 +504,10 @@ namespace AutoFactory
         private static bool IsPotentialFabricatorSource(Craftable source)
         {
             if (source == null
+#if STARDEUS_1_0_OR_NEWER
+                // Disposal ingredients describe recovery, never a production route.
+                || source.IsDisposalOnly
+#endif
                 || source.Type == NanoFabricatorType
                 || source.Type == NanoFoundryType
                 || source.Type == NanoCloningType

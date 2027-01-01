@@ -36,6 +36,8 @@
         "AutoFactory.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/AutoFactory.dll",
+        "1.0/Libraries/AutoFactory.dll",
         "ModInfo.json",
         "ObjectIndexScope.modules",
         "AutoFactoryOff.jpg",
@@ -55,6 +57,7 @@
       ],
       "IncludeDirectories": [
         "Definitions",
+        "1.0/Definitions",
         "Graphics",
         "Patches",
         "Translations"

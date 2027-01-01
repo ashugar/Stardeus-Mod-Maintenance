@@ -1,0 +1,17 @@
+{
+    "Id": "Research/Production/NanoFabrication",
+    "Tier": 5,
+    "IsAbstract": true,
+    "NameKey": "AutoFactory.NanoFabrication",
+    "PreviewIcon": "Icons/Color/Cog",
+    "Researchable": {
+        "IsTreeNode": true,
+        "Prerequisites": [
+            "Research/Production/AssemblyAdvanced",
+            "Research/Robotics/Nanobots"
+        ],
+        "DatoidCosts": [
+            { "TypeId": "DatoidTechHigh", "StackSize": 59 }
+        ]
+    }
+}
