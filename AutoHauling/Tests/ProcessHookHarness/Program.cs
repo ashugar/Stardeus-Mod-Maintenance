@@ -21,10 +21,18 @@ internal static class Program {
             return 2;
         }
         string managed = Path.GetFullPath(args[1]);
+        string[] supplements = (Environment.GetEnvironmentVariable("AH_REFERENCE_SUPPLEMENT") ?? "")
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+        if (supplements.Any(p => !Path.IsPathFullyQualified(p))) {
+            Console.Error.WriteLine("AH_REFERENCE_SUPPLEMENT directories must be absolute matching-target references.");
+            return 2;
+        }
         AssemblyLoadContext.Default.Resolving += (_, name) => {
-            string candidate = Path.Combine(managed, name.Name + ".dll");
-            return File.Exists(candidate)
-                ? AssemblyLoadContext.Default.LoadFromAssemblyPath(candidate) : null;
+            foreach (string directory in new[] { managed }.Concat(supplements)) {
+                string candidate = Path.Combine(directory, name.Name + ".dll");
+                if (File.Exists(candidate)) return AssemblyLoadContext.Default.LoadFromAssemblyPath(candidate);
+            }
+            return null;
         };
         try { return Cases.Run(args[0]); }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }

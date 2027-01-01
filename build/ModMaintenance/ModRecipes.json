@@ -66,16 +66,18 @@
       "Folder": "AutoHauling",
       "Id": "AutoHauling",
       "Project": ".vscode/mod.csproj",
-      "Dlls": [
-        "AutoHauling.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/AutoHauling.dll",
+        "1.0/Libraries/AutoHauling.dll",
         "ModInfo.json",
+        "COMPATIBILITY-TESTING.md",
         "Controls.jpg",
         "Failures.jpg",
         "Items.jpg",
         "ModCover.jpg",
         "README.md",
+        "SOURCE-VERSIONS.md",
         "SteamWorkshopItemId"
       ],
       "IncludeDirectories": [],
