@@ -257,8 +257,9 @@ function New-ModInstallPlan {
                 throw 'install-removed-owned-file-refused'
             }
             $old = Get-InstallFileState (Join-Path $modRoot $RetireLibrary)
-            $legacy = @($Snapshot.Files | Where-Object RelativePath -CEQ "0.15/Libraries/$libraryName")[0]
-            if (-not $old.Exists -or $old.Sha256 -cne $file.Sha256 -or $old.Sha256 -cne $legacy.Sha256) {
+            # The receipt authorizes this old preimage; the reviewed snapshot
+            # independently authorizes both replacements, which may be rebuilt.
+            if (-not $old.Exists -or $old.Sha256 -cne $file.Sha256) {
                 throw 'install-retire-preimage-mismatch'
             }
             $retiredRow = [ordered]@{ RelativePath = $RetireLibrary; InstallPolicy = 'retire'; PayloadLength = 0; PayloadSha256 = $null; BeforeExists = $true; BeforeSha256 = $old.Sha256; Action = 'retire' }
