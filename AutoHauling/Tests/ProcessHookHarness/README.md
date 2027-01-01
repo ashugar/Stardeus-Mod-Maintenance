@@ -4,8 +4,9 @@ This fixture source-links Auto Hauling's production `HiveRefillRankingPatch`
 and AUMF1.5.0's production hook models, registry and backend. A controlled
 backend supplies public membership rows and failure windows. The AUMF API facade
 models registration refusal; an unarmed AH-system stub and logging sink replace
-Unity-specific boundaries. Actual current Core and installed Harmony are read-only
-references. The actual AH transpiler reads the installed native selector IL without
+Unity-specific boundaries. The selected target's Core and Harmony are read-only
+references. Run separately against each target's exact reference set. The actual
+AH transpiler reads that target's native selector IL without
 executing a game tick or installing a detour.
 
 Supply matching source/reference paths and place all output outside the repository,
@@ -24,6 +25,13 @@ foreach ($case in $cases) {
   if ($LASTEXITCODE -ne 0) { throw "Failed fixture: $case" }
 }
 ```
+
+For an archived compile-only reference set, set `AH_REFERENCE_SUPPLEMENT` to
+absolute matching-target transitive dependency directories separated by the
+platform path separator. The selected `ManagedRoot` is always searched first.
+Use independent output/intermediate directories for each target and clear that
+environment variable for a complete current installation. No native assemblies
+are committed with this fixture.
 
 Each case uses a fresh process; no production reset/repair API is added for tests.
 The fixture checks immutable declarations, installed/retained separation, rewrite

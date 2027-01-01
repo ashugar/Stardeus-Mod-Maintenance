@@ -8,7 +8,7 @@ Versions and dependencies come from the current manifests. These entries do not 
 | --- | --- | --- | --- | --- | --- |
 | [Aggressive Auto Connect Upgrade](AggressiveAutoConnectUpgrade/) | 1.2.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3770671842) |
 | [Auto Factory](AutoFactory/) | 1.5.16 | 0.15 / 1.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784267361) |
-| [Auto Hauling](AutoHauling/) | 1.2.1 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3783767356) |
+| [Auto Hauling](AutoHauling/) | 1.2.2 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3783767356) |
 | [Auto Utilities Mod Framework](AutoUtilitiesModFramework/) | 1.5.0 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) |
 | [Better Storage (v0.15 Update)](BetterStorageMod%28v0.15Update%29/) | 2.0.5 | 0.15.0 | Core | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748324441) |
 | [Bot Auto Hack](BotAutoHack/) | 1.1.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3788363114) |
@@ -30,9 +30,9 @@ Versions and dependencies come from the current manifests. These entries do not 
 | [Quest Request Preview](QuestRequestPreview/) | 1.0.4 | 0.15 / 1.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3783715878) |
 | [Reconnect Teleporter Connections](ReconnectTeleporterConnections/) | 1.3.2 | 0.15 / 1.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785027459) |
 | [Remember Facility Upgrades](RememberFacilityUpgrades/) | 1.2.0 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791306246) |
-| [Scrollable Research Cards](ScrollableResearchCards/) | 1.1.0 | 0.15.26 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) |
+| [Scrollable Research Cards](ScrollableResearchCards/) | 1.2.0 | 0.15 / 1.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) |
 | [Star Wars Overhaul](StarWarsOverhaul/) | 0.6.10 | 0.15 / 1.0 | AutoUtilitiesModFramework, ScrollableResearchCards, ConstructionSections | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847884315) |
 | [Super Cleaning](SuperCleaning/) | 1.0.5 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3787822873) |
 | [Tractor Beam Auto Connect](TractorBeamAutoConnect/) | 1.2.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776012239) |
-| [Tractor Beam Overhaul](TractorBeamOverhaul/) | 1.1.2 | 0.15.0 | AutoUtilitiesModFramework, TractorBeamAutoConnect | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791894872) |
+| [Tractor Beam Overhaul](TractorBeamOverhaul/) | 1.1.3 | 0.15.0 | AutoUtilitiesModFramework, TractorBeamAutoConnect | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791894872) |
 | [Trait and Clothing Compatibility Mod (TACC)](TraitAndClothingCompatibility/) | 1.1.9 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796663540) |
