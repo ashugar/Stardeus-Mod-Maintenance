@@ -36,6 +36,14 @@
         "AutoFactory.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/AutoFactory.dll",
+        "1.0/Libraries/AutoFactory.dll",
+        "1.0/Definitions/Objects/Devices/NanoCloningPod.json",
+        "1.0/Definitions/Objects/Devices/NanoFabricator.json",
+        "1.0/Definitions/Objects/Devices/NanoFoundry.json",
+        "1.0/Definitions/Research/LifeSupport/NanoCloning.json",
+        "1.0/Definitions/Research/Production/NanoFabrication.json",
+        "1.0/Definitions/Research/Production/NanoSmelting.json",
         "ModInfo.json",
         "ObjectIndexScope.modules",
         "AutoFactoryOff.jpg",
@@ -66,16 +74,18 @@
       "Folder": "AutoHauling",
       "Id": "AutoHauling",
       "Project": ".vscode/mod.csproj",
-      "Dlls": [
-        "AutoHauling.dll"
-      ],
+      "Dlls": [],
       "IncludeFiles": [
+        "0.15/Libraries/AutoHauling.dll",
+        "1.0/Libraries/AutoHauling.dll",
         "ModInfo.json",
+        "COMPATIBILITY-TESTING.md",
         "Controls.jpg",
         "Failures.jpg",
         "Items.jpg",
         "ModCover.jpg",
         "README.md",
+        "SOURCE-VERSIONS.md",
         "SteamWorkshopItemId"
       ],
       "IncludeDirectories": [],
@@ -418,8 +428,11 @@
         "IntelligentRecycling.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/IntelligentRecycling.dll",
+        "1.0/Libraries/IntelligentRecycling.dll",
         "ModInfo.json",
         "API.md",
+        "DUAL-VERSION-VALIDATION.md",
         "MainTab.jpg",
         "ModCover.jpg",
         "README.md",
@@ -513,6 +526,8 @@
         "PartRestorationUnit.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/PartRestorationUnit.dll",
+        "1.0/Libraries/PartRestorationUnit.dll",
         "ModInfo.json",
         "API.md",
         "ModCover.jpg",
@@ -701,6 +716,8 @@
         "QuestRequestPreview.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/QuestRequestPreview.dll",
+        "1.0/Libraries/QuestRequestPreview.dll",
         "ModInfo.json",
         "CloseOption.png",
         "Code/AssemblyInfo.cs",
@@ -725,11 +742,13 @@
     {
       "Folder": "ReconnectTeleporterConnections",
       "Id": "ReconnectTeleporterConnections",
-      "Project": null,
+      "Project": ".vscode/mod.csproj",
       "Dlls": [
         "ReconnectTeleporterConnections.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/ReconnectTeleporterConnections.dll",
+        "1.0/Libraries/ReconnectTeleporterConnections.dll",
         "ModInfo.json",
         "History.jpg",
         "ModCover.jpg",
@@ -756,6 +775,8 @@
         "RememberFacilityUpgrades.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/RememberFacilityUpgrades.dll",
+        "1.0/Libraries/RememberFacilityUpgrades.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",
@@ -780,6 +801,9 @@
       ],
       "IncludeFiles": [
         "ModInfo.json",
+        "0.15/Libraries/ScrollableResearchCards.dll",
+        "1.0/Libraries/ScrollableResearchCards.dll",
+        "README.md",
         "Code/GridMetrics.cs",
         "Code/LegacyUnlocks.cs",
         "Code/ResearchUnlockPane.cs",
@@ -855,6 +879,8 @@
         "TractorBeamOverhaul.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/TractorBeamOverhaul.dll",
+        "1.0/Libraries/TractorBeamOverhaul.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",

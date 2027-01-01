@@ -24,14 +24,21 @@ internal static class Program
             }
             return null;
         };
-        Run(args[1]);
+        Run(args[1], args.Length > 3 ? args[3] : null);
     }
 
-    private static void Run(string file)
+    private static void Run(string file, string expectedTarget)
     {
         const BindingFlags internalStatic = BindingFlags.Static | BindingFlags.NonPublic;
         const string modNamespace = "Game.Systems.ScrollableResearchCards.";
         var mod = Assembly.LoadFrom(file);
+        if (expectedTarget != null)
+        {
+            var target = mod.GetCustomAttributesData().Single(a =>
+                a.AttributeType.FullName == "System.Reflection.AssemblyMetadataAttribute" &&
+                Equals(a.ConstructorArguments[0].Value, "StardeusTargetVersion"));
+            Check(Equals(target.ConstructorArguments[1].Value, expectedTarget), "packaged DLL carries the expected build-target metadata");
+        }
         var guard = mod.GetType(modNamespace + "LegacyUnlocks", true);
         var create = (MethodInfo)guard.GetMethod("RequireLegacyMethod", internalStatic).Invoke(null, null);
         Check(create.Name == "CreateUnlocks", "installed Core's legacy renderer was recognized");

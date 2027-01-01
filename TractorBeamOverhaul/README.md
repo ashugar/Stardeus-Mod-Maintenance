@@ -8,6 +8,19 @@ assignments make that impossible. Targetable meteoroids and large incoming
 asteroids are diverted toward their nearest map edge instead of being guided
 into the ship.
 
+## Version 1.1.3 game-version support
+
+The single mod package uses a separately compiled library for each game branch.
+Stardeus v0.15 selects `0.15/Libraries` and Stardeus v1.0 selects
+`1.0/Libraries`. The shared source retains automatic balancing, edge diversion
+and the AUMF 1.5.0 hook lifecycle. Fresh gameplay checks are pending for both
+versioned libraries.
+
+To build, supply matching `StardeusManagedPath` and
+`AutoUtilitiesModFrameworkPath` references. Use
+`-p:StardeusTargetVersion=0.15` or `-p:StardeusTargetVersion=1.0` and perform
+a clean rebuild when changing targets.
+
 ## Version 1.1.2 AUMF process hooks
 
 - Declares AUMF 1.5.0 through the four-argument consumer handshake.
@@ -57,9 +70,12 @@ into the ship.
 
 ## Requirements
 
-- Stardeus 0.15.x
+- Stardeus v0.15 or v1.0
 - Auto Utilities Mod Framework 1.5.0
-- Tractor Beam Auto Connect 1.2.1 (tested companion version)
+- Tractor Beam Auto Connect (manifest-required companion, inspected at 1.2.3)
+
+Tractor Beam Auto Connect owns marker recovery and is loaded separately.
+Tractor Beam Overhaul has no direct binary reference to it.
 
 ## Explicit exclusions
 
@@ -75,15 +91,20 @@ direct event damage and does not create an object a Tractor Beam can target.
 
 ## Validation status
 
-Version 1.1.1 is a compatibility-only update. AUMF's documentation, canonical
+Both 1.1.3 libraries built against their target references. Fresh startup,
+same-process reload, and gameplay validation are pending on both game branches.
+
+### Historical validation
+
+Version 1.1.1 was a compatibility-only update. AUMF's documentation, canonical
 feature catalog, source API, and compiled DLL agree that `ThemeAwareUi` was
 introduced in 1.4.0 while the four-argument `TryRegisterConsumer` handshake
-remains stable. Tractor Beam Overhaul uses only that handshake, references AUMF
-externally, and contains no current UI to migrate to the opt-in Theme helpers.
-All 17 policy tests pass, the project builds with zero errors, the current Core
-hooks still resolve, and the compiled 1.1.1 DLL calls the four-argument
+remained stable. Version 1.1.1 used only that handshake, referenced AUMF
+externally, and had no UI to migrate to the opt-in Theme helpers.
+All 17 policy tests passed, the project built with zero errors, the Core
+hooks resolved, and the compiled 1.1.1 DLL called the four-argument
 handshake with compatibility level 1.4.0. Full-start runtime compatibility was
-confirmed in game, making version 1.1.1 the accepted maintenance baseline.
+confirmed in game for that release.
 
 Version 1.1.0 has passed in-game runtime acceptance on Stardeus 0.15.0-rc280.
 The previously released stable even-load behavior remains accepted, including

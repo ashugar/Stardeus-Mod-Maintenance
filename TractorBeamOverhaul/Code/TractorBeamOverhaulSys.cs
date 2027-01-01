@@ -18,7 +18,7 @@ public sealed class TractorBeamOverhaulSys : GameSystem
 {
     public const string SysId = "TractorBeamOverhaulSys";
     public const string ConsumerId = "TractorBeamOverhaul";
-    public const string ModVersion = "1.1.2";
+    public const string ModVersion = "1.1.3";
     public const string RequiredUtilitiesVersion = "1.5.0";
 
     private const string HarmonyId =

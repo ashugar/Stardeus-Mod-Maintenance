@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefineConstants Condition="'$(GameTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
+    <NoWarn>CS0649;CS0169</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../.vscode/Code/IntelligentRecyclingSys.EggReminder.cs" Link="Production/Legacy.cs" />
+    <Compile Include="../../.vscode/Code/IntelligentRecyclingSys.EggReminder.V1.cs" Link="Production/V1.cs" />
+  </ItemGroup>
+</Project>

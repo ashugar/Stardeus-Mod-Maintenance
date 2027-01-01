@@ -6,6 +6,26 @@ storage destination and worker and remains responsible for storage filters,
 priorities, pathfinding, retries, and completion. Worker bidding is managed
 entirely by Stardeus's current scheduler.
 
+## Supported game versions
+
+Version 1.2.2 supplies separate libraries for Stardeus v0.15 and v1.0 in one
+Workshop package. Core selects `0.15/Libraries/AutoHauling.dll` or
+`1.0/Libraries/AutoHauling.dll`; there is no root library to inherit accidentally.
+The root manifest, cover, Workshop identity and other shared content remain
+common. Auto Hauling has no Definitions, Config or JSON patches to duplicate.
+`DLLFiles` is not declared; Core enumerates the selected Libraries directory.
+
+The shared gameplay source retains native Store orders, eligibility, storage
+filters, IR/PRU ownership, manual Forbidden behavior, world cleanup and save
+schema 3. v1.0's additional native storage/movement refusals are inherited through
+the same Core helpers. The existing method-specific Hive instruction guard and
+its refusal behavior remain intact.
+
+See [build/selection evidence](SOURCE-VERSIONS.md) and the
+[per-version test checklist](COMPATIBILITY-TESTING.md). Fresh startup, gameplay
+and save/reload acceptance of this dual-version candidate remain pending
+separately for each branch. A previous menu load does not establish them.
+
 ## Safety boundary
 
 - The master switch is disabled on a brand-new save.
@@ -191,6 +211,18 @@ reported location or being.
 
 ## Release history
 
+### 1.2.2
+
+- Adds explicit v0.15/v1.0 project targets, separate Libraries outputs and
+  isolated compilation intermediates, with shared source and no new gameplay
+  setting, ownership rule or save migration.
+- Builds against preserved 0.15.27.3277 and installed 1.0.0-rc20.3293 references.
+  AUMF 1.5.0 stays external. The two binaries record their build target as
+  assembly metadata; that label is not a runtime compatibility approval gate.
+- Keeps complete version-specific library folders and shares the existing root
+  content. Preserves the root Workshop identity and documents actual loader
+  selection, optional integrations and remaining per-version gameplay checks.
+
 ### 1.2.1
 
 - Updates the four-argument consumer handshake to AUMF 1.5.0 and uses its
@@ -204,10 +236,10 @@ reported location or being.
 - Reports restart-required hook failures without retrying installation or
   promising executable rollback. Routine hauling failures remain in-game.
 - Save schema 3 and cargo, quality, Forbidden and stale-task rules are unchanged.
-- Fresh-game acceptance is pending: confirm first installation and retained
-  membership after reload, refill ranking on/off, existing jobs continuing,
-  UI/shortcut behavior and settings across same/different saves. Hook reuse
-  does not establish a measured memory or FPS improvement.
+- The user confirmed panel/shortcut operation, Hive priority and saved settings;
+  log review confirmed installation, retained membership and world readiness on
+  0.15.26.3276. This historical acceptance does not establish the new dual
+  package's gameplay or a measured memory/FPS improvement.
 
 ### 1.2.0
 

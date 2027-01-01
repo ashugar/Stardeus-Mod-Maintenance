@@ -3,14 +3,17 @@
     <LangVersion>9.0</LangVersion>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <OutputType>Library</OutputType>
     <TargetFramework>net481</TargetFramework>
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>Game.Systems.AutoHauling</RootNamespace>
     <AssemblyName>AutoHauling</AssemblyName>
-    <OutputPath>../Libraries</OutputPath>
-    <VersionPrefix>1.2.1.0</VersionPrefix>
+    <OutputPath>../$(GameTarget)/Libraries</OutputPath>
+    <IntermediateOutputPath>obj/$(GameTarget)/$(Configuration)/</IntermediateOutputPath>
+    <DefineConstants Condition="'$(GameTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
+    <VersionPrefix>1.2.2.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -25,6 +28,17 @@
     <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Code/**/*.cs" />
+  </ItemGroup>
+  <Target Name="RequireTargetReferences" BeforeTargets="PrepareForBuild;ResolveReferences">
+    <Error Condition="'$(GameTarget)' != '0.15' and '$(GameTarget)' != '1.0'"
+           Text="Specify GameTarget=0.15 or 1.0 and the matching StardeusManagedPath and AumfDll." />
+    <Error Condition="!Exists('$(StardeusManagedPath)/Game.dll')"
+           Text="Supply the selected game's Managed directory through StardeusManagedPath." />
+    <Error Condition="!Exists('$(AumfDll)')"
+           Text="Supply the selected target's external AUMF assembly through AumfDll." />
+  </Target>
   <ItemGroup>
     <Reference Include="AutoUtilitiesModFramework" HintPath="$(AumfDll)" Private="False" />
     <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="False" />
