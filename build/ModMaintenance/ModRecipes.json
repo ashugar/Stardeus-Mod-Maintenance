@@ -701,6 +701,8 @@
         "QuestRequestPreview.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/QuestRequestPreview.dll",
+        "1.0/Libraries/QuestRequestPreview.dll",
         "ModInfo.json",
         "CloseOption.png",
         "Code/AssemblyInfo.cs",
