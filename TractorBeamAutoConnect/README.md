@@ -43,6 +43,10 @@ it repairs missing connections and does not rebalance the network.
 
 ## Release history
 
+### 1.2.4
+
+- Ships separate Stardeus 0.15 and 1.0 libraries with shared assets and settings.
+
 ### 1.2.3
 
 - Updated the compatibility handshake for AUMF 1.5.0.
