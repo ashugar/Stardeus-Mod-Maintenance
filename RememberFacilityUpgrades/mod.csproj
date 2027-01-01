@@ -10,7 +10,8 @@
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>RememberFacilityUpgrades</RootNamespace>
     <AssemblyName>RememberFacilityUpgrades</AssemblyName>
-    <OutputPath>Libraries</OutputPath>
+    <OutputPath>$(StardeusTarget)/Libraries/</OutputPath>
+    <DefineConstants Condition="'$(StardeusTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
     <VersionPrefix>1.2.0.0</VersionPrefix>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
@@ -41,4 +42,7 @@
     <Reference Include="System" HintPath="$(StardeusManagedPath)/System.dll" Private="False" />
     <Reference Include="System.Core" HintPath="$(StardeusManagedPath)/System.Core.dll" Private="False" />
   </ItemGroup>
+  <Target Name="CheckGameTarget" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(StardeusTarget)' != '0.15' and '$(StardeusTarget)' != '1.0'" Text="Specify StardeusTarget=0.15 or 1.0 and the corresponding StardeusManagedPath." />
+  </Target>
 </Project>

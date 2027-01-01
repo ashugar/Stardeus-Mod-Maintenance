@@ -25,6 +25,23 @@ the colonist carry it. The mod identifies the exact vacated slot and queues an
 ordinary **Install Upgrade** job that waits for the same physical module to
 become available again.
 
+## Stardeus 0.15 and 1.0
+
+Install the whole package. Each game selects its own Libraries folder.
+Both builds share the same recovery code and record format. Keep separate
+save copies for each game branch.
+
+Build from this folder with the corresponding Managed directory for each target:
+
+```powershell
+foreach ($target in '0.15','1.0') {
+    $refs = Read-Host "Managed directory for $target"
+    dotnet build mod.csproj -c Release --no-incremental "-p:StardeusTarget=$target" "-p:StardeusManagedPath=$refs" "-p:BaseIntermediateOutputPath=obj/$target/"
+    if ($LASTEXITCODE) { throw "Build failed for $target" }
+}
+./Check-Package.ps1
+```
+
 ## Safety rules
 
 - A replacement must match the original definition, layer, and position.
