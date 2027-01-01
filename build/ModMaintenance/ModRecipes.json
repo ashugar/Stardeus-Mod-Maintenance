@@ -823,10 +823,11 @@
       "Id": "TractorBeamAutoConnect",
       "Project": ".vscode/mod.csproj",
       "Dlls": [
-        "0.15/Libraries/TractorBeamAutoConnect.dll",
-        "1.0/Libraries/TractorBeamAutoConnect.dll"
+        "TractorBeamAutoConnect.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/TractorBeamAutoConnect.dll",
+        "1.0/Libraries/TractorBeamAutoConnect.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "ModOff.png",
