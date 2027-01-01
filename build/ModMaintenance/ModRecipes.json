@@ -737,11 +737,13 @@
     {
       "Folder": "ReconnectTeleporterConnections",
       "Id": "ReconnectTeleporterConnections",
-      "Project": null,
+      "Project": ".vscode/mod.csproj",
       "Dlls": [
         "ReconnectTeleporterConnections.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/ReconnectTeleporterConnections.dll",
+        "1.0/Libraries/ReconnectTeleporterConnections.dll",
         "ModInfo.json",
         "History.jpg",
         "ModCover.jpg",
