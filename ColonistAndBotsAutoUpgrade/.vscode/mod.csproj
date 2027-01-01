@@ -14,7 +14,9 @@
         <!-- Modify [RootNamespace], [AssemblyName], [OutputPath], [VersionPrefix] -->
         <RootNamespace>ColonistAndBotsAutoUpgrade</RootNamespace>
         <AssemblyName>ColonistAndBotsAutoUpgrade</AssemblyName>
-        <OutputPath>../Libraries</OutputPath>
+        <OutputPath>../$(StardeusTarget)/Libraries</OutputPath>
+        <IntermediateOutputPath>obj/$(StardeusTarget)/$(Configuration)/</IntermediateOutputPath>
+        <DefineConstants Condition="'$(StardeusTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
         <VersionPrefix>1.2.0.0</VersionPrefix>
 
         <!-- do not generate pdb file -->
@@ -39,6 +41,11 @@
         <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
     </PropertyGroup>
 
+    <Target Name="ValidateCarauStardeusTarget" BeforeTargets="PrepareForBuild">
+        <Error Condition="'$(StardeusTarget)' != '0.15' and '$(StardeusTarget)' != '1.0'" Text="Select CARAU StardeusTarget 0.15 or 1.0." />
+        <Error Condition="!Exists('$(StardeusManagedPath)/Game.dll')" Text="Set StardeusManagedPath to the selected branch's Managed folder." />
+        <Error Condition="!Exists('$(AutoUtilitiesModFrameworkPath)') or '$(AutoUtilitiesModFrameworkPath)' == '$(StardeusRepositoryRoot)AutoUtilitiesModFramework/Libraries/AutoUtilitiesModFramework.dll'" Text="Set AutoUtilitiesModFrameworkPath to the selected branch's verified AUMF DLL." />
+    </Target>
     <ItemGroup>
          <!-- Mod -->
         <Compile Include="../Code/**/*.cs" />
