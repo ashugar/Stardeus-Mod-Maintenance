@@ -29,7 +29,7 @@ internal static class HookLifecycleTests
         a.IsLoaded = true;
         Check(Ready(cardA), "readiness follows native loaded state at use time");
         Check(AutoUtilitiesApi.Handshake.SequenceEqual(new[] {
-            "ScrollableResearchCards", "Scrollable Research Cards", "1.1.0", "1.5.0" }), "four-argument handshake separates mod and framework versions");
+            "ScrollableResearchCards", "Scrollable Research Cards", "1.2.0", "1.5.0" }), "four-argument handshake separates mod and framework versions");
         var group = AutoUtilitiesApi.LastGroup;
         Check(group.ConsumerId == "ScrollableResearchCards" && group.GroupId == "ResearchCards" &&
             group.HarmonyOwnerId == "jleas.stardeus.scrollableresearchcards", "stable consumer, group and Harmony ownership");
