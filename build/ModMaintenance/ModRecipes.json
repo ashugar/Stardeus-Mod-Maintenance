@@ -803,6 +803,8 @@
         "SuperCleaning.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/SuperCleaning.dll",
+        "1.0/Libraries/SuperCleaning.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",
