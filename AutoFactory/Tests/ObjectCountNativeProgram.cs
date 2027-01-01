@@ -8,9 +8,11 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using Game.Components;
+using Game.Constants;
 using Game.Data;
 using Game.Data.Factions;
 using Game.Systems.BodyParts;
+using Game.Systems.Crafting;
 using Game.Systems.Creatures;
 using Game.Systems.Diplomacy;
 using Game.Systems.Items;
@@ -48,6 +50,7 @@ internal static class Program
         systemType = assembly.GetType("AutoFactory.AutoFactorySys", true);
         scopeType = assembly.GetType("AutoFactory.ObjectIndexScope", true);
         Bind();
+        FabricatorSources(assembly);
         Membership();
         Check(assembly.GetType("AutoFactory.RowMembershipTrial") == null && assembly.GetType("AutoFactory.NativeObservation") == null && assembly.GetType("AutoFactory.ScopeDiagnostics") == null, "observer types absent from release");
         Ownership();
@@ -58,6 +61,33 @@ internal static class Program
         RowBench();
         Console.WriteLine($"PASS {checks} actual candidate DLL assertions. Runtime={Environment.Version}; "
             + "dictionary mutation behavior here is .NET, not Unity Mono. See separate installed-Mono audit. Native faction-getter/component-message callbacks are exercised in this isolated process; Unity lifecycle is not.");
+    }
+
+    private static void FabricatorSources(Assembly assembly)
+    {
+        var registry = assembly.GetType("AutoFactory.AutoFactoryRecipeRegistry", true);
+        var source = U<Craftable>();
+        source.Type = "Fabricator";
+        var product = U<Def>();
+        product.MatType = U<MatType>();
+        Set(source, "productDef", product);
+        source.Ingredients = new[] { new Mat { Type = U<MatType>() } };
+        source.DisposableOutput = new[] { new Mat { Type = U<MatType>() } };
+
+        void Verify(bool expected)
+        {
+            foreach (var name in new[] { "IsEligible", "IsPreviouslyClonedFabricatorSource" })
+                Check((bool)registry.GetMethod(name, Flags).Invoke(null, new object[] { source }) == expected,
+                    $"{name} for {source.Type} with ingredients and disposal output");
+        }
+
+        Verify(true);
+        // Only 1.0 defines a dedicated disposal route. Keep the rest of the fixture identical.
+        var disposal = typeof(Craftable).GetProperty("IsDisposalOnly", Flags);
+        if (disposal == null) return;
+        source.Type = (string)typeof(Craftable).GetField("DisposalType", Flags).GetRawConstantValue();
+        Check((bool)disposal.GetValue(source), "Core recognizes disposal fixture");
+        Verify(false);
     }
 
     private static void Bind()
@@ -469,6 +499,9 @@ internal static class Program
         fixture.Records.Add(5, null);
         for (uint i = 6; i <= 131072; i++) fixture.Records.Add(i, Obj(i, q));
         fixture.Records[131072] = Obj(131072, q);
+        // Start cold so growing from four rows cannot trigger low-hit backoff.
+        // The separate changed-reference test below exercises that cooldown.
+        cache.GetType().GetMethod("Clear", Flags).Invoke(cache, null);
         Verify("at capacity");
         var hits = Counter(cache, "Hits");
         Verify("reuse at capacity");
