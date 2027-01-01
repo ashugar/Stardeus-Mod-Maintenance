@@ -2,7 +2,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using System.Text;
-using System.Text.RegularExpressions;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
@@ -10,8 +9,15 @@ using Mono.Cecil.Cil;
 // patches or initializes the game, runs an order, or reads player saves.
 if (args.Length is < 4 or > 6 || args.Length == 5
         || args.Take(args.Length == 6 ? 5 : 4).Any(p => !Path.IsPathFullyQualified(p)))
-    throw new ArgumentException("Expected absolute candidate DLL, baseline 1.2.0 DLL, Managed directory, and AUMF directory; optionally a companion DLL and its transpiler type.");
+    throw new ArgumentException("Expected absolute candidate DLL, baseline 1.2.1 DLL, Managed directory, and AUMF directory; optionally a companion DLL and its transpiler type.");
 string candidatePath = args[0], baselinePath = args[1], managed = args[2], aumf = args[3];
+string gameTarget = Environment.GetEnvironmentVariable("AH_GAME_TARGET") ?? "";
+if (gameTarget is not ("0.15" or "1.0"))
+    throw new ArgumentException("Set AH_GAME_TARGET to 0.15 or 1.0 for the intended candidate/reference set.");
+string[] supplements = (Environment.GetEnvironmentVariable("AH_REFERENCE_SUPPLEMENT") ?? "")
+    .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+if (supplements.Any(p => !Path.IsPathFullyQualified(p)))
+    throw new ArgumentException("AH_REFERENCE_SUPPLEMENT directories must be absolute matching-target references.");
 int checks = 0;
 void Check(bool ok, string message) {
     if (!ok) throw new Exception("FAIL: " + message);
@@ -21,10 +27,24 @@ void Check(bool ok, string message) {
 var resolver = new DefaultAssemblyResolver();
 resolver.AddSearchDirectory(managed);
 resolver.AddSearchDirectory(aumf);
+foreach (string directory in supplements) resolver.AddSearchDirectory(directory);
 using var current = ModuleDefinition.ReadModule(candidatePath, new ReaderParameters { AssemblyResolver = resolver });
 using var baseline = ModuleDefinition.ReadModule(baselinePath);
-Check(current.Assembly.Name.Version == new Version(1, 2, 1, 0), "candidate assembly is 1.2.1.0");
-Check(baseline.Assembly.Name.Version == new Version(1, 2, 0, 0), "comparison baseline is 1.2.0.0");
+Check(current.Assembly.Name.Version == new Version(1, 2, 2, 0), "candidate assembly is 1.2.2.0");
+Check(baseline.Assembly.Name.Version == new Version(1, 2, 1, 0), "comparison baseline is published 1.2.1.0");
+var targetMetadata = current.Assembly.CustomAttributes.Where(a =>
+    a.AttributeType.FullName == "System.Reflection.AssemblyMetadataAttribute"
+        && a.ConstructorArguments.Count == 2
+        && Equals(a.ConstructorArguments[0].Value, "StardeusGameTarget")).ToArray();
+Check(targetMetadata.Length == 1 && Equals(targetMetadata[0].ConstructorArguments[1].Value, gameTarget),
+    "candidate declares the explicitly requested Stardeus game target");
+using var constantsModule = ModuleDefinition.ReadModule(Path.Combine(managed, "Game.Constants.dll"));
+using var nativeModule = ModuleDefinition.ReadModule(Path.Combine(managed, "Game.dll"));
+var versionFields = new[] { constantsModule, nativeModule }.SelectMany(m => m.GetTypes())
+    .Where(t => t.FullName == "Game.Constants.Consts")
+    .SelectMany(t => t.Fields.Where(f => f.Name == "ModsVersionTag")).ToArray();
+Check(versionFields.Length == 1 && Equals(versionFields[0].Constant, "v" + gameTarget),
+    "selected native reference set belongs to the requested game branch");
 var refs = current.GetMemberReferences().ToArray();
 Check(!refs.Any(r => r.Name.Contains("IsHaulingForbidden")), "removed Forbidden members absent");
 int resolved = 0;
@@ -71,17 +91,21 @@ var scan = sys.Methods.Single(m => m.Name == "ScanLooseCargo");
 var stale = sys.Methods.Single(m => m.Name == "TryResolveStaleStoreTask");
 Guard(scan, "TryOrderStore");
 Guard(stale, "HasCompatibleStorage");
-foreach (var type in current.Types.Where(t => t.Namespace == sys.Namespace)) {
-    if (type.Name == "HiveRefillRankingPatch") continue;
+foreach (var type in current.Types.Where(t => t.Namespace == sys.Namespace).SelectMany(WithNested)) {
     var oldType = baseline.GetType(type.FullName);
     Check(oldType != null, "baseline type exists: " + type.Name);
+    Check(type.Fields.Count == oldType!.Fields.Count && type.Fields.All(field => {
+        var previous = oldType.Fields.SingleOrDefault(f => f.FullName == field.FullName);
+        if (previous == null || field.Attributes != previous.Attributes
+                || field.HasConstant != previous.HasConstant) return false;
+        if (type == sys && field.Name == "ModVersion")
+            return Equals(previous.Constant, "1.2.1") && Equals(field.Constant, "1.2.2");
+        return !field.HasConstant || Equals(field.Constant, previous.Constant);
+    }), "unchanged field layout/constants except explicit release version: " + type.Name);
     foreach (var method in type.Methods.Where(m => m.HasBody)) {
-        // Only the reviewed hook lifecycle, readiness/notice and panel notice
-        // changed. Cargo, ownership, manual actions and save bodies match 1.2.0.
-        if (type == sys && (method.Name is "OnInitialize" or "Unload" or "OnAfterLoadState"
-                    || method.Name.Contains("HiveRefillRanking"))
-                || type.Name == "AutoHaulingPanel" && method.Name == "BuildControls") continue;
-        var old = oldType!.Methods.SingleOrDefault(m => GeneratedName(m.FullName) == GeneratedName(method.FullName));
+        // Dual packaging does not change gameplay/lifecycle methods. Compare
+        // them all, including nested callbacks and the retained hook installer.
+        var old = oldType!.Methods.SingleOrDefault(m => m.FullName == method.FullName);
         Check(old != null && Body(old) == Body(method), "unchanged IL: " + type.Name + "." + method.Name);
     }
 }
@@ -126,7 +150,7 @@ void Guard(MethodDefinition method, string nativeName) {
 }
 
 AssemblyLoadContext.Default.Resolving += (_, name) => {
-    foreach (string dir in new[] { managed, aumf, Path.GetDirectoryName(candidatePath)! }) {
+    foreach (string dir in new[] { managed, aumf, Path.GetDirectoryName(candidatePath)! }.Concat(supplements)) {
         string path = Path.Combine(dir, name.Name + ".dll");
         if (File.Exists(path)) return AssemblyLoadContext.Default.LoadFromAssemblyPath(path);
     }
@@ -266,16 +290,23 @@ Check(!Get(Save(hiveSys), "GetBool", "PrioritizeHiveRefills", true) && !Uses(bou
 HiveRankingChecks.Run(core, mod, args.Skip(4).ToArray(), Check);
 Console.WriteLine($"PASS_COUNT={checks}; FAIL_COUNT=0");
 
-static string GeneratedName(string value) =>
-    Regex.Replace(value, @"(b__|<>9__|<>c__DisplayClass)\d+_", "$1#_");
+static IEnumerable<TypeDefinition> WithNested(TypeDefinition type) {
+    yield return type;
+    foreach (var nested in type.NestedTypes.SelectMany(WithNested)) yield return nested;
+}
 
 static string Body(MethodDefinition method) {
     var code = method.Body.Instructions;
     string Operand(object? value) => value switch {
         null => "", Instruction i => "@" + code.IndexOf(i),
         Instruction[] targets => string.Join(",", targets.Select(i => code.IndexOf(i))),
-        MemberReference member => GeneratedName(member.FullName),
+        MemberReference member => member.FullName,
         _ => value.ToString() ?? ""
     };
-    return string.Join("|", code.Select(i => i.OpCode.Code + ":" + Operand(i.Operand)));
+    return method.Body.InitLocals + ";" + method.Body.MaxStackSize + ";"
+        + string.Join(",", method.Body.Variables.Select(v => v.VariableType.FullName)) + ";"
+        + string.Join("|", method.Body.ExceptionHandlers.Select(e => e.HandlerType + ":"
+            + Operand(e.TryStart) + ":" + Operand(e.TryEnd) + ":" + Operand(e.HandlerStart)
+            + ":" + Operand(e.HandlerEnd) + ":" + Operand(e.FilterStart) + ":" + Operand(e.CatchType)))
+        + ";" + string.Join("|", code.Select(i => i.OpCode.Code + ":" + Operand(i.Operand)));
 }

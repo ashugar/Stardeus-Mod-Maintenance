@@ -21,7 +21,7 @@ namespace Game.Systems.AutoHauling {
     public sealed class AutoHaulingSys : GameSystem, ISaveable {
         public const string SysId = "AutoHaulingSys";
         public const string ConsumerId = "AutoHauling";
-        public const string ModVersion = "1.2.1";
+        public const string ModVersion = "1.2.2";
         public const string RequiredUtilitiesVersion = "1.5.0";
 
         private const int SaveSchemaVersion = 3;
