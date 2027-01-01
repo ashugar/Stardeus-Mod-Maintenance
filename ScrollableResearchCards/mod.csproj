@@ -1,4 +1,9 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath Condition="'$(BaseIntermediateOutputPath)' == ''">obj/$(StardeusTargetVersion)/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath Condition="'$(MSBuildProjectExtensionsPath)' == ''">$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
     <LangVersion>9.0</LangVersion>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
@@ -10,8 +15,10 @@
     <PlatformTarget>x64</PlatformTarget>
     <RootNamespace>Game.Systems.ScrollableResearchCards</RootNamespace>
     <AssemblyName>ScrollableResearchCards</AssemblyName>
-    <OutputPath>Libraries</OutputPath>
-    <VersionPrefix>1.1.0</VersionPrefix>
+    <OutputPath Condition="'$(StardeusTargetVersion)' == '0.15' Or '$(StardeusTargetVersion)' == '1.0'">$(StardeusTargetVersion)/Libraries/</OutputPath>
+    <VersionPrefix>1.2.0</VersionPrefix>
+    <EnableSourceLink>false</EnableSourceLink>
+    <DefineConstants Condition="'$(StardeusTargetVersion)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
     <DebugType>embedded</DebugType>
     <PathMap>$(MSBuildProjectDirectory)=/_/ScrollableResearchCards</PathMap>
     <DebugSymbols>false</DebugSymbols>
@@ -28,6 +35,7 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
+    <AssemblyMetadata Include="StardeusTargetVersion" Value="$(StardeusTargetVersion)" />
     <Compile Include="Code/**/*.cs" />
     <Reference Include="AutoUtilitiesModFramework" HintPath="$(AutoUtilitiesModFrameworkPath)" Private="False" />
     <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="False" />
@@ -45,6 +53,12 @@
     <Reference Include="System" HintPath="$(StardeusManagedPath)/System.dll" Private="False" />
     <Reference Include="System.Core" HintPath="$(StardeusManagedPath)/System.Core.dll" Private="False" />
   </ItemGroup>
+  <Target Name="ValidateStardeusTarget" BeforeTargets="CollectPackageReferences;PrepareForBuild">
+    <Error Condition="'$(StardeusTargetVersion)' != '0.15' And '$(StardeusTargetVersion)' != '1.0'" Text="Set StardeusTargetVersion to 0.15 or 1.0 and supply that target's game and AUMF references. See README.md." />
+    <Error Condition="!Exists('$(StardeusManagedPath)/Game.dll')" Text="StardeusManagedPath must identify the selected target's Managed directory." />
+    <Error Condition="!Exists('$(AutoUtilitiesModFrameworkPath)')" Text="AutoUtilitiesModFrameworkPath must identify the AUMF assembly selected for that target." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>
 
 
