@@ -756,6 +756,8 @@
         "RememberFacilityUpgrades.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/RememberFacilityUpgrades.dll",
+        "1.0/Libraries/RememberFacilityUpgrades.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",
