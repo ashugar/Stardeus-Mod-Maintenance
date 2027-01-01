@@ -186,7 +186,10 @@ def validate(core_root, mod_root):
     if not weights:
         raise ValueError("No native Datoid weights found")
     native = resolve_tiers(load_nodes(core_root))
-    added = load_nodes(mod_root)
+    legacy = "DatoidSynthetic" in weights
+    override = Path(mod_root) / "1.0"
+    added = load_nodes(override if not legacy and override.is_dir() else mod_root)
+    control = "DatoidSynthetic" if legacy else "DatoidTechHigh"
     if not native or not added or native.keys() & added.keys():
         raise ValueError("Missing nodes or conflicting native/mod IDs")
     combined = resolve_tiers(dict(copy.deepcopy(native), **added))
@@ -202,8 +205,8 @@ def validate(core_root, mod_root):
     high = copy.deepcopy(combined)
     fab = "Research/Production/NanoFabrication"
     smelt = "Research/Production/NanoSmelting"
-    low[fab]["costs"] = [{"TypeId": "DatoidSynthetic", "StackSize": 1}]
-    high[smelt]["costs"] = [{"TypeId": "DatoidSynthetic", "StackSize": 1000}]
+    low[fab]["costs"] = [{"TypeId": control, "StackSize": 1}]
+    high[smelt]["costs"] = [{"TypeId": control, "StackSize": 1000}]
     if not any(w[0] == "previous-tier-low" and w[1] == fab
                for w in tree_cost_warnings(low, weights)):
         raise AssertionError("Underpriced-node negative control failed")
