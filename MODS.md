@@ -33,6 +33,6 @@ Versions and dependencies come from the current manifests. These entries do not 
 | [Scrollable Research Cards](ScrollableResearchCards/) | 1.1.0 | 0.15.26 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) |
 | [Star Wars Overhaul](StarWarsOverhaul/) | 0.6.10 | 0.15 / 1.0 | AutoUtilitiesModFramework, ScrollableResearchCards, ConstructionSections | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847884315) |
 | [Super Cleaning](SuperCleaning/) | 1.0.5 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3787822873) |
-| [Tractor Beam Auto Connect](TractorBeamAutoConnect/) | 1.2.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776012239) |
+| [Tractor Beam Auto Connect](TractorBeamAutoConnect/) | 1.2.4 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776012239) |
 | [Tractor Beam Overhaul](TractorBeamOverhaul/) | 1.1.2 | 0.15.0 | AutoUtilitiesModFramework, TractorBeamAutoConnect | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791894872) |
 | [Trait and Clothing Compatibility Mod (TACC)](TraitAndClothingCompatibility/) | 1.1.9 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3796663540) |
