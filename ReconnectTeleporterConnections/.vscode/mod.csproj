@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net481</TargetFramework>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>ReconnectTeleporterConnections</RootNamespace>
+    <AssemblyName>ReconnectTeleporterConnections</AssemblyName>
+    <OutputPath>../0.15/Libraries</OutputPath>
+    <OutputPath Condition="'$(StardeusTarget)' == '1.0'">../1.0/Libraries</OutputPath>
+    <DefineConstants Condition="'$(StardeusTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
+    <VersionPrefix>1.3.2.0</VersionPrefix>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <PreserveCompilationContext>false</PreserveCompilationContext>
+    <PreserveCompilationReferences>false</PreserveCompilationReferences>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <NoConfig>true</NoConfig>
+    <NoStdLib>true</NoStdLib>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+    <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
+    <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Code/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(StardeusManagedPath)/0Harmony.dll" Private="False" />
+    <Reference Include="AutoUtilitiesModFramework" HintPath="$(AumfDll)" Private="False" />
+    <Reference Include="Game" HintPath="$(StardeusManagedPath)/Game.dll" Private="False" />
+    <Reference Include="Game.Constants" HintPath="$(StardeusManagedPath)/Game.Constants.dll" Private="False" />
+    <Reference Include="Game.Utils" HintPath="$(StardeusManagedPath)/Game.Utils.dll" Private="False" />
+    <Reference Include="KLUnityUtils" HintPath="$(StardeusManagedPath)/KLUnityUtils.dll" Private="False" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(StardeusManagedPath)/UnityEngine.CoreModule.dll" Private="False" />
+    <Reference Include="mscorlib" HintPath="$(StardeusManagedPath)/mscorlib.dll" Private="False" />
+    <Reference Include="netstandard" HintPath="$(StardeusManagedPath)/netstandard.dll" Private="False" />
+    <Reference Include="System" HintPath="$(StardeusManagedPath)/System.dll" Private="False" />
+    <Reference Include="System.Core" HintPath="$(StardeusManagedPath)/System.Core.dll" Private="False" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Game.CodeGen" HintPath="$(StardeusManagedPath)/Game.CodeGen.dll" Private="False" />
+    <Reference Include="Game.I18n" HintPath="$(StardeusManagedPath)/Game.I18n.dll" Private="False" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(StardeusManagedPath)/Unity.TextMeshPro.dll" Private="False" />
+    <Reference Include="UnityEngine.UI" HintPath="$(StardeusManagedPath)/UnityEngine.UI.dll" Private="False" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(StardeusManagedPath)/UnityEngine.TextRenderingModule.dll" Private="False" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(StardeusManagedPath)/UnityEngine.UIModule.dll" Private="False" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(StardeusManagedPath)/UnityEngine.IMGUIModule.dll" Private="False" />
+    <Reference Include="Unity.Mathematics" HintPath="$(StardeusManagedPath)/Unity.Mathematics.dll" Private="False" />
+  </ItemGroup>
+  <Target Name="CheckGameTarget" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(StardeusTarget)' != '0.15' and '$(StardeusTarget)' != '1.0'"
+           Text="Specify StardeusTarget=0.15 or 1.0 with the matching StardeusManagedPath." />
+  </Target>
+</Project>
