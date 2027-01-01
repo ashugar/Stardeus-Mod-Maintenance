@@ -1,6 +1,6 @@
 # Part Restoration Unit read-only API
 
-Part Restoration Unit 1.1.4 exposes contract version 1 at:
+Part Restoration Unit 1.1.5 exposes contract version 1 at:
 
 ```csharp
 Game.Systems.PartRestoration.PartRestorationApi
@@ -9,6 +9,10 @@ Game.Systems.PartRestoration.PartRestorationApi
 The API is optional and read-only. It does not create, cancel, reserve, load,
 repair, or eject anything. Calls must be made on Stardeus's main simulation
 thread.
+
+The same contract and saved ownership identifiers apply to the separate
+Stardeus 0.15 and 1.0 binaries. Discover the assembly selected by the active
+game loader; do not load an additional version manually.
 
 ## Entry points
 

@@ -7,7 +7,7 @@ Versions and dependencies come from the current manifests. These entries do not 
 | Mod | Version | Game version | Dependencies | Contents | Workshop |
 | --- | --- | --- | --- | --- | --- |
 | [Aggressive Auto Connect Upgrade](AggressiveAutoConnectUpgrade/) | 1.2.3 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3770671842) |
-| [Auto Factory](AutoFactory/) | 1.5.16 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784267361) |
+| [Auto Factory](AutoFactory/) | 1.5.16 | 0.15 / 1.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784267361) |
 | [Auto Hauling](AutoHauling/) | 1.2.1 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3783767356) |
 | [Auto Utilities Mod Framework](AutoUtilitiesModFramework/) | 1.5.0 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3776751765) |
 | [Better Storage (v0.15 Update)](BetterStorageMod%28v0.15Update%29/) | 2.0.5 | 0.15.0 | Core | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748324441) |
@@ -23,12 +23,12 @@ Versions and dependencies come from the current manifests. These entries do not 
 | [Metal Husks Revisited (v0.15 Update)](MetalHuskRevisited%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3749399478) |
 | [MolecularAssembler Fixed (v0.15 Update)](MolecularAssemblerFixed%28v0.15Update%29/) | 2.0.1 | 0.15.0 | - | Data | **Retired** — [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3306928875) |
 | [Orbotron Upgrades (v0.15 and v1.0 Update)](OrbotronUpgrade%28v0.15Update%29/) | 2.4.0 | 0.15 and 1.0 | Core | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3748954299) |
-| [Part Restoration Unit](PartRestorationUnit/) | 1.1.4 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3792407697) |
+| [Part Restoration Unit](PartRestorationUnit/) | 1.1.5 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3792407697) |
 | [Planning Overhaul](PlanningOverhaul/) | 1.2.0 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3805289692) |
 | [Prosthetics &amp; Androids Expanded (v0.15 Update)](Prosthetics%26AndroidsExpanded%28v0.15Update%29/) | 2.3.7 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3746773189) |
 | [Quantum Storage](QuantumStorage/) | 1.3.14 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3794784281) |
 | [Quest Request Preview](QuestRequestPreview/) | 1.0.4 | 0.15 / 1.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3783715878) |
-| [Reconnect Teleporter Connections](ReconnectTeleporterConnections/) | 1.3.1 | 0.15.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785027459) |
+| [Reconnect Teleporter Connections](ReconnectTeleporterConnections/) | 1.3.2 | 0.15 / 1.0 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785027459) |
 | [Remember Facility Upgrades](RememberFacilityUpgrades/) | 1.2.0 | 0.15.0 | - | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3791306246) |
 | [Scrollable Research Cards](ScrollableResearchCards/) | 1.1.0 | 0.15.26 | AutoUtilitiesModFramework | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847106222) |
 | [Star Wars Overhaul](StarWarsOverhaul/) | 0.6.10 | 0.15 / 1.0 | AutoUtilitiesModFramework, ScrollableResearchCards, ConstructionSections | DLL + data | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3847884315) |
