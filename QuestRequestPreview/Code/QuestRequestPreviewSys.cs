@@ -68,7 +68,7 @@ namespace Game.Systems.QuestRequestPreview {
         }
 
         /// <summary>
-        /// Verifies the exact public rc341 UI contracts used by patched code
+        /// Verifies the exact shared public UI contracts used by patched code
         /// before any Harmony patch is applied.
         /// </summary>
         private static void ValidateCoreContracts() {
@@ -249,7 +249,9 @@ namespace Game.Systems.QuestRequestPreview {
         /// <param name="state">Current game state that owns the quest list.</param>
         /// <param name="quest">Signal offer whose temporary registration ends.</param>
         internal static void RemoveRegistration(GameState state, Quest quest) {
-            state.Query.GetAllPlayerQuests.Ask().Remove(quest);
+            if (IsUndecidedSignal(quest)) {
+                state.Query.GetAllPlayerQuests.Ask().Remove(quest);
+            }
         }
     }
 
@@ -263,6 +265,31 @@ namespace Game.Systems.QuestRequestPreview {
         "ShowNewQuest",
         new[] { typeof(Quest) })]
     internal static class NewQuestPreviewPatch {
+#if STARDEUS_1_0_OR_NEWER
+        private static readonly Action<ShipHailActionUI> ReturnToCall = BindHailReturn();
+
+        /// <summary>
+        /// Bind Core's internal handoff once without retaining a ship or world.
+        /// If the contract changes, only NPC previews must stay on Core's path.
+        /// </summary>
+        private static Action<ShipHailActionUI> BindHailReturn() {
+            try {
+                var method = typeof(ShipHailActionUI).GetMethod(
+                    "ReturnToCall",
+                    BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly,
+                    null, Type.EmptyTypes, null);
+                if (method == null || method.IsGenericMethod || method.ReturnType != typeof(void)) {
+                    throw new MissingMethodException(typeof(ShipHailActionUI).FullName, "ReturnToCall");
+                }
+                return (Action<ShipHailActionUI>)method.CreateDelegate(typeof(Action<ShipHailActionUI>));
+            } catch (Exception error) {
+                D.Warn("Quest Request Preview: using native NPC previews because "
+                    + "ShipHailActionUI.ReturnToCall() could not bind: " + error.Message);
+                return null;
+            }
+        }
+#endif
+
         /// <summary>
         /// Replaces Core's incoming-offer popup for valid new quests so closing
         /// is neutral while Accept and explicit Signal rejection remain intact.
@@ -276,7 +303,7 @@ namespace Game.Systems.QuestRequestPreview {
         [HarmonyPrefix]
         private static bool Prefix(Quest q, ref bool __result) {
             var state = A.S;
-            if (state == null || q?.Data == null) {
+            if (state == null || q?.Data?.Def == null) {
                 return true;
             }
 
@@ -288,6 +315,12 @@ namespace Game.Systems.QuestRequestPreview {
                 return true;
             }
 
+#if STARDEUS_1_0_OR_NEWER
+            var giver = q.Data.Provider as NPCShip;
+            if (giver != null && ReturnToCall == null) {
+                return true;
+            }
+#endif
             var alreadyRegistered = state.Query.GetAllPlayerQuests.Ask().Contains(q);
             var isUndecidedSignal =
                 UndecidedSignalPersistence.IsUndecidedSignal(q);
@@ -306,6 +339,29 @@ namespace Game.Systems.QuestRequestPreview {
             state.Query.UpdateQuestSeen.Ask(q.Data);
 
             var lifetime = Lifetime.Create("QuestRequestPreview.NewQuest");
+            var initialState = q.Data.State;
+            var answered = false;
+
+            // Consume a response once, even if a Core query re-enters the UI.
+            // A stale offer may dismiss the panel but cannot change quest state.
+            void Finish(Action<GameState, Quest, Lifetime> respond) {
+                if (answered || lifetime.IsDisposed || !ReferenceEquals(A.S, state)) {
+                    return;
+                }
+                answered = true;
+                if (respond == null || q.Data == null || q.Data.State != initialState) {
+                    lifetime.Dispose();
+                } else {
+                    respond(state, q, lifetime);
+                }
+#if STARDEUS_1_0_OR_NEWER
+                // Resolve the current call after disposal, as Core does.
+                if (ReferenceEquals(A.S, state) && giver?.HailUI is ShipHailActionUI call) {
+                    ReturnToCall(call);
+                }
+#endif
+            }
+            Action close = () => Finish(null);
             var panel = UISpawn.Widget<WPanel>(
                 lifetime,
                 UIPrefabId.WListChoicePopup_Wide,
@@ -315,7 +371,7 @@ namespace Game.Systems.QuestRequestPreview {
 
             // WPanel.TryCloseWidget invokes this header callback, so both the
             // visible close control and Escape now leave QuestState unchanged.
-            panel.Load(T.QuestNewLabel, lifetime.Dispose);
+            panel.Load(T.QuestNewLabel, close);
             QuestDetailsUI.LoadBlock(lifetime, panel.Content, q);
 
             int footerIndex = 0;
@@ -326,13 +382,13 @@ namespace Game.Systems.QuestRequestPreview {
                 footerIndex++);
             acceptButton.Load(
                 T.VerbAccept,
-                () => AcceptQuest(state, q, lifetime));
+                () => Finish(AcceptQuest));
 
             QuestPreviewUi.AddNeutralCloseButton(
                 lifetime,
                 panel.Footer,
                 footerIndex++,
-                lifetime.Dispose);
+                close);
 
             // Preserve the ability to deliberately reject Signal quests. Core
             // previously attached this state transition to closing the popup.
@@ -344,7 +400,7 @@ namespace Game.Systems.QuestRequestPreview {
                     footerIndex++);
                 rejectButton.Load(
                     T.Reject,
-                    () => RejectSignalQuest(state, q, lifetime));
+                    () => Finish(RejectSignalQuest));
             }
 
             panel.ShowFooter(footerIndex > 0);
@@ -365,8 +421,13 @@ namespace Game.Systems.QuestRequestPreview {
                 Quest quest,
                 Lifetime popupLifetime) {
             UndecidedSignalPersistence.RemoveRegistration(state, quest);
-            state.Query.AcceptQuest.Ask(quest);
+            var accepted = state.Query.AcceptQuest.Ask(quest);
             popupLifetime.Dispose();
+            // Core may forget a lapsed quest while its state is still Undefined.
+            // Re-registering it on refusal would undo that cleanup.
+            if (!accepted) {
+                return;
+            }
             QuestTrackerHandoff.FocusTracker(quest);
 
             if (quest.Data.Provider is NPCShip ship) {
@@ -402,7 +463,7 @@ namespace Game.Systems.QuestRequestPreview {
     /// to Core's serialized quest list. Their missing offer can then be rebuilt
     /// by Core the next time the player responds to the Signal.
     /// </summary>
-    [HarmonyPatch(typeof(QuestSys), "RemoveOrphanedSignalOffers")]
+    [HarmonyPatch(typeof(QuestSys), "RemoveOrphanedSignalOffers", new Type[] { })]
     internal static class LegacySignalRecoveryPatch {
         /// <summary>
         /// Suppresses Core's load-time deletion of a Signal whose old, undecided
