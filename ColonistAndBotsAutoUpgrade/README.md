@@ -7,8 +7,15 @@ procedures for incapacitated hostile Beings.
 
 ## Requirements
 
-- Stardeus `0.15.0`
+- Stardeus `0.15` or `1.0`
 - Auto Utilities Mod Framework (AUMF) feature level `1.5.0`
+
+The same Workshop package contains separate CARAU libraries for the two game
+branches, with shared graphics and one root manifest. Stardeus 0.15 selects
+`0.15/Libraries` and Stardeus 1.0 selects `1.0/Libraries`.
+Build with `-p:StardeusTarget=0.15` or `-p:StardeusTarget=1.0` and supply that
+branch's `StardeusManagedPath` and `AutoUtilitiesModFrameworkPath` MSBuild
+properties. AUMF remains a separate dependency.
 
 CARAU registers through AUMF's consumer compatibility handshake before
 initializing shared AUMF UI components. CARAU has been reviewed and built
