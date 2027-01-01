@@ -6,10 +6,13 @@ or rejecting it.
 
 ## Release status
 
-Version 1.0.3 is the current compatibility build. Its feature set is
-intentionally complete; future updates are expected to be limited to bug fixes
-and compatibility maintenance. Source, build, and binary checks are complete;
-fresh rc341 startup and gameplay validation are pending.
+### 1.0.4
+
+One Workshop item supports Stardeus v0.15 and v1.0. Each game selects its
+own Libraries folder. The manifest, artwork, solution and source are shared.
+There are no JSON patches, external mod dependencies or new save fields.
+On v1.0, answering or closing an NPC offer returns to the ongoing call.
+If Core refuses acceptance, the preview skips tracker and ship actions.
 
 ### 1.0.3
 
@@ -84,7 +87,7 @@ closed-source binary.
 
 ## Compatibility boundary
 
-Version 1.0.3 patches these private Core methods:
+Version 1.0.4 patches these private Core methods:
 
 - `Game.Systems.UIUX.QuestsHandler.ShowNewQuest(Quest)`
 - `Game.Systems.UIUX.QuestsWidget.LoadQuestFooter(Lifetime, WBase, Quest)`
@@ -97,10 +100,9 @@ context without performing reflection every time a quest is opened:
 - `footLife`
 - `ctx`
 
-The incoming-popup patch intentionally mirrors Stardeus 0.15.0-rc341 so it can
-preserve the vanilla Accept path while changing only close and explicit
-rejection presentation. It directly uses and validates these public rc341 UI
-contracts before installing any patch:
+The incoming popup follows Core's acceptance path. On v1.0, NPC requests
+fall back to Core if the call handoff cannot be bound. Both builds check
+these public UI contracts before installing patches:
 
 - `UIUtils.AfterShowPopup(RectTransform, bool, float, bool, bool, bool)`, whose
   omitted defaults are `1f`, `true`, `false`, and `true`
@@ -113,22 +115,22 @@ before declaring compatibility.
 
 ## Build
 
-Open `QuestRequestPreview.sln` or build `mod.csproj` in Release configuration.
-The resulting
-`QuestRequestPreview.dll` is written to `Libraries/`.
-
-The project defaults to the author's current Stardeus installation. If Stardeus
-is installed elsewhere, supply the game's `Stardeus_Data/Managed` directory as
-an MSBuild property:
+Set each variable to the corresponding game's Stardeus_Data/Managed directory.
+Build both targets from the mod folder. Ship only the two versioned Libraries
+folders alongside the shared files. A missing 1.0 folder would let v1.0
+fall back to the older DLL.
 
 ```powershell
-dotnet build .\QuestRequestPreview.sln -c Release -p:StardeusManagedPath="$env:STARDEUS_MANAGED_PATH"
+dotnet build mod.csproj -c Release --no-incremental -p:StardeusTargetVersion=0.15 "-p:StardeusManagedPath=$Managed015"
+dotnet build mod.csproj -c Release --no-incremental -p:StardeusTargetVersion=1.0 "-p:StardeusManagedPath=$Managed10"
 ```
 
 ## Runtime validation
 
 A full Stardeus restart is required after replacing the DLL.
-Version 1.0.3 has not yet completed this runtime checklist on rc341.
+Run this checklist separately on disposable saves for each version. On v1.0
+also verify that the NPC call resumes once and a refused or expired request
+does not gain tracker focus or change ship behavior.
 
 1. Open an incoming NPC quest request, close it, reopen it, and verify the same
    quest remains undecided.
