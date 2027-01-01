@@ -1,3 +1,4 @@
+#if !STARDEUS_1_0_OR_NEWER
 using Game;
 using Game.CodeGen;
 using Game.Components;
@@ -235,3 +236,4 @@ namespace Game.Systems.IntelligentRecycling {
         }
     }
 }
+#endif

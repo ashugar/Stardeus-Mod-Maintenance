@@ -1,6 +1,6 @@
 # Intelligent Recycling read-only API
 
-Intelligent Recycling 1.5.3 exposes contract version 1 at:
+Intelligent Recycling 1.5.4 exposes contract version 1 at:
 
 ```csharp
 Game.Systems.IntelligentRecycling.IntelligentRecyclingApi
@@ -11,6 +11,8 @@ runtime state without changing settings, creating or cancelling goals, writing
 logs, or manipulating the interface. Every returned DTO is an immutable
 snapshot: public properties have getters only, constructors are not public,
 and collection values are read-only copies.
+
+Version 1.5.4 ships separate v0.15 and v1.0 libraries. On v1.0 the retired Alien Datoid reminder reports no pending decision or disposal hold, while its legacy saved decision is preserved. Other API contract-1 fields retain their meanings.
 
 ## Compatibility and threading
 

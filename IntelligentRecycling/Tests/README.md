@@ -35,3 +35,18 @@ The framework model supplies installation outcomes. These checks do not install
 Harmony patches or prove retained membership in Stardeus. Source review covers
 initialization and unload integration. A fresh game process must exercise repeated
 loads, world transitions, processor controls and actual recycling work.
+
+## Version-specific egg reminder
+
+The EggReminder harness links the actual legacy reminder and v1.0 adapter.
+Use different private artifact directories for the two modes:
+
+```powershell
+dotnet run --project EggReminder/EggReminder.Tests.csproj --artifacts-path <private-legacy-artifacts> -p:GameTarget=0.15
+dotnet run --project EggReminder/EggReminder.Tests.csproj --artifacts-path <private-v1-artifacts> -p:GameTarget=1.0
+```
+
+It checks saved decision round trips, legacy research/acknowledgment behavior,
+stale queued popup refusal and the v1.0 adapter's inactive hold and popup path.
+Controlled Core models supply research and UI state. Real game loading and
+native save/reload remain separate session checks.
