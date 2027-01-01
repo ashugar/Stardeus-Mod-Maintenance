@@ -869,6 +869,8 @@
         "TractorBeamOverhaul.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/TractorBeamOverhaul.dll",
+        "1.0/Libraries/TractorBeamOverhaul.dll",
         "ModInfo.json",
         "ModCover.jpg",
         "README.md",
