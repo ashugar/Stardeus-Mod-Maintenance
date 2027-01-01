@@ -786,6 +786,9 @@
       ],
       "IncludeFiles": [
         "ModInfo.json",
+        "0.15/Libraries/ScrollableResearchCards.dll",
+        "1.0/Libraries/ScrollableResearchCards.dll",
+        "README.md",
         "Code/GridMetrics.cs",
         "Code/LegacyUnlocks.cs",
         "Code/ResearchUnlockPane.cs",
