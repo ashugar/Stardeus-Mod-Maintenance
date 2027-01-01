@@ -24,7 +24,7 @@ namespace Game.Systems.IntelligentRecycling {
         public const string SysId = "IntelligentRecyclingSys";
         public const string ModId = "IntelligentRecycling";
         public const string DisplayName = "Intelligent Recycling";
-        public const string ModVersion = "1.5.3";
+        public const string ModVersion = "1.5.4";
         private const string ConsumerId = ModId;
         internal const string ArtilleryFungusDefinitionId =
             "Obj/Plants/ArtilleryFungus";

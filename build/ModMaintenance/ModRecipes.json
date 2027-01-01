@@ -428,8 +428,11 @@
         "IntelligentRecycling.dll"
       ],
       "IncludeFiles": [
+        "0.15/Libraries/IntelligentRecycling.dll",
+        "1.0/Libraries/IntelligentRecycling.dll",
         "ModInfo.json",
         "API.md",
+        "DUAL-VERSION-VALIDATION.md",
         "MainTab.jpg",
         "ModCover.jpg",
         "README.md",

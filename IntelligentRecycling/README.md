@@ -13,7 +13,7 @@ can also replace a Shuttle landing pad after its Shuttle is permanently lost.
 
 ## Requirements
 
-- Stardeus 0.15.x (rc337.3219 or newer)
+- Stardeus 0.15 or 1.0, using the matching bundled library
 - Auto Utilities Mod Framework feature level 1.5.0
 
 The mod declares AUMF 1.5.0 as its tested feature level through the framework's
@@ -174,6 +174,36 @@ effective cutoff that save was already using. It then synchronizes every
 matching facility. If no compatible facility exists during migration, the
 corresponding threshold starts at Core's existing 50% default. New facilities
 inherit the saved Intelligent Recycling threshold when construction completes.
+
+## 1.5.4 — v0.15 and v1.0
+
+One Workshop package retains the root manifest, cover and Workshop identity.
+Each loader selects its complete matching Libraries folder: v0.15 uses
+`0.15/Libraries/IntelligentRecycling.dll`; v1.0 uses
+`1.0/Libraries/IntelligentRecycling.dll`. The root Libraries DLL is retired.
+There are no Definitions, Patches or Config overrides to duplicate. Shared
+artwork and documentation stay at root. The manifest has no DLLFiles override.
+
+Both libraries build from shared source against their own Core and AUMF
+references. The v1.0 build defines `STARDEUS_1_0_OR_NEWER`. Version 1.0 removed
+Alien Datoid research and its egg-based recipe, so that build retires only the
+research reminder and its disposal hold. Egg disposal still follows its opt-in
+setting and native safety rules. Legacy reminder decisions remain serialized
+unchanged, including Pending, while v0.15 retains its original reminder.
+
+Save schema 15, API contract 1 and the 300-tick reconciliation interval continue.
+The inspected targets are preserved v0.15.28.3278 and installed
+v1.0.0-rc20.3293. Compilation and automated checks are distinct from runtime
+acceptance. Fresh startup, gameplay and save/reload tests are pending for both
+new libraries. See [DUAL-VERSION-VALIDATION.md](DUAL-VERSION-VALIDATION.md).
+
+Build each target with an explicit matching reference pair and a different
+private artifacts directory:
+
+```powershell
+dotnet build .vscode/mod.csproj -c Release --artifacts-path <private-artifacts-015> -p:GameTarget=0.15 -p:StardeusManagedPath=<verified-015-Managed> -p:AumfDll=<verified-015-AUMF>
+dotnet build .vscode/mod.csproj -c Release --artifacts-path <private-artifacts-10> -p:GameTarget=1.0 -p:StardeusManagedPath=<verified-10-Managed> -p:AumfDll=<verified-10-AUMF>
+```
 
 ## 1.5.3
 
