@@ -954,6 +954,12 @@ Existing logs are preserved. Logging failures do not affect the count.
 
 ## Release history
 
+### 1.5.17
+
+- [Compatibility] One Workshop package supports Stardeus 0.15 and 1.0. Each branch loads its own library and shares graphics and replacement patches.
+- [Research] Version 0.15 keeps the original costs. Version 1.0 uses Core's conversion for removed Datoids. Nano Smelting takes 32 Basic and 21 High-Tech, Nano Fabrication takes 59 High-Tech, and Nano Cloning takes 30 Biotic and 41 High-Tech.
+- [Production] On 1.0, disposal-only recipes are excluded. Core handles cancellation and ingredient refunds for obsolete orders. Existing settings and saved tables use the same keys.
+
 ### 1.5.16
 
 - Removed temporary assembly snapshots, generated-code inspection, timed registry

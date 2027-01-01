@@ -19,8 +19,8 @@
         <OutputPath>../$(GameTarget)/Libraries</OutputPath>
         <IntermediateOutputPath>obj/$(GameTarget)/$(Configuration)/</IntermediateOutputPath>
         <DefineConstants Condition="'$(GameTarget)' == '1.0'">$(DefineConstants);STARDEUS_1_0_OR_NEWER</DefineConstants>
-        <VersionPrefix>1.5.16</VersionPrefix>
-        <InformationalVersion>1.5.16</InformationalVersion>
+        <VersionPrefix>1.5.17</VersionPrefix>
+        <InformationalVersion>1.5.17</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 
         <!-- do not generate or embed a pdb file -->

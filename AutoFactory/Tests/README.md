@@ -1,3 +1,19 @@
+## Testing both game versions
+
+From the repository root, run this command separately with GameTarget set to
+`0.15` and `1.0`. Supply the matching Managed directory and framework DLL for
+each build. Keep both outputs for the package check.
+
+```
+dotnet build AutoFactory/.vscode/mod.csproj -c Release -t:Rebuild -p:GameTarget=0.15 -p:StardeusManagedPath="<Managed directory>" -p:AutoUtilitiesModFrameworkPath="<framework DLL>"
+python -B AutoFactory/tools/test_dual_package.py
+```
+
+The Python check also accepts an extracted mod root. The research progression
+check selects the definition set from the native Datoid catalog. Review cost
+advisories separately from conversion parity. See [DualVersion.md](DualVersion.md)
+for disposable-save checks on both branches.
+
 # Goal viewport geometry regression checks
 
 Run with .NET 10:
