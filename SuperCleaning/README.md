@@ -54,6 +54,14 @@ reports measured net changes rather than guessing at causes.
 Super Cleaning declares Auto Utilities Mod Framework 1.5.0 in its compatibility
 handshake. Its widget and panel use the existing framework UI APIs.
 
+## Stardeus version layout
+
+The package shares the root manifest, Workshop identity and artwork. Stardeus
+0.15 selects `0.15/Libraries/SuperCleaning.dll`, and Stardeus 1.0 selects
+`1.0/Libraries/SuperCleaning.dll`. Both builds use the same gameplay source.
+Build the project with `--no-incremental` and `-p:StardeusTarget=0.15` or
+`-p:StardeusTarget=1.0`, supplying the matching game and AUMF references.
+
 ## Release history
 
 ### 1.0.5
