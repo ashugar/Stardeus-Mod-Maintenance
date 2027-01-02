@@ -4,6 +4,8 @@ Source, configuration, artwork, documentation, tests, and current mod assemblies
 
 This repository replaces the retired Workshop maintenance scripts. The old scripts and root changelog remain available in Git history.
 
+[Set up an AI assistant for Stardeus maintenance](AI-GUIDANCE.md) with the project instructions, skills and audit template.
+
 ## Mods
 
 **Retired — MolecularAssembler Fixed (v0.15 Update).** The original author has resumed maintenance. Please subscribe to [MolecularAssembler Fixed on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3306928875). The compatibility release is archived here for reference.

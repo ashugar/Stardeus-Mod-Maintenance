@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stardeus Council"
+  short_description: "Coordinate Stardeus mod audits and independent closure"
+  default_prompt: "Use $stardeus-council for this Stardeus mod task, select the appropriate agents, follow my AGENTS.md, and always run the Closure/Postmortem agent."
