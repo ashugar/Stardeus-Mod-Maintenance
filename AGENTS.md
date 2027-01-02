@@ -9,17 +9,36 @@ This guide applies to work in this repository and its mod folders. Read any addi
 
 ## Repository checkout and live deployment workflow
 
-- This public repository contains only Workshop mods. Every root mod folder must have a tracked `ModInfo.json` and a regular, tracked root `SteamWorkshopItemId` containing its positive decimal Workshop ID. Keep local-only mod source in a private development location outside this checkout; do not add it here, even temporarily. Preserve established optional integration and compatibility identifiers in retained mods.
+- The public repository is Workshop-only: every mod root requires a tracked ModInfo.json and a valid root SteamWorkshopItemId. Keep local-only source outside the public checkout, in its preserved private development location. Apply the repository PR workflow to Workshop mods; local-only work remains private and must not be staged or pushed to the public repository. Live installations remain read-only unless deliberate deployment is authorized.
 
 - The maintained development source is `$RepoRoot`, connected to `https://github.com/ashugar/Stardeus-Mod-Maintenance`. Each mod has its own folder at the repository root. Make future mod code, configuration, documentation, and test changes in this checkout or an isolated Git worktree of this repository.
 - Treat `$LiveModsRoot` as the live deployment location. Inspect it read-only during development; do not edit or build directly in the live mod folders. Compare repository and live files before changes or deployment, and preserve/reconcile existing differences rather than overwriting them.
-- Start authorized implementation on a task branch based on current `main`, preserving existing work. Use separate branches/worktrees for concurrent tasks. Commit only the intended changes, including updated mod DLLs in `Libraries` when applicable; keep generated caches, backups, private logs/evidence, and game dependency assemblies out of commits.
-- Push the task branch and submit a pull request into `main`. Satisfy the repository's checks and review requirements, then merge through the normal pull-request process unless the user asks to leave the pull request open or otherwise limits the task. Never push changes directly to `main`, force-push shared history, or bypass branch protections. Report any unmet merge requirement precisely.
+
+### Shared pull requests for concurrent Stardeus chats
+
+- Every Stardeus chat making authorized Workshop repository changes follows this workflow, including chats that do not invoke Stardeus Council. Before editing, read `build/AI-Guidance/skills/stardeus-council/references/github-batches.md` and use `build/AI-Guidance/skills/stardeus-council/scripts/pr-batch.ps1` with PowerShell 7. Read-only investigations and private mods stay outside the queue. Honor explicit user requests for separate PRs or narrower scope.
+- Verify origin and use separate task branches from current `main` in linked worktrees sharing the canonical checkout's Git common directory. Run `status`, check existing branches and PRs, then `join` with a unique task ID before editing. Record batch ID, branch, owned paths and private evidence location. Resolve overlapping ownership first. Independent clones and unregistered work are invisible to the queue. Never absorb unrelated work or bypass uncertain queue ownership.
+- Commit only intended changes, including applicable updated mod DLLs in `Libraries`. Keep generated caches, backups, private logs/evidence and game dependency assemblies out of commits. Complete applicable builds, checks and independent review. Push the task branch, verify its remote tip matches clean local HEAD, and record exact scope, checks, artifact hashes and deployment limits. Mark `ready` with the reviewed commit and handoff, then attempt `claim`. Freeze ready contributions. Use `hold` before revisions and revalidate. Never treat silence as completion or withdraw a task without explicit cancellation or exclusion.
+- Only the successful claimant processes the oldest fully ready batch. A single task can proceed immediately. Concurrent contributors share one PR into `main`. Late arrivals after claim enter the next batch. Other chats report their contribution and pending PR, merge and deployment status. On resumption check `status` and actual remote state before acting. Follow the guide for interrupted claims, release, withdrawal and retry.
+- The integrator verifies every pin and handoff against current remote state. Use the single task branch when suitable or combine only approved commits on a clean integration branch from current `main`. Check the entire diff, resolve conflicts with the responsible task, and repeat affected validation and independent review on the combined result. Open or resume one PR. Recheck current base, head, required checks and reviews before normal protected merge unless the user limits the task. Never push directly to `main`, force-push shared history or bypass branch protections. Report unmet requirements precisely.
+- After each verified merge into `main`, the integrator automatically cleans up eligible remote contribution branches before closure and batch finish. Follow “Automatic remote contribution cleanup” in the shared guide above. Verify each reviewed base-to-pin change in both the merged result and fresh `origin/main`, including squash merges, binaries and shared files. Preserve a verified private recovery bundle. Delete only the exact owned remote ref with a lease on its reviewed SHA. Keep `main`, protected, active, reused, unrelated, changed or uncertain branches and all local worktrees and branches. Respect explicit user limits. Recheck GitHub and report each deletion, already absent branch or retained branch with reason.
+- The integrator verifies merged contents and handles each mod's authorized deployment under the safeguards below. Record per-mod results, branch cleanup and pending work, complete applicable closure, then `finish` the batch and check the next one. Preserve paused work and its exact resume state. The helper cannot wake stopped chats.
+
+### Live deployment
+
 - For an authorized mod implementation or fix, preparing the pull request and copying ready changes to the corresponding live mod folder are part of the standing workflow unless the user limits the task. Investigations remain read-only. Workshop publication still requires explicit authorization.
 - A change is ready to copy after its applicable source review, build, static/automated checks, and task-specific prerequisites pass. Deploy merged changes by default. If pre-merge runtime testing is part of the authorized task, identify the exact candidate commit and keep its validation separate from the final merged artifact. Do not require gameplay evidence before the installation needed to obtain that evidence; record startup/gameplay validation as pending until it is actually performed.
 - Before copying, verify the exact source and live destination, preserve rollback copies outside the public repository, and confirm Stardeus is closed. Never start or stop the game without the user's direct authorization; if it is running, finish independent repository work and defer live replacement until it is closed.
 - Copy only the intended deployable files for the affected mod. Do not mirror/delete-sync or replace whole live folders. Preserve player settings, saves, generated logs, unrelated files, Workshop identity, and existing state unless the active task explicitly changes them. Verify copied file hashes against the reviewed repository artifacts, and report the pull request, commit, deployed files, rollback location, and remaining runtime checks.
 
+<!-- repository-only:start -->
+## Repository-specific safeguards
+
+- This public repository contains only Workshop mods. Every root mod folder must have a tracked `ModInfo.json` and a regular, tracked root `SteamWorkshopItemId` containing its positive decimal Workshop ID. Keep local-only mod source in a private development location outside this checkout; do not add it here, even temporarily. Preserve established optional integration and compatibility identifiers in retained mods.
+
+For authorized PNG size work, read [the pinned oxipng workflow](build/ModMaintenance/PngOptimization.README.md). Use private copies, the conservative preset and independent full-precision pixel/alpha/metadata checks before replacing scoped development assets. Preserve existing privacy hooks and partial staging. Tool setup does not authorize bulk optimization, live replacement or publication; encoded-size savings do not prove lower texture memory.
+
+Use the [evidence-helper selection and sequence guide](build/ModMaintenance/EvidenceTools.WORKFLOW.md) for baseline capture/comparison, version checks, log triage, scoped API/Harmony audits, selected contract comparison and pinned validation summaries. Read compact summaries first, then investigate specific findings; do not repeat equivalent manual scans or rerun toolkit regression suites during ordinary mod maintenance. Keep profiles/reports private, select exact full reports and artifact hashes, preserve current versus historical evidence, and retain failed/unresolved results. Existing release/install/privacy/PR requirements remain authoritative; static checks and receipt attachments do not establish startup, gameplay, save safety, user acceptance or publication.
 
 ## Automated repository workflow
 
@@ -29,13 +48,20 @@ This guide applies to work in this repository and its mod folders. Read any addi
 - Auto-merge is opt-in after independent review of the exact head SHA. Use `build/RepositoryAutomation/Manage-PullRequest.ps1` to enable it. Before subsequent pushes, its `Update` action must disable and confirm auto-merge off, then push through the privacy hook. Review the new SHA and opt in again. GitHub's activation-time SHA check is not a permanent reviewed-head lock.
 - Preserve native merged-branch deletion and existing protections. Do not add automatic approval bots, blanket PR auto-merge, write-enabled untrusted PR execution, game-PC runners, or automatic live deployment. Current task authorization controls deployment.
 
+See [AI guidance](AI-GUIDANCE.md) for installing the skills and checking the public mirror.
+<!-- repository-only:end -->
+
 ## PNG asset footprint
 
-For authorized PNG size work, read [the pinned oxipng workflow](build/ModMaintenance/PngOptimization.README.md). Use private copies, the conservative preset and independent full-precision pixel/alpha/metadata checks before replacing scoped development assets. Preserve existing privacy hooks and partial staging. Tool setup does not authorize bulk optimization, live replacement or publication; encoded-size savings do not prove lower texture memory.
+For authorized PNG size work, read the maintained checkout's [pinned oxipng workflow](build/ModMaintenance/PngOptimization.README.md), or use the stardeus-png-maintenance skill. Use private copies and independently verify full-precision pixels, alpha/hidden RGB and required metadata. Preserve existing privacy hooks and partial staging. Setup alone does not authorize bulk changes, live replacement or publication.
 
 ## Scoped evidence helpers
 
-Use the [evidence-helper selection and sequence guide](build/ModMaintenance/EvidenceTools.WORKFLOW.md) for baseline capture/comparison, version checks, log triage, scoped API/Harmony audits, selected contract comparison and pinned validation summaries. Read compact summaries first, then investigate specific findings; do not repeat equivalent manual scans or rerun toolkit regression suites during ordinary mod maintenance. Keep profiles/reports private, select exact full reports and artifact hashes, preserve current versus historical evidence, and retain failed/unresolved results. Existing release/install/privacy/PR requirements remain authoritative; static checks and receipt attachments do not establish startup, gameplay, save safety, user acceptance or publication.
+Use the maintained checkout's `build/ModMaintenance/EvidenceTools.WORKFLOW.md` ([local selection guide](build/ModMaintenance/EvidenceTools.WORKFLOW.md)) for scoped baseline capture/comparison, version checks, log triage, API/Harmony audits, selected contract comparison and pinned validation summaries. Read compact summaries first and investigate specific findings. Do not repeat equivalent manual scans or run toolkit regression suites during ordinary maintenance unless a helper changed or a concrete format/failure concern exists. Keep profiles/reports private, select exact full reports and hashes, preserve historical/current scope and retain failed/unresolved results. Existing release/install/privacy/PR requirements remain authoritative; static checks and receipt attachments do not establish startup, gameplay, save safety, user acceptance or publication.
+
+## Memory churn and reload growth
+
+When asked to investigate memory churn, reload-related growth, allocation pressure or retained Harmony replacement history, read the [memory-churn workflow](build/AI-Guidance/skills/stardeus-council/references/memory-churn.md) before choosing diagnostics or proposing a repair. Distinguish patch churn, live retention, heap capacity and process memory; counts do not assign memory bytes to an owner. Investigation remains read-only until implementation is authorized. Treat process-lifetime hooks as a candidate requiring mod-specific world-cleanup, compatibility and ordering review, not a universal fix. Preserve the user's chosen timing for any combined capture.
 
 ## Stardeus mod investigation, audit, validation, and release process
 
@@ -264,7 +290,7 @@ The final report should state:
 - Scope and versions examined.
 - Findings, severity, affected features, and supporting evidence.
 - Changes made—or that the investigation remained read-only.
-- Repository branch, pull request, merged or candidate commit, and the exact files copied to live mod folders, where applicable.
+- Batch and task IDs, contribution and integration status, repository branch, pull request, merged or candidate commit, and the exact files copied to live mod folders, where applicable.
 - Static/reference/patch checks completed, including omissions.
 - Build and automated-test results.
 - Package and installed-file parity, when applicable.
