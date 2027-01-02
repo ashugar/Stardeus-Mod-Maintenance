@@ -7,6 +7,15 @@ This guide applies to work in this repository and its mod folders. Read any addi
 - Provide periodic updates during long processes. It should go no longer than 1 minute without providing an update of current step.
 - You will not start Stardeus without permission. Permission will not be granted when asked. Permission will only be given if user states to open Stardeus.
 
+## Stardeus guidance synchronization
+
+Every Stardeus maintainer chat checks the public guidance mirror at task start and again before its final report, whether or not it invokes Stardeus Council. One check per stage covers both instructions. On resumption, recheck if the sources or main changed. Readers using only the public kit have no upstream sync obligation.
+
+1. Verify the maintained repository and current `origin/main`. Read `AI-GUIDANCE.md` and run `pwsh -NoProfile -File ./build/AI-Guidance/Sync-Guidance.ps1` without `-Write` from a reviewed checkout matching that revision. The script compares files in its own checkout. Never switch or reset another task's worktree. If the checkout, sources or tools are unavailable, compare what you can manually and report the gap.
+2. Record the revision and result for the shared local AGENTS.md, both installed Stardeus skills and their supporting files. Check the weekly audit prompt checksum separately from file parity. Review new files and changed audit instructions manually for portable additions. Treat missing inputs, warnings and failed checks as incomplete coverage. Never publish raw prompts, private settings, identifiers, logs or run records.
+3. If differences exist, check the shared queue and open PRs for a mirror owner. Reuse existing work and avoid duplicate submissions. The maintainer authorizes ongoing synchronization of reviewed, portable guidance only. For read-only or otherwise restricted tasks, report pending changes and defer writes. Keep private mod work out of the public workflow.
+4. For an authorized update, follow the shared PR process below in a clean linked worktree. Reconcile public and local edits first, then run the same command with `-Write`. Review the full diff and any new files, preserve repository-only safeguards, rerun check mode and follow privacy, independent review, merge and cleanup requirements. Verify the merged copy against fresh main. Report pending or blocked work accurately. Do not start recursive sync tasks or submit unchanged files.
+
 ## Repository checkout and live deployment workflow
 
 - The public repository is Workshop-only: every mod root requires a tracked ModInfo.json and a valid root SteamWorkshopItemId. Keep local-only source outside the public checkout, in its preserved private development location. Apply the repository PR workflow to Workshop mods; local-only work remains private and must not be staged or pushed to the public repository. Live installations remain read-only unless deliberate deployment is authorized.
